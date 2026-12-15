@@ -40,13 +40,67 @@ Per-job statistics are in `data/history_waits.csv`.
 ## 2. Limits (sacctmgr, slurm.conf, docs; Dec 15, 2026)
 
 <!-- limits-text -->
-(filled below)
+| QOS (`-q`) | Slurm QOS | Max wall | Per-job / per-user limits | Charge factor | Usable by m5410 |
+|---|---|---|---|---|---|
+| regular (CPU) | regular_1 | 48 h | MaxSubmitPU 5000 | 1 | yes |
+| regular (GPU) | gpu_regular | 48 h | | 1 | yes (account m5410_g) |
+| shared (CPU) | shared | 48 h | 1 node, at most half a node (`-c 256` rejected, `-c 128` accepted); partition has only 70 nodes | node fraction = max(cores/128, mem/512 GB) | yes |
+| shared (GPU) | gpu_shared | 48 h | at most half a node; 1 GPU gives 16 cores (32 threads) and 64 GB | GPUs/4 | yes (m5410_g) |
+| preempt (CPU/GPU) | preempt / gpu_preempt | 48 h | requests under 2 h rejected; preemptible after 2 h (REQUEUE) | 2 h minimum at 1, then 0.5 CPU / 0.25 GPU | yes |
+| debug | debug / gpu_debug | 30 min | 8 nodes, 2 running, 5 submitted | 1 | yes, but **production use is forbidden** |
+| debug_preempt | debug_preempt | 30 min | 2 nodes, 2 running / 5 submitted | 0.5 CPU / 0.25 GPU | yes, but not for production |
+| cron | cron | 24 h | 2 CPUs, 1 node, 40 jobs per user; runs on login nodes; needs `-C cron` | 0 | yes |
+| workflow | workflow | 90 days | runs on workflow nodes | 0 | **no** ("Invalid qos specification"); needs the Workflow QOS request form |
+| overrun / shared_overrun | | | only for projects with zero or negative balance | 0 | no (positive balance) |
+| holiday_cpu / holiday_gpu | | | MaxSubmitPU = 0 on Dec 15 (disabled); priority 1440 | | not now; check after Dec 17 |
+| interactive / shared_interactive | | | salloc only ("Cannot submit batch jobs to interactive_ss11") | 1 | not for batch |
+| premium | | | | | **never used (rule)** |
+
+Scheduler facts (`scontrol show config`, Slurm 25.11.8):
+- Priority = QOS (weight 253440) + age (184320 over 128 days, about 60 points per hour).
+  Fair share, job size and association weights are 0, so the age of a job is the only thing that moves it ahead within a QOS.
+- Backfill: `bf_window=3600` min (60 h), `bf_interval=30` s, `bf_max_job_assoc=100` (at most 100 jobs per association are considered per cycle), `bf_max_job_array_resv=20`.
+- `bf_min_prio_reserve=69121`. Regular jobs start at QOS priority 67679, so they get no backfill reservation until about one day of age: before that they start only by backfilling into holes.
+  This is why short, accurate time requests matter in regular.
+- No `kill_invalid_depend`: jobs whose dependency can never be satisfied stay pending until cancelled.
+- `-q regular` is mapped by the lua submit plugin to regular_1 (CPU) or gpu_regular (`-C gpu`). GPU jobs must use account m5410_g (`-C cpu -A m5410_g` is rejected); `-C gpu -A m5410` is accepted by the test-only check.
+- Node types: CPU node 128 cores (256 threads), 512 GB; GPU node 64 cores (128 threads), 256 GB, 4 A100.
+- Balances on Dec 15 (from the overrun refusal message): m5410 about 3,444 CPU node-hours, m5410_g about 18,758 GPU node-hours. Both are shared with the other sessions of this user and with other project members.
+- Login node: cgroup limit 30 GB and 12.5 % CPU per user.
+- Reservations and outages: `maintenance_20261216` from 2026-12-16 14:00 UTC (end placeholder 2026-12-23 14:00 UTC).
+  The NERSC status API gives Dec 16 06:00-22:00 PST.
+  **Next planned outage: 2027-01-11 06:00 to 2027-01-15 22:00 PST** (after the study window).
+- Full sacctmgr dump: `data/sacctmgr_qos_20261215.txt`.
 <!-- /limits-text -->
 
 ## 3. Mechanics: verdicts
 
 <!-- mechanics-text -->
-(filled below)
+Each test, with the exact commands and output, is in `data/mechanics.log`.
+
+| Mechanic | Verdict | Evidence |
+|---|---|---|
+| sbatch from a scrontab job | **Works only with the workaround.** The sbatch itself succeeds, but the child inherits `SLURM_MEM_PER_CPU=2048` from scrontab, and its first `srun` dies with "SLURM_MEM_PER_CPU, SLURM_MEM_PER_GPU, and SLURM_MEM_PER_NODE are mutually exclusive". With `unset ${!SLURM_@}` before sbatch, the child runs normally. | Real scrontab entry (job 63248046, 15:20 UTC) and a login-submitted cron job, both with and without the workaround. All our scrontab entries use `tools/queue/cron_wrap.sh`, which unsets `SLURM_*`. |
+| scrontab as a 10-day driver | **Works** (this measurement ran from scrontab: sampler every 30 min, probe rounds every 3 h, NERSC snapshot hourly; see the run count in section 5). Times are in UTC. Editing scrontab cancels and resubmits every entry with new job IDs. | `logs/cron-*.out`, `data/sampling.csv` |
+| `--begin` in the cron QOS | **Works**, exact to the second (`--begin=now+10minutes` started at the begin time). Limits: `-c` at most 2, wall at most 24 h (25 h rejected), `-C cron` required, 40 cron jobs per user. `--begin=now+30days` is accepted. | mechanics.log, 14:16-14:27 |
+| `afterok` | **Works on success.** When the parent fails, the child stays PENDING forever with reason DependencyNeverSatisfied (no `kill_invalid_depend` in the config) and still counts against the 100-job backfill limit. | job 63246577, cancelled by hand |
+| `afterok` + `--kill-on-invalid-dep=yes` | **Works**: the child was cancelled 3 s after the parent failed. Use it on every dependent job. | jobs 63263214/63263228 |
+| `afterany` | **Works** (child ran after a failed parent). | mechanics.log |
+| `--dependency=singleton` | **Works**: three jobs with the same name ran strictly one after another. Good for chaining restarts of one L run. | mechanics.log |
+| `--time-min` | **Works and helps near a reservation**: GPU 12 h requests with `--time-min=2:00:00` started at once with their limit cut to 7:57 (to end before the maintenance), while the same requests without it stayed pending. The job must then tolerate a shorter limit (checkpoint/restart). | probes r1215-1410 |
+| `--test-only` and `squeue --start` estimates | **Not useful.** The backfill estimate ignores jobs that will finish early: a CPU shared 24 h test-only said Dec 27, and the same class of request at 10 min started in 7 min. During the drain, every estimate for 24-48 h points after the reservation end. | `data/estimate_only.csv`, `data/start_estimates.csv` |
+| Maintenance (docs) | A job whose time limit crosses the reservation start does not start (reason ReqNodeNotAvail, reserved for maintenance). Pending jobs stay in the queue across the maintenance and start afterwards. scrontab entries whose job was cancelled show up as `#DISABLED` and must be re-enabled by hand. | Sampler counts `PENDING_maint_blocked` per QOS; survival test below |
+| Survival across this maintenance | **Not yet answered.** Two jobs (`prep-q-mech-survive-cron` 63248084 and `prep-q-mech-survive-shared` 63248085, `--begin=2026-12-17T08:00`) were left pending on purpose. Check them after the maintenance (command below). | |
+| Workflow QOS | **Not available** to m5410 (`-q workflow -C cron`: "Invalid qos specification"). To request it, use the "Workflow QOS Request Form" at help.nersc.gov. It asks for a statement of purpose, the expected memory/CPU/data/I/O, frequency and length, and external resources. It would only add a long-running workflow manager on a workflow node; the cron QOS plus scrontab already covers the study's needs. | mechanics.log, docs |
+| Holiday QOS | Exists (holiday_cpu, holiday_gpu) but disabled on Dec 15 ("does not match any supported policy"). Last year its jobs waited days (history), so it is not part of the recipe. | history_waits.csv |
+
+After the maintenance, check:
+
+```
+scrontab -l | grep -n DISABLED          # re-enable any disabled entry
+sacct -X -n -S 2026-12-15 --name=prep-q-mech-survive-cron,prep-q-mech-survive-shared -o JobID,JobName%30,State,Submit,Start,End
+sacctmgr -P show qos holiday_cpu,holiday_gpu format=Name,MaxSubmitPU,Priority   # did the holiday QOS open?
+```
 <!-- /mechanics-text -->
 
 ## 4. Bundling of class-S runs
