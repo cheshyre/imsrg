@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15T21:20Z",
+  "updated": "2026-12-15T23:25Z",
   "measured_on": "Perlmutter CPU (2x EPYC 7763, 128 cores, 8 NUMA domains x 16 cores, 503 GB)",
   "build": {
     "name": "libsci-zen3",
@@ -105,7 +105,8 @@
         "alternative_4x32": {
           "measured_wall_s": 14338,
           "densities_per_node_hour": 1
-        }
+        },
+        "ca48_wall_limit_min_estimate": 842
       },
       "12": {
         "runs_per_node": 4,
@@ -117,7 +118,12 @@
         "n_transforms": 504,
         "note": "derived from 156 s per transformation at 128 threads"
       },
-      "ca48_factor": 2
+      "ca48_factor": 2,
+      "ca48_e10_single_128thr": {
+        "measured_wall_s": 28926,
+        "density_s": 27737,
+        "s_per_transform": 86.1
+      }
     },
     "nat_basis_plus_imsrg2": {
       "12to8": {
@@ -186,5 +192,6 @@
     "cpus_per_task": 16,
     "e8_wall_s": 415,
     "e10_wall_s": 2355
-  }
+  },
+  "status": "final"
 }

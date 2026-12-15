@@ -1,6 +1,6 @@
 # CPU performance of imsrg++ on Perlmutter — prep session 1
 
-Updated 2026-12-15 21:20 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
+Final, 2026-12-15 23:25 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
 
 ## Recommended build
 
@@ -32,7 +32,7 @@ Pack k runs per exclusive node (`-C cpu -q regular -N 1 --exclusive`), run i bou
 | IMSRG(3) | — | **not usable** (see below) | | | | | |
 
 Notes:
-- 48Ca costs 1.0-1.1x 16O for the same emax in IMSRG(2) (128 thr: e10 1193 vs 1105 s, e12 3895 vs 3795 s) and the same memory, but ~2x per density transformation (e8: 17.4 vs 8.2 s; e12 R2 transform 322 vs 156 s), so the density of 48Ca costs ~2x.
+- 48Ca costs 1.0-1.1x 16O for the same emax in IMSRG(2) (128 thr: e10 1193 vs 1105 s, e12 3895 vs 3795 s) and the same memory, but ~2x per density transformation (e8: 17.4 vs 8.2 s; e12 R2 transform 322 vs 156 s), so the density of 48Ca costs ~2x (measured full density at emax=10 on 128 threads: 48Ca 27737 s for 322 transformations = 86.1 s each, wall 28926 s, vs 16O 13930 s = 43.3 s each). For 48Ca at emax=10 use 8x16 with a 14 h limit (*estimate*: 2 x the 16O 8x16 measurement x 1.5).
 - The density is one Magnus transformation per element; its cost per transformation equals that of transforming one scalar operator (R2_p1), which every run measured: 2.3, 8.2-11.0, 43, 156, 778 s at emax 6, 8, 10, 12, 14 (16O, 128 thr). A full density at emax=12 (504 transformations) is ~22 h single (*derived*); emax=14 is out of reach.
 - Basis construction time (read + HF + MP2 density + NAT + truncation) is 650 s (e12), 1190 s (e14), 2250 s (e16) for 16O on 128 threads; the 3N read is 205, 355, 585 s of that.
 - The 3N NO2B file read (51.7 GB, e3max=24) costs 7-585 s per run depending on emax and is done independently by every run; at emax=10 it took 95 s for one reader (128 threads), ~130 s each with 8 simultaneous readers (8x16) and 167-176 s each with 16 (16x8); part of that is the lower thread count per run.
@@ -71,7 +71,7 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | run | emax | threads | runs/node | wall s | peak RSS GB | flow s | n transforms | density s | s per transform | job | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Ca48_e8_obdm | 8 | 128 | 1 | 3596 | 8.3 | 180 | 190 | 3299 | 17.36 | 63251433 | ok |
-| Ca48_e10_obdm | 10 | 128 | 1 | - | - | 712 | 322 | - | - | 63251435 | running |
+| Ca48_e10_obdm | 10 | 128 | 1 | 28926 | 27.9 | 712 | 322 | 27737 | 86.14 | 63251435 | ok |
 | O16_e8_obdm_8x16_r0 | 8 | 16 | 8 | 1676 | 8.2 | 171 | 190 | 1372 | 7.22 | 63253433 | ok |
 | O16_e8_obdm_8x16_r1 | 8 | 16 | 8 | 1699 | 8.2 | 171 | 190 | 1396 | 7.35 | 63253433 | ok |
 | O16_e8_obdm_8x16_r2 | 8 | 16 | 8 | 1688 | 8.2 | 168 | 190 | 1389 | 7.31 | 63253433 | ok |

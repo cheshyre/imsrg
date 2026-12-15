@@ -27,7 +27,7 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | run | emax | threads | runs/node | wall s | peak RSS GB | flow s | n transforms | density s | s per transform | job | status |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Ca48_e8_obdm | 8 | 128 | 1 | 3596 | 8.3 | 180 | 190 | 3299 | 17.36 | 63251433 | ok |
-| Ca48_e10_obdm | 10 | 128 | 1 | - | - | 712 | 322 | - | - | 63251435 | running |
+| Ca48_e10_obdm | 10 | 128 | 1 | 28926 | 27.9 | 712 | 322 | 27737 | 86.14 | 63251435 | ok |
 | O16_e8_obdm_8x16_r0 | 8 | 16 | 8 | 1676 | 8.2 | 171 | 190 | 1372 | 7.22 | 63253433 | ok |
 | O16_e8_obdm_8x16_r1 | 8 | 16 | 8 | 1699 | 8.2 | 171 | 190 | 1396 | 7.35 | 63253433 | ok |
 | O16_e8_obdm_8x16_r2 | 8 | 16 | 8 | 1688 | 8.2 | 168 | 190 | 1389 | 7.31 | 63253433 | ok |
