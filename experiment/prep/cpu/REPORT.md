@@ -1,6 +1,42 @@
-# CPU performance of imsrg++ on Perlmutter — prep session 1 (DRAFT, updated 2026-12-15 17:05 UTC)
+# CPU performance of imsrg++ on Perlmutter — prep session 1
 
-Draft: emax=14, full density at emax=10 and some packing runs are still running. Final version follows.
+Updated 2026-12-15 19:55 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
+
+## Recommended build
+
+`libsci-zen3`: PrgEnv-gnu 8.7.0 (g++ 14.3), cray-libsci 26.03.0 (OpenMP variant, implicit via CC), `-O3 -DNDEBUG -march=znver3`, cmake/3.30.2, commit f16af77b. Recipe: `tools/build-perlmutter.sh libsci-zen3` (needs the header-only Boost shim in `tools/cmake/boost-shim`, because system Boost 1.66 has no CMake config). Binary: `/pscratch/sd/h/heinzm/nat-prep/cpu/builds/libsci-zen3/imsrg++` with `BUILDINFO`. Passes the build check (EHF -104.7160805, core -142.649636, OBDM traces 7.9999999998, R2_p1 53.786476645, OBDM difference 7.0e-9) on login and compute nodes.
+The BLAS library hardly matters: 16O emax=10 on 128 threads ran in 1114.4 s (libsci-zen3), 1114.8 s (libsci, no arch flag) and 1130.1 s (system OpenBLAS 0.3, +1.4%), with identical energies. AOCL is not installed on Perlmutter.
+
+## Main finding: pack narrow runs, do not use 128 threads per run
+
+IMSRG(2) hardly speeds up beyond 16-32 threads (16O emax=10: 8 threads 1966 s, 16 1503 s, 32 1177 s, 64 1052 s, 128 1106 s). Memory per run does not depend on the thread count. Several runs per node therefore multiply throughput: 16O emax=8, 16x8 threads gives 129 runs/node-hour vs 12.8 for 1x128 (10x); emax=10 16x8: 22.6 vs 3.3 (6.9x); emax=12 8x16: 5.1 vs 0.95 (5.3x). Peak memory is reproducible within 0.3% across 30+ identical packed runs, so packing up to ~90% of the 503 GB is safe (measured: 16x27.9 GB = 446 GB, 8x57.2 GB = 458 GB). The `shared` QOS with 8 cores (`-c 16`) gives the same per-run speed as packing (emax=8 415 s, emax=10 2355 s), so narrow runs can also be submitted individually.
+
+## Recommended job shapes (wall = measured x 1.5, rounded up)
+
+Pack k runs per exclusive node (`-C cpu -q regular -N 1 --exclusive`), run i bound with `OMP_PROC_BIND=close OMP_PLACES={i*T}:T` (see `tools/run1.sh`), or submit each run to `-q shared -c 2T --mem=M`. Memory M is the measured peak + 10% (deterministic); wall has a 1.5x margin.
+
+| workload | emax | layout per node | threads/run | mem/run | measured wall/run | wall limit (1.5x) | runs per node-hour |
+|---|---|---|---|---|---|---|---|
+| IMSRG(2) gs | 6 | 16x8 | 8 | 2 GB | not measured packed (61-66 s at 128 thr) | 10 min (*estimate*) | — |
+| IMSRG(2) gs | 8 | 16x8 | 8 | 10 GB | 448 s (16O) | 12 min (16O), 13 min (48Ca, *estimate* x1.09) | 129 |
+| IMSRG(2) gs | 10 | 16x8 | 8 | 30 GB | 2554 s (16O) | 64 min (16O); 48Ca see packing table | 22.6 |
+| IMSRG(2) gs | 12 | 8x16 | 16 | 63 GB | 5676 s (16O) | 2.4 h | 5.1 |
+| IMSRG(2) gs | 14 | 1x128 (4x32 *estimate*) | 128 | 131 GB | 15604 s (16O, 128 thr) | 6.5 h | 0.23 (1x128) |
+| OBDM (full density) | 8 | 8x16 | 16 | 10 GB | 1700 s (16O, 190 transf.) | 43 min | 16.9 |
+| OBDM (full density) | 10 | 4x32 | 32 | 31 GB | 14338 s (16O, 322 transf.) | 6.0 h | 1.0 |
+| OBDM (full density) | 12 | 4x32 *estimate* | 32 | 63 GB | *derived* ~22 h at 128 thr (504 x 156 s) | 33 h (*derived*) | — |
+| NAT basis + IMSRG(2) | 12->8 / 12->10 | 4x32 *estimate* | 32 | 63 GB | 841 s / 1469 s (1x128) | 21 / 37 min (1x128) | — |
+| NAT basis + IMSRG(2) | 14->10 | 4x32 | 32 | 85 GB | 3211 s | 81 min | 4.5 |
+| NAT basis + IMSRG(2) | 16->10 | 4x32 | 32 | 105 GB | 4992 s | 2.1 h | 2.9 |
+| IMSRG(2) + pert. triples | 6-10 | as IMSRG(2) | | as IMSRG(2) | triples add 2.6 s / 21.5 s / 144 s at emax 6/8/10 (128 thr) | as IMSRG(2) + 15% | |
+| IMSRG(3) | — | **not usable** (see below) | | | | | |
+
+Notes:
+- 48Ca costs 1.0-1.1x 16O for the same emax in IMSRG(2) (128 thr: e10 1193 vs 1105 s, e12 3895 vs 3795 s) and the same memory, but ~2x per density transformation (e8: 17.4 vs 8.2 s; e12 R2 transform 322 vs 156 s), so the density of 48Ca costs ~2x.
+- The density is one Magnus transformation per element; its cost per transformation equals that of transforming one scalar operator (R2_p1), which every run measured: 2.3, 8.2-11.0, 43, 156, 778 s at emax 6, 8, 10, 12, 14 (16O, 128 thr). A full density at emax=12 (504 transformations) is ~22 h single (*derived*); emax=14 is out of reach.
+- Basis construction time (read + HF + MP2 density + NAT + truncation) is 650 s (e12), 1190 s (e14), 2250 s (e16) for 16O on 128 threads; the 3N read is 205, 355, 585 s of that.
+- The 3N NO2B file read (51.7 GB, e3max=24) costs 7-585 s per run depending on emax and is done independently by every run; 16 simultaneous readers slowed it only from 95 s to ~130 s at emax=10.
+- Binding: differences are below 10%. For 16-64 threads close (consecutive cores, NUMA-local) is as good or better than spread; at 128 threads unbound was fastest (1042 s vs 1106 s close, 1118 s spread).
 
 # Measurements
 
@@ -14,12 +50,12 @@ All numbers below are measurements on Perlmutter CPU nodes (2x AMD EPYC 7763, 12
 | Ca48 | 8 | 305 | 5.1 | 8.3 | 32 | 45 | 181 | 98 | 17 | 22.9 | 63251424 | ok |
 | Ca48 | 10 | 1193 | 19.9 | 28.0 | 95 | 196 | 713 | 97 | 17 | 92.2 | 63251426 | ok |
 | Ca48 | 12 | 3895 | 64.9 | 57.4 | 211 | 470 | 2560 | 97 | 17 | 321.8 | 63251428 | ok |
-| Ca48 | 14 | - | - | - | 364 | 900 | - | 34 | - | - | 63251430 | running |
+| Ca48 | 14 | - | - | - | 364 | 900 | 12935 | 97 | - | - | 63251430 | running |
 | O16 | 6 | 61 | 1.0 | 1.7 | 7 | 7 | 41 | 109 | 11 | 2.3 | 63251423 | ok |
 | O16 | 8 | 280 | 4.7 | 8.3 | 31 | 33 | 192 | 104 | 11 | 11.0 | 63251423 | ok |
 | O16 | 10 | 1105 | 18.4 | 27.9 | 95 | 132 | 787 | 103 | 11 | 43.1 | 63251425 | ok |
 | O16 | 12 | 3795 | 63.2 | 57.3 | 220 | 338 | 2917 | 103 | 11 | 155.6 | 63251427 | ok |
-| O16 | 14 | - | - | - | 362 | 698 | - | 40 | - | - | 63251429 | running |
+| O16 | 14 | 15604 | 260.1 | 119.0 | 362 | 698 | 12966 | 103 | 11 | 777.5 | 63251429 | ok |
 
 Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 
@@ -27,8 +63,8 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 |---|---|---|---|---|---|
 | Ca48 | 6-12 | 4 | 5.87 | 5.97 | 5.18 |
 | Ca48 | 8-12 | 3 | 6.28 | 6.52 | 4.80 |
-| O16 | 6-12 | 4 | 5.94 | 6.12 | 5.12 |
-| O16 | 8-12 | 3 | 6.42 | 6.70 | 4.80 |
+| O16 | 6-14 | 5 | 6.44 | 6.68 | 4.99 |
+| O16 | 8-14 | 4 | 7.09 | 7.44 | 4.70 |
 
 ## One-body density matrix (compute_obdm=true)
 
@@ -53,11 +89,11 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | O16_e10_obdm_8x16_r5 | 10 | 16 | 8 | - | - | 880 | 322 | - | - | 63253435 | running |
 | O16_e10_obdm_8x16_r6 | 10 | 16 | 8 | - | - | 878 | 322 | - | - | 63253435 | running |
 | O16_e10_obdm_8x16_r7 | 10 | 16 | 8 | - | - | 878 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_4x32_r0 | 10 | 32 | 4 | - | - | 761 | 322 | - | - | 63253434 | running |
-| O16_e10_obdm_4x32_r1 | 10 | 32 | 4 | - | - | 756 | 322 | - | - | 63253434 | running |
-| O16_e10_obdm_4x32_r2 | 10 | 32 | 4 | - | - | 762 | 322 | - | - | 63253434 | running |
-| O16_e10_obdm_4x32_r3 | 10 | 32 | 4 | - | - | 748 | 322 | - | - | 63253434 | running |
-| O16_e10_obdm | 10 | 128 | 1 | - | - | 792 | 322 | - | - | 63251432 | running |
+| O16_e10_obdm_4x32_r0 | 10 | 32 | 4 | 14226 | 27.9 | 761 | 322 | 13018 | 40.43 | 63253434 | ok |
+| O16_e10_obdm_4x32_r1 | 10 | 32 | 4 | 14186 | 27.9 | 756 | 322 | 12981 | 40.31 | 63253434 | ok |
+| O16_e10_obdm_4x32_r2 | 10 | 32 | 4 | 14338 | 27.9 | 762 | 322 | 13130 | 40.78 | 63253434 | ok |
+| O16_e10_obdm_4x32_r3 | 10 | 32 | 4 | 14226 | 27.9 | 748 | 322 | 13032 | 40.47 | 63253434 | ok |
+| O16_e10_obdm | 10 | 128 | 1 | 15045 | 27.9 | 792 | 322 | 13930 | 43.26 | 63251432 | ok |
 
 ## Thread scaling, 16O emax=10
 
@@ -91,7 +127,8 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | 10 | 8x16 | 8 | 1533 | 1540 | 18.7 | 222.8 | 63251953 | ok |
 | 10 | 16x8 | 16 | 2507 | 2554 | 22.6 | 445.6 | 63254508 | ok |
 | 12 | 2x64 | 2 | 3781 | 3784 | 1.9 | 114.4 | 63254075 | ok |
-| 12 | 4x32 | 4 | - | - | - | - | 63254076 | running |
+| 12 | 4x32 | 4 | 4288 | 4311 | 3.3 | 228.8 | 63254076 | ok |
+| 12 | 8x16 | 8 | 5649 | 5676 | 5.1 | 457.5 | 63258587 | ok |
 
 ## Basis construction (HF + MP2 natural orbitals, then IMSRG(2) in the truncated space)
 
@@ -103,8 +140,16 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | O16 | NAT | 12 | 10 | 1469 | 57.3 | 210 | 446 | 715 | -127.029 | 63251955 | ok |
 | O16 | NAT | 14 | 8 | 1385 | 76.9 | 353 | 825 | 162 | -126.988 | 63251956 | ok |
 | O16 | NAT | 14 | 10 | 2021 | 76.9 | 356 | 835 | 725 | -127.034 | 63251958 | ok |
+| O16 | NAT | 14 | 10 | 3211 | 76.8 | 411 | 1962 | 727 | -127.034 | 63258619 | ok |
+| O16 | NAT | 14 | 10 | 3203 | 76.8 | 410 | 1964 | 721 | -127.034 | 63258619 | ok |
+| O16 | NAT | 14 | 10 | 3203 | 76.9 | 410 | 1940 | 739 | -127.034 | 63258619 | ok |
+| O16 | NAT | 14 | 10 | 3193 | 76.8 | 411 | 1946 | 725 | -127.034 | 63258619 | ok |
 | O16 | NAT | 16 | 8 | 2531 | 96.7 | 585 | 1666 | 166 | -126.975 | 63251959 | ok |
 | O16 | NAT | 16 | 10 | 3247 | 96.7 | 581 | 1717 | 770 | -127.035 | 63251960 | ok |
+| O16 | NAT | 16 | 10 | 4903 | 94.9 | 651 | 3305 | 748 | -127.035 | 63258622 | ok |
+| O16 | NAT | 16 | 10 | 4921 | 94.9 | 649 | 3330 | 746 | -127.035 | 63258622 | ok |
+| O16 | NAT | 16 | 10 | 4975 | 94.9 | 651 | 3386 | 741 | -127.035 | 63258622 | ok |
+| O16 | NAT | 16 | 10 | 4992 | 94.9 | 651 | 3392 | 753 | -127.035 | 63258622 | ok |
 
 ## IMSRG(3) and perturbative triples (16O)
 
@@ -135,6 +180,22 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | O16_e8_pert_triples | 8 | 128 | pert_triples | 281 | 8.3 | 213 | -0.05305381 | - | 63251963 | ok |
 
 
+# IMSRG(3)
+
+With this commit IMSRG(3) cannot be used at the planned scale:
+- With 2 or more OpenMP threads every IMSRG(3) run segfaults (signal 11) in the first call of comm233_pp_hhss (16O emax=4 at 2, 4, 8, 16, 128 threads; truncations: none, e3max_imsrg=6, emax_3body_imsrg=2, emax_imsrg=4, global e3max=12, dE3max=4). With 1 thread the same run proceeds (first flow step after 258 s; the run did not finish within the 1 h limit).
+- At 16O emax=6 the first comm233 call needs 434 GB with 8 threads and exceeds the node (OOM at 475-498 GB) with 32 and 128 threads, for all tested (emax_3body_imsrg, e3max_imsrg) = (2,6), (4,6), (4,8), (6,8), (4,10). The driver builds the three-body operator on the untruncated model space ("593090 out of 593090" 3-body states kept, default dE3max=99, OccNat3Cut=-1), so these truncations do not bound the memory.
+- Perturbative triples (perturbative_triples=true) work and are cheap (see above).
+This needs a code fix (thread safety of comm233_pp_hhss, and the IMSRG(3) truncation applied before the 3-body operator is allocated) before the study plans IMSRG(3) runs. Per the rules, the physics code was not changed.
+
 # Not measured
 
-(pending)
+- IMSRG(3) timings (above): no completed multithreaded IMSRG(3) run.
+- Packing at emax=6 and emax=14; full density at emax=12 and 14 (only per-transformation cost, from the operator transformations); 48Ca packing (submitted 19:20 UTC, see packing table for its status); thread scaling at emax other than 10; SMT (256 threads); AOCL.
+- 40Ca: not run (expected close to 48Ca at the same emax: same number of orbits, fewer particles; *estimate*).
+- Runs with NN-only: none. All timings include the 3N NO2B read at e3max=24; a lower e3max would read faster.
+- The time per run in the shared QOS depends on the neighbours on the node; measured once per emax.
+
+# Budget
+
+Ledger: data/ledger.csv (node-hours = nodes x elapsed; shared-QOS jobs counted as whole nodes). About 2 node-hours were lost to my mistake of writing time limits as HH:MM (Slurm read them as MM:SS); those jobs were resubmitted. Decisions and their reasons: DECISIONS.md.
