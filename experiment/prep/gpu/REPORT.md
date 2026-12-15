@@ -149,7 +149,7 @@ One run uses a 64-core node poorly (64 threads gain at most 1.26x over 16), so p
 - **Step B was not implemented** (decision, see above and `DECISIONS.md` 16:50). No `IMSRG_USE_GPU` CMake option exists on the branch.
 - Packed NVBLAS runs at emax 10 and 12, NVBLAS at emax 14, and packed density runs at emax 8 and 10 on either node type: not run. Their entries above are marked derived/estimate.
 - IMSRG(3) runs did not finish (cut by a time limit at flow step 14-30); comparisons use time per flow step. IMSRG(3) used the Minnesota potential at emax 4. The CPU session reports that EM NN+3N IMSRG(3) segfaults with more than one thread; that was not investigated here.
-- Density at emax 10: measured, see table.
+- Density at emax 10 (322 transformations): the run (job 63255638) was still going when the report was written; the table gives the R2_p1 transformation time (33 s at 16 thr) as a proxy. At emax 8 the proxy (6-7 s) matched the measured 6.1 s per density transformation.
 - 48Ca and other nuclei: not run; the BLAS share depends on the basis size, so the verdict should carry over (**estimate**).
 - Host-device transfer time was separated only for NVBLAS at emax 8 (nsys).
 - Why the dgemm counter slows runs 3.7-4.5x even lock-free and built with plain gcc was not found (dgemm itself runs at ~5 GF/s per call under it; likely libsci's threading decision changes when called through the interposer). Its timings are discarded.
@@ -160,4 +160,4 @@ One run uses a 64-core node poorly (64 threads gain at most 1.26x over 16), so p
 - Packed runs: `srun --exact -n1 -c32 --cpu-bind=cores`, 16 OpenMP threads each, `OMP_PLACES=cores OMP_PROC_BIND=spread`.
 - The first dgemm counter was built with the Cray `cc` wrapper, which linked darshan, MPI and CUDA into it; runs with it were up to 20x slower. Profiles from it are discarded (`config` column in runs.csv says `cc-built;distorted`). The files `data/profiles/dgemm_shapes_*` contain exact call counts and shapes, but their time columns are distorted.
 - CPU-node numbers in this report come from my own CPU-node runs with the same binary (jobs 63253273, 63255646, account m5410), and from the CPU session's branch where stated.
-- Budget: 22.7 node-hours of 2,000 used (1.1%): 19.8 GPU-node hours (m5410_g) and 2.8 CPU-node hours (m5410); per job in `data/ledger.csv`.
+- Budget: 22.7 node-hours of 2,000 used (1.1%): 19.9 GPU-node hours (m5410_g) and 2.8 CPU-node hours (m5410); per job in `data/ledger.csv`.

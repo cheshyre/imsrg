@@ -1,6 +1,5 @@
-# STATUS (prep-gpu) — updated 16:55 UTC Dec 15
-- Verdict so far: GPU nodes lose for every workload. CPU node 8x16 thr gives 2.0x the results/node-hour of a GPU node 4x16 (same per-run speed: e8 407 s, e10 ~2060 s). NVBLAS slower everywhere.
-- Step B NOT done: BLAS share <=17% (perf) -> <=1.2x bound; logged in DECISIONS.md.
-- nsys: NVBLAS overhead is CUDA API setup per call (~1,590 thread-s per e8 run), kernels 0.6 s, copies 5.8 s.
-- Running: prof3 (e10 perf), e12perf (t64), e12pack4 (GPU) / e12pack8 (CPU), obdm (e8 done 6.1 s/transf; e10 running), nvobdm (e8 NVBLAS).
-- Next: collect, write REPORT.md + summary.json, push. Target: report done ~21:00 UTC Dec 15.
+# STATUS (prep-gpu) — updated 18:30 UTC Dec 15
+- Done: REPORT.md + summary.json pushed. Verdict: no GPU nodes; GPU node CPU-only = 0.50x CPU node per node-hour; NVBLAS slower or equal everywhere; Step B not done (BLAS 8-22%).
+- Running: 63255638 prep-gpu-obdm (emax 10 density, 322 transformations, ends by ~20:25 UTC).
+- Next: when it ends, put the measured emax 10 time per transformation into REPORT.md/summary.json (finalize), push. Then stop; no more jobs planned.
+- Budget: 22.7 of 2000 node-hours.
