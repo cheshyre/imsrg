@@ -1,4 +1,11 @@
 jobid,name,partition,nodes,timelimit,elapsed_s,node_hours,state,note
-63246325,prep-gpu-base1,gpu_ss11,1,00:30:00,1247,0.346,RUNNING,
-63247763,prep-gpu-prof2,gpu_ss11,1,01:15:00,0,0.000,PENDING,
-TOTAL,,,,,,0.346,,of 2000 node-hours (stop at 1800)
+63246325,prep-gpu-base1,gpu_ss11,1,00:30:00,1803,0.501,TIMEOUT,
+63247763,prep-gpu-prof2,gpu_ss11,1,01:15:00,997,0.277,COMPLETED,
+63250254,prep-gpu-e8prof,gpu_ss11,1,02:00:00,1366,0.379,RUNNING,
+63250255,prep-gpu-e10prof,gpu_ss11,1,03:00:00,1366,0.379,RUNNING,
+63250256,prep-gpu-e10t64,gpu_ss11,1,03:00:00,1365,0.379,RUNNING,
+63250257,prep-gpu-nvblasA,gpu_ss11,1,01:30:00,351,0.098,COMPLETED,
+63250258,prep-gpu-imsrg3,gpu_ss11,1,01:00:00,1365,0.379,RUNNING,
+63251156,prep-gpu-nvblasA2,gpu_ss11,1,01:30:00,789,0.219,RUNNING,
+63251464,prep-gpu-imsrg3perf,gpu_ss11,1,00:45:00,504,0.140,RUNNING,
+TOTAL,,,,,,2.752,,of 2000 node-hours (stop at 1800)
