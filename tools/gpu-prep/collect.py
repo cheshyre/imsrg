@@ -79,11 +79,14 @@ for res in sorted(glob.glob(os.path.join(root, "*", "results.txt"))):
         for l in out:
             mm = re.search(r"Core Energy = (\S+)", l)
             if mm: core = mm.group(1)
-        nsteps = 0
+        nsteps = 0; steps = []
         for l in out:
             f = l.split()
             if len(f) > 3 and f[1].isdigit() and re.match(r"^-?\d+\.\d+$", f[2] if len(f) > 2 else ""):
-                nsteps = int(f[1])
+                nsteps = int(f[1]); steps.append((int(f[1]), int(f[0])))
+        # flow rate from step 1 to the last step of the ground-state flow (before "Core Energy" if present)
+        gsteps = [s for s in steps if (t_core is None or s[1] <= t_core)]
+        sps = round((gsteps[-1][1] - gsteps[1][1]) / (gsteps[-1][0] - gsteps[1][0]), 2) if len(gsteps) > 3 and gsteps[-1][0] > gsteps[1][0] else ""
         rows.append(dict(
             job=job, tag=tag, build=build, config=config,
             node=("cpu" if tag.startswith("cpu_") else "gpu"),
@@ -92,7 +95,7 @@ for res in sorted(glob.glob(os.path.join(root, "*", "results.txt"))):
             imsrg3=p.get("IMSRG3", "false"), obdm=p.get("compute_obdm", "false"),
             threads=r.get("threads", ""), gpus=gpus_of(config, env),
             rc=r.get("rc"), wall_s=r.get("wall_s"), peak_rss_gb=r.get("peak_rss_gb"), gpu_mem_gb=r.get("gpu_mem_gb"),
-            gs_s=(t_core - t0) if (t_core and t0) else "", flow_steps=nsteps, core_energy=core or "",
+            gs_s=(t_core - t0) if (t_core and t0) else "", flow_steps=nsteps, s_per_flow_step=sps, core_energy=core or "",
             obdm_n=nobdm or "", obdm_s=(t_obdm1 - t_obdm0) if (t_obdm0 and t_obdm1) else "",
             obdm_per_transf_s=round((t_obdm1 - t_obdm0) / nobdm, 3) if (t_obdm0 and t_obdm1 and nobdm) else "",
             r2_transf_s=(t_r2b - t_r2a) if (t_r2a and t_r2b) else "",

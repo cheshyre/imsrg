@@ -1,0 +1,63 @@
+# perf report, 'perf_min_e4_imsrg3_e3max8_t16'
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 1M of event 'cycles:Pu'
+# Event count (approx.): 110641893744716
+#
+# Overhead  Shared Object       
+# ........  ....................
+#
+    83.16%  imsrg++             
+     6.14%  libsci_gnu_mp.so.6.0
+     5.16%  libc.so.6           
+     4.70%  libgomp.so.1.0.0    
+     0.76%  libstdc++.so.6.0.34 
+     0.07%  [unknown]           
+     0.01%  libm.so.6           
+     0.00%  libgsl.so.25.0.0    
+     0.00%  ld-linux-x86-64.so.2
+    17.19%  [.] Commutator::comm233_phss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.1]
+    11.19%  [.] Commutator::comm333_pph_hhpss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.1]
+    10.57%  [.] ModelSpace::GetSixJ(double, double, double, double, double, double)
+     6.37%  [.] ThreeBodyChannel::GetLocalIndex(int, int, int, int) const
+     6.02%  [.] ThreeBodyStorage_pn::GetME_pn_ch(unsigned long, unsigned long, unsigned long, unsigned long) const
+     5.94%  [.] Commutator::comm223ss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     3.98%  [.] ThreeBodyStorage_pn::AccessME(unsigned long, unsigned long, unsigned long, unsigned long, unsigned long&, int&) const
+     2.85%  [.] dgemm_kernel_loop_mnk_a1b1_naples
+     2.30%  [.] 0x00000000000257a6
+     2.21%  [.] ThreeBodyStorage::RecouplingCoefficient(ThreeBodyStorage::Permutation, double, double, double, int, int, int) const
+     1.94%  [.] ThreeBodyStorage::GetKetIndex_withRecoupling(int, int, unsigned long, unsigned long, unsigned long, std::vector<unsigned long, std::allocator<unsigned long> >&, std::vector<double, std
+     1.81%  [.] Commutator::comm333_pph_hhpss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     1.66%  [.] dgemm_kernel_loop_mnk_a1b0_naples
+     1.65%  [.] malloc
+     1.54%  [.] _int_free
+     1.36%  [.] Commutator::comm332_pphhss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     1.25%  [.] ModelSpace::GetThreeBodyChannelIndex(int, int, int)
+     1.21%  [.] 0x0000000000025986
+     1.13%  [.] cfree@GLIBC_2.2.5
+     1.11%  [.] TwoBodyChannel_base::GetLocalIndex(int, int) const
+     1.10%  [.] Commutator::comm233_phss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     1.05%  [.] dgemm_kernel_loop_mnk_a1b1_mt_naples
+     1.03%  [.] ModelSpace::GetOrbit(int)
+     1.00%  [.] ThreeBodyStorage::IsKetValid(int, int, unsigned long, unsigned long, unsigned long) const
+     0.98%  [.] Commutator::comm330ss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     0.93%  [.] comm232::internal::Generate3BMatrix(Operator const&, unsigned long, comm232::internal::ThreeBodyBasis const&, comm232::internal::ThreeBodyBasis const&, comm232::internal::TwoBodyBasis 
+     0.86%  [.] ThreeBodyStorage::GetME_pn_TwoOps(int, int, int, int, int, int, int, int, int, ThreeBodyStorage const&, ThreeBodyStorage const&) const
+     0.60%  [.] comm232::internal::EvaluateComm232Diagram2(double, unsigned long, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&
+     0.58%  [.] comm232::internal::EvaluateComm232Diagram4(double, unsigned long, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&
+     0.56%  [.] ModelSpace::Index2(unsigned long, unsigned long) const
+     0.55%  [.] comm232::internal::EvaluateComm232Diagram1(double, unsigned long, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&
+     0.53%  [.] comm232::internal::EvaluateComm232Diagram3(double, unsigned long, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&, comm232::internal::TwoBodyBasis const&
+     0.48%  [.] 0x00000000000257a2
+     0.35%  [.] __memset_avx2_unaligned_erms
+     0.33%  [.] TwoBodyME::AddToTBMENonHermNonNormalized(int, int, int, int, int, int, double)
+     0.31%  [.] ThreeBodyStorage::IsKetInEMaxTruncations(unsigned long, unsigned long, unsigned long) const
+     0.30%  [.] operator new(unsigned long)
+     0.27%  [.] __memmove_avx_unaligned_erms
+     0.27%  [.] ThreeBodyStorage_pn::AddToME_pn_ch(unsigned long, unsigned long, unsigned long, unsigned long, double)
+     0.26%  [.] void std::vector<std::vector<unsigned long, std::allocator<unsigned long> >, std::allocator<std::vector<unsigned long, std::allocator<unsigned long> > > >::_M_realloc_append<std::vecto
+
+# code profiler table

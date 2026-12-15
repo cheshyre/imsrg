@@ -1,0 +1,7 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+84.2,533852363,15158,35219.2,34912.0,6112,59680,7361.2,void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_nn_align1>(T1::Params)
+15.8,99919689,7578,13185.5,13152.0,12000,39456,765.3,void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_nn_align1>(T1::Params)
+0.0,280894,10,28089.4,34176.0,12992,51712,13536.9,sm80_xmma_gemm_f64f64_f64f64_f64_tn_n_tilesize32x64x16_stage4_warpsize2x2x1_tensor8x8x4_execute_kernel__5x_cublas
+0.0,192768,6,32128.0,34688.0,23616,37792,6082.7,void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_32x32_16x5_tn_align1>(T1::Params)
+0.0,29088,2,14544.0,14544.0,14144,14944,565.7,void cutlass::Kernel2<cutlass_80_tensorop_d884gemm_64x32_16x4_tn_align1>(T1::Params)
+0.0,6016,2,3008.0,3008.0,2944,3072,90.5,"void cublasLt::splitKreduce_kernel<(int)32, (int)16, int, double, double, double, double, (bool)0, double, double, double, (bool)1, (bool)0, (bool)0, (bool)0>(cublasLt::cublasSplitKParams<T6>, const T4 *, const T10 *, T9 *, T5 *, const T6 *, const T6 *, const T11 *, const T4 *, T11 *, void *, long, T6 *, int *, T6 *, T6 *, const T6 *, const T6 *, const T6 *, const T6 *, const T6 *)"
