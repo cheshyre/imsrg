@@ -21,6 +21,7 @@ export OPENBLAS_NUM_THREADS=${OPENBLAS_NUM_THREADS:-1}
   echo "jobid=${SLURM_JOB_ID:-none}"; echo "node=$(hostname)"; echo "start=$(date -u +%FT%TZ)"
   echo "OMP_PLACES=${OMP_PLACES:-}"; echo "OPENBLAS_NUM_THREADS=$OPENBLAS_NUM_THREADS"
   echo "args=$*"
+  cat meta.pre 2>/dev/null
 } > meta.txt
 # Every output line is prefixed with a Unix timestamp (s) so phases (HF, flow, density, operators) can be timed.
 /usr/bin/time -v -o time.log "$exe" "$@" 2>&1 | python3 -u -c 'import sys,time
