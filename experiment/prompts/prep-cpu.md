@@ -57,8 +57,15 @@ fmt2=me2j file2e1max=16 file2e2max=32 file2lmax=16 hw=16 3bme=none
 
 - The file limits and `hw` come from the file name. `hw` must be 16; `emax` of the calculation can be anything up to 16. The code adds the relative kinetic energy itself.
 - A full run line: the parameters above plus `emax=8 A=16 reference=O16 valence_space=O16 basis=HF method=magnus Operators=R2_p1,R2_n1 compute_obdm=true intfile=<name> flowfile=<name>`.
-- Without a three-nucleon file this is an NN-only Hamiltonian: fine for timing, not for physics. Say so in the report.
-- To include the three-nucleon force, list the directory, pick the matching file, and read its limits from its name (`3bme=`, `3bme_type=`, `file3e1max`, `file3e2max`, `file3e3max`, `e3max`; check `src/Parameters.hh` and `src/imsrg++.cc` for the options). Record which file you used.
+- Without the three-nucleon file below this is an NN-only Hamiltonian: fine for quick tests, not for physics. Say in the report which runs were NN-only.
+- To include the three-nucleon force (use it wherever the result should be realistic), add:
+
+  ```
+  3bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin
+  3bme_type=no2b file3e1max=18 file3e2max=36 file3e3max=24 e3max=24 no2b_precision=<single or half>
+  ```
+
+  `no2b_precision` must match the precision of the file, because the code reads the binary file in the storage type and does not detect a mismatch. Decide it from the file size before the first run: 51,715,949,000 bytes means `single` (12,928,987,250 elements of 4 bytes), 25,857,974,500 bytes means `half`. Any other size: stop using the file and say so in the report. `e3max` can be lowered to save memory; the code default of 12 is too small for production. With the two-body file, `emax` stays at 16 or below.
 - The Minnesota potential is only for the build check above.
 
 ## What to measure
