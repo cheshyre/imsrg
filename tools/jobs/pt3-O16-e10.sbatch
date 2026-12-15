@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -A m5410 -C cpu -q regular -N 1 -t 08:00
+#SBATCH -A m5410 -C cpu -q regular -N 1 -t 08:00:00
 #SBATCH -J prep-cpu-pt3-O16-e10
 #SBATCH -o /pscratch/sd/h/heinzm/nat-prep/cpu/logs/%x-%j.out
 #SBATCH --exclusive

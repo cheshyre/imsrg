@@ -24,7 +24,7 @@ def wall(s):  # h:mm:ss or m:ss.ss
 FIELDS = ['campaign', 'tag', 'build', 'nucleus', 'interaction', 'emax', 'e3max', 'emax_imsrg', 'basis', 'method', 'imsrg3',
           'threads', 'bind', 'first_core', 'concurrent', 'wall_s', 'peak_rss_gb', 'jobid', 'node', 'exit',
           't_read_s', 't_hf_mbpt_s', 't_flow_s', 't_obdm_s', 'n_obdm', 't_per_transform_s', 't_after_s',
-          'n_omega', 'n_flow_steps', 'EHF', 'E_core', 'E_pt3', 'R2_p1', 'start', 'end', 'args']
+          'n_omega', 'n_flow_steps', 'prof_GetPerturbativeTriples', 'prof_HF_Solve', 'prof_GetNaturalOrbitals', 'prof_HF_GetNaturalOrbitals', 'prof_GetNormalOrderedHNAT', 'prof_GetDensityMatrix', 'prof_ThreeBodyStorage_no2b_ReadFile', 'EHF', 'E_core', 'E_pt3', 'R2_p1', 'start', 'end', 'args']
 
 def one(campaign, d):
     meta = {}
@@ -75,7 +75,9 @@ def one(campaign, d):
             m2 = re.match(r'Computing one-body density matrix: (\d+)', s)
             if m2: mark('obdm0'); r['n_obdm'] = m2.group(1)
             if s.startswith('OBDM_trace_Z'): mark('obdm1')
-            if 'Perturbative triples' in s or 'perturbative triples' in s.lower() and '=' in s: r['E_pt3'] = s.strip()
+            if s.startswith('Perturbative triples:'): r['E_pt3'] = s.split(':')[1].split('->')[0].strip()
+            m4 = re.match(r'^(GetPerturbativeTriples|HF_GetNaturalOrbitals|GetNaturalOrbitals|GetNormalOrderedHNAT|HF_Solve|ThreeBodyStorage_no2b::ReadFile|GetDensityMatrix):\s+([0-9.]+)', s)
+            if m4: r['prof_' + m4.group(1).replace('::', '_')] = m4.group(2)
             m3 = re.match(r'R2_p1_IMSRG: ([-0-9.eE+]+)$', s.strip())
             if m3: r['R2_p1'] = m3.group(1)
             if s.startswith('N_Omega') or s.startswith('N_Operators'): r['n_omega'] = s.split(':')[1].strip()
