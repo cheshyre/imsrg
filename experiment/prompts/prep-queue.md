@@ -1,4 +1,5 @@
-# Preparation session 3 of 3: getting jobs through the Perlmutter queue efficiently
+Preparation session 3 of 3: getting jobs through the Perlmutter queue efficiently
+=================================================================================
 
 You are working for Matthias Heinz on NERSC Perlmutter (project m5410). Nobody is watching this session. Do not ask questions: decide, and log each decision with its reason in `experiment/prep/queue/DECISIONS.md`.
 
@@ -24,7 +25,7 @@ GPU nodes may also be used as plain 64-core, 256 GB nodes if they are easier to 
 4. **Be a good citizen.** At most 40 of your probe jobs pending at once. Never use the premium QOS. Do not poll the scheduler more often than once a minute.
 5. **Job names.** Every job name starts with `prep-q-`. Two other sessions run under the same user: never cancel, hold, or modify a job that lacks your prefix.
 6. **Git.** You are in a clone of cheshyre/imsrg on branch `nat-experiment/main`. Create branch `nat-experiment/prep-queue` and push only that branch. Never push or change any other branch, and never force-push.
-7. **Files.** Write only inside this clone and `$PSCRATCH/nat-prep/queue/`. Delete nothing outside them. Remove your scrontab entries when the measurement ends, and leave other scrontab entries alone.
+7. **Files.** Write only inside this clone and `/pscratch/sd/h/heinzm/nat-prep/queue/`. Delete nothing outside them. Remove your scrontab entries when the measurement ends, and leave other scrontab entries alone.
 8. **Record.** Keep `experiment/prep/queue/STATUS.md` current (done, running, next; at most 10 lines). Commit and push at least every 2 hours, so results survive if this session stops.
 
 ## Inputs for realistic runs

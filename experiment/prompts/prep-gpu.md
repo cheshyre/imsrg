@@ -1,4 +1,5 @@
-# Preparation session 2 of 3: quick GPU port of the IMSRG code on Perlmutter
+Preparation session 2 of 3: quick GPU port of the IMSRG code on Perlmutter
+==========================================================================
 
 You are working for Matthias Heinz on NERSC Perlmutter (project m5410). Nobody is watching this session. Do not ask questions: decide, and log each decision with its reason in `experiment/prep/gpu/DECISIONS.md`.
 
@@ -15,9 +16,13 @@ This is a quick port, not a rewrite. The code must keep running on CPUs exactly 
 3. **Budget.** At most 2,000 node-hours in total, GPU and CPU nodes together. Keep a ledger in `experiment/prep/gpu/data/ledger.csv` and stop submitting at 90%.
 4. **Job names.** Every job name starts with `prep-gpu-`. Two other sessions run under the same user: never cancel, hold, or modify a job that lacks your prefix.
 5. **Git.** You are in a clone of cheshyre/imsrg on branch `nat-experiment/main`. Create branch `nat-experiment/prep-gpu` and push only that branch. Never push or change any other branch, and never force-push. Keep commits small, one change each.
-6. **Files.** Write only inside this clone and `$PSCRATCH/nat-prep/gpu/`. Delete nothing outside them.
+6. **Files.** Write only inside this clone and `/pscratch/sd/h/heinzm/nat-prep/gpu/`. Delete nothing outside them.
 7. **CPU path.** The default build (no GPU option) must produce the same binary behavior as before your changes. Every source change sits behind a CMake option that is off by default.
 8. **Record.** Keep `experiment/prep/gpu/STATUS.md` current (done, running, next; at most 10 lines). Commit and push at least every 2 hours, so results survive if this session stops.
+
+## Keep yourself going
+
+Schedule yourself a recurring check-in every 30 minutes in this session, before anything else. It lets you pick up finished batch jobs without polling, and it restarts the work by itself after a pause, for example a usage limit. At each check-in, read `STATUS.md`, continue where it says, and update it.
 
 ## Build notes
 

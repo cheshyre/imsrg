@@ -1,4 +1,5 @@
-# Preparation session 1 of 3: CPU performance of the IMSRG code on Perlmutter
+Preparation session 1 of 3: CPU performance of the IMSRG code on Perlmutter
+===========================================================================
 
 You are working for Matthias Heinz on NERSC Perlmutter (project m5410). Nobody is watching this session. Do not ask questions: decide, and log each decision with its reason in `experiment/prep/cpu/DECISIONS.md`.
 
@@ -20,9 +21,13 @@ The workloads of the study, in order of importance for you:
 3. **Budget.** At most 2,000 CPU node-hours in total. Keep a ledger in `experiment/prep/cpu/data/ledger.csv` and stop submitting at 90%.
 4. **Job names.** Every job name starts with `prep-cpu-`. Two other sessions run under the same user: never cancel, hold, or modify a job that lacks your prefix.
 5. **Git.** You are in a clone of cheshyre/imsrg on branch `nat-experiment/main`. Create branch `nat-experiment/prep-cpu` and push only that branch. Never push or change any other branch, and never force-push.
-6. **Files.** Write only inside this clone and `$PSCRATCH/nat-prep/cpu/`. Delete nothing outside them.
+6. **Files.** Write only inside this clone and `/pscratch/sd/h/heinzm/nat-prep/cpu/`. Delete nothing outside them.
 7. **Code.** Do not change the physics code. Build scripts, job scripts, and analysis scripts are fine.
 8. **Record.** Keep `experiment/prep/cpu/STATUS.md` current (done, running, next; at most 10 lines). Commit and push at least every 2 hours, so results survive if this session stops.
+
+## Keep yourself going
+
+Schedule yourself a recurring check-in every 30 minutes in this session, before anything else. It lets you pick up finished batch jobs without polling, and it restarts the work by itself after a pause, for example a usage limit. At each check-in, read `STATUS.md`, continue where it says, and update it.
 
 ## Build notes
 
