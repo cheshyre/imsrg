@@ -1,6 +1,6 @@
 {
   "session": "prep-gpu (session 2 of 3)",
-  "date_utc": "2026-12-15T18:27:37.796Z",
+  "date_utc": "2026-12-15T20:08:05.961Z",
   "branch": "nat-experiment/prep-gpu",
   "overall_verdict": "Do not use GPU nodes. Quick GPU port (NVBLAS) is slower or equal everywhere; explicit offload (Step B) not implemented because BLAS is 8-22% of CPU time (bound 1.09-1.28x). A GPU node used CPU-only delivers 0.50x the results per node-hour of a CPU node.",
   "deciding_number": {
@@ -50,7 +50,9 @@
     {
       "workload": "density emax 10, per transformation",
       "use_gpu_nodes": false,
-      "s_per_transformation_cpu_16thr": "running at time of writing (job 63255638); proxy: one R2_p1 transformation takes 33 s"
+      "s_per_transformation_cpu_16thr": 30.94,
+      "ratio_best_gpu_to_cpu": 0.5,
+      "note": "derived node rates: CPU node 8 x 30.9 s, GPU node 4 x 30.9 s; NVBLAS not run at emax 10"
     },
     {
       "workload": "IMSRG(3) small spaces (Minnesota emax 4, e3max_imsrg 6/8)",
@@ -105,7 +107,7 @@
     "imsrg3": "Minnesota"
   },
   "budget_node_hours": {
-    "used": 22.7,
+    "used": 24.3,
     "of": 2000
   }
 }

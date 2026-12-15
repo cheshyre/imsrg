@@ -90,6 +90,7 @@ job,tag,build,config,node,input,nucleus,emax,e3max_imsrg,imsrg3,obdm,threads,gpu
 63255626,nv1_em_e8_gs_pack4_2,cpu,NVBLAS-1gpu-packed,gpu,EM1.8/2.0 NN-only,O16,8,,false,false,16,1,0,602.778492901,2.27153,3.40332,579,204,2.8,-172.801372,,,,10,
 63255626,nv1_em_e8_gs_pack4_1,cpu,NVBLAS-1gpu-packed,gpu,EM1.8/2.0 NN-only,O16,8,,false,false,16,1,0,607.895290839,2.27179,3.46582,584,204,2.82,-172.801372,,,,11,
 63255638,em_e8_obdm_t16,cpu,cpu,gpu,EM1.8/2.0 NN-only,O16,8,,false,true,16,0,0,1566.698756447,1.95773,0,390,204,1.88,-172.801372,190,1162,6.116,7,
+63255638,em_e10_obdm_t16,cpu,cpu,gpu,EM1.8/2.0 NN-only,O16,10,,false,true,16,0,0,12005.652553464,8.10667,0,1975,199,9.77,-173.193509,322,9962,30.938,33,
 63255640,nv1_em_e8_obdm_t16,cpu,NVBLAS-1gpu,gpu,EM1.8/2.0 NN-only,O16,8,,false,true,16,1,0,2255.497934700,2.2935,3.18457,549,204,2.65,-172.801372,190,1685,8.868,9,
 63255645,em_e12_gs_pack4_1,cpu,cpu-packed,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7491.493801138,28.0031,0,7198,197,35.89,-173.270801,,,,142,
 63255645,em_e12_gs_pack4_4,cpu,cpu-packed,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7496.656219435,28.0324,0,7203,197,35.91,-173.270801,,,,142,
