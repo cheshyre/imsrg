@@ -1,1 +1,4 @@
 jobid,name,partition,nodes,timelimit,elapsed_s,node_hours,state,note
+63246325,prep-gpu-base1,gpu_ss11,1,00:30:00,1247,0.346,RUNNING,
+63247763,prep-gpu-prof2,gpu_ss11,1,01:15:00,0,0.000,PENDING,
+TOTAL,,,,,,0.346,,of 2000 node-hours (stop at 1800)

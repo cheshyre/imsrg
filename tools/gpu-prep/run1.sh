@@ -13,8 +13,8 @@ if [ "${GPUMON:-0}" = 1 ]; then
   MON=$!
 fi
 T0=$(date +%s.%N)
-srun -n 1 ${SRUN_OPTS:--c 128 --cpu-bind=cores} --export=ALL,LD_PRELOAD=${PRELOAD:-} /usr/bin/time -v ${TIMEOUT:+timeout $TIMEOUT} ${PERF:+perf record -F 49 -g -o perf.data} $BIN "$@" > out.txt 2> err.txt
-RC=$?
+srun -n 1 ${SRUN_OPTS:--c 128 --cpu-bind=cores} --export=ALL,LD_PRELOAD=${PRELOAD:-} /usr/bin/time -v ${TIMEOUT:+timeout $TIMEOUT} ${PERF:+perf record -F 49 -g -o perf.data} $BIN "$@" 2> err.txt | gawk '{print systime(), $0; fflush()}' > out.txt
+RC=${PIPESTATUS[0]}
 T1=$(date +%s.%N)
 [ -n "${MON:-}" ] && kill $MON
 WALL=$(echo "$T1 - $T0" | bc)
