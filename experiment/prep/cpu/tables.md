@@ -84,7 +84,7 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | 10 | 16x8 | 16 | - | - | - | - | 63271463 |  |
 | 12 | 2x64 | 2 | 3781 | 3784 | 1.9 | 114.4 | 63254075 | ok |
 | 12 | 4x32 | 4 | 4288 | 4311 | 3.3 | 228.8 | 63254076 | ok |
-| 12 | 8x16 | 8 | 5649 | 5676 | 5.1 | 457.5 | 63258587 | ok |
+| 12 | 8x16 | 8 | - | - | - | - | 63271464 |  |
 
 ## Basis construction (HF + MP2 natural orbitals, then IMSRG(2) in the truncated space)
 

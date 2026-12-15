@@ -1,6 +1,6 @@
 # CPU performance of imsrg++ on Perlmutter — prep session 1
 
-Updated 2026-12-15 20:50 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
+Updated 2026-12-15 21:20 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
 
 ## Recommended build
 
@@ -20,7 +20,7 @@ Pack k runs per exclusive node (`-C cpu -q regular -N 1 --exclusive`), run i bou
 | IMSRG(2) gs | 6 | 16x8 | 8 | 2 GB | not measured packed (61-66 s at 128 thr) | 10 min (*estimate*) | — |
 | IMSRG(2) gs | 8 | 16x8 | 8 | 10 GB | 448 s (16O) | 12 min (16O), 13 min (48Ca, *estimate* x1.09) | 129 |
 | IMSRG(2) gs | 10 | 16x8 | 8 | 30 GB | 2554 s (16O) | 64 min (16O), 74 min (48Ca: 2948 s measured) | 22.6 (16O), 19.5 (48Ca) |
-| IMSRG(2) gs | 12 | 8x16 | 16 | 63 GB | 5676 s (16O) | 2.4 h | 5.1 |
+| IMSRG(2) gs | 12 | 8x16 | 16 | 63 GB | 5676 s (16O), 6145 s (48Ca) | 2.4 h (16O), 2.6 h (48Ca) | 5.1 (16O), 4.7 (48Ca) |
 | IMSRG(2) gs | 14 | 1x128 (3x32 *estimate*) | 128 | 131 GB (16O), 158 GB (48Ca) | 15604 s (16O), 17125 s (48Ca), 128 thr | 6.5 h (16O), 7.2 h (48Ca) | 0.23 / 0.21 (1x128) |
 | OBDM (full density) | 8 | 8x16 | 16 | 10 GB | 1700 s (16O, 190 transf.) | 43 min | 16.9 |
 | OBDM (full density) | 10 | 8x16 | 16 | 31 GB | 16842 s (16O, 322 transf.; 4x32: 14338 s, 1.0 per node-h) | 7.1 h | 1.71 |
@@ -128,7 +128,7 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | 10 | 16x8 | 16 | - | - | - | - | 63271463 |  |
 | 12 | 2x64 | 2 | 3781 | 3784 | 1.9 | 114.4 | 63254075 | ok |
 | 12 | 4x32 | 4 | 4288 | 4311 | 3.3 | 228.8 | 63254076 | ok |
-| 12 | 8x16 | 8 | 5649 | 5676 | 5.1 | 457.5 | 63258587 | ok |
+| 12 | 8x16 | 8 | - | - | - | - | 63271464 |  |
 
 ## Basis construction (HF + MP2 natural orbitals, then IMSRG(2) in the truncated space)
 
