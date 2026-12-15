@@ -86,6 +86,7 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"occ_file",			"none"},	// name of file containing orbit occupations
   {"goose_tank",		"false"},	// do goose_tank correction to commutators
   {"write_omega",		"false"},	// write omega to disk
+  {"compute_obdm",		"false"},	// compute the IMSRG one-body density matrix in the basis of the IMSRG calculation and write it to disk
   {"nucleon_mass_correction",	"false"},	// include effect of proton-neutron mass splitting
   {"hunter_gatherer",	        "false"},	// use hunter-gatherer approach to splitting omega
   {"relativistic_correction",   "false"},       // include the p^4 relativistic correction to the kinetic energy

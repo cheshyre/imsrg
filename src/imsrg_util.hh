@@ -44,6 +44,9 @@ namespace imsrg_util
  Operator NumberOpAlln(ModelSpace& modelspace, int l, int j2, int tz2);
  Operator NumberOpRef(ModelSpace& modelspace);
  Operator  OneBodyDensity(ModelSpace& modelspace,index_t i,index_t j);
+ arma::mat OneBodyDensityMatrix(ModelSpace& modelspace, IMSRGSolver& imsrgsolver);
+ double    TraceWithOneBodyDensityMatrix(const Operator& Op, const arma::mat& rho);
+ void      WriteOneBodyDensityMatrix(ModelSpace& modelspace, const arma::mat& rho, std::string filename);
  Operator PSquaredOp(ModelSpace& modelspace);
  Operator RSquaredOp(ModelSpace& modelspace);
  Operator E0Op(ModelSpace& modelspace);

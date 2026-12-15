@@ -120,6 +120,7 @@ int main(int argc, char** argv)
   bool imsrg3_at_end = parameters.s("imsrg3_at_end") == "true";
   bool imsrg3_no_qqq = parameters.s("imsrg3_no_qqq") == "true";
   bool write_omega = parameters.s("write_omega") == "true";
+  bool compute_obdm = parameters.s("compute_obdm") == "true";
   bool freeze_occupations = parameters.s("freeze_occupations")=="true";
   bool discard_no2b_from_3n = parameters.s("discard_no2b_from_3n")=="true";
   bool hunter_gatherer = parameters.s("hunter_gatherer") == "true";
@@ -1404,6 +1405,24 @@ if (opff.file2name != "") {
     int count_from_file =0;
 
 
+    // Nonperturbative one-body density matrix, gamma_ji = < 0.5 (a^dag_i a_j + a^dag_j a_i) >,
+    // in the basis of the IMSRG calculation. With MPI, every rank computes the full matrix.
+    arma::mat obdm;
+    if (compute_obdm)
+    {
+      obdm = imsrg_util::OneBodyDensityMatrix( modelspace_imsrg, imsrgsolver );
+      double obdm_Z = 0;
+      double obdm_N = 0;
+      for ( auto i : modelspace_imsrg.all_orbits )
+      {
+        Orbit& oi = modelspace_imsrg.GetOrbit(i);
+        if (oi.tz2 < 0) obdm_Z += (oi.j2+1) * obdm(i,i);
+        else            obdm_N += (oi.j2+1) * obdm(i,i);
+      }
+      std::cout << std::setprecision(10) << "OBDM_trace_Z: " << obdm_Z << "   OBDM_trace_N: " << obdm_N << std::endl;
+      imsrg_util::WriteOneBodyDensityMatrix( modelspace_imsrg, obdm, intfile + "_OBDM.dat" );
+    }
+
     if (opnames.size()>0) std::cout << "transforming operators" << std::endl;
 
     for (size_t i=0;i<opnames.size();++i)
@@ -1553,10 +1572,25 @@ if (opff.file2name != "") {
 
 
 
+      // Consistency check of the one-body density matrix: for a scalar operator with only a one-body part,
+      // the trace with the density matrix has to reproduce the IMSRG expectation value.
+      // (Normal ordering leaves the one-body part of such an operator unchanged.)
+      bool check_with_obdm = compute_obdm and (op.GetJRank()+op.GetTRank()+op.GetParity() == 0) and (op.GetNumberLegs() == 4)
+                             and (op.GetParticleRank() < 3) and (op.TwoBodyNorm() < 1e-12);
+      double obdm_trace = 0;
+      if (check_with_obdm) obdm_trace = imsrg_util::TraceWithOneBodyDensityMatrix( op, obdm );
+
       if(opname.find("DaggerAt") == std::string::npos) {
       op = imsrgsolver.Transform(op);
       } else {
         std::cout << "Did not transform operator " << opname << std::endl;
+      }
+
+      if (check_with_obdm)
+      {
+        std::cout << std::setprecision(12) << opname << "_OBDM_trace: " << obdm_trace
+                  << "   " << opname << "_IMSRG: " << op.ZeroBody
+                  << "   difference: " << obdm_trace - op.ZeroBody << std::endl;
       }
 
       if (opname == "Rp2c") {

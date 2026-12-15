@@ -803,13 +803,102 @@ namespace imsrg_util
    return NumOp;
  }
 
+ /// Symmetrized one-body density operator
+ /// \f$ \frac{1}{2} \sum_m ( a^{\dagger}_{i m} a_{j m} + a^{\dagger}_{j m} a_{i m} ) \f$.
+ /// Its expectation value is \f$ (2j+1) \gamma_{ji} \f$.
  Operator OneBodyDensity( ModelSpace& modelspace, index_t i, index_t j)
  {
    Operator OBD = Operator(modelspace,0,0,0,2);
    OBD.OneBody(i,j) += 0.5;
    OBD.OneBody(j,i) += 0.5;
-   std::cout << "OBD ij = " << i << " " << j << "  One body = " << OBD.OneBody << std::endl;
    return OBD;
+ }
+
+ /// Nonperturbative one-body density matrix of the IMSRG-decoupled state,
+ /// in the single-particle basis of modelspace (the basis of the IMSRG calculation).
+ /// Each matrix element is evaluated as
+ /// \f$ \gamma_{ji} = \langle \Psi | \frac{1}{2} ( a^{\dagger}_i a_j + a^{\dagger}_j a_i ) | \Psi \rangle \f$,
+ /// i.e. as the zero-body part of the normal-ordered, IMSRG-transformed operator OneBodyDensity(i,j),
+ /// divided by \f$ (2j+1) \f$. With this normalization the diagonal elements are occupations per m-substate,
+ /// \f$ \sum_i (2j_i+1) \gamma_{ii} = A \f$, and for a scalar one-body operator
+ /// \f$ \langle O \rangle = \sum_{ij} (2j_i+1) O_{ij} \gamma_{ji} \f$.
+ /// Only elements within one (l,j,tz) block are nonzero, so this needs one transformation per pair i<=j in each block.
+ arma::mat OneBodyDensityMatrix( ModelSpace& modelspace, IMSRGSolver& imsrgsolver )
+ {
+   size_t norbits = modelspace.GetNumberOrbits();
+   arma::mat rho(norbits, norbits, arma::fill::zeros);
+
+   size_t npairs = 0;
+   for ( auto& chan : modelspace.OneBodyChannels )  npairs += chan.second.size() * (chan.second.size()+1) / 2;
+   std::cout << "Computing one-body density matrix: " << npairs << " operator transformations." << std::endl;
+
+   for ( auto& chan : modelspace.OneBodyChannels )
+   {
+     int j2 = chan.first[1];
+     for ( auto i : chan.second )
+     {
+       for ( auto j : chan.second )
+       {
+         if ( j < i ) continue;
+         Operator obd = OneBodyDensity(modelspace, i, j).DoNormalOrdering();
+         obd = imsrgsolver.Transform(obd);
+         rho(i,j) = obd.ZeroBody / (j2 + 1.0);
+         rho(j,i) = rho(i,j);
+       }
+     }
+   }
+   return rho;
+ }
+
+ /// Trace of a scalar one-body operator with a one-body density matrix,
+ /// \f$ \sum_{ij} (2j_i+1) O_{ij} \gamma_{ji} \f$. Only the one-body part of Op is used.
+ double TraceWithOneBodyDensityMatrix( const Operator& Op, const arma::mat& rho )
+ {
+   ModelSpace* modelspace = Op.GetModelSpace();
+   double trace = 0;
+   for ( auto i : modelspace->all_orbits )
+   {
+     Orbit& oi = modelspace->GetOrbit(i);
+     for ( auto j : modelspace->OneBodyChannels.at({oi.l, oi.j2, oi.tz2}) )
+     {
+       trace += (oi.j2 + 1) * Op.OneBody(i,j) * rho(j,i);
+     }
+   }
+   return trace;
+ }
+
+ /// Write a one-body density matrix to a text file: all nonzero-block elements with i<=j,
+ /// followed by the occupation numbers (eigenvalues) of each (l,j,tz) block.
+ void WriteOneBodyDensityMatrix( ModelSpace& modelspace, const arma::mat& rho, std::string filename )
+ {
+   std::ofstream outfile(filename);
+   outfile << std::setprecision(12) << std::scientific;
+   outfile << "# One-body density matrix gamma_ij = <Psi| 0.5 (a^dag_i a_j + a^dag_j a_i) |Psi>, per m-substate" << std::endl;
+   outfile << "# i  j  l  j2  tz2  n_i  n_j  gamma_ij" << std::endl;
+   for ( auto& chan : modelspace.OneBodyChannels )
+   {
+     for ( auto i : chan.second )
+     {
+       Orbit& oi = modelspace.GetOrbit(i);
+       for ( auto j : chan.second )
+       {
+         if ( j < i ) continue;
+         Orbit& oj = modelspace.GetOrbit(j);
+         outfile << i << " " << j << " " << oi.l << " " << oi.j2 << " " << oi.tz2 << " " << oi.n << " " << oj.n << " " << rho(i,j) << std::endl;
+       }
+     }
+   }
+   outfile << "# Occupation numbers (eigenvalues of each block), largest first" << std::endl;
+   outfile << "# l  j2  tz2  occupations" << std::endl;
+   for ( auto& chan : modelspace.OneBodyChannels )
+   {
+     arma::uvec orbvec( std::vector<arma::uword>( chan.second.begin(), chan.second.end() ) );
+     arma::vec occ = arma::sort( arma::eig_sym( arma::mat( rho.submat(orbvec, orbvec) ) ), "descend" );
+     outfile << "# " << chan.first[0] << " " << chan.first[1] << " " << chan.first[2];
+     for ( auto o : occ ) outfile << " " << o;
+     outfile << std::endl;
+   }
+   outfile.close();
  }
 
  /// Gives \f$ rho_{n,l}(r)\f$ , the norm squared of the harmonic oscillator radial wave function evaluated at r.
