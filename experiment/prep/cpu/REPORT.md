@@ -1,6 +1,6 @@
 # CPU performance of imsrg++ on Perlmutter — prep session 1
 
-Updated 2026-12-15 19:55 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
+Updated 2026-12-15 20:25 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
 
 ## Recommended build
 
@@ -19,9 +19,9 @@ Pack k runs per exclusive node (`-C cpu -q regular -N 1 --exclusive`), run i bou
 |---|---|---|---|---|---|---|---|
 | IMSRG(2) gs | 6 | 16x8 | 8 | 2 GB | not measured packed (61-66 s at 128 thr) | 10 min (*estimate*) | — |
 | IMSRG(2) gs | 8 | 16x8 | 8 | 10 GB | 448 s (16O) | 12 min (16O), 13 min (48Ca, *estimate* x1.09) | 129 |
-| IMSRG(2) gs | 10 | 16x8 | 8 | 30 GB | 2554 s (16O) | 64 min (16O); 48Ca see packing table | 22.6 |
+| IMSRG(2) gs | 10 | 16x8 | 8 | 30 GB | 2554 s (16O) | 64 min (16O), 74 min (48Ca: 2948 s measured) | 22.6 (16O), 19.5 (48Ca) |
 | IMSRG(2) gs | 12 | 8x16 | 16 | 63 GB | 5676 s (16O) | 2.4 h | 5.1 |
-| IMSRG(2) gs | 14 | 1x128 (4x32 *estimate*) | 128 | 131 GB | 15604 s (16O, 128 thr) | 6.5 h | 0.23 (1x128) |
+| IMSRG(2) gs | 14 | 1x128 (3x32 *estimate*) | 128 | 131 GB (16O), 158 GB (48Ca) | 15604 s (16O), 17125 s (48Ca), 128 thr | 6.5 h (16O), 7.2 h (48Ca) | 0.23 / 0.21 (1x128) |
 | OBDM (full density) | 8 | 8x16 | 16 | 10 GB | 1700 s (16O, 190 transf.) | 43 min | 16.9 |
 | OBDM (full density) | 10 | 4x32 | 32 | 31 GB | 14338 s (16O, 322 transf.) | 6.0 h | 1.0 |
 | OBDM (full density) | 12 | 4x32 *estimate* | 32 | 63 GB | *derived* ~22 h at 128 thr (504 x 156 s) | 33 h (*derived*) | — |
@@ -50,7 +50,7 @@ All numbers below are measurements on Perlmutter CPU nodes (2x AMD EPYC 7763, 12
 | Ca48 | 8 | 305 | 5.1 | 8.3 | 32 | 45 | 181 | 98 | 17 | 22.9 | 63251424 | ok |
 | Ca48 | 10 | 1193 | 19.9 | 28.0 | 95 | 196 | 713 | 97 | 17 | 92.2 | 63251426 | ok |
 | Ca48 | 12 | 3895 | 64.9 | 57.4 | 211 | 470 | 2560 | 97 | 17 | 321.8 | 63251428 | ok |
-| Ca48 | 14 | - | - | - | 364 | 900 | 12935 | 97 | - | - | 63251430 | running |
+| Ca48 | 14 | 17125 | 285.4 | 143.5 | 364 | 900 | 12935 | 97 | 17 | 1450.1 | 63251430 | ok |
 | O16 | 6 | 61 | 1.0 | 1.7 | 7 | 7 | 41 | 109 | 11 | 2.3 | 63251423 | ok |
 | O16 | 8 | 280 | 4.7 | 8.3 | 31 | 33 | 192 | 104 | 11 | 11.0 | 63251423 | ok |
 | O16 | 10 | 1105 | 18.4 | 27.9 | 95 | 132 | 787 | 103 | 11 | 43.1 | 63251425 | ok |
@@ -61,8 +61,8 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 
 | nucleus | emax range | points | p (wall) | p (flow) | p (peak RSS) |
 |---|---|---|---|---|---|
-| Ca48 | 6-12 | 4 | 5.87 | 5.97 | 5.18 |
-| Ca48 | 8-12 | 3 | 6.28 | 6.52 | 4.80 |
+| Ca48 | 6-14 | 5 | 6.42 | 6.66 | 5.18 |
+| Ca48 | 8-14 | 4 | 7.07 | 7.50 | 4.98 |
 | O16 | 6-14 | 5 | 6.44 | 6.68 | 4.99 |
 | O16 | 8-14 | 4 | 7.09 | 7.44 | 4.70 |
 
@@ -85,7 +85,7 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | O16_e10_obdm_8x16_r1 | 10 | 16 | 8 | - | - | 872 | 322 | - | - | 63253435 | running |
 | O16_e10_obdm_8x16_r2 | 10 | 16 | 8 | - | - | 880 | 322 | - | - | 63253435 | running |
 | O16_e10_obdm_8x16_r3 | 10 | 16 | 8 | - | - | 879 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r4 | 10 | 16 | 8 | - | - | 876 | 322 | - | - | 63253435 | running |
+| O16_e10_obdm_8x16_r4 | 10 | 16 | 8 | - | - | 876 | 322 | 15174 | 47.13 | 63253435 | running |
 | O16_e10_obdm_8x16_r5 | 10 | 16 | 8 | - | - | 880 | 322 | - | - | 63253435 | running |
 | O16_e10_obdm_8x16_r6 | 10 | 16 | 8 | - | - | 878 | 322 | - | - | 63253435 | running |
 | O16_e10_obdm_8x16_r7 | 10 | 16 | 8 | - | - | 878 | 322 | - | - | 63253435 | running |
@@ -125,7 +125,7 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | 10 | 2x64 | 2 | 1040 | 1044 | 6.9 | 55.7 | 63251950 | ok |
 | 10 | 4x32 | 4 | 1205 | 1219 | 11.8 | 111.4 | 63251952 | ok |
 | 10 | 8x16 | 8 | 1533 | 1540 | 18.7 | 222.8 | 63251953 | ok |
-| 10 | 16x8 | 16 | 2507 | 2554 | 22.6 | 445.6 | 63254508 | ok |
+| 10 | 16x8 | 16 | - | - | - | - | 63271463 |  |
 | 12 | 2x64 | 2 | 3781 | 3784 | 1.9 | 114.4 | 63254075 | ok |
 | 12 | 4x32 | 4 | 4288 | 4311 | 3.3 | 228.8 | 63254076 | ok |
 | 12 | 8x16 | 8 | 5649 | 5676 | 5.1 | 457.5 | 63258587 | ok |
@@ -191,7 +191,7 @@ This needs a code fix (thread safety of comm233_pp_hhss, and the IMSRG(3) trunca
 # Not measured
 
 - IMSRG(3) timings (above): no completed multithreaded IMSRG(3) run.
-- Packing at emax=6 and emax=14; full density at emax=12 and 14 (only per-transformation cost, from the operator transformations); 48Ca packing (submitted 19:20 UTC, see packing table for its status); thread scaling at emax other than 10; SMT (256 threads); AOCL.
+- Packing at emax=6 and emax=14; full density at emax=12 and 14 (only per-transformation cost, from the operator transformations); 48Ca packing only at e10 (16x8) and e12 (8x16); thread scaling at emax other than 10; SMT (256 threads); AOCL.
 - 40Ca: not run (expected close to 48Ca at the same emax: same number of orbits, fewer particles; *estimate*).
 - Runs with NN-only: none. All timings include the 3N NO2B read at e3max=24; a lower e3max would read faster.
 - The time per run in the shared QOS depends on the neighbours on the node; measured once per emax.
