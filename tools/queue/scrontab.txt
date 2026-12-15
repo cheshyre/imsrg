@@ -1,0 +1,23 @@
+# BEGIN prep-q (queue measurement, session 3; removed when the measurement ends)
+#SCRON -q cron
+#SCRON -A m5410
+#SCRON -t 00:15:00
+#SCRON -J prep-q-sampler
+#SCRON -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/cron-sampler-%j.out
+#SCRON --open-mode=append
+*/30 * * * * /pscratch/sd/h/heinzm/nat-prep-queue/tools/queue/cron_wrap.sh sampler.py
+#SCRON -q cron
+#SCRON -A m5410
+#SCRON -t 00:20:00
+#SCRON -J prep-q-proberound
+#SCRON -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/cron-proberound-%j.out
+#SCRON --open-mode=append
+12 17,20,23,2,5,8,11 * * * /pscratch/sd/h/heinzm/nat-prep-queue/tools/queue/cron_wrap.sh probe_round.py
+#SCRON -q cron
+#SCRON -A m5410
+#SCRON -t 00:10:00
+#SCRON -J prep-q-nersc
+#SCRON -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/cron-nersc-%j.out
+#SCRON --open-mode=append
+7 * * * * /pscratch/sd/h/heinzm/nat-prep-queue/tools/queue/nersc_snapshot.sh
+# END prep-q
