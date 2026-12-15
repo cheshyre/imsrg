@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from qcommon import *
 
 RAW = os.path.join(SCRATCH, "history")
-QOS = "regular_1,shared,debug,preempt,gpu_regular,gpu_shared,gpu_debug,gpu_preempt,debug_preempt,overrun,shared_overrun"
+QOS = "holiday_cpu,holiday_gpu,regular_1,shared,debug,preempt,gpu_regular,gpu_shared,gpu_debug,gpu_preempt,debug_preempt,overrun,shared_overrun"
 F = ["JobID", "User", "QOS", "Partition", "Submit", "Eligible", "Start", "End", "TimelimitRaw", "NNodes", "AllocTRES", "State"]
 
 def fetch(day):
@@ -50,6 +50,9 @@ PERIODS = [  # (label, first day, last day inclusive, optional (start, end) subm
     ("normal_2026-12-01..12", "2026-12-01", "2026-12-12", None),
     ("pre_maint_24h_2026-11-11", "2026-11-10", "2026-11-11", ("2026-11-10T14:00:00", "2026-11-11T14:00:00")),
     ("pre_maint_24h_2026-10-21", "2026-10-20", "2026-10-21", ("2026-10-20T13:00:00", "2026-10-21T13:00:00")),
+    ("post_maint_48h_2026-11-11", "2026-11-12", "2026-11-14", ("2026-11-12T06:00:00", "2026-11-14T06:00:00")),
+    ("post_maint_48h_2026-10-21", "2026-10-22", "2026-10-24", ("2026-10-22T05:00:00", "2026-10-24T05:00:00")),
+    ("holiday_2025-12-18..28", "2025-12-18", "2025-12-28", None),
 ]
 
 def q(vals, p):
@@ -74,7 +77,7 @@ def aggregate():
                 if win and not (win[0] <= r["Submit"][:19] < win[1]): continue
                 if not r["TimelimitRaw"].isdigit(): continue
                 nt = "gpu" if "gpu" in r["Partition"] else "cpu"
-                q_ = r["QOS"].replace("gpu_", "").replace("regular_1", "regular")
+                q_ = r["QOS"].replace("gpu_", "").replace("regular_1", "regular").replace("holiday_cpu", "holiday").replace("holiday_gpu", "holiday")
                 size = "node"
                 if "shared" in r["QOS"]:
                     tres = dict(kv.split("=", 1) for kv in r["AllocTRES"].split(",") if "=" in kv)

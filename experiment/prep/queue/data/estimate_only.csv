@@ -1,0 +1,9 @@
+round,qos,node_type,size,req_min,timemin_min,hours_to_maint,testonly_start_utc
+r1215-1410,regular,cpu,node,1440,,23.795,2026-12-23T14:00:00Z
+r1215-1410,regular,cpu,node,2880,,23.794,2026-12-23T14:00:00Z
+r1215-1410,shared,cpu,shared,1440,,23.794,2026-12-27T11:56:23Z
+r1215-1410,shared,cpu,shared,2880,,23.793,2026-12-27T11:57:27Z
+r1215-1410,regular,gpu,node,1440,,23.792,2026-12-23T14:00:00Z
+r1215-1410,regular,gpu,node,2880,,23.791,2026-12-23T14:00:00Z
+r1215-1410,shared,gpu,shared,1440,,23.791,2026-12-23T14:00:00Z
+r1215-1410,shared,gpu,shared,2880,,23.79,2026-12-23T14:00:00Z

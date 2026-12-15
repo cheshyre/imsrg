@@ -14,7 +14,7 @@ def main(tags):
     jobs = [dict(zip(collect.FIELDS, l.split("|"))) for l in out.splitlines() if len(l.split("|")) == len(collect.FIELDS)]
     rows = []
     for tag in tags:
-        for mode in ("shared", "array", "node"):
+        for mode in ("shared", "array", "node", "gshared", "garray", "gnode"):
             js = [j for j in jobs if j["JobName"] == "prep-q-bund-%s-%s" % (tag, mode)]
             if not js: continue
             subs = [t(j["Submit"]) for j in js]
