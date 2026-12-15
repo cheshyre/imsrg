@@ -1,0 +1,111 @@
+{
+  "session": "prep-gpu (session 2 of 3)",
+  "date_utc": "2026-12-15T18:27:21.742Z",
+  "branch": "nat-experiment/prep-gpu",
+  "overall_verdict": "Do not use GPU nodes. Quick GPU port (NVBLAS) is slower or equal everywhere; explicit offload (Step B) not implemented because BLAS is 8-22% of CPU time (bound 1.09-1.28x). A GPU node used CPU-only delivers 0.50x the results per node-hour of a CPU node.",
+  "deciding_number": {
+    "gpu_node_over_cpu_node_results_per_node_hour": 0.5,
+    "basis": "same per-run time on both node types when packed 16 threads per run: emax 8 407 vs 407 s, emax 10 2069 vs 2053 s, emax 12 7498 vs 7516 s; GPU node holds 4 runs, CPU node 8"
+  },
+  "workloads": [
+    {
+      "workload": "IMSRG(2) ground state emax 8",
+      "use_gpu_nodes": false,
+      "cpu_node_results_per_nh": 70.7,
+      "gpu_node_cpu_only": 35.4,
+      "gpu_node_nvblas": 23.9,
+      "ratio_best_gpu_to_cpu": 0.5
+    },
+    {
+      "workload": "IMSRG(2) ground state emax 10",
+      "use_gpu_nodes": false,
+      "cpu_node_results_per_nh": 14,
+      "gpu_node_cpu_only": 7,
+      "gpu_node_nvblas_single_run_4gpu": 1,
+      "ratio_best_gpu_to_cpu": 0.5
+    },
+    {
+      "workload": "IMSRG(2) ground state emax 12",
+      "use_gpu_nodes": false,
+      "cpu_node_results_per_nh": 3.83,
+      "gpu_node_cpu_only": 1.92,
+      "gpu_node_nvblas_estimate": 1.9,
+      "ratio_best_gpu_to_cpu": 0.5
+    },
+    {
+      "workload": "density (compute_obdm) emax 6",
+      "use_gpu_nodes": false,
+      "cpu_node_results_per_nh": 276,
+      "gpu_node_cpu_only": 134,
+      "ratio_best_gpu_to_cpu": 0.49
+    },
+    {
+      "workload": "density emax 8, per transformation",
+      "use_gpu_nodes": false,
+      "s_per_transformation_cpu_16thr": 6.12,
+      "s_per_transformation_nvblas_1gpu_16thr": 8.87,
+      "ratio_best_gpu_to_cpu": 0.5,
+      "note": "node rates derived from single-run time x runs per node"
+    },
+    {
+      "workload": "density emax 10, per transformation",
+      "use_gpu_nodes": false,
+      "s_per_transformation_cpu_16thr": "running at time of writing (job 63255638); proxy: one R2_p1 transformation takes 33 s"
+    },
+    {
+      "workload": "IMSRG(3) small spaces (Minnesota emax 4, e3max_imsrg 6/8)",
+      "use_gpu_nodes": false,
+      "s_per_flow_step_cpu_16thr": [
+        58.9,
+        204.9
+      ],
+      "s_per_flow_step_nvblas": [
+        69.9,
+        209.9
+      ],
+      "ratio_best_gpu_to_cpu": 0.5,
+      "note": "derived; runs cut by time limit"
+    }
+  ],
+  "blas_share_of_cpu_samples": {
+    "e6_density_16thr": 0.083,
+    "e8_gs_16thr": 0.12,
+    "e10_gs_16thr": 0.168,
+    "e12_gs_64thr": 0.221,
+    "imsrg3_e3max6": 0.167,
+    "imsrg3_e3max8": 0.061
+  },
+  "step_a_nvblas": {
+    "result": "slower or equal in every case",
+    "emax8_slowdown": "1.36x (1 GPU) to 1.85x (4 GPUs)",
+    "emax10_slowdown": 1.72,
+    "emax12_per_step": 1.01,
+    "density_emax8": 1.45,
+    "imsrg3": [
+      1.19,
+      1.02
+    ],
+    "cause": "per-call CUDA setup (cudaHostRegister/Malloc/Free/StreamCreate ~1590 thread-s per emax 8 run); kernels 0.63 s, copies 5.8 s",
+    "peak_gpu_memory_gb": 4.8
+  },
+  "step_b": {
+    "implemented": false,
+    "reason": "profile bound 1.09-1.28x on the same node; GPU node needs >2x to tie a CPU node"
+  },
+  "recommended_settings": {
+    "node_type": "CPU nodes (-A m5410 -C cpu)",
+    "packing": "8 runs x 16 OpenMP threads per CPU node: srun -n1 -c32 --cpu-bind=cores --exact; OMP_PLACES=cores OMP_PROC_BIND=spread",
+    "if_gpu_hours_would_go_unused": "4 runs x 16 threads per GPU node, CPU only, no NVBLAS (-A m5410_g -C gpu); half a CPU node's throughput",
+    "never": "NVBLAS without --gpus-per-node/--gpus (silently wrong results)",
+    "build": "tools/build-perlmutter-gpu.sh <builddir> (CPU build; no GPU option needed)"
+  },
+  "inputs": {
+    "two_body": "TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax16_e2max32.me2j.gz (most runs NN-only)",
+    "three_body": "NO2B ... ms18_36_24 single precision, e3max 24 (only em3n_* runs)",
+    "imsrg3": "Minnesota"
+  },
+  "budget_node_hours": {
+    "used": 22.7,
+    "of": 2000
+  }
+}

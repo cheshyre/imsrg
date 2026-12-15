@@ -78,6 +78,7 @@ job,tag,build,config,node,input,nucleus,emax,e3max_imsrg,imsrg3,obdm,threads,gpu
 63253843,em_e8_gs_t16_perf,cpu,cpu+perf,gpu,EM1.8/2.0 NN-only,O16,8,,false,false,16,0,0,409.228268856,1.93501,0,394,204,1.9,-172.801372,,,,7,
 63253843,em_e8_gs_t16_gemm2,cpu,cpu+dgemm-counter,gpu,EM1.8/2.0 NN-only,O16,8,,false,false,16,0,0,1515.147903201,1.93461,0,1466,204,7.04,-172.801372,,,,23,
 63253843,em_e10_gs_t16_perf,cpu,cpu+perf,gpu,EM1.8/2.0 NN-only,O16,10,,false,false,16,0,0,2045.540255950,8.07467,0,1974,199,9.77,-173.193509,,,,33,
+63253844,em_e12_gs_t64_perf,cpu,cpu+perf,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,64,0,0,5674.618525008,31.5159,0,5444,197,27.1,-173.270801,,,,108,
 63254329,min_e4_imsrg3_e3max8_t16_perf,cpu,cpu+perf,gpu,Minnesota,O16,4,8,true,false,16,0,124,3003.079145759,10.8457,0,,14,204.92,,,,,,timeout
 63254330,nv_min_e4_imsrg3_e3max8_t16,cpu,NVBLAS-4gpu,gpu,Minnesota,O16,4,8,true,false,16,4,124,3003.061900722,14.3046,3.34082,,14,209.85,,,,,,timeout
 63254341,em3n_e8_gs_t16,cpu,cpu,gpu,EM1.8/2.0 NN+3N,O16,8,,false,false,16,0,0,302.305505052,8.23711,0,282,104,1.63,-126.886466,,,,9,
@@ -90,3 +91,16 @@ job,tag,build,config,node,input,nucleus,emax,e3max_imsrg,imsrg3,obdm,threads,gpu
 63255626,nv1_em_e8_gs_pack4_1,cpu,NVBLAS-1gpu-packed,gpu,EM1.8/2.0 NN-only,O16,8,,false,false,16,1,0,607.895290839,2.27179,3.46582,584,204,2.82,-172.801372,,,,11,
 63255638,em_e8_obdm_t16,cpu,cpu,gpu,EM1.8/2.0 NN-only,O16,8,,false,true,16,0,0,1566.698756447,1.95773,0,390,204,1.88,-172.801372,190,1162,6.116,7,
 63255640,nv1_em_e8_obdm_t16,cpu,NVBLAS-1gpu,gpu,EM1.8/2.0 NN-only,O16,8,,false,true,16,1,0,2255.497934700,2.2935,3.18457,549,204,2.65,-172.801372,190,1685,8.868,9,
+63255645,em_e12_gs_pack4_1,cpu,cpu-packed,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7491.493801138,28.0031,0,7198,197,35.89,-173.270801,,,,142,
+63255645,em_e12_gs_pack4_4,cpu,cpu-packed,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7496.656219435,28.0324,0,7203,197,35.91,-173.270801,,,,142,
+63255645,em_e12_gs_pack4_2,cpu,cpu-packed,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7500.221474967,28.0571,0,7206,197,35.93,-173.270801,,,,143,
+63255645,em_e12_gs_pack4_3,cpu,cpu-packed,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7502.349765024,28.0342,0,7212,197,35.96,-173.270801,,,,141,
+63255646,cpu_em_e12_gs_pack8_6,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7500.451836881,28.0516,0,7207,197,35.94,-173.270801,,,,142,
+63255646,cpu_em_e12_gs_pack8_4,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7501.372546799,27.9587,0,7209,197,35.95,-173.270801,,,,141,
+63255646,cpu_em_e12_gs_pack8_7,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7506.899893372,28.0593,0,7214,197,35.97,-173.270801,,,,141,
+63255646,cpu_em_e12_gs_pack8_3,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7511.731800821,28.0363,0,7217,197,35.99,-173.270801,,,,142,
+63255646,cpu_em_e12_gs_pack8_2,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7512.719774766,28.0404,0,7221,197,36.02,-173.270801,,,,142,
+63255646,cpu_em_e12_gs_pack8_8,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7515.719994885,28.0474,0,7221,197,36.01,-173.270801,,,,143,
+63255646,cpu_em_e12_gs_pack8_1,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7528.590276008,28.0716,0,7237,197,36.1,-173.270801,,,,141,
+63255646,cpu_em_e12_gs_pack8_5,cpu,cpu-packed,cpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,0,0,7548.197025034,28.0778,0,7254,197,36.18,-173.270801,,,,143,
+63259396,nv1_em_e12_gs_t16,cpu,NVBLAS-1gpu,gpu,EM1.8/2.0 NN-only,O16,12,,false,false,16,1,124,3702.367292064,26.4079,3.87402,,98,36.38,,,,,,timeout
