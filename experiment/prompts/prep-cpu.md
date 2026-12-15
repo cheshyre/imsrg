@@ -48,7 +48,15 @@ Energies must agree within 1e-5 MeV. A build that fails this check is not used.
 
 ## Inputs
 
-Matrix elements are in `/pscratch/sd/h/heinzm/MEs`; treat that directory as read-only. The standard set is `1820_EM_magic/` (the 1.8/2.0 EM interaction). For tests, its two-body file alone is enough:
+Matrix elements are in `/pscratch/sd/h/heinzm/MEs/1820_EM_magic` (the 1.8/2.0 EM interaction); treat that directory as read-only.
+
+**The files are still being transferred when you start** and may be missing or incomplete for about the first hour. Do not wait idle and do not read a partial file:
+
+- Start with the work that needs no matrix elements: the build, the build check, and reading documentation.
+- Check the directory every 10 minutes. A file is ready when its size has not changed for 5 minutes and it passes its check: the three-nucleon file has exactly 51,715,949,000 bytes, and the two-body file passes `gzip -t`.
+- If a file is still not ready 2 hours after you started, go on without it (two-body only, or the Minnesota potential) and say in the report which runs used which input.
+
+For tests, the two-body file alone is enough:
 
 ```
 2bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax16_e2max32.me2j.gz
@@ -62,10 +70,10 @@ fmt2=me2j file2e1max=16 file2e2max=32 file2lmax=16 hw=16 3bme=none
 
   ```
   3bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin
-  3bme_type=no2b file3e1max=18 file3e2max=36 file3e3max=24 e3max=24 no2b_precision=<single or half>
+  3bme_type=no2b file3e1max=18 file3e2max=36 file3e3max=24 e3max=24 no2b_precision=single
   ```
 
-  `no2b_precision` must match the precision of the file, because the code reads the binary file in the storage type and does not detect a mismatch. Decide it from the file size before the first run: 51,715,949,000 bytes means `single` (12,928,987,250 elements of 4 bytes), 25,857,974,500 bytes means `half`. Any other size: stop using the file and say so in the report. `e3max` can be lowered to save memory; the code default of 12 is too small for production. With the two-body file, `emax` stays at 16 or below.
+  The file is single precision, so `no2b_precision=single` is correct; the code does not detect a mismatch, so do not change it. `e3max` can be lowered to save memory; the code default of 12 is too small for production. With the two-body file, `emax` stays at 16 or below.
 - The Minnesota potential is only for the build check above.
 
 ## What to measure
