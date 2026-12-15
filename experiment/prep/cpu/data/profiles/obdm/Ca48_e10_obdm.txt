@@ -1,0 +1,48 @@
+===================== COUNTERS =====================
+N_Operators:                                      17
+N_ScalarCommutators:                           17987
+N_TensorCommutators:                               0
+N_Threads:                                       128
+====================== TIMES (s) ====================
+BCH_Product:                                    142.44553 ( 0.5%) |                    |
+BCH_Transform:                                28281.57187 (97.8%) |******************* |
+Build Z_bar:                                   6443.81250 (22.3%) |****                |
+BuildMonopoleV3:                                  5.56253 ( 0.0%) |                    |
+CommutatorScalarScalar:                       25311.99076 (87.5%) |*****************   |
+ConstructScalarMpp_Mhh:                        4614.47710 (16.0%) |***                 |
+CountME:                                          0.94054 ( 0.0%) |                    |
+GetMP2_Energy:                                    3.71670 ( 0.0%) |                    |
+GetMP3_Energy:                                   10.21034 ( 0.0%) |                    |
+HF_BuildMonopoleV3_allocate:                      0.05036 ( 0.0%) |                    |
+HF_GetNormalOrderedH:                            68.88330 ( 0.2%) |                    |
+HF_Solve:                                        98.64273 ( 0.3%) |                    |
+HF_UpdateF:                                      90.10895 ( 0.3%) |                    |
+InversePandyaTransformation:                   5243.14341 (18.1%) |***                 |
+PreCalculateMoshinsky:                            0.18160 ( 0.0%) |                    |
+PreCalculateSixJ:                                10.14321 ( 0.0%) |                    |
+R2_n1:                                            0.04522 ( 0.0%) |                    |
+R2_p1:                                            0.04672 ( 0.0%) |                    |
+SetMode:                                          2.21784 ( 0.0%) |                    |
+SetUpMonopoleV3Keys:                              0.88735 ( 0.0%) |                    |
+TCM_Op:                                          10.09322 ( 0.0%) |                    |
+ThreeBodySpaceNO2B:                               0.72016 ( 0.0%) |                    |
+ThreeBodyStorage_no2b::ReadFile:                 88.38852 ( 0.3%) |                    |
+UpdateEta:                                       10.70300 ( 0.0%) |                    |
+_ConstructScalarMpp_Mhh:                       4774.22334 (16.5%) |***                 |
+_pphh One Body bit:                              30.16301 ( 0.1%) |                    |
+_pphh TwoBody bit:                              942.66650 ( 3.3%) |                    |
+comm110ss:                                       12.34958 ( 0.0%) |                    |
+comm111ss:                                        2.34343 ( 0.0%) |                    |
+comm121ss:                                      707.41674 ( 2.4%) |                    |
+comm122ss:                                     1646.40396 ( 5.7%) |*                   |
+comm220ss:                                       28.59458 ( 0.1%) |                    |
+comm222_phss:                                 11687.13534 (40.4%) |********            |
+comm222_pp_hh_221ss:                           8402.67681 (29.1%) |*****               |
+real:                                    28922.35938
+system:                                  10874.78711
+user:                                   1038352.06250
+===================== MEMORY (MB) ==================
+DIRTY:                                         0.000
+Kbytes:                                        0.000
+RSS:                                       21987.039
+Max Used:                                  28562.480
