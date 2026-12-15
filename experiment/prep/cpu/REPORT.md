@@ -1,6 +1,6 @@
 # CPU performance of imsrg++ on Perlmutter — prep session 1
 
-Updated 2026-12-15 20:25 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
+Updated 2026-12-15 20:50 UTC. All numbers are **measured** unless labeled *estimate* or *derived*. Machine: Perlmutter CPU node, 2x AMD EPYC 7763 (2 sockets x 64 cores, SMT2), 8 NUMA domains of 16 cores (NPS4: domain d = cores 16d..16d+15 plus their SMT siblings 128+16d..), 503 GB available. Interaction: EM 1.8/2.0, NN me2j (emax16, e2max32) + 3N NO2B (e3max=24, single precision), hw=16 — every run except the build check used NN+3N; no run was NN-only, and Minnesota was used only for the build check.
 
 ## Recommended build
 
@@ -23,7 +23,7 @@ Pack k runs per exclusive node (`-C cpu -q regular -N 1 --exclusive`), run i bou
 | IMSRG(2) gs | 12 | 8x16 | 16 | 63 GB | 5676 s (16O) | 2.4 h | 5.1 |
 | IMSRG(2) gs | 14 | 1x128 (3x32 *estimate*) | 128 | 131 GB (16O), 158 GB (48Ca) | 15604 s (16O), 17125 s (48Ca), 128 thr | 6.5 h (16O), 7.2 h (48Ca) | 0.23 / 0.21 (1x128) |
 | OBDM (full density) | 8 | 8x16 | 16 | 10 GB | 1700 s (16O, 190 transf.) | 43 min | 16.9 |
-| OBDM (full density) | 10 | 4x32 | 32 | 31 GB | 14338 s (16O, 322 transf.) | 6.0 h | 1.0 |
+| OBDM (full density) | 10 | 8x16 | 16 | 31 GB | 16842 s (16O, 322 transf.; 4x32: 14338 s, 1.0 per node-h) | 7.1 h | 1.71 |
 | OBDM (full density) | 12 | 4x32 *estimate* | 32 | 63 GB | *derived* ~22 h at 128 thr (504 x 156 s) | 33 h (*derived*) | — |
 | NAT basis + IMSRG(2) | 12->8 / 12->10 | 4x32 *estimate* | 32 | 63 GB | 841 s / 1469 s (1x128) | 21 / 37 min (1x128) | — |
 | NAT basis + IMSRG(2) | 14->10 | 4x32 | 32 | 85 GB | 3211 s | 81 min | 4.5 |
@@ -81,14 +81,14 @@ Fitted power laws t = c * emax^p (log-log least squares; only completed runs):
 | O16_e8_obdm_8x16_r6 | 8 | 16 | 8 | 1698 | 8.3 | 168 | 190 | 1399 | 7.36 | 63253433 | ok |
 | O16_e8_obdm_8x16_r7 | 8 | 16 | 8 | 1678 | 8.2 | 170 | 190 | 1377 | 7.25 | 63253433 | ok |
 | O16_e8_obdm | 8 | 128 | 1 | 1827 | 8.3 | 193 | 190 | 1551 | 8.16 | 63251431 | ok |
-| O16_e10_obdm_8x16_r0 | 10 | 16 | 8 | - | - | 875 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r1 | 10 | 16 | 8 | - | - | 872 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r2 | 10 | 16 | 8 | - | - | 880 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r3 | 10 | 16 | 8 | - | - | 879 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r4 | 10 | 16 | 8 | - | - | 876 | 322 | 15174 | 47.13 | 63253435 | running |
-| O16_e10_obdm_8x16_r5 | 10 | 16 | 8 | - | - | 880 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r6 | 10 | 16 | 8 | - | - | 878 | 322 | - | - | 63253435 | running |
-| O16_e10_obdm_8x16_r7 | 10 | 16 | 8 | - | - | 878 | 322 | - | - | 63253435 | running |
+| O16_e10_obdm_8x16_r0 | 10 | 16 | 8 | 16807 | 27.9 | 875 | 322 | 15276 | 47.44 | 63253435 | ok |
+| O16_e10_obdm_8x16_r1 | 10 | 16 | 8 | 16800 | 27.9 | 872 | 322 | 15268 | 47.42 | 63253435 | ok |
+| O16_e10_obdm_8x16_r2 | 10 | 16 | 8 | 16811 | 27.8 | 880 | 322 | 15274 | 47.43 | 63253435 | ok |
+| O16_e10_obdm_8x16_r3 | 10 | 16 | 8 | 16842 | 27.9 | 879 | 322 | 15305 | 47.53 | 63253435 | ok |
+| O16_e10_obdm_8x16_r4 | 10 | 16 | 8 | 16702 | 27.9 | 876 | 322 | 15174 | 47.13 | 63253435 | ok |
+| O16_e10_obdm_8x16_r5 | 10 | 16 | 8 | 16816 | 27.9 | 880 | 322 | 15286 | 47.47 | 63253435 | ok |
+| O16_e10_obdm_8x16_r6 | 10 | 16 | 8 | 16758 | 27.9 | 878 | 322 | 15228 | 47.29 | 63253435 | ok |
+| O16_e10_obdm_8x16_r7 | 10 | 16 | 8 | 16768 | 27.8 | 878 | 322 | 15239 | 47.33 | 63253435 | ok |
 | O16_e10_obdm_4x32_r0 | 10 | 32 | 4 | 14226 | 27.9 | 761 | 322 | 13018 | 40.43 | 63253434 | ok |
 | O16_e10_obdm_4x32_r1 | 10 | 32 | 4 | 14186 | 27.9 | 756 | 322 | 12981 | 40.31 | 63253434 | ok |
 | O16_e10_obdm_4x32_r2 | 10 | 32 | 4 | 14338 | 27.9 | 762 | 322 | 13130 | 40.78 | 63253434 | ok |
