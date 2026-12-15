@@ -1,5 +1,5 @@
-# STATUS (prep-cpu) — updated 2026-12-15 15:43 UTC
-Done: builds (libsci-zen3 chosen); emax 6/8/10 both nuclei; packing e8; threads 32/64/128; pert triples e6/8/10; IMSRG(3) diagnosis (segfaults with >1 thread, OOM at e6).
-Running: emax e12/e14 (O16, Ca48); obdm e8/e10 full; NAT e12-16; threads 8/16; packing e10 8x16; obdm packing (e8 8x16, e10 4x32/8x16).
-Next: when e12 memory is known, packing test at e12 (4x32?); then write REPORT.md/summary.json (tools/collect.py, tools/ledger.py).
-Ledger: 16.5 node-h (0.8%).
+# STATUS (prep-cpu) — updated 2026-12-15 17:12 UTC
+Done: builds (libsci-zen3); emax 6-12 both nuclei; threads; packing e8/e10 (to 16x8), e12 2x64/4x32; NAT e12-16 (single); pert triples; IMSRG3 diagnosis; obdm e8 (single, 8x16); shared QOS e8.
+Running: emax e14 (O16, Ca48); obdm e10 (O16, Ca48, packed 4x32/8x16); pack-e12-8x16; nat-pack e14/e16 4x32; shared e10.
+Next: at each check-in: tools/collect.py + tools/ledger.py via checkin, then final REPORT.md header/recommendations + summary.json (writeReport in REPL, or rerun tools/tables.py).
+Ledger: 34.9 node-h (1.7%). Draft REPORT.md pushed 17:02.
