@@ -1,6 +1,6 @@
 #!/bin/bash
 # One class-S imsrg++ run (O16, magnus, R2 operators, OBDM) in directory $1.
-# env: INPUT = nn3n (default) | nn | minnesota ; EMAX (8) ; E3MAX (16) ; OMP_NUM_THREADS ; CPULIST (optional taskset list)
+# env: INPUT = nn3n (default) | nn | minnesota ; EMAX (8) ; E3MAX (16) ; OBDM (false) ; OMP_NUM_THREADS ; CPULIST (optional taskset list)
 set -u
 RUN=$1; mkdir -p "$RUN"; cd "$RUN" || exit 1
 ME=/pscratch/sd/h/heinzm/MEs/1820_EM_magic
@@ -14,7 +14,7 @@ esac
 PIN=""; [ -n "${CPULIST:-}" ] && PIN="taskset -c $CPULIST"
 echo "start $(date -u +%FT%TZ) host $(hostname) input $INPUT emax $EMAX e3max $E3MAX threads ${OMP_NUM_THREADS:-?} cpus ${CPULIST:-all}" > run.info
 /usr/bin/time -v -o time.txt $PIN $BIN $INT emax=$EMAX A=16 reference=O16 valence_space=O16 basis=HF method=magnus \
-   Operators=R2_p1,R2_n1 compute_obdm=true intfile=O16_e$EMAX flowfile=O16_e$EMAX.flow > out.txt 2>&1
+   Operators=R2_p1,R2_n1 compute_obdm=${OBDM:-false} intfile=O16_e$EMAX flowfile=O16_e$EMAX.flow > out.txt 2>&1
 rc=$?
 echo "end $(date -u +%FT%TZ) rc $rc" >> run.info
 exit $rc

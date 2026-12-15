@@ -14,11 +14,11 @@ from qcommon import *
 
 RAW = os.path.join(SCRATCH, "history")
 QOS = "regular_1,shared,debug,preempt,gpu_regular,gpu_shared,gpu_debug,gpu_preempt,debug_preempt,overrun,shared_overrun"
-F = ["QOS", "Partition", "Submit", "Eligible", "Start", "End", "TimelimitRaw", "NNodes", "AllocTRES", "State"]
+F = ["JobID", "User", "QOS", "Partition", "Submit", "Eligible", "Start", "End", "TimelimitRaw", "NNodes", "AllocTRES", "State"]
 
 def fetch(day):
     os.makedirs(RAW, exist_ok=True)
-    out_path = os.path.join(RAW, day + ".psv")
+    out_path = os.path.join(RAW, day + ".v2.psv")
     if os.path.exists(out_path):
         return
     d0 = datetime.datetime.strptime(day, "%Y-%m-%d")
@@ -29,7 +29,7 @@ def fetch(day):
     keep = []
     for line in out.splitlines():
         p = line.split("|")
-        if len(p) == len(F) and p[2].startswith(day):
+        if len(p) == len(F) and p[4].startswith(day):
             keep.append(line)
     with open(out_path, "w") as f:
         f.write("\n".join(keep) + "\n")
@@ -64,7 +64,7 @@ def aggregate():
         groups = {}
         d = datetime.datetime.strptime(a, "%Y-%m-%d")
         while d <= datetime.datetime.strptime(b, "%Y-%m-%d"):
-            path = os.path.join(RAW, d.strftime("%Y-%m-%d") + ".psv")
+            path = os.path.join(RAW, d.strftime("%Y-%m-%d") + ".v2.psv")
             d += datetime.timedelta(days=1)
             if not os.path.exists(path): continue
             for line in open(path):
@@ -75,23 +75,30 @@ def aggregate():
                 if not r["TimelimitRaw"].isdigit(): continue
                 nt = "gpu" if "gpu" in r["Partition"] else "cpu"
                 q_ = r["QOS"].replace("gpu_", "").replace("regular_1", "regular")
-                size = "shared" if "shared" in r["QOS"] else "node"
+                size = "node"
+                if "shared" in r["QOS"]:
+                    tres = dict(kv.split("=", 1) for kv in r["AllocTRES"].split(",") if "=" in kv)
+                    cpus = int(tres.get("cpu", "0") or 0)
+                    size = "shared_le32cores" if (nt == "cpu" and 0 < cpus <= 64) else "shared"
                 key = (label, q_, nt, size, tbucket(r["TimelimitRaw"]))
-                g = groups.setdefault(key, {"w": [], "cens": 0, "n": 0})
+                g = groups.setdefault(key, {"w": [], "cens": 0, "n": 0, "u": {}})
                 el = r["Eligible"] if r["Eligible"][:2] == "20" else r["Submit"]
                 if r["Start"][:2] == "20":
-                    g["w"].append((ts(r["Start"]) - ts(el)).total_seconds() / 60.0); g["n"] += 1
+                    wv = (ts(r["Start"]) - ts(el)).total_seconds() / 60.0
+                    g["w"].append(wv); g["n"] += 1; g["u"].setdefault(r["User"], []).append(wv)
                 elif r["State"].startswith("PENDING"):
                     g["cens"] += 1; g["n"] += 1
                 # cancelled before start: dropped (no wait observed)
         for key, g in sorted(groups.items()):
             w = g["w"]
             if g["n"] < 5: continue
-            rows.append(list(key) + [g["n"], g["cens"], q(w, 0.5), q(w, 0.9), round(sum(1 for x in w if x <= 60) / g["n"], 3)])
+            um = [statistics.median(v) for v in g["u"].values()]
+            rows.append(list(key) + [g["n"], g["cens"], len(g["u"]), q(w, 0.5), q(w, 0.9), round(sum(1 for x in w if x <= 60) / g["n"], 3),
+                                     q(um, 0.5), q(um, 0.9)])
     with open(os.path.join(DATA, "history_waits.csv"), "w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["period", "qos", "node_type", "size", "time_limit", "jobs", "still_pending", "median_wait_min",
-                    "p90_wait_min", "frac_started_within_1h"])
+        w.writerow(["period", "qos", "node_type", "size", "time_limit", "jobs", "still_pending", "users", "median_wait_min",
+                    "p90_wait_min", "frac_started_within_1h", "median_of_user_medians_min", "p90_of_user_medians_min"])
         w.writerows(rows)
     print(len(rows), "groups")
 

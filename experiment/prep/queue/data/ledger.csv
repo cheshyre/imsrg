@@ -11,8 +11,8 @@ jobid,name,account,qos,node_type,state,start_utc,end_utc,elapsed_s,nodes,node_fr
 63246093,prep-q-probe-r1215-1410-cpu-shared-shared-60m,m5410,shared,cpu,COMPLETED,2026-12-15T14:18:43Z,2026-12-15T14:19:45Z,62,1,0.125,0.0022
 63246097,prep-q-probe-r1215-1410-cpu-shared-shared-360m,m5410,shared,cpu,COMPLETED,2026-12-15T14:22:57Z,2026-12-15T14:23:58Z,61,1,0.125,0.0021
 63246098,prep-q-probe-r1215-1410-cpu-shared-shared-720m,m5410,shared,cpu,COMPLETED,2026-12-15T14:22:57Z,2026-12-15T14:23:58Z,61,1,0.125,0.0021
-63246102,prep-q-probe-r1215-1410-cpu-shared-shared-360m-tm120,m5410,shared,cpu,PENDING,,,0,1,0.0,0.0
-63246107,prep-q-probe-r1215-1410-cpu-shared-shared-720m-tm120,m5410,shared,cpu,PENDING,,,0,1,0.0,0.0
+63246102,prep-q-probe-r1215-1410-cpu-shared-shared-360m-tm120,m5410,shared,cpu,COMPLETED,2026-12-15T14:38:18Z,2026-12-15T14:39:19Z,61,1,0.125,0.0021
+63246107,prep-q-probe-r1215-1410-cpu-shared-shared-720m-tm120,m5410,shared,cpu,COMPLETED,2026-12-15T14:39:43Z,2026-12-15T14:40:43Z,60,1,0.125,0.0021
 63246111,prep-q-probe-r1215-1410-cpu-preempt-node-360m,m5410,preempt,cpu,COMPLETED,2026-12-15T14:11:33Z,2026-12-15T14:12:39Z,66,1,1.0,2.0
 63246115,prep-q-probe-r1215-1410-cpu-preempt-node-360m-tm120,m5410,preempt,cpu,COMPLETED,2026-12-15T14:11:33Z,2026-12-15T14:12:39Z,66,1,1.0,2.0
 63246118,prep-q-probe-r1215-1410-cpu-preempt-node-720m,m5410,preempt,cpu,COMPLETED,2026-12-15T14:11:33Z,2026-12-15T14:12:38Z,65,1,1.0,2.0
@@ -35,7 +35,7 @@ jobid,name,account,qos,node_type,state,start_utc,end_utc,elapsed_s,nodes,node_fr
 63246178,prep-q-probe-r1215-1410-gpu-preempt-node-360m-tm120,m5410_g,gpu_preempt,gpu,COMPLETED,2026-12-15T14:12:17Z,2026-12-15T14:13:21Z,64,1,1.0,2.0
 63246181,prep-q-probe-r1215-1410-gpu-preempt-node-720m,m5410_g,gpu_preempt,gpu,PENDING,,,0,1,0.0,0.0
 63246184,prep-q-probe-r1215-1410-gpu-preempt-node-720m-tm120,m5410_g,gpu_preempt,gpu,COMPLETED,2026-12-15T14:12:58Z,2026-12-15T14:14:05Z,67,1,1.0,2.0
-63246291,prep-q-sampler,m5410,cron,cpu,RUNNING,2026-12-15T14:30:06Z,,186,1,1.0,0.0
+63246291,prep-q-sampler,m5410,cron,cpu,CANCELLED,,2026-12-15T14:36:44Z,0,1,0.0,0.0
 63246541,prep-q-mech-cronlogin,m5410,cron,cpu,COMPLETED,2026-12-15T14:16:42Z,2026-12-15T14:16:43Z,1,1,1.0,0.0
 63246544,prep-q-mech-cronbegin,m5410,cron,cpu,COMPLETED,2026-12-15T14:26:42Z,2026-12-15T14:26:43Z,1,1,1.0,0.0
 63246565,prep-q-mech-cronsub,m5410,cron,cpu,COMPLETED,2026-12-15T14:17:02Z,2026-12-15T14:17:11Z,9,1,1.0,0.0
@@ -48,5 +48,9 @@ jobid,name,account,qos,node_type,state,start_utc,end_utc,elapsed_s,nodes,node_fr
 63246583,prep-q-mech-single,m5410,shared,cpu,COMPLETED,2026-12-15T14:18:02Z,2026-12-15T14:19:03Z,61,1,0.0078,0.0001
 63246589,prep-q-mech-single,m5410,shared,cpu,COMPLETED,2026-12-15T14:19:26Z,2026-12-15T14:20:27Z,61,1,0.0078,0.0001
 63246592,prep-q-mech-single,m5410,shared,cpu,COMPLETED,2026-12-15T14:20:52Z,2026-12-15T14:21:54Z,62,1,0.0078,0.0001
-TOTAL,,,,cpu,,,,,,,8.146
+63248043,prep-q-sampler,m5410,cron,cpu,RUNNING,2026-12-15T15:00:05Z,,187,1,1.0,0.0
+63248835,prep-q-calib-e8-e316,m5410,shared,cpu,RUNNING,2026-12-15T14:46:45Z,,987,1,0.125,0.0343
+63248836,prep-q-calib-e8-e324,m5410,shared,cpu,RUNNING,2026-12-15T14:46:45Z,,987,1,0.125,0.0343
+63248837,prep-q-calib-e8-nn,m5410,shared,cpu,RUNNING,2026-12-15T14:46:45Z,,987,1,0.125,0.0343
+TOTAL,,,,cpu,,,,,,,8.253
 TOTAL,,,,gpu,,,,,,,6.139

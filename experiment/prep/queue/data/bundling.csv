@@ -1,0 +1,4 @@
+tag,mode,jobs,submit_utc,wait_first_start_min,wait_last_start_min,turnaround_min,runs_finished,runs_failed,median_run_min,max_run_min,charged_node_hours,status
+b1,shared,16,2026-12-15T15:10:40Z,0.3,0.3,7.4,16,0,5.5,7.1,0.188,done
+b1,array,16,2026-12-15T15:10:41Z,0.3,0.3,6.2,16,0,5.2,5.9,0.173,done
+b1,node,1,2026-12-15T15:10:41Z,0.2,0.2,6.4,16,0,6.0,6.1,0.103,done

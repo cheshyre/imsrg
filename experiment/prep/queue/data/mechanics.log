@@ -146,3 +146,11 @@ Submitted batch job 63248084
 $ sbatch -q shared -A m5410 -C cpu -n 1 -c 2 --mem 2G -t 00:02:00 --begin=2026-12-17T08:00:00 -J prep-q-mech-survive-shared --wrap "date -u"
 Submitted batch job 63248085
 Check after the maintenance: sacct -X -n -S 2026-12-15 --name=prep-q-mech-survive-cron,prep-q-mech-survive-shared -o JobID,JobName%30,State,Submit,Start,End
+### 2026-12-15T15:20:11Z [sbatch-from-cron:scrontab] host login23 job 63248046 qos cron
+inherited: SLURM_MEM_PER_CPU=2048 SLURM_JOB_QOS=cron 
+$ sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-raw-scrontab --wrap '<srun -n 2 -c 2 hostname>'   (no workaround)
+Submitted batch job 63251794
+[exit 0]
+$ unset ${!SLURM_@}; sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-fixed-scrontab --wrap '<srun -n 2 -c 2 hostname>'
+Submitted batch job 63251801
+[exit 0]
