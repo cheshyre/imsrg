@@ -35,7 +35,7 @@ Notes:
 - 48Ca costs 1.0-1.1x 16O for the same emax in IMSRG(2) (128 thr: e10 1193 vs 1105 s, e12 3895 vs 3795 s) and the same memory, but ~2x per density transformation (e8: 17.4 vs 8.2 s; e12 R2 transform 322 vs 156 s), so the density of 48Ca costs ~2x.
 - The density is one Magnus transformation per element; its cost per transformation equals that of transforming one scalar operator (R2_p1), which every run measured: 2.3, 8.2-11.0, 43, 156, 778 s at emax 6, 8, 10, 12, 14 (16O, 128 thr). A full density at emax=12 (504 transformations) is ~22 h single (*derived*); emax=14 is out of reach.
 - Basis construction time (read + HF + MP2 density + NAT + truncation) is 650 s (e12), 1190 s (e14), 2250 s (e16) for 16O on 128 threads; the 3N read is 205, 355, 585 s of that.
-- The 3N NO2B file read (51.7 GB, e3max=24) costs 7-585 s per run depending on emax and is done independently by every run; 16 simultaneous readers slowed it only from 95 s to ~130 s at emax=10.
+- The 3N NO2B file read (51.7 GB, e3max=24) costs 7-585 s per run depending on emax and is done independently by every run; at emax=10 it took 95 s for one reader (128 threads), ~130 s each with 8 simultaneous readers (8x16) and 167-176 s each with 16 (16x8); part of that is the lower thread count per run.
 - Binding: differences are below 10%. For 16-64 threads close (consecutive cores, NUMA-local) is as good or better than spread; at 128 threads unbound was fastest (1042 s vs 1106 s close, 1118 s spread).
 
 # Measurements
