@@ -154,3 +154,6 @@ Submitted batch job 63251794
 $ unset ${!SLURM_@}; sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-fixed-scrontab --wrap '<srun -n 2 -c 2 hostname>'
 Submitted batch job 63251801
 [exit 0]
+=== 2026-12-15T17:56:22Z kill-on-invalid-dep test: parent '63263214' (cron QOS, exit 1), child '63263228' (afterok + --kill-on-invalid-dep=yes)
+63263214          prep-q-mech-kdep-parent     FAILED      1:0                   None 2026-12-15T17:56:23 2026-12-15T17:56:46 
+63263228           prep-q-mech-kdep-child  CANCELLED      0:0                   None                None 2026-12-15T17:56:49
