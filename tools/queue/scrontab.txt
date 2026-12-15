@@ -20,4 +20,10 @@
 #SCRON -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/cron-nersc-%j.out
 #SCRON --open-mode=append
 7 * * * * /pscratch/sd/h/heinzm/nat-prep-queue/tools/queue/nersc_snapshot.sh
+#SCRON -q cron
+#SCRON -A m5410
+#SCRON -t 00:05:00
+#SCRON -J prep-q-mech-scron
+#SCRON -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/cron-mech-%j.out
+20 15 15 12 * /pscratch/sd/h/heinzm/nat-prep-queue/tools/queue/mech_cron_child.sh scrontab
 # END prep-q
