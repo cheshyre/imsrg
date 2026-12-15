@@ -1,5 +1,6 @@
 // LD_PRELOAD interposer: counts dgemm_ calls, flops and time by size bucket.
-// Build: cc -O2 -fPIC -shared -o libgemmcount.so gemm_count.c -ldl -fopenmp
+// Build with plain gcc, NOT the Cray cc wrapper (that pulls in darshan, MPI, CUDA and distorts timings):
+//        /usr/bin/gcc -O2 -fPIC -shared -o libgemmcount.so gemm_count.c -ldl -fopenmp
 // Output: summary on stderr at exit (or to $GEMMCOUNT_OUT).
 #define _GNU_SOURCE
 #include <dlfcn.h>
