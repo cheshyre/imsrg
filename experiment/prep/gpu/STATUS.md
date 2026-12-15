@@ -1,6 +1,6 @@
-# STATUS (prep-gpu) — updated 16:09 UTC Dec 15
-- Done: CPU build+check PASS; NVBLAS (Step A) check PASS. EM NN-only O16 e8 gs: CPU 16thr 403 s, 64thr 368 s; NVBLAS 4GPU 744 s, 1GPU 550 s.
-- Done: perf BLAS share: e6 OBDM 8%, e8 gs 12%, IMSRG(3) e4/e3max6 16%. IMSRG(3) NVBLAS slower than CPU (step 14 at 1026 s vs 882 s).
-- Done: packing on GPU node: 4x16thr e8 gs ~407 s each; e6 OBDM ~107 s each.
-- Running: e10 (clean t16, NVBLAS), e12 perf t64, IMSRG(3) e3max8 perf+NVBLAS, NN+3N e8/e10, CPU-node pack8 (same binary), GPU pack4 e10.
-- Next: decide Step B from e10/e12/e3max8 BLAS share (likely skip: Amdahl bound <1.2x); then characterization tables + REPORT.
+# STATUS (prep-gpu) — updated 16:55 UTC Dec 15
+- Verdict so far: GPU nodes lose for every workload. CPU node 8x16 thr gives 2.0x the results/node-hour of a GPU node 4x16 (same per-run speed: e8 407 s, e10 ~2060 s). NVBLAS slower everywhere.
+- Step B NOT done: BLAS share <=17% (perf) -> <=1.2x bound; logged in DECISIONS.md.
+- nsys: NVBLAS overhead is CUDA API setup per call (~1,590 thread-s per e8 run), kernels 0.6 s, copies 5.8 s.
+- Running: prof3 (e10 perf), e12perf (t64), e12pack4 (GPU) / e12pack8 (CPU), obdm (e8 done 6.1 s/transf; e10 running), nvobdm (e8 NVBLAS).
+- Next: collect, write REPORT.md + summary.json, push. Target: report done ~21:00 UTC Dec 15.
