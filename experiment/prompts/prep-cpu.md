@@ -17,7 +17,7 @@ The workloads of the study, in order of importance for you:
 
 1. **Deadline.** Perlmutter maintenance starts December 16, 2026 at 23:00 JST (14:00 UTC, 06:00 PST). Push your final report by 22:00 JST (13:00 UTC). Do not submit a job whose time limit ends after 13:30 UTC on December 16: Slurm will not start it.
 2. **Login node.** At most 8 cores and under 16 GB there. Everything else runs as batch jobs with `-A m5410 -C cpu`.
-3. **Budget.** At most 60 CPU node-hours in total. Keep a ledger in `experiment/prep/cpu/data/ledger.csv` and stop submitting at 90%.
+3. **Budget.** At most 2,000 CPU node-hours in total. Keep a ledger in `experiment/prep/cpu/data/ledger.csv` and stop submitting at 90%.
 4. **Job names.** Every job name starts with `prep-cpu-`. Two other sessions run under the same user: never cancel, hold, or modify a job that lacks your prefix.
 5. **Git.** You are in a clone of cheshyre/imsrg on branch `nat-experiment/main`. Create branch `nat-experiment/prep-cpu` and push only that branch. Never push or change any other branch, and never force-push.
 6. **Files.** Write only inside this clone and `$PSCRATCH/nat-prep/cpu/`. Delete nothing outside them.
@@ -48,7 +48,18 @@ Energies must agree within 1e-5 MeV. A build that fails this check is not used.
 
 ## Inputs
 
-If the environment variable `NAT_ME_DIR` points to a directory with interaction files, use realistic interactions from it (1.8/2.0 EM first) and read `src/Parameters.hh` and `src/imsrg++.cc` for the input options. Otherwise use the built-in Minnesota potential as above and state in the report that it has no three-nucleon force, so file reading and normal ordering of 3N forces were not measured.
+Matrix elements are in `/pscratch/sd/h/heinzm/MEs`; treat that directory as read-only. The standard set is `1820_EM_magic/` (the 1.8/2.0 EM interaction). For tests, its two-body file alone is enough:
+
+```
+2bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax16_e2max32.me2j.gz
+fmt2=me2j file2e1max=16 file2e2max=32 file2lmax=16 hw=16 3bme=none
+```
+
+- The file limits and `hw` come from the file name. `hw` must be 16; `emax` of the calculation can be anything up to 16. The code adds the relative kinetic energy itself.
+- A full run line: the parameters above plus `emax=8 A=16 reference=O16 valence_space=O16 basis=HF method=magnus Operators=R2_p1,R2_n1 compute_obdm=true intfile=<name> flowfile=<name>`.
+- Without a three-nucleon file this is an NN-only Hamiltonian: fine for timing, not for physics. Say so in the report.
+- To include the three-nucleon force, list the directory, pick the matching file, and read its limits from its name (`3bme=`, `3bme_type=`, `file3e1max`, `file3e2max`, `file3e3max`, `e3max`; check `src/Parameters.hh` and `src/imsrg++.cc` for the options). Record which file you used.
+- The Minnesota potential is only for the build check above.
 
 ## What to measure
 

@@ -20,12 +20,27 @@ GPU nodes may also be used as plain 64-core, 256 GB nodes if they are easier to 
 
 1. **Deadline.** Perlmutter maintenance starts December 16, 2026 at 23:00 JST (14:00 UTC, 06:00 PST). The measurement runs for 24 hours or until 21:00 JST (12:00 UTC) on December 16, whichever comes first. Push your final report by 22:00 JST (13:00 UTC). A job whose time limit ends after the maintenance start will not start; use that fact, do not fight it.
 2. **Login node.** At most 8 cores and under 16 GB there.
-3. **Budget.** At most 15 CPU node-hours and 5 GPU node-hours. Probe jobs do almost no work, so this is ample. GPU jobs charge the GPU allocation; check which account name that needs (often the project name with `_g` appended). Keep a ledger in `experiment/prep/queue/data/ledger.csv`.
+3. **Budget.** At most 2,000 node-hours in total, CPU and GPU nodes together. Probe jobs do almost no work; spend real node-hours only where a realistic run makes the test better (the bundling test and class S and M runs with the matrix elements below). GPU jobs charge the GPU allocation; check which account name that needs (often the project name with `_g` appended). Keep a ledger in `experiment/prep/queue/data/ledger.csv`.
 4. **Be a good citizen.** At most 40 of your probe jobs pending at once. Never use the premium QOS. Do not poll the scheduler more often than once a minute.
 5. **Job names.** Every job name starts with `prep-q-`. Two other sessions run under the same user: never cancel, hold, or modify a job that lacks your prefix.
 6. **Git.** You are in a clone of cheshyre/imsrg on branch `nat-experiment/main`. Create branch `nat-experiment/prep-queue` and push only that branch. Never push or change any other branch, and never force-push.
 7. **Files.** Write only inside this clone and `$PSCRATCH/nat-prep/queue/`. Delete nothing outside them. Remove your scrontab entries when the measurement ends, and leave other scrontab entries alone.
 8. **Record.** Keep `experiment/prep/queue/STATUS.md` current (done, running, next; at most 10 lines). Commit and push at least every 2 hours, so results survive if this session stops.
+
+## Inputs for realistic runs
+
+Matrix elements are in `/pscratch/sd/h/heinzm/MEs`; treat that directory as read-only. The standard set is `1820_EM_magic/` (the 1.8/2.0 EM interaction). For tests, its two-body file alone is enough:
+
+```
+2bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax16_e2max32.me2j.gz
+fmt2=me2j file2e1max=16 file2e2max=32 file2lmax=16 hw=16 3bme=none
+```
+
+- The file limits and `hw` come from the file name. `hw` must be 16; `emax` of the calculation can be anything up to 16. The code adds the relative kinetic energy itself.
+- A full run line: the parameters above plus `emax=8 A=16 reference=O16 valence_space=O16 basis=HF method=magnus Operators=R2_p1,R2_n1 compute_obdm=true intfile=<name> flowfile=<name>`.
+- Without a three-nucleon file this is an NN-only Hamiltonian: fine for timing, not for physics. Say so in the report.
+- To include the three-nucleon force, list the directory, pick the matching file, and read its limits from its name (`3bme=`, `3bme_type=`, `file3e1max`, `file3e2max`, `file3e3max`, `e3max`; check `src/Parameters.hh` and `src/imsrg++.cc` for the options). Record which file you used.
+- If no built binary exists yet, build one first: CMake in `src/`, target `imsrg++`, CMake 3.30 or newer, `-DIMSRG_BUILD_PYTHON_BINDINGS=OFF -DCMAKE_BUILD_TYPE=Release`; add `-DCMAKE_CXX_STANDARD_LIBRARIES=-lz` if linking fails on zlib symbols. If branch `nat-experiment/prep-cpu` already has `tools/build-perlmutter.sh`, use that recipe.
 
 ## Keep the measurement alive without yourself
 
