@@ -25,10 +25,10 @@ Every waiting figure below is **median / p90 in minutes**: probes measured here 
 - **Measured:**
   - 16 runs (emax 8, e3max 16, nn3n, no OBDM) took 6.0 min each; job turnaround 6.4 / 15.6 / 20.9 / 6.6 min in rounds b1/b2/b3/b4.
   - 0.10 CPU node-hours per 16 runs, against 0.17-0.19 for 16 CPU shared jobs: **45 % cheaper**, and 1 job instead of 16 (fewer than 100 pending jobs per user keeps every job visible to backfill, `bf_max_job_assoc=100`).
-  - Waits: probes CPU regular ≤1 h requests 1.3 / 1.4 min; history 47 (268) normal, 13 (168) holidays.
+  - Waits: probes in the table below (row "CPU full node bundle"); history 47 (268) normal, 13 (168) holidays.
 - **Fast lane:** GPU shared array on the GPU allocation, `-q shared -C gpu -A m5410_g -n 1 -c 32 --gpus 1 --array=0-N` (16 cores, 64 GB each).
   - Runs took 4.2 min. Each run is charged 1/4 GPU node, so 16 runs cost 0.29 GPU node-hours, from a balance about 5× larger than the CPU one.
-  - The array's last task started within 0.5-4.6 min in all four rounds; probes 0.4 / 0.4; history 3 (14) normal, 5 (37) holidays.
+  - The array's last task started within 0.5-4.6 min in all four rounds; probes in the table below; history 3 (14) normal, 5 (37) holidays.
   - Use it for S runs that are needed quickly or when the CPU allocation runs low.
 - **Avoid:**
   - CPU shared: only 70 nodes. In b3 the last of 16 jobs started after 40 min, the array's last task after 85 min; history 10 (59) normal.
@@ -36,12 +36,12 @@ Every waiting figure below is **median / p90 in minutes**: probes measured here 
 
 ### Class M: 1-8 h, one full node, about a hundred jobs
 - **QOS / node:** `-q regular -C cpu -N 1`.
-  One emax 10, e3max 24 run with OBDM took 4:09 h with 128 threads and 4:02 h with 64 threads (29 GB). The run cannot use the second socket.
+  One emax 10, e3max 24 run with OBDM took 4:09 h with 128 threads and 4:02 h with 64 threads (29 GB): a single run gains nothing from the second socket.
   **Pack two M runs per CPU node, one per socket.** Two runs pinned to one socket each (`taskset -c 0-63,128-191` and `64-127,192-255`, `OMP_NUM_THREADS=64`, background processes plus `wait`) finished in 3:29 and 3:33 h. A single unpinned run took over 4 h. So packing halves the node-hours per M run (1.8 instead of 4.1) and is even faster. This works as long as two runs fit in the 512 GB node memory (29 GB each here).
 - **Time request:** 1.4 × the expected runtime (packed pair: 3.6 h measured, `-t 05:00:00`; single unpinned run: 4.1 h, `-t 06:00:00`). Without a measured runtime, use the class maximum, 8 h; never more than needed, because backfill decides when regular jobs start.
   Add `--time-min` only if the code can restart from a checkpoint.
-- **Measured waits:** the four real CPU M jobs (4-6.5 h limits, `data/mruns.csv`) waited 0.5, 6.0, 6.0 and 14.2 min; probes CPU regular 6-12 h requests 1.2 / 1.3 min (drain); history 2-8 h requests 69 (270) normal, 16 (190) holidays, 41 (159) after a maintenance.
-- **GPU nodes as 64-core nodes:** the same run took 3:37 h on a GPU node, charged to m5410_g. But GPU regular 2-8 h requests wait 292 (1397) min normal and 144 (1482) holidays, and the probes sat pending for hours. Use them only as overflow when the CPU allocation is short, and submit them early.
+- **Measured waits:** the four real CPU M jobs (4-6.5 h limits, `data/mruns.csv`) waited 0.5, 6.0, 6.0 and 14.2 min; probes for 6-12 h requests in the table below (drain); history 2-8 h requests 69 (270) normal, 16 (190) holidays, 41 (159) after a maintenance.
+- **GPU nodes as 64-core nodes:** the same run took 3:37 h on a GPU node, charged to m5410_g. But GPU regular 2-8 h requests wait 292 (1397) min normal and 144 (1482) holidays, and even during the drain the 6-12 h GPU probes waited much longer than the CPU ones (table below). Use them only as overflow when the CPU allocation is short, and submit them early.
 - **Preempt:** not for M without checkpointing. It is preemptible after 2 h, with a 2 h minimum charge.
 
 ### Class L: 24-48 h, one full node, a few tens of jobs
@@ -135,7 +135,7 @@ Each test, with the exact commands and output, is in `data/mechanics.log`.
 | `afterok` + `--kill-on-invalid-dep=yes` | **Works**: the child was cancelled 3 s after the parent failed. Use it on every dependent job. | jobs 63263214/63263228 |
 | `afterany` | **Works** (child ran after a failed parent). | mechanics.log |
 | `--dependency=singleton` | **Works**: three jobs with the same name ran strictly one after another. Good for chaining restarts of one L run. | mechanics.log |
-| `--time-min` | **Works and helps near a reservation**: GPU 12 h requests with `--time-min=2:00:00` started at once with their limit cut to 7:57 (to end before the maintenance), while the same requests without it stayed pending. The job must then tolerate a shorter limit (checkpoint/restart). | probes r1215-1410 |
+| `--time-min` | **Works and helps near a reservation**: GPU 12 h requests with `--time-min=2:00:00` started at once with their limit cut to 7:57 (to end before the maintenance), while the same requests without it waited 4.6 h (277 min, `data/probes.csv`, round r1215-1410). The job must then tolerate a shorter limit (checkpoint/restart). | probes r1215-1410 |
 | `--test-only` and `squeue --start` estimates | **Not useful.** The backfill estimate ignores jobs that will finish early: a CPU shared 24 h test-only said Dec 27, and the same class of request at 10 min started in 7 min. During the drain, every estimate for 24-48 h points after the reservation end. | `data/estimate_only.csv`, `data/start_estimates.csv` |
 | Maintenance (docs) | A job whose time limit crosses the reservation start does not start (reason ReqNodeNotAvail, reserved for maintenance). Pending jobs stay in the queue across the maintenance and start afterwards. scrontab entries whose job was cancelled show up as `#DISABLED` and must be re-enabled by hand. | Sampler counts `PENDING_maint_blocked` per QOS; survival test below |
 | Survival across this maintenance | **Not yet answered.** Two jobs (`prep-q-mech-survive-cron` 63248084 and `prep-q-mech-survive-shared` 63248085, `--begin=2026-12-17T08:00`) were left pending on purpose. Check them after the maintenance (command below). | |
@@ -244,30 +244,30 @@ All cells, all rounds:
 ### Background sampling (squeue/sinfo every 30 min)
 
 <!-- auto:sampling -->
-37 samples, 2026-12-15T14:30:11Z to 2026-12-16T08:30:08Z.
+41 samples, 2026-12-15T14:30:11Z to 2026-12-16T10:30:08Z.
 
 | quantity | qos / partition | samples | min | median | max |
 |---|---|---|---|---|---|
-| idle nodes | cron | 37 | 0 | 0 | 2 |
-| idle nodes | gpu_ss11 | 37 | 3 | 31 | 255 |
-| idle nodes | regular_milan_ss11 | 37 | 3 | 18 | 134 |
-| idle nodes | shared_gpu_ss11 | 37 | 3 | 31 | 255 |
-| idle nodes | shared_milan_ss11 | 37 | 0 | 1 | 6 |
-| idle nodes | shared_urgent_milan_ss11 | 37 | 111 | 145 | 190 |
-| idle nodes | urgent_gpu_ss11 | 37 | 9 | 35 | 256 |
-| idle nodes | urgent_milan_ss11 | 37 | 121 | 165 | 300 |
-| pending jobs | gpu_preempt | 37 | 22 | 23 | 29 |
-| pending jobs | gpu_regular | 37 | 1733 | 1959 | 2108 |
-| pending jobs | gpu_shared | 37 | 696 | 811 | 1547 |
-| pending jobs | preempt | 37 | 571 | 586 | 646 |
-| pending jobs | regular_1 | 37 | 2654 | 3184 | 3844 |
-| pending jobs | shared | 37 | 662 | 1830 | 1924 |
-| pending nodes | gpu_preempt | 37 | 78 | 79 | 86 |
-| pending nodes | gpu_regular | 37 | 18110 | 21720 | 23104 |
-| pending nodes | gpu_shared | 37 | 696 | 811 | 1547 |
-| pending nodes | preempt | 37 | 699 | 743 | 1032 |
-| pending nodes | regular_1 | 37 | 7965 | 9038 | 10462 |
-| pending nodes | shared | 37 | 662 | 1830 | 1924 |
+| idle nodes | cron | 41 | 0 | 0 | 2 |
+| idle nodes | gpu_ss11 | 41 | 3 | 31 | 255 |
+| idle nodes | regular_milan_ss11 | 41 | 3 | 21 | 134 |
+| idle nodes | shared_gpu_ss11 | 41 | 3 | 31 | 255 |
+| idle nodes | shared_milan_ss11 | 41 | 0 | 1 | 12 |
+| idle nodes | shared_urgent_milan_ss11 | 41 | 111 | 152 | 211 |
+| idle nodes | urgent_gpu_ss11 | 41 | 9 | 39 | 256 |
+| idle nodes | urgent_milan_ss11 | 41 | 121 | 166 | 300 |
+| pending jobs | gpu_preempt | 41 | 22 | 23 | 29 |
+| pending jobs | gpu_regular | 41 | 1733 | 1959 | 2108 |
+| pending jobs | gpu_shared | 41 | 696 | 813 | 1547 |
+| pending jobs | preempt | 41 | 571 | 582 | 646 |
+| pending jobs | regular_1 | 41 | 2654 | 3217 | 3844 |
+| pending jobs | shared | 41 | 662 | 1843 | 1924 |
+| pending nodes | gpu_preempt | 41 | 78 | 79 | 86 |
+| pending nodes | gpu_regular | 41 | 18110 | 20877 | 23104 |
+| pending nodes | gpu_shared | 41 | 696 | 813 | 1547 |
+| pending nodes | preempt | 41 | 699 | 741 | 1032 |
+| pending nodes | regular_1 | 41 | 7965 | 9018 | 10462 |
+| pending nodes | shared | 41 | 662 | 1843 | 1924 |
 <!-- /auto:sampling -->
 
 ## 6. Comparison with NERSC's wait-time data
