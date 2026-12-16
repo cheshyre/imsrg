@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.18)
 
 option(IMSRG_BUILD_PYTHON_BINDINGS "Build Python bindings" ON)
 option(IMSRG_BUILD_WITH_MPI "Build with MPI support" OFF)
+option(IMSRG_USE_GPU "Offload the IMSRG(2) comm222 terms to an NVIDIA GPU (CUDA, cuBLAS)" OFF)
 
 # Determine if imsrg++ is built as a subproject (using add_subdirectory)
 # or if it is the main project.
@@ -375,6 +376,34 @@ target_link_libraries(
     Commutator331
     AngMom
 )
+
+if(IMSRG_USE_GPU)
+  if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
+    set(CMAKE_CUDA_ARCHITECTURES 80)
+  endif()
+  enable_language(CUDA)
+  find_package(CUDAToolkit REQUIRED)
+  if(TARGET CUDA::cublas AND NOT IMSRG_CUBLAS_LIBRARY)
+    set(IMSRG_CUBLAS_LIBRARY CUDA::cublas)
+  endif()
+  add_library(
+      CommutatorGPU
+      CommutatorGPU.hh CommutatorGPU_tables.hh CommutatorGPU.cc CommutatorGPU_kernels.cu
+  )
+  target_link_libraries(
+      CommutatorGPU
+      PUBLIC
+      armadillo
+      Operator
+      TwoBodyME
+      PRIVATE
+      OpenMP::OpenMP_CXX
+      CUDA::cudart
+      ${IMSRG_CUBLAS_LIBRARY}
+  )
+  target_compile_definitions(Commutator PRIVATE IMSRG_USE_GPU)
+  target_link_libraries(Commutator PRIVATE CommutatorGPU)
+endif()
 
 add_library(
     DarkMatterNREFT

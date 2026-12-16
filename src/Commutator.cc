@@ -10,6 +10,9 @@
 #include "armadillo"
 #include "PhysicalConstants.hh" // for SQRT2
 #include "AngMom.hh"
+#ifdef IMSRG_USE_GPU
+#include "CommutatorGPU.hh"
+#endif
 #include <cstddef>
 #include <map>
 #include <deque>
@@ -399,8 +402,13 @@ Operator CommutatorScalarScalar( const Operator& X, const Operator& Y)
 
    if (X.particle_rank>1 and Y.particle_rank>1)
    {
-     comm222_pp_hh_221ss(X, Y, Z);
-     comm222_phss(X, Y, Z);
+#ifdef IMSRG_USE_GPU
+     if ( not CommutatorGPU::comm222ss(X, Y, Z) )
+#endif
+     {
+       comm222_pp_hh_221ss(X, Y, Z);
+       comm222_phss(X, Y, Z);
+     }
    }
 
    // TODO: I don't like that this gets done here. It should be in the individual commutator expressions themselves
