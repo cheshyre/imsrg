@@ -30,3 +30,14 @@ Each entry: time (UTC), decision, reason.
 - 16:50 Recommendation that follows from the data: use the GPU allocation, if at all, as extra CPU capacity (4 packed 16-thread runs per GPU node, GPUs idle), worth half a CPU node per node-hour.
 - 16:51 nsys on NVBLAS, 1 GPU, e8 ground state, 16 thr (job 63255624): GPU kernels 0.63 s in total (22,754 offloaded dgemm, cutlass DGEMM tensor-core kernels), host-device copies 5.8 s GPU time (87.6 GB H2D + 47.2 GB D2H), but the CUDA API calls NVBLAS makes per offloaded call cost ~1,590 s summed over threads (cudaHostRegister 414 s, cudaFree 403 s, cudaEventCreate 234 s, cudaMalloc 212 s, cudaStreamCreate 201 s, cudaHostUnregister 126 s). That overhead, not the transfers, is why Step A is slower. An explicit offload with persistent buffers would remove it, but the BLAS share bounds what is left (see Step B decision).
 - 20:08 Emax 10 density run finished (job 63255638): 30.9 s per transformation at 16 threads, 12,006 s in total. Report finalized; no further jobs.
+
+## 2026-12-16 01:15 UTC — follow-up: systematic GPU analysis (user request)
+- Request: what would it take for the code to run faster on GPUs (memory layout, commutator architecture); separate document.
+- Decision: write `GPU_ANALYSIS.md` (separate from REPORT.md) and back it with a measured prototype rather than estimates alone.
+  Reason: the IMSRGProfiler tables show comm222 (pp/hh + ph) is 70-74% of the IMSRG(2) wall time at emax 8-12, and its cost is in
+  gathers (Pandya transforms), not GEMM, so a roofline estimate alone would rest on an assumed gather efficiency.
+- Prototype `tools/gpu-prep/g222/`: standalone benchmark that links the existing static libraries, builds the real ModelSpace,
+  random X (anti-Hermitian) and Y (Hermitian), times the library's comm222_phss / comm222_pp_hhss / comm122ss on CPU and a
+  straight CUDA port (gather kernels + cuBLAS, operators resident on the device), and checks GPU vs CPU element by element.
+  No file in src/ is touched, so the default CPU build is unchanged (no CMake option needed).
+- Budget: debug-queue jobs plus a few short regular jobs; expected < 10 node-hours.
