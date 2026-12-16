@@ -1,0 +1,40 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 46K of event 'cycles:Pu'
+# Event count (approx.): 2854521711216
+#
+# Overhead  Shared Object                 
+# ........  ..............................
+#
+    38.70%  libc.so.6                     
+            |          
+            |--33.11%--__memmove_avx_unaligned_erms
+            |          |          
+            |          |--10.84%--void arma::glue_times_redirect2_helper<false>::apply<arma::Glue<arma::subview_elem2<double, arma::Glue<arma::Col<unsigned long long>, arma::Col<unsigned long long>, arma::glue_join_cols>, arma::Glue<arma::Col<unsigned long long>, arma::Col<unsigned long long>, arma::glue_join_cols> >, arma::subview_elem2<double, arma::Glue<arma::Col<unsigned long long>, arma::Col<unsigned long long>, arma::glue_join_cols>, arma::Glue<arma::Col<unsigned long long>, arma::Col<unsigned long long>, arma::glue_join_cols> >, arma::glue_join_rows>, arma::Glue<arma::Glue<arma::eGlue<arma::subview_elem2<double, arma::Mat<unsigned long long>, arma::Mat<unsigned long long> >, arma::Col<double>, arma::eglue_schur>, arma::eGlue<arma::subview_elem2<double, arma::Mat<unsigned long long>, arma::Mat<unsigned long long> >, arma::Col<double>, arma::eglue_schur>, arma::glue_join_cols>, arma::eOp<arma::Glue<arma::eGlue<arma::subview_elem2<double, arma::Mat<unsigned long long>, arma::Mat<unsigned long long> >, arma::Col<double>, arma::eglue_schur
+            |          |          Commutator::comm122ss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+            |          |          |          
+            |          |          |--10.06%--0x1503e20c994e
+            |          |          |          0
+            |          |          |          
+            |          |           --0.78%--GOMP_parallel
+            |          |                     |          
+            |          |                      --0.62%--0x7fff96650da0
+            |          |                                0
+            |          |                                0x1869f0000000c
+            |          |          
+            |           --1.04%--0x1503e20c994e
+            |                     0
+            |          
+            |--3.22%--__memset_avx2_unaligned_erms
+            |          |          
+            |           --2.26%--0x1503e20c994e
+            |                     0
+            |          
+             --0.63%--_int_malloc
+                       |          
+                        --0.54%--0
+
+    28.63%  libgomp.so.1.0.0              

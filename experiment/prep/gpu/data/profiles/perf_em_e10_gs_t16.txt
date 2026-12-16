@@ -1,0 +1,99 @@
+# perf report, 'perf_em_e10_gs_t16'
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 952K of event 'cycles:Pu'
+# Event count (approx.): 68717788516750
+#
+# Overhead  Shared Object       
+# ........  ....................
+#
+    54.42%  imsrg++             
+    25.05%  libc.so.6           
+    16.76%  libsci_gnu_mp.so.6.0
+     3.14%  libgomp.so.1.0.0    
+     0.32%  libgsl.so.25.0.0    
+     0.17%  [unknown]           
+     0.07%  libstdc++.so.6.0.34 
+     0.07%  libm.so.6           
+     0.01%  libz.so.1.2.13      
+    27.49%  [.] Commutator::AddInversePandyaTransformation(std::deque<arma::Mat<double>, std::allocator<arma::Mat<double> > > const&, Operator&) [clone ._omp_fn.0]
+    13.08%  [.] __memmove_avx_unaligned_erms
+    11.64%  [.] __memset_avx2_unaligned_erms
+     8.84%  [.] dgemm_kernel_loop_mnk_a1b1_naples
+     5.44%  [.] TwoBodyME::GetTBME_J_norm_twoOps(TwoBodyME const&, int, int, int, int, int, int, double&, double&) const
+     5.00%  [.] dgemm_kernel_loop_mnk_a1b0_naples
+     4.29%  [.] Commutator::comm222_phss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     3.88%  [.] TwoBodyChannel_base::GetLocalIndex(int, int) const
+     2.10%  [.] void arma::op_strans::apply_mat_noalias<double, arma::Mat<double> >(arma::Mat<double>&, arma::Mat<double> const&)
+     1.69%  [.] 0x00000000000257a6
+     1.51%  [.] void arma::subview<double>::inplace_op<arma::op_internal_plus, arma::Op<arma::subview<double>, arma::op_htrans> >(arma::Base<double, arma::Op<arma::subview<double>, arma::op_htrans> > 
+     1.46%  [.] ModelSpace::GetTwoBodyChannelIndex(int, int, int)
+     1.35%  [.] Commutator::comm122ss(Operator const&, Operator const&, Operator&) [clone ._omp_fn.0]
+     1.25%  [.] arma::subview_elem2<double, arma::Mat<unsigned long long>, arma::Mat<unsigned long long> >::extract(arma::Mat<double>&, arma::subview_elem2<double, arma::Mat<unsigned long long>, arma:
+     1.01%  [.] ModelSpace::Index2(unsigned long, unsigned long) const
+     0.90%  [.] void arma::arrayops::inplace_plus_base<double>(double*, double const*, unsigned long long)
+     0.85%  [.] dgemm_ncopy_4_avx2
+     0.77%  [.] Commutator::DoPandyaTransformation_SingleChannel_XandY(Operator const&, Operator const&, arma::Mat<double>&, arma::Mat<double>&, int)
+     0.72%  [.] dgemm_tcopy_12_avx2
+     0.68%  [.] openblas_dnrm2_k_naples
+     0.66%  [.] 0x0000000000025986
+     0.42%  [.] ModelSpace::GetMoshinsky(int, int, int, int, int, int, int, int, int)
+     0.40%  [.] TwoBodyChannel_base::GetKet(int)
+     0.37%  [.] 0x00000000000257a2
+     0.34%  [.] dgemv_kernel_4x4
+     0.29%  [.] void arma::subview<double>::inplace_op<arma::op_internal_minus, arma::Op<arma::subview<double>, arma::op_htrans> >(arma::Base<double, arma::Op<arma::subview<double>, arma::op_htrans> >
+     0.26%  [.] TwoBodyME::operator+=(TwoBodyME const&)
+     0.19%  [.] TwoBodyME::GetTBME_norm(int, int, int, int, int, int) const
+     0.18%  [.] Commutator::ConstructScalarMpp_Mhh(Operator const&, Operator const&, Operator const&, TwoBodyME&, TwoBodyME&) [clone ._omp_fn.0]
+     0.17%  [.] ModelSpace::GetOrbit(int)
+     0.14%  [.] void arma::subview<double>::inplace_op<arma::op_internal_equ, arma::eGlue<arma::subview<double>, arma::eOp<arma::subview_elem2<double, arma::Mat<unsigned long long>, arma::Mat<unsigned
+     0.14%  [.] imsrg_util::Calculate_p1p2(ModelSpace&, Ket&, Ket&, int)
+     0.13%  [.] TwoBodyME::operator-=(TwoBodyME const&)
+     0.13%  [.] 0x0000000000025982
+     0.12%  [.] gsl_sf_coupling_6j_e
+     0.10%  [.] TwoBodyME::Symmetrize()
+     0.10%  [.] _int_malloc
+     0.08%  [.] TwoBodyME::operator*=(double)
+     0.08%  [.] openblas_blas_memory_alloc_naples
+     0.07%  [.] 0x000000000001320d
+
+# code profiler table
+====================== TIMES (s) ====================
+BCH_Product:                                    323.02509 (15.8%) |***                 |
+BCH_Transform:                                 1618.80361 (79.3%) |***************     |
+Build Z_bar:                                    397.03153 (19.5%) |***                 |
+CommutatorScalarScalar:                        1758.76527 (86.2%) |*****************   |
+ConstructScalarMpp_Mhh:                         379.43205 (18.6%) |***                 |
+GetMP2_Energy:                                    1.59932 ( 0.1%) |                    |
+GetMP3_Energy:                                    8.64908 ( 0.4%) |                    |
+HF_GetNormalOrderedH:                             0.64163 ( 0.0%) |                    |
+HF_Solve:                                         1.91013 ( 0.1%) |                    |
+HF_UpdateF:                                       0.06401 ( 0.0%) |                    |
+InversePandyaTransformation:                    449.65307 (22.0%) |****                |
+PreCalculateMoshinsky:                            1.21530 ( 0.1%) |                    |
+PreCalculateSixJ:                                 8.61383 ( 0.4%) |                    |
+R2_n1:                                            0.04644 ( 0.0%) |                    |
+R2_p1:                                            0.04623 ( 0.0%) |                    |
+TCM_Op:                                          14.06490 ( 0.7%) |                    |
+UpdateEta:                                        3.57558 ( 0.2%) |                    |
+_ConstructScalarMpp_Mhh:                        389.32263 (19.1%) |***                 |
+_pphh One Body bit:                               2.83952 ( 0.1%) |                    |
+_pphh TwoBody bit:                               56.16978 ( 2.8%) |                    |
+comm110ss:                                        0.54691 ( 0.0%) |                    |
+comm111ss:                                        0.22216 ( 0.0%) |                    |
+comm121ss:                                        3.02531 ( 0.1%) |                    |
+comm122ss:                                      126.71158 ( 6.2%) |*                   |
+comm220ss:                                        0.41912 ( 0.0%) |                    |
+comm222_phss:                                   846.69187 (41.5%) |********            |
+comm222_pp_hh_221ss:                            602.61428 (29.5%) |*****               |
+real:                                     2040.25000
+system:                                    285.92126
+user:                                    19325.15039
+===================== MEMORY (MB) ==================
+DIRTY:                                         0.000
+Kbytes:                                        0.000
+RSS:                                        7513.645
+Max Used:                                   8268.465
