@@ -56,10 +56,11 @@
         "measured": {
           "run_min": 6,
           "node_hours_per_16_runs": 0.1,
-          "turnaround_min_b1_b2_b3": [
+          "turnaround_min_b1_b2_b3_b4": [
             6.4,
             15.6,
-            20.9
+            20.9,
+            6.6
           ]
         }
       },
@@ -72,9 +73,10 @@
         "measured": {
           "run_min": 4.2,
           "gpu_node_hours_per_16_runs": 0.29,
-          "last_start_min_b1_b2_b3": [
+          "last_start_min_b1_b2_b3_b4": [
             0.5,
             4.6,
+            0.5,
             0.5
           ]
         }
