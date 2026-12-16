@@ -41,3 +41,21 @@ Each entry: time (UTC), decision, reason.
   straight CUDA port (gather kernels + cuBLAS, operators resident on the device), and checks GPU vs CPU element by element.
   No file in src/ is touched, so the default CPU build is unchanged (no CMake option needed).
 - Budget: debug-queue jobs plus a few short regular jobs; expected < 10 node-hours.
+
+## 2026-12-16 01:20-02:55 UTC — follow-up decisions
+- 01:20 Step B implemented after all, behind IMSRG_USE_GPU (default OFF). Reason: g222 showed comm222 55-59x faster per call on an A100
+  (emax 10-14) with 1e-15 agreement; the earlier "BLAS share" bound only applies to NVBLAS. Hook placed in CommutatorScalarScalar so the
+  CPU functions themselves are untouched; unsupported cases (tensor, IMSRG(3), non-(anti)Hermitian, inside omp parallel) fall back.
+- 01:26 Verified the default build: rebuilt with the option OFF into builds/cpu2; Commutator.cc.o disassembly differs from the baseline
+  only in 4 __LINE__ constants. Re-verified after the comm122 hook change (same 4 constants).
+- 01:31 Added the cpuflat control (GPU algorithm on 16 CPU threads). Reason: to separate code quality from hardware; result 2.2-2.3x of
+  the 55-59x is code, ~25x hardware. Reported prominently because it means today's offload is ~break-even against an optimized CPU code.
+- 01:40 Added comm122ss to the offload (X, Y already on device; it became the largest host commutator at 17% of the emax 10 offload run).
+  Built into builds/gpu2 so queued jobs kept the binary they were submitted with.
+- 01:47 Cancelled my own pending job 63293816 (prep-gpu-e14gpu, comm222-only binary) and resubmitted as prep-gpu-e14gpu2 with gpu2.
+  Packed comm222-only jobs (gBpack*) kept running as the Tier 1 data point.
+- 01:29 emax 14: 32 threads per run (CPU node 4 packed; GPU 1 run). Reason: ~83 GB host memory per run limits packing (CPU node 4-5,
+  GPU node 2); compared per flow step after a 45-minute cut, since a full emax 14 CPU flow would take many hours.
+- 01:56 Added an operator-algebra benchmark (copy, +=, scale, Norm) because the post-offload host time is dominated by these operations;
+  the Tier 2/3 projections use its measured 29-95x ratios rather than assumed bandwidth ratios.
+- Projections (Tier 0/2/3, NN+3N) are labelled as such in GPU_ANALYSIS.md; all speedups use the library CPU code as baseline unless stated.

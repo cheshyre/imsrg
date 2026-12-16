@@ -1,5 +1,7 @@
 # GPU nodes for the IMSRG code on Perlmutter: prep session 2 report
 
+> **Update 16 Dec 2026 (follow-up analysis, see `GPU_ANALYSIS.md`):** the Step B reasoning below was incomplete. The BLAS-share bound holds for NVBLAS, but the non-BLAS Pandya gathers that dominate comm222 also port well. An explicit offload of comm122 + comm222 is now on the branch behind `IMSRG_USE_GPU` (default OFF, CPU build unchanged): 2.94-3.40x faster per run and **1.47-1.70x the results per node-hour of a CPU node** at emax 8-12 (identical results), ~1.1x at emax 14 (host memory), and about break-even against a CPU code given the same flat-table rewrite (**projection**). The verdict table below remains correct for NVBLAS and for CPU-only use of GPU nodes.
+
 Branch `nat-experiment/prep-gpu`, 15-16 Dec 2026. Every number is a measurement unless marked **estimate** or **derived**.
 Raw data: `data/runs.csv` (one row per run), `data/ledger.csv` (node-hours), `data/profiles/` (perf, dgemm shapes, nsys). Decisions with reasons: `DECISIONS.md`.
 
