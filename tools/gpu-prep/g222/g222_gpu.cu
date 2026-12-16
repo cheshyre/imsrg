@@ -147,6 +147,20 @@ __global__ void k_add_sym(int n, double sZ, const double* __restrict__ M, double
   Z[i+(long)k*n] += M[i+(long)k*n] + sZ*M[k+(long)i*n];
 }
 
+void g222_gpu_algebra(long n, int reps, double& tc, double& ta, double& ts, double& tn){
+  double *a,*b; CK(cudaMalloc(&a,n*8)); CK(cudaMalloc(&b,n*8)); CK(cudaMemset(a,0,n*8)); CK(cudaMemset(b,0,n*8));
+  cublasHandle_t h; CB(cublasCreate(&h));
+  cudaEvent_t e0,e1; CK(cudaEventCreate(&e0)); CK(cudaEventCreate(&e1)); float ms;
+  const double al=0.5; double nr=0; tc=ta=ts=tn=1e30;
+  for (int r=0;r<=reps;r++){
+    CK(cudaEventRecord(e0)); CK(cudaMemcpy(b,a,n*8,cudaMemcpyDeviceToDevice)); CK(cudaEventRecord(e1)); CK(cudaEventSynchronize(e1)); CK(cudaEventElapsedTime(&ms,e0,e1)); if(r) tc=std::min(tc,ms*1e-3);
+    CK(cudaEventRecord(e0)); CB(cublasDaxpy(h,(int)std::min<long>(n,2147483647L),&al,a,1,b,1)); CK(cudaEventRecord(e1)); CK(cudaEventSynchronize(e1)); CK(cudaEventElapsedTime(&ms,e0,e1)); if(r) ta=std::min(ta,ms*1e-3);
+    CK(cudaEventRecord(e0)); CB(cublasDscal(h,(int)std::min<long>(n,2147483647L),&al,b,1)); CK(cudaEventRecord(e1)); CK(cudaEventSynchronize(e1)); CK(cudaEventElapsedTime(&ms,e0,e1)); if(r) ts=std::min(ts,ms*1e-3);
+    CK(cudaEventRecord(e0)); CB(cublasDnrm2(h,(int)std::min<long>(n,2147483647L),b,1,&nr)); CK(cudaEventRecord(e1)); CK(cudaEventSynchronize(e1)); CK(cudaEventElapsedTime(&ms,e0,e1)); if(r) tn=std::min(tn,ms*1e-3);
+  }
+  cublasDestroy(h); cudaFree(a); cudaFree(b);
+}
+
 template<class T> T* up(const std::vector<T>& v, double& bytes){
   T* p=nullptr; size_t b = std::max<size_t>(1,v.size())*sizeof(T); CK(cudaMalloc(&p,b));
   if(!v.empty()) CK(cudaMemcpy(p,v.data(),v.size()*sizeof(T),cudaMemcpyHostToDevice)); bytes+=b; return p;

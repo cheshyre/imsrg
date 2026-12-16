@@ -25,5 +25,7 @@ struct G222Timing {
 
 // Runs the GPU version of comm222_phss + comm222_pp_hhss: Z += [X,Y]_2b(pp/hh + ph).
 // Z must be zero on entry. Times are per call (mean over reps after one warm-up), in seconds.
+// Bandwidth-bound operator algebra on the device (copy, axpy, scale, norm) over opSize doubles; seconds per op.
+void g222_gpu_algebra(long n, int reps, double& t_copy, double& t_axpy, double& t_scal, double& t_norm);
 void g222_cpuflat_run(const G222Tables& T, const double* X, const double* Y, double* Z, int reps, G222Timing& t);
 void g222_gpu_run(const G222Tables& T, const double* X, const double* Y, double* Z, int reps, G222Timing& t);

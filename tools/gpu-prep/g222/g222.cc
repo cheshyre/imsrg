@@ -109,6 +109,20 @@ int main(int argc, char** argv){
   }
   printf("CPU emax=%d threads=%d comm222_phss=%.4f comm222_pp_hhss=%.4f comm122ss=%.4f\n",emax,omp_get_max_threads(),tph,tpp,t122); fflush(stdout);
   if (mode=="cpu") return 0;
+  if (mode=="algebra"){
+    double tc=1e30, ta=1e30, ts=1e30, tn=1e30;
+    for (int r=0;r<=reps;r++){
+      double a=omp_get_wtime(); Operator C = X; double b=omp_get_wtime();
+      C += Y; double c=omp_get_wtime();
+      C *= 0.5; double d=omp_get_wtime();
+      volatile double nn = C.Norm(); (void)nn; double e=omp_get_wtime();
+      if (r){ tc=std::min(tc,b-a); ta=std::min(ta,c-b); ts=std::min(ts,d-c); tn=std::min(tn,e-d); }
+    }
+    double gc,ga,gs,gn; g222_gpu_algebra(T.opSize, reps, gc, ga, gs, gn);
+    printf("ALGEBRA emax=%d threads=%d op2b_GB=%.4f cpu_copy=%.4f cpu_add=%.4f cpu_scale=%.4f cpu_norm=%.4f gpu_copy=%.5f gpu_axpy=%.5f gpu_scale=%.5f gpu_norm=%.5f\n",
+      emax, omp_get_max_threads(), T.opSize*8e-9, tc, ta, ts, tn, gc, ga, gs, gn);
+    return 0;
+  }
   if (mode=="cpuflat"){
     std::vector<double> Xf(T.opSize), Yf(T.opSize), Zf(T.opSize,0.0), Zcf(T.opSize);
     for (int ch=0; ch<T.nch; ch++){ int n=T.chN[ch]; if (!n) continue;
