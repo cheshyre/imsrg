@@ -1,0 +1,159 @@
+### 2026-12-15T14:16:04Z [workflow-qos]
+$ sbatch --test-only -q workflow -A m5410 -C cpu -t 00:05:00 -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out -J prep-q-mech-wf --wrap date
+sbatch: error: Requested policies require the cron architecture, but you have requested cpu. Rejecting request.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:06Z [workflow-qos-cron]
+$ sbatch --test-only -q workflow -A m5410 -C cron -t 00:05:00 -J prep-q-mech-wf --wrap date
+allocation failure: Invalid qos specification
+[exit 1]
+### 2026-12-15T14:16:08Z [overrun]
+$ sbatch --test-only -q overrun -A m5410 -C cpu -t 00:05:00 -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out -N 1 -J prep-q-mech-ov --wrap date
+sbatch: error: The overrun_cpu_ss11 logical queue requires an lower balance than the estimated job cost. Job cost estimated at 0.08 node hours, your balance is 3444.00 node hours (Repo: 3443.53 node hours). Cannot proceed, please see https://docs.nersc.gov/jobs/policy/ for your options to run this job.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:10Z [shared_overrun]
+$ sbatch --test-only -q shared_overrun -A m5410 -C cpu -t 00:05:00 -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out -n 1 -c 2 -J prep-q-mech-sov --wrap date
+sbatch: error: The shared_overrun_cpu_ss11 logical queue requires an lower balance than the estimated job cost. Job cost estimated at 0.00 node hours, your balance is 3444.00 node hours (Repo: 3443.53 node hours). Cannot proceed, please see https://docs.nersc.gov/jobs/policy/ for your options to run this job.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:12Z [interactive-batch]
+$ sbatch --test-only -q interactive -A m5410 -C cpu -t 00:05:00 -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out -N 1 -J prep-q-mech-int --wrap date
+sbatch: error: Cannot submit batch jobs to interactive_ss11.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:14Z [holiday_cpu]
+$ sbatch --test-only -q holiday_cpu -A m5410 -C cpu -t 00:05:00 -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out -N 1 -J prep-q-mech-hol --wrap date
+sbatch: error: Job request does not match any supported policy.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:17Z [premium-NOT-SUBMITTED]
+$ echo premium not tested (forbidden by rule 4)
+premium not tested (forbidden by rule 4)
+[exit 0]
+### 2026-12-15T14:16:19Z [preempt-short]
+$ sbatch --test-only -q preempt -A m5410 -C cpu -t 00:05:00 -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out -N 1 -J prep-q-mech-pre --wrap date
+sbatch: error: Job request does not match any supported policy.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:21Z [debug-too-long]
+$ sbatch --test-only -q debug -A m5410 -C cpu -t 00:45:00 -N 1 -J prep-q-mech-dbg --wrap date
+sbatch: error: QOSMaxWallDurationPerJobLimit
+allocation failure: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+[exit 1]
+### 2026-12-15T14:16:23Z [shared-full-node]
+$ sbatch --test-only -q shared -A m5410 -C cpu -t 00:10:00 -n 1 -c 256 -J prep-q-mech-shf --wrap date
+sbatch: error: More resources requested than allowed for logical queue shared_milan_ss11 (1.0 requested core-equivalents > 0.5)
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:27Z [shared-half-node]
+$ sbatch --test-only -q shared -A m5410 -C cpu -t 00:10:00 -n 1 -c 128 -J prep-q-mech-shh --wrap date
+sbatch: Job 63246452 to start at 2026-12-27T11:27:27 a using 128 processors on nodes nid004139 in partition shared_milan_ss11
+[exit 0]
+### 2026-12-15T14:16:31Z [gpu-wrong-account]
+$ sbatch --test-only -q regular -A m5410 -C gpu -t 00:10:00 -N 1 -J prep-q-mech-gacct --wrap date
+sbatch: Job 63246455 to start at 2026-12-17T23:33:32 a using 128 processors on nodes nid001749 in partition gpu_ss11
+[exit 0]
+### 2026-12-15T14:16:34Z [cpu-on-gpu-account]
+$ sbatch --test-only -q regular -A m5410_g -C cpu -t 00:10:00 -N 1 -J prep-q-mech-cacct --wrap date
+sbatch: error: Job request does not match any supported policy.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:37Z [regular-49h]
+$ sbatch --test-only -q regular -A m5410 -C cpu -t 49:00:00 -N 1 -J prep-q-mech-49 --wrap date
+sbatch: error: QOSMaxWallDurationPerJobLimit
+allocation failure: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+[exit 1]
+### 2026-12-15T14:16:39Z [cron-from-login]
+$ sbatch -q cron -A m5410 -C cron -t 00:05:00 -J prep-q-mech-cronlogin -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u; hostname
+Submitted batch job 63246541
+[exit 0]
+### 2026-12-15T14:16:42Z [cron-begin-10min]
+$ sbatch -q cron -A m5410 -C cron -t 00:05:00 --begin=now+10minutes -J prep-q-mech-cronbegin -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u; hostname
+Submitted batch job 63246544
+[exit 0]
+### 2026-12-15T14:16:45Z [cron-begin-3cpu]
+$ sbatch --test-only -q cron -A m5410 -C cron -t 00:05:00 -c 3 --begin=now+10minutes -J prep-q-mech-cronbig --wrap date
+sbatch: error: More resources requested than allowed for logical queue cron (0.015625 requested core-equivalents > 0.0078125)
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:47Z [cron-begin-2cpu]
+$ sbatch --test-only -q cron -A m5410 -C cron -t 00:05:00 -c 2 --begin=now+10minutes -J prep-q-mech-cron2 --wrap date
+sbatch: Job 63246552 to start at 2026-12-26T02:28:47 a using 2 processors on nodes login33 in partition cron
+[exit 0]
+### 2026-12-15T14:16:49Z [cron-25h]
+$ sbatch --test-only -q cron -A m5410 -C cron -t 25:00:00 --begin=now+10minutes -J prep-q-mech-cron25 --wrap date
+sbatch: error: QOSMaxWallDurationPerJobLimit
+allocation failure: Job violates accounting/QOS policy (job submit limit, user's size and/or time limits)
+[exit 1]
+### 2026-12-15T14:16:52Z [cron-24h]
+$ sbatch --test-only -q cron -A m5410 -C cron -t 24:00:00 --begin=now+10minutes -J prep-q-mech-cron24 --wrap date
+sbatch: Job 63246557 to start at 2026-12-26T02:28:53 a using 2 processors on nodes login33 in partition cron
+[exit 0]
+### 2026-12-15T14:16:55Z [cron-begin-30days]
+$ sbatch --test-only -q cron -A m5410 -C cron -t 00:05:00 --begin=now+30days -J prep-q-mech-cron30d --wrap date
+sbatch: Job 63246560 to start at 2027-01-14T14:16:55 a using 2 processors on nodes login33 in partition cron
+[exit 0]
+### 2026-12-15T14:16:57Z [cron-no-constraint]
+$ sbatch --test-only -q cron -A m5410 -t 00:05:00 -J prep-q-mech-cronnoc --wrap date
+sbatch: error: No architecture specified, cannot estimate job costs.
+allocation failure: Unspecified error
+[exit 1]
+### 2026-12-15T14:16:59Z [cron-sbatch-inside]
+$ sbatch -q cron -A m5410 -C cron -t 00:05:00 -J prep-q-mech-cronsub -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out /pscratch/sd/h/heinzm/nat-prep-queue/tools/queue/mech_cron_child.sh login-cron-job
+Submitted batch job 63246565
+[exit 0]
+### 2026-12-15T14:17:01Z [dep] A=63246568 (exit 0)
+### 2026-12-15T14:17:01Z [dep-afterok-on-success]
+$ sbatch --parsable -q shared -A m5410 -C cpu -t 00:05:00 -n 1 -c 2 --mem 2G -d afterok:63246568 -J prep-q-mech-depB -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u
+63246570
+[exit 0]
+### 2026-12-15T14:17:04Z [dep] D=63246576 (exit 1)
+### 2026-12-15T14:17:04Z [dep-afterok-on-failure]
+$ sbatch --parsable -q shared -A m5410 -C cpu -t 00:05:00 -n 1 -c 2 --mem 2G -d afterok:63246576 -J prep-q-mech-depC -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u
+63246577
+[exit 0]
+### 2026-12-15T14:17:04Z [sbatch-from-cron:login-cron-job] host login21 job 63246565 qos cron
+inherited: SLURM_MEM_PER_CPU=2048 SLURM_JOB_QOS=cron 
+$ sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-raw-login-cron-job --wrap '<srun -n 2 -c 2 hostname>'   (no workaround)
+Submitted batch job 63246578
+[exit 0]
+### 2026-12-15T14:17:06Z [dep-afterany-on-failure]
+$ sbatch --parsable -q shared -A m5410 -C cpu -t 00:05:00 -n 1 -c 2 --mem 2G -d afterany:63246576 -J prep-q-mech-depE -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u
+$ unset ${!SLURM_@}; sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-fixed-login-cron-job --wrap '<srun -n 2 -c 2 hostname>'
+63246581
+[exit 0]
+Submitted batch job 63246582
+[exit 0]
+### 2026-12-15T14:17:11Z [singleton-1]
+$ sbatch --parsable -q shared -A m5410 -C cpu -t 00:05:00 -n 1 -c 2 --mem 2G -d singleton -J prep-q-mech-single -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u; sleep 60; date -u
+63246583
+[exit 0]
+### 2026-12-15T14:17:13Z [singleton-2]
+$ sbatch --parsable -q shared -A m5410 -C cpu -t 00:05:00 -n 1 -c 2 --mem 2G -d singleton -J prep-q-mech-single -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u; sleep 60; date -u
+63246589
+[exit 0]
+### 2026-12-15T14:17:18Z [singleton-3]
+$ sbatch --parsable -q shared -A m5410 -C cpu -t 00:05:00 -n 1 -c 2 --mem 2G -d singleton -J prep-q-mech-single -o /pscratch/sd/h/heinzm/nat-prep/queue/logs/%x-%j.out --wrap date -u; sleep 60; date -u
+63246592
+[exit 0]
+### 2026-12-15T14:22:50Z [dep-cleanup] depC stays PENDING with reason DependencyNeverSatisfied (no kill_invalid_depend); cancelled by hand:
+$ scancel -n prep-q-mech-depC 63246577
+[exit 0]
+### 2026-12-15T14:36:57Z [maintenance-survival]
+$ sbatch -q cron -A m5410 -C cron -t 00:02:00 --begin=2026-12-17T08:00:00 -J prep-q-mech-survive-cron --wrap "date -u"
+Submitted batch job 63248084
+$ sbatch -q shared -A m5410 -C cpu -n 1 -c 2 --mem 2G -t 00:02:00 --begin=2026-12-17T08:00:00 -J prep-q-mech-survive-shared --wrap "date -u"
+Submitted batch job 63248085
+Check after the maintenance: sacct -X -n -S 2026-12-15 --name=prep-q-mech-survive-cron,prep-q-mech-survive-shared -o JobID,JobName%30,State,Submit,Start,End
+### 2026-12-15T15:20:11Z [sbatch-from-cron:scrontab] host login23 job 63248046 qos cron
+inherited: SLURM_MEM_PER_CPU=2048 SLURM_JOB_QOS=cron 
+$ sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-raw-scrontab --wrap '<srun -n 2 -c 2 hostname>'   (no workaround)
+Submitted batch job 63251794
+[exit 0]
+$ unset ${!SLURM_@}; sbatch -q shared -A m5410 -C cpu -t 00:05:00 -n 2 -c 2 --mem 4G -J prep-q-mech-fromcron-fixed-scrontab --wrap '<srun -n 2 -c 2 hostname>'
+Submitted batch job 63251801
+[exit 0]
+=== 2026-12-15T17:56:22Z kill-on-invalid-dep test: parent '63263214' (cron QOS, exit 1), child '63263228' (afterok + --kill-on-invalid-dep=yes)
+63263214          prep-q-mech-kdep-parent     FAILED      1:0                   None 2026-12-15T17:56:23 2026-12-15T17:56:46 
+63263228           prep-q-mech-kdep-child  CANCELLED      0:0                   None                None 2026-12-15T17:56:49

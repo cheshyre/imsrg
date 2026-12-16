@@ -1,0 +1,270 @@
+{
+  "generated": "2026-12-16 12:05 UTC, final (measurement 2026-12-15 14:00 to 2026-12-16 12:00 UTC, pre-maintenance drain)",
+  "scope": "Perlmutter, project m5410 / m5410_g, study 2026-12-18 to 2026-12-28",
+  "global": {
+    "forbidden_qos": [
+      "premium",
+      "debug",
+      "debug_preempt",
+      "overrun",
+      "shared_overrun"
+    ],
+    "cpu": {
+      "constraint": "cpu",
+      "account": "m5410"
+    },
+    "gpu": {
+      "constraint": "gpu",
+      "account": "m5410_g"
+    },
+    "max_pending_jobs_per_user": 100,
+    "dependent_jobs": [
+      "--kill-on-invalid-dep=yes"
+    ],
+    "chaining": "--dependency=singleton (same job name) or afterok/afterany",
+    "driver": {
+      "qos": "cron",
+      "constraint": "cron",
+      "max_cpus": 2,
+      "max_wall": "24:00:00",
+      "max_jobs_per_user": 40,
+      "before_sbatch": "unset ${!SLURM_@}",
+      "note": "scrontab times are UTC; editing scrontab resubmits all entries"
+    },
+    "next_maintenance_utc": "2027-01-11T14:00:00Z",
+    "after_maintenance_checks": [
+      "scrontab -l | grep DISABLED",
+      "survival jobs prep-q-mech-survive-*",
+      "holiday_cpu/holiday_gpu MaxSubmitPU"
+    ]
+  },
+  "classes": {
+    "S": {
+      "definition": "<30 min, 16-32 cores, <30 GB, hundreds of runs",
+      "primary": {
+        "qos": "regular",
+        "node_type": "cpu",
+        "nodes": 1,
+        "bundle_runs_per_job": 16,
+        "per_run": {
+          "cores": 8,
+          "pinning": "taskset -c c0-(c0+7),(c0+128)-(c0+135)",
+          "omp_threads": 8
+        },
+        "launcher": "background processes + wait (or xargs -P 16 for >16 runs); no srun per run",
+        "time_request": "ceil(n_runs/16) * longest_run * 1.5, rounded up to 30 min",
+        "measured": {
+          "run_min": 6,
+          "node_hours_per_16_runs": 0.1,
+          "turnaround_min_b1_b2_b3_b4": [
+            6.4,
+            15.6,
+            20.9,
+            6.6
+          ]
+        }
+      },
+      "fast_lane": {
+        "qos": "shared",
+        "node_type": "gpu",
+        "account": "m5410_g",
+        "per_task": "-n 1 -c 32 --gpus 1",
+        "array": true,
+        "measured": {
+          "run_min": 4.2,
+          "gpu_node_hours_per_16_runs": 0.29,
+          "last_start_min_b1_b2_b3_b4": [
+            0.5,
+            4.6,
+            0.5,
+            0.5
+          ]
+        }
+      },
+      "avoid": {
+        "cpu_shared": "70-node partition; b3 last start 40 min (jobs) / 85 min (array)"
+      }
+    },
+    "M": {
+      "definition": "1-8 h, one full node, ~100 runs",
+      "primary": {
+        "qos": "regular",
+        "node_type": "cpu",
+        "nodes": 1,
+        "runs_per_node": 2,
+        "per_run": {
+          "omp_threads": 64,
+          "pinning": [
+            "taskset -c 0-63,128-191",
+            "taskset -c 64-127,192-255"
+          ]
+        },
+        "time_request": "1.4 * expected runtime of the packed pair (measured 3.6 h -> 05:00:00); <= 08:00:00",
+        "measured": {
+          "packed_pair_h": [
+            3.48,
+            3.56
+          ],
+          "single_128t_h": 4.14,
+          "single_64t_h": 4.03,
+          "rss_gb": 27.9,
+          "real_job_waits_min": [
+            0.5,
+            6,
+            6,
+            14.2
+          ]
+        }
+      },
+      "overflow": {
+        "qos": "regular",
+        "node_type": "gpu",
+        "account": "m5410_g",
+        "measured_single_64t_h": 3.62,
+        "note": "GPU regular 2-8 h waits are long (history per-user median 292 min, p90 1397)"
+      },
+      "preempt": "only with checkpointing (2 h minimum charge, preemptible after 2 h)"
+    },
+    "L": {
+      "definition": "24-48 h, one full node, a few tens of runs",
+      "primary": {
+        "qos": "regular",
+        "node_type": "cpu",
+        "nodes": 1,
+        "time_request": "1.3 * estimate, <= 48:00:00",
+        "restartable": "split into <=24 h pieces chained with --dependency=singleton",
+        "submit": "as early as possible (age priority ~60 points/h; backfill reservation only after ~1 day of age)"
+      },
+      "avoid": {
+        "gpu_nodes": "history per-user median 977 min (p90 2384) normal, 1055 (3124) holidays"
+      }
+    }
+  },
+  "waits_min": {
+    "note": "probes = median/p90 over this session's probes (drain); history = median (p90) over users of per-user median wait",
+    "S_cpu_node_bundle": {
+      "probes": [
+        2.2,
+        24
+      ],
+      "history_normal": [
+        47,
+        268
+      ],
+      "history_holiday_2025": [
+        13,
+        168
+      ]
+    },
+    "S_gpu_shared": {
+      "probes": [
+        0.5,
+        14
+      ],
+      "history_normal": [
+        3,
+        14
+      ],
+      "history_holiday_2025": [
+        5.1,
+        37
+      ]
+    },
+    "S_cpu_shared": {
+      "probes": [
+        1,
+        6.9
+      ],
+      "history_normal": [
+        9.9,
+        59
+      ],
+      "history_holiday_2025": [
+        0.8,
+        20
+      ]
+    },
+    "M_cpu_node": {
+      "probes": [
+        2.2,
+        61
+      ],
+      "real_jobs": [
+        0.5,
+        6,
+        6,
+        14.2
+      ],
+      "history_normal": [
+        68,
+        270
+      ],
+      "history_holiday_2025": [
+        16,
+        190
+      ]
+    },
+    "M_gpu_node": {
+      "probes": [
+        41,
+        218
+      ],
+      "history_normal": [
+        292,
+        1397
+      ],
+      "history_holiday_2025": [
+        144,
+        1482
+      ]
+    },
+    "L_cpu_node": {
+      "probes": null,
+      "history_normal": [
+        65,
+        402
+      ],
+      "history_holiday_2025": [
+        17,
+        193
+      ],
+      "history_post_maint": [
+        50,
+        210
+      ]
+    },
+    "L_gpu_node": {
+      "probes": null,
+      "history_normal": [
+        977,
+        2384
+      ],
+      "history_holiday_2025": [
+        1055,
+        3124
+      ]
+    }
+  },
+  "budget_estimate_cpu_node_hours": {
+    "S": 6,
+    "M": 180,
+    "L": 1080,
+    "total": 1270,
+    "balance_2026_12_15": 3444
+  },
+  "not_measured": [
+    "Iris queue-wait data (blocked)",
+    "24-48 h requests (reservation)",
+    "job survival across maintenance (check prep-q-mech-survive-*)",
+    "holiday QOS (disabled)",
+    "normal-operation probe waits",
+    "premium (rule)",
+    "workflow QOS (no access)"
+  ],
+  "ledger_node_hours": {
+    "cpu": 70.9,
+    "gpu": 59.8,
+    "total": 130.6,
+    "budget": 2000
+  }
+}

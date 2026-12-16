@@ -1,0 +1,353 @@
+round,name,jobid,mode,qos,node_type,size,req_min,timemin_min,submit_utc,hours_to_maint,testonly_start_utc,message
+r1215-1410,prep-q-probe-r1215-1410-cpu-debug-node-10m,63246057,submitted,debug,cpu,node,10,,2026-12-15T14:10:44Z,23.821,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-debug_preempt-node-10m,63246058,submitted,debug_preempt,cpu,node,10,,2026-12-15T14:10:47Z,23.82,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-10m,63246065,submitted,regular,cpu,node,10,,2026-12-15T14:10:49Z,23.819,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-60m,63246068,submitted,regular,cpu,node,60,,2026-12-15T14:10:52Z,23.819,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-360m,63246075,submitted,regular,cpu,node,360,,2026-12-15T14:10:56Z,23.818,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-720m,63246079,submitted,regular,cpu,node,720,,2026-12-15T14:10:58Z,23.817,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-360m-tm120,63246082,submitted,regular,cpu,node,360,120,2026-12-15T14:11:00Z,23.816,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-720m-tm120,63246085,submitted,regular,cpu,node,720,120,2026-12-15T14:11:03Z,23.816,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-10m,63246090,submitted,shared,cpu,shared,10,,2026-12-15T14:11:05Z,23.815,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-60m,63246093,submitted,shared,cpu,shared,60,,2026-12-15T14:11:07Z,23.815,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-360m,63246097,submitted,shared,cpu,shared,360,,2026-12-15T14:11:09Z,23.814,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-720m,63246098,submitted,shared,cpu,shared,720,,2026-12-15T14:11:13Z,23.813,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-360m-tm120,63246102,submitted,shared,cpu,shared,360,120,2026-12-15T14:11:15Z,23.812,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-720m-tm120,63246107,submitted,shared,cpu,shared,720,120,2026-12-15T14:11:17Z,23.812,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-preempt-node-360m,63246111,submitted,preempt,cpu,node,360,,2026-12-15T14:11:20Z,23.811,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-preempt-node-360m-tm120,63246115,submitted,preempt,cpu,node,360,120,2026-12-15T14:11:22Z,23.81,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-preempt-node-720m,63246118,submitted,preempt,cpu,node,720,,2026-12-15T14:11:24Z,23.81,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-preempt-node-720m-tm120,63246121,submitted,preempt,cpu,node,720,120,2026-12-15T14:11:27Z,23.809,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-debug-node-10m,63246125,submitted,debug,gpu,node,10,,2026-12-15T14:11:31Z,23.808,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-debug_preempt-node-10m,63246130,submitted,debug_preempt,gpu,node,10,,2026-12-15T14:11:34Z,23.807,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-10m,63246135,submitted,regular,gpu,node,10,,2026-12-15T14:11:36Z,23.806,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-60m,63246138,submitted,regular,gpu,node,60,,2026-12-15T14:11:40Z,23.805,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-360m,63246141,submitted,regular,gpu,node,360,,2026-12-15T14:11:42Z,23.805,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-720m,63246144,submitted,regular,gpu,node,720,,2026-12-15T14:11:44Z,23.804,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-360m-tm120,63246148,submitted,regular,gpu,node,360,120,2026-12-15T14:11:46Z,23.804,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-720m-tm120,63246151,submitted,regular,gpu,node,720,120,2026-12-15T14:11:49Z,23.803,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-10m,63246153,submitted,shared,gpu,shared,10,,2026-12-15T14:11:51Z,23.802,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-60m,63246156,submitted,shared,gpu,shared,60,,2026-12-15T14:11:53Z,23.802,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-360m,63246159,submitted,shared,gpu,shared,360,,2026-12-15T14:11:55Z,23.801,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-720m,63246162,submitted,shared,gpu,shared,720,,2026-12-15T14:11:58Z,23.8,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-360m-tm120,63246165,submitted,shared,gpu,shared,360,120,2026-12-15T14:12:00Z,23.8,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-720m-tm120,63246169,submitted,shared,gpu,shared,720,120,2026-12-15T14:12:03Z,23.799,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-preempt-node-360m,63246175,submitted,preempt,gpu,node,360,,2026-12-15T14:12:05Z,23.799,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-preempt-node-360m-tm120,63246178,submitted,preempt,gpu,node,360,120,2026-12-15T14:12:07Z,23.798,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-preempt-node-720m,63246181,submitted,preempt,gpu,node,720,,2026-12-15T14:12:09Z,23.797,,
+r1215-1410,prep-q-probe-r1215-1410-gpu-preempt-node-720m-tm120,63246184,submitted,preempt,gpu,node,720,120,2026-12-15T14:12:14Z,23.796,,
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-15T14:12:16Z,23.795,2026-12-23T14:00:00Z,sbatch: Job 63246192 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004223 in partition regular_milan_ss11
+r1215-1410,prep-q-probe-r1215-1410-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-15T14:12:20Z,23.794,2026-12-23T14:00:00Z,sbatch: Job 63246197 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004223 in partition regular_milan_ss11
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-15T14:12:23Z,23.794,2026-12-27T11:56:23Z,sbatch: Job 63246201 to start at 2026-12-27T11:56:23 a using 32 processors on nodes nid004088 in partition shared_milan_ss11
+r1215-1410,prep-q-probe-r1215-1410-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-15T14:12:25Z,23.793,2026-12-27T11:57:27Z,sbatch: Job 63246208 to start at 2026-12-27T11:57:27 a using 32 processors on nodes nid004088 in partition shared_milan_ss11
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-15T14:12:29Z,23.792,2026-12-23T14:00:00Z,sbatch: Job 63246211 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid003868 in partition gpu_ss11
+r1215-1410,prep-q-probe-r1215-1410-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-15T14:12:31Z,23.791,2026-12-23T14:00:00Z,sbatch: Job 63246212 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid003868 in partition gpu_ss11
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-15T14:12:33Z,23.791,2026-12-23T14:00:00Z,sbatch: Job 63246215 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001057 in partition shared_gpu_ss11
+r1215-1410,prep-q-probe-r1215-1410-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-15T14:12:35Z,23.79,2026-12-23T14:00:00Z,sbatch: Job 63246222 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001057 in partition shared_gpu_ss11
+r1215-1712,prep-q-probe-r1215-1712-cpu-debug-node-10m,63259328,submitted,debug,cpu,node,10,,2026-12-15T17:12:57Z,20.784,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-debug_preempt-node-10m,63259331,submitted,debug_preempt,cpu,node,10,,2026-12-15T17:12:59Z,20.783,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-10m,63259347,submitted,regular,cpu,node,10,,2026-12-15T17:13:02Z,20.783,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-60m,63259366,submitted,regular,cpu,node,60,,2026-12-15T17:13:04Z,20.782,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-360m,63259368,submitted,regular,cpu,node,360,,2026-12-15T17:13:06Z,20.782,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-720m,63259370,submitted,regular,cpu,node,720,,2026-12-15T17:13:08Z,20.781,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-360m-tm120,63259372,submitted,regular,cpu,node,360,120,2026-12-15T17:13:10Z,20.78,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-720m-tm120,63259374,submitted,regular,cpu,node,720,120,2026-12-15T17:13:12Z,20.78,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-10m,63259376,submitted,shared,cpu,shared,10,,2026-12-15T17:13:15Z,20.779,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-60m,63259383,submitted,shared,cpu,shared,60,,2026-12-15T17:13:17Z,20.778,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-360m,63259385,submitted,shared,cpu,shared,360,,2026-12-15T17:13:19Z,20.778,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-720m,63259388,submitted,shared,cpu,shared,720,,2026-12-15T17:13:22Z,20.777,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-360m-tm120,63259390,submitted,shared,cpu,shared,360,120,2026-12-15T17:13:24Z,20.777,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-720m-tm120,63259394,submitted,shared,cpu,shared,720,120,2026-12-15T17:13:26Z,20.776,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-preempt-node-360m,63259397,submitted,preempt,cpu,node,360,,2026-12-15T17:13:28Z,20.775,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-preempt-node-360m-tm120,63259399,submitted,preempt,cpu,node,360,120,2026-12-15T17:13:31Z,20.774,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-preempt-node-720m,63259402,submitted,preempt,cpu,node,720,,2026-12-15T17:13:34Z,20.774,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-preempt-node-720m-tm120,63259407,submitted,preempt,cpu,node,720,120,2026-12-15T17:13:37Z,20.773,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-debug-node-10m,63259411,submitted,debug,gpu,node,10,,2026-12-15T17:13:39Z,20.772,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-debug_preempt-node-10m,63259414,submitted,debug_preempt,gpu,node,10,,2026-12-15T17:13:42Z,20.771,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-10m,63259420,submitted,regular,gpu,node,10,,2026-12-15T17:13:45Z,20.771,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-60m,63259426,submitted,regular,gpu,node,60,,2026-12-15T17:13:48Z,20.77,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-360m,63259440,submitted,regular,gpu,node,360,,2026-12-15T17:13:50Z,20.769,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-720m,63259443,submitted,regular,gpu,node,720,,2026-12-15T17:13:52Z,20.769,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-360m-tm120,63259447,submitted,regular,gpu,node,360,120,2026-12-15T17:13:54Z,20.768,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-720m-tm120,63259451,submitted,regular,gpu,node,720,120,2026-12-15T17:13:56Z,20.768,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-10m,63259453,submitted,shared,gpu,shared,10,,2026-12-15T17:13:58Z,20.767,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-60m,63259455,submitted,shared,gpu,shared,60,,2026-12-15T17:14:00Z,20.766,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-360m,63259459,submitted,shared,gpu,shared,360,,2026-12-15T17:14:03Z,20.766,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-720m,63259464,submitted,shared,gpu,shared,720,,2026-12-15T17:14:05Z,20.765,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-360m-tm120,63259468,submitted,shared,gpu,shared,360,120,2026-12-15T17:14:07Z,20.765,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-720m-tm120,63259474,submitted,shared,gpu,shared,720,120,2026-12-15T17:14:09Z,20.764,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-preempt-node-360m,63259478,submitted,preempt,gpu,node,360,,2026-12-15T17:14:11Z,20.763,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-preempt-node-360m-tm120,63259484,submitted,preempt,gpu,node,360,120,2026-12-15T17:14:13Z,20.763,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-preempt-node-720m,63259491,submitted,preempt,gpu,node,720,,2026-12-15T17:14:16Z,20.762,,
+r1215-1712,prep-q-probe-r1215-1712-gpu-preempt-node-720m-tm120,63259494,submitted,preempt,gpu,node,720,120,2026-12-15T17:14:18Z,20.761,,
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-15T17:14:21Z,20.761,2026-12-23T14:00:00Z,sbatch: Job 63259499 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1215-1712,prep-q-probe-r1215-1712-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-15T17:14:23Z,20.76,2026-12-23T14:00:00Z,sbatch: Job 63259507 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-15T17:14:26Z,20.759,2026-12-30T11:50:26Z,sbatch: Job 63259515 to start at 2026-12-30T11:50:26 a using 32 processors on nodes nid004127 in partition shared_milan_ss11
+r1215-1712,prep-q-probe-r1215-1712-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-15T17:14:28Z,20.759,2026-12-30T12:21:28Z,sbatch: Job 63259524 to start at 2026-12-30T12:21:28 a using 32 processors on nodes nid004127 in partition shared_milan_ss11
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-15T17:14:30Z,20.758,2026-12-23T14:00:00Z,sbatch: Job 63259529 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001241 in partition gpu_ss11
+r1215-1712,prep-q-probe-r1215-1712-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-15T17:14:33Z,20.757,2026-12-23T14:00:00Z,sbatch: Job 63259534 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001241 in partition gpu_ss11
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-15T17:14:35Z,20.757,2026-12-23T14:00:00Z,sbatch: Job 63259541 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001241 in partition shared_gpu_ss11
+r1215-1712,prep-q-probe-r1215-1712-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-15T17:14:37Z,20.756,2026-12-23T14:00:00Z,sbatch: Job 63259550 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001241 in partition shared_gpu_ss11
+r1215-2012,prep-q-probe-r1215-2012-cpu-debug-node-10m,63274365,submitted,debug,cpu,node,10,,2026-12-15T20:12:15Z,17.796,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-debug_preempt-node-10m,63274369,submitted,debug_preempt,cpu,node,10,,2026-12-15T20:12:17Z,17.795,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-10m,63274371,submitted,regular,cpu,node,10,,2026-12-15T20:12:19Z,17.795,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-60m,63274375,submitted,regular,cpu,node,60,,2026-12-15T20:12:21Z,17.794,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-360m,63274379,submitted,regular,cpu,node,360,,2026-12-15T20:12:24Z,17.793,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-720m,63274383,submitted,regular,cpu,node,720,,2026-12-15T20:12:26Z,17.793,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-360m-tm120,63274385,submitted,regular,cpu,node,360,120,2026-12-15T20:12:28Z,17.792,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-720m-tm120,63274389,submitted,regular,cpu,node,720,120,2026-12-15T20:12:30Z,17.791,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-10m,63274393,submitted,shared,cpu,shared,10,,2026-12-15T20:12:34Z,17.79,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-60m,63274395,submitted,shared,cpu,shared,60,,2026-12-15T20:12:36Z,17.79,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-360m,63274399,submitted,shared,cpu,shared,360,,2026-12-15T20:12:39Z,17.789,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-720m,63274401,submitted,shared,cpu,shared,720,,2026-12-15T20:12:42Z,17.788,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-360m-tm120,63274404,submitted,shared,cpu,shared,360,120,2026-12-15T20:12:44Z,17.788,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-720m-tm120,63274407,submitted,shared,cpu,shared,720,120,2026-12-15T20:12:48Z,17.787,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-preempt-node-360m,63274409,submitted,preempt,cpu,node,360,,2026-12-15T20:12:51Z,17.786,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-preempt-node-360m-tm120,63274414,submitted,preempt,cpu,node,360,120,2026-12-15T20:12:53Z,17.785,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-preempt-node-720m,63274416,submitted,preempt,cpu,node,720,,2026-12-15T20:12:55Z,17.785,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-preempt-node-720m-tm120,63274419,submitted,preempt,cpu,node,720,120,2026-12-15T20:12:57Z,17.784,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-debug-node-10m,63274425,submitted,debug,gpu,node,10,,2026-12-15T20:13:00Z,17.783,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-debug_preempt-node-10m,63274431,submitted,debug_preempt,gpu,node,10,,2026-12-15T20:13:03Z,17.782,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-10m,63274435,submitted,regular,gpu,node,10,,2026-12-15T20:13:05Z,17.782,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-60m,63274437,submitted,regular,gpu,node,60,,2026-12-15T20:13:07Z,17.781,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-360m,63274441,submitted,regular,gpu,node,360,,2026-12-15T20:13:09Z,17.781,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-720m,63274443,submitted,regular,gpu,node,720,,2026-12-15T20:13:13Z,17.78,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-360m-tm120,63274445,submitted,regular,gpu,node,360,120,2026-12-15T20:13:15Z,17.779,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-720m-tm120,63274448,submitted,regular,gpu,node,720,120,2026-12-15T20:13:17Z,17.778,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-10m,63274453,submitted,shared,gpu,shared,10,,2026-12-15T20:13:19Z,17.778,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-60m,63274456,submitted,shared,gpu,shared,60,,2026-12-15T20:13:23Z,17.777,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-360m,63274460,submitted,shared,gpu,shared,360,,2026-12-15T20:13:25Z,17.776,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-720m,63274463,submitted,shared,gpu,shared,720,,2026-12-15T20:13:30Z,17.775,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-360m-tm120,63274465,submitted,shared,gpu,shared,360,120,2026-12-15T20:13:33Z,17.774,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-720m-tm120,63274474,submitted,shared,gpu,shared,720,120,2026-12-15T20:13:35Z,17.773,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-preempt-node-360m,63274481,submitted,preempt,gpu,node,360,,2026-12-15T20:13:39Z,17.772,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-preempt-node-360m-tm120,63274483,submitted,preempt,gpu,node,360,120,2026-12-15T20:13:41Z,17.772,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-preempt-node-720m,63274490,submitted,preempt,gpu,node,720,,2026-12-15T20:13:44Z,17.771,,
+r1215-2012,prep-q-probe-r1215-2012-gpu-preempt-node-720m-tm120,63274495,submitted,preempt,gpu,node,720,120,2026-12-15T20:13:47Z,17.77,,
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-15T20:13:49Z,17.77,2026-12-23T14:00:00Z,sbatch: Job 63274497 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1215-2012,prep-q-probe-r1215-2012-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-15T20:13:51Z,17.769,2026-12-23T14:00:00Z,sbatch: Job 63274499 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-15T20:13:53Z,17.768,2027-01-14T03:36:54Z,sbatch: Job 63274501 to start at 2027-01-14T03:36:54 a using 32 processors on nodes nid004097 in partition shared_milan_ss11
+r1215-2012,prep-q-probe-r1215-2012-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-15T20:13:56Z,17.768,2027-01-14T03:36:56Z,sbatch: Job 63274503 to start at 2027-01-14T03:36:56 a using 32 processors on nodes nid004097 in partition shared_milan_ss11
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-15T20:13:58Z,17.767,2026-12-23T14:00:00Z,sbatch: Job 63274505 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001032 in partition gpu_ss11
+r1215-2012,prep-q-probe-r1215-2012-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-15T20:14:00Z,17.766,2026-12-23T14:00:00Z,sbatch: Job 63274509 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001032 in partition gpu_ss11
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-15T20:14:03Z,17.766,2026-12-23T14:00:00Z,sbatch: Job 63274511 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001100 in partition shared_gpu_ss11
+r1215-2012,prep-q-probe-r1215-2012-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-15T20:14:05Z,17.765,2026-12-23T14:00:00Z,sbatch: Job 63274513 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001100 in partition shared_gpu_ss11
+r1215-2312,prep-q-probe-r1215-2312-cpu-debug-node-10m,63286890,submitted,debug,cpu,node,10,,2026-12-15T23:12:10Z,14.797,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-debug_preempt-node-10m,63286892,submitted,debug_preempt,cpu,node,10,,2026-12-15T23:12:12Z,14.796,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-10m,63286894,submitted,regular,cpu,node,10,,2026-12-15T23:12:16Z,14.796,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-60m,63286896,submitted,regular,cpu,node,60,,2026-12-15T23:12:18Z,14.795,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-360m,63286899,submitted,regular,cpu,node,360,,2026-12-15T23:12:20Z,14.794,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-720m,63286901,submitted,regular,cpu,node,720,,2026-12-15T23:12:22Z,14.794,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-360m-tm120,63286903,submitted,regular,cpu,node,360,120,2026-12-15T23:12:25Z,14.793,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-720m-tm120,63286905,submitted,regular,cpu,node,720,120,2026-12-15T23:12:29Z,14.792,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-10m,63286907,submitted,shared,cpu,shared,10,,2026-12-15T23:12:31Z,14.791,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-60m,63286909,submitted,shared,cpu,shared,60,,2026-12-15T23:12:34Z,14.79,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-360m,63286914,submitted,shared,cpu,shared,360,,2026-12-15T23:12:36Z,14.79,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-720m,63286918,submitted,shared,cpu,shared,720,,2026-12-15T23:12:43Z,14.788,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-360m-tm120,63286921,submitted,shared,cpu,shared,360,120,2026-12-15T23:12:45Z,14.787,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-720m-tm120,63286923,submitted,shared,cpu,shared,720,120,2026-12-15T23:12:50Z,14.786,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-preempt-node-360m,63286925,submitted,preempt,cpu,node,360,,2026-12-15T23:12:52Z,14.785,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-preempt-node-360m-tm120,63286927,submitted,preempt,cpu,node,360,120,2026-12-15T23:12:55Z,14.785,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-preempt-node-720m,63286929,submitted,preempt,cpu,node,720,,2026-12-15T23:12:57Z,14.784,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-preempt-node-720m-tm120,63286931,submitted,preempt,cpu,node,720,120,2026-12-15T23:13:00Z,14.783,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-debug-node-10m,63286933,submitted,debug,gpu,node,10,,2026-12-15T23:13:02Z,14.783,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-debug_preempt-node-10m,63286935,submitted,debug_preempt,gpu,node,10,,2026-12-15T23:13:05Z,14.782,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-10m,63286937,submitted,regular,gpu,node,10,,2026-12-15T23:13:09Z,14.781,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-60m,63286939,submitted,regular,gpu,node,60,,2026-12-15T23:13:11Z,14.78,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-360m,63286942,submitted,regular,gpu,node,360,,2026-12-15T23:13:13Z,14.78,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-720m,63286946,submitted,regular,gpu,node,720,,2026-12-15T23:13:16Z,14.779,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-360m-tm120,63286952,submitted,regular,gpu,node,360,120,2026-12-15T23:13:20Z,14.778,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-720m-tm120,63286956,submitted,regular,gpu,node,720,120,2026-12-15T23:13:22Z,14.777,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-10m,63286960,submitted,shared,gpu,shared,10,,2026-12-15T23:13:25Z,14.776,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-60m,63286964,submitted,shared,gpu,shared,60,,2026-12-15T23:13:28Z,14.775,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-360m,63286969,submitted,shared,gpu,shared,360,,2026-12-15T23:13:33Z,14.774,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-720m,63286975,submitted,shared,gpu,shared,720,,2026-12-15T23:13:36Z,14.773,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-360m-tm120,63286980,submitted,shared,gpu,shared,360,120,2026-12-15T23:13:39Z,14.772,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-720m-tm120,63287008,submitted,shared,gpu,shared,720,120,2026-12-15T23:13:42Z,14.772,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-preempt-node-360m,63287020,submitted,preempt,gpu,node,360,,2026-12-15T23:13:44Z,14.771,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-preempt-node-360m-tm120,63287022,submitted,preempt,gpu,node,360,120,2026-12-15T23:13:47Z,14.77,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-preempt-node-720m,63287025,submitted,preempt,gpu,node,720,,2026-12-15T23:13:49Z,14.77,,
+r1215-2312,prep-q-probe-r1215-2312-gpu-preempt-node-720m-tm120,63287027,submitted,preempt,gpu,node,720,120,2026-12-15T23:13:51Z,14.769,,
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-15T23:13:53Z,14.768,2026-12-23T14:00:00Z,sbatch: Job 63287029 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1215-2312,prep-q-probe-r1215-2312-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-15T23:13:56Z,14.768,2026-12-23T14:00:00Z,sbatch: Job 63287034 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-15T23:14:00Z,14.767,2027-01-11T15:07:00Z,sbatch: Job 63287036 to start at 2027-01-11T15:07:00 a using 32 processors on nodes nid004082 in partition shared_milan_ss11
+r1215-2312,prep-q-probe-r1215-2312-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-15T23:14:02Z,14.766,2027-01-11T15:07:02Z,sbatch: Job 63287037 to start at 2027-01-11T15:07:02 a using 32 processors on nodes nid004141 in partition shared_milan_ss11
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-15T23:14:04Z,14.765,2026-12-23T14:00:00Z,sbatch: Job 63287041 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001164 in partition gpu_ss11
+r1215-2312,prep-q-probe-r1215-2312-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-15T23:14:06Z,14.765,2026-12-23T14:00:00Z,sbatch: Job 63287045 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001164 in partition gpu_ss11
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-15T23:14:11Z,14.764,2026-12-23T14:00:00Z,sbatch: Job 63287048 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001001 in partition shared_gpu_ss11
+r1215-2312,prep-q-probe-r1215-2312-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-15T23:14:16Z,14.762,2026-12-23T14:00:00Z,sbatch: Job 63287051 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001164 in partition shared_gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-debug-node-10m,63296206,submitted,debug,cpu,node,10,,2026-12-16T02:12:08Z,11.798,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-debug_preempt-node-10m,63296207,submitted,debug_preempt,cpu,node,10,,2026-12-16T02:12:10Z,11.797,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-10m,63296209,submitted,regular,cpu,node,10,,2026-12-16T02:12:13Z,11.796,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-60m,63296211,submitted,regular,cpu,node,60,,2026-12-16T02:12:16Z,11.795,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-360m,63296213,submitted,regular,cpu,node,360,,2026-12-16T02:12:20Z,11.794,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-720m,,test_only,regular,cpu,node,720,,2026-12-16T02:12:23Z,11.794,2026-12-23T14:00:00Z,sbatch: Job 63296223 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-360m-tm120,63296230,submitted,regular,cpu,node,360,120,2026-12-16T02:12:25Z,11.793,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-720m-tm120,63296231,submitted,regular,cpu,node,720,120,2026-12-16T02:12:30Z,11.792,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-10m,63296233,submitted,shared,cpu,shared,10,,2026-12-16T02:12:32Z,11.791,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-60m,63296237,submitted,shared,cpu,shared,60,,2026-12-16T02:12:34Z,11.79,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-360m,63296238,submitted,shared,cpu,shared,360,,2026-12-16T02:12:36Z,11.79,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-720m,,test_only,shared,cpu,shared,720,,2026-12-16T02:12:40Z,11.789,2027-01-11T22:24:40Z,sbatch: Job 63296241 to start at 2027-01-11T22:24:40 a using 32 processors on nodes nid004130 in partition shared_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-360m-tm120,63296242,submitted,shared,cpu,shared,360,120,2026-12-16T02:12:42Z,11.788,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-720m-tm120,63296244,submitted,shared,cpu,shared,720,120,2026-12-16T02:12:44Z,11.788,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-preempt-node-360m,63296245,submitted,preempt,cpu,node,360,,2026-12-16T02:12:46Z,11.787,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-preempt-node-360m-tm120,63296246,submitted,preempt,cpu,node,360,120,2026-12-16T02:12:50Z,11.786,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-preempt-node-720m,,test_only,preempt,cpu,node,720,,2026-12-16T02:12:52Z,11.785,2026-12-23T14:00:00Z,sbatch: Job 63296247 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-preempt-node-720m-tm120,63296248,submitted,preempt,cpu,node,720,120,2026-12-16T02:12:54Z,11.785,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-debug-node-10m,63296249,submitted,debug,gpu,node,10,,2026-12-16T02:12:57Z,11.784,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-debug_preempt-node-10m,63296255,submitted,debug_preempt,gpu,node,10,,2026-12-16T02:13:00Z,11.783,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-10m,63296261,submitted,regular,gpu,node,10,,2026-12-16T02:13:07Z,11.781,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-60m,63296270,submitted,regular,gpu,node,60,,2026-12-16T02:13:12Z,11.78,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-360m,63296271,submitted,regular,gpu,node,360,,2026-12-16T02:13:14Z,11.779,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-720m,,test_only,regular,gpu,node,720,,2026-12-16T02:13:16Z,11.779,2026-12-23T14:00:00Z,sbatch: Job 63296278 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001557 in partition gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-360m-tm120,63296280,submitted,regular,gpu,node,360,120,2026-12-16T02:13:20Z,11.778,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-720m-tm120,63296281,submitted,regular,gpu,node,720,120,2026-12-16T02:13:23Z,11.777,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-10m,63296282,submitted,shared,gpu,shared,10,,2026-12-16T02:13:25Z,11.776,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-60m,63296283,submitted,shared,gpu,shared,60,,2026-12-16T02:13:27Z,11.776,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-360m,63296285,submitted,shared,gpu,shared,360,,2026-12-16T02:13:31Z,11.775,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-720m,,test_only,shared,gpu,shared,720,,2026-12-16T02:13:33Z,11.774,2026-12-23T14:00:00Z,sbatch: Job 63296287 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001133 in partition shared_gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-360m-tm120,63296288,submitted,shared,gpu,shared,360,120,2026-12-16T02:13:35Z,11.773,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-720m-tm120,63296290,submitted,shared,gpu,shared,720,120,2026-12-16T02:13:37Z,11.773,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-preempt-node-360m,63296292,submitted,preempt,gpu,node,360,,2026-12-16T02:13:41Z,11.772,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-preempt-node-360m-tm120,63296293,submitted,preempt,gpu,node,360,120,2026-12-16T02:13:45Z,11.771,,
+r1216-0212,prep-q-probe-r1216-0212-gpu-preempt-node-720m,,test_only,preempt,gpu,node,720,,2026-12-16T02:13:48Z,11.77,2026-12-23T14:00:00Z,sbatch: Job 63296330 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid002160 in partition gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-preempt-node-720m-tm120,63296335,submitted,preempt,gpu,node,720,120,2026-12-16T02:13:51Z,11.769,,
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-16T02:13:55Z,11.768,2026-12-23T14:00:00Z,sbatch: Job 63296342 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004204 in partition regular_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-16T02:13:58Z,11.767,2026-12-23T14:00:00Z,sbatch: Job 63296348 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004204 in partition regular_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-16T02:14:00Z,11.767,2027-01-11T22:47:46Z,sbatch: Job 63296354 to start at 2027-01-11T22:47:46 a using 32 processors on nodes nid004111 in partition shared_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-16T02:14:04Z,11.765,2027-01-11T22:47:46Z,sbatch: Job 63296361 to start at 2027-01-11T22:47:46 a using 32 processors on nodes nid004111 in partition shared_milan_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-16T02:14:06Z,11.765,2026-12-23T14:00:00Z,sbatch: Job 63296363 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid002940 in partition gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-16T02:14:10Z,11.764,2026-12-23T14:00:00Z,sbatch: Job 63296365 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid002940 in partition gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-16T02:14:12Z,11.763,2026-12-23T14:00:00Z,sbatch: Job 63296368 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001037 in partition shared_gpu_ss11
+r1216-0212,prep-q-probe-r1216-0212-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-16T02:14:14Z,11.763,2026-12-23T14:00:00Z,sbatch: Job 63296369 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001037 in partition shared_gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-debug-node-10m,63307267,submitted,debug,cpu,node,10,,2026-12-16T05:12:10Z,8.797,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-debug_preempt-node-10m,63307269,submitted,debug_preempt,cpu,node,10,,2026-12-16T05:12:12Z,8.796,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-10m,63307270,submitted,regular,cpu,node,10,,2026-12-16T05:12:14Z,8.796,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-60m,63307271,submitted,regular,cpu,node,60,,2026-12-16T05:12:17Z,8.795,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-360m,63307273,submitted,regular,cpu,node,360,,2026-12-16T05:12:20Z,8.794,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-720m,,test_only,regular,cpu,node,720,,2026-12-16T05:12:22Z,8.794,2026-12-23T14:00:00Z,sbatch: Job 63307274 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-360m-tm120,63307276,submitted,regular,cpu,node,360,120,2026-12-16T05:12:24Z,8.793,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-720m-tm120,63307277,submitted,regular,cpu,node,720,120,2026-12-16T05:12:27Z,8.792,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-10m,63307279,submitted,shared,cpu,shared,10,,2026-12-16T05:12:29Z,8.792,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-60m,63307285,submitted,shared,cpu,shared,60,,2026-12-16T05:12:33Z,8.791,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-360m,63307286,submitted,shared,cpu,shared,360,,2026-12-16T05:12:35Z,8.79,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-720m,,test_only,shared,cpu,shared,720,,2026-12-16T05:12:38Z,8.789,2027-01-12T05:58:40Z,sbatch: Job 63307288 to start at 2027-01-12T05:58:40 a using 32 processors on nodes nid004104 in partition shared_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-360m-tm120,63307289,submitted,shared,cpu,shared,360,120,2026-12-16T05:12:42Z,8.788,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-720m-tm120,63307291,submitted,shared,cpu,shared,720,120,2026-12-16T05:12:44Z,8.788,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-preempt-node-360m,63307292,submitted,preempt,cpu,node,360,,2026-12-16T05:12:48Z,8.787,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-preempt-node-360m-tm120,63307296,submitted,preempt,cpu,node,360,120,2026-12-16T05:12:50Z,8.786,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-preempt-node-720m,,test_only,preempt,cpu,node,720,,2026-12-16T05:12:52Z,8.785,2026-12-23T14:00:00Z,sbatch: Job 63307298 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004150 in partition regular_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-preempt-node-720m-tm120,63307300,submitted,preempt,cpu,node,720,120,2026-12-16T05:12:54Z,8.785,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-debug-node-10m,63307301,submitted,debug,gpu,node,10,,2026-12-16T05:12:58Z,8.784,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-debug_preempt-node-10m,63307304,submitted,debug_preempt,gpu,node,10,,2026-12-16T05:13:00Z,8.783,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-10m,63307305,submitted,regular,gpu,node,10,,2026-12-16T05:13:02Z,8.783,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-60m,63307306,submitted,regular,gpu,node,60,,2026-12-16T05:13:04Z,8.782,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-360m,63307309,submitted,regular,gpu,node,360,,2026-12-16T05:13:08Z,8.781,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-720m,,test_only,regular,gpu,node,720,,2026-12-16T05:13:10Z,8.78,2026-12-23T14:00:00Z,sbatch: Job 63307312 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001217 in partition gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-360m-tm120,63307314,submitted,regular,gpu,node,360,120,2026-12-16T05:13:13Z,8.78,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-720m-tm120,63307320,submitted,regular,gpu,node,720,120,2026-12-16T05:13:16Z,8.779,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-10m,63307339,submitted,shared,gpu,shared,10,,2026-12-16T05:13:19Z,8.778,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-60m,63307340,submitted,shared,gpu,shared,60,,2026-12-16T05:13:21Z,8.777,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-360m,63307341,submitted,shared,gpu,shared,360,,2026-12-16T05:13:23Z,8.777,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-720m,,test_only,shared,gpu,shared,720,,2026-12-16T05:13:25Z,8.776,2026-12-23T14:00:00Z,sbatch: Job 63307342 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001008 in partition shared_gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-360m-tm120,63307344,submitted,shared,gpu,shared,360,120,2026-12-16T05:13:29Z,8.775,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-720m-tm120,63307346,submitted,shared,gpu,shared,720,120,2026-12-16T05:13:31Z,8.775,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-preempt-node-360m,63307348,submitted,preempt,gpu,node,360,,2026-12-16T05:13:33Z,8.774,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-preempt-node-360m-tm120,63307351,submitted,preempt,gpu,node,360,120,2026-12-16T05:13:35Z,8.773,,
+r1216-0512,prep-q-probe-r1216-0512-gpu-preempt-node-720m,,test_only,preempt,gpu,node,720,,2026-12-16T05:13:37Z,8.773,2026-12-23T14:00:00Z,sbatch: Job 63307354 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001077 in partition gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-preempt-node-720m-tm120,63307358,submitted,preempt,gpu,node,720,120,2026-12-16T05:13:40Z,8.772,,
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-16T05:13:42Z,8.772,2026-12-23T14:00:00Z,sbatch: Job 63307360 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004150 in partition regular_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-16T05:13:44Z,8.771,2026-12-23T14:00:00Z,sbatch: Job 63307361 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-16T05:13:49Z,8.769,2027-01-12T06:15:50Z,sbatch: Job 63307364 to start at 2027-01-12T06:15:50 a using 32 processors on nodes nid004130 in partition shared_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-16T05:13:52Z,8.769,2027-01-12T06:15:52Z,sbatch: Job 63307368 to start at 2027-01-12T06:15:52 a using 32 processors on nodes nid004130 in partition shared_milan_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-16T05:13:54Z,8.768,2026-12-23T14:00:00Z,sbatch: Job 63307371 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001217 in partition gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-16T05:13:59Z,8.767,2026-12-23T14:00:00Z,sbatch: Job 63307377 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001217 in partition gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-16T05:14:01Z,8.766,2026-12-23T14:00:00Z,sbatch: Job 63307379 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001217 in partition shared_gpu_ss11
+r1216-0512,prep-q-probe-r1216-0512-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-16T05:14:03Z,8.766,2026-12-23T14:00:00Z,sbatch: Job 63307380 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001000 in partition shared_gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-debug-node-10m,63321952,submitted,debug,cpu,node,10,,2026-12-16T08:12:08Z,5.798,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-debug_preempt-node-10m,63321955,submitted,debug_preempt,cpu,node,10,,2026-12-16T08:12:10Z,5.797,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-10m,63321960,submitted,regular,cpu,node,10,,2026-12-16T08:12:12Z,5.797,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-60m,63321967,submitted,regular,cpu,node,60,,2026-12-16T08:12:16Z,5.795,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-360m,,test_only,regular,cpu,node,360,,2026-12-16T08:12:18Z,5.795,2026-12-23T14:00:00Z,sbatch: Job 63321973 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004183 in partition regular_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-720m,,test_only,regular,cpu,node,720,,2026-12-16T08:12:20Z,5.794,2026-12-23T14:00:00Z,sbatch: Job 63321978 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004183 in partition regular_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-360m-tm120,63321981,submitted,regular,cpu,node,360,120,2026-12-16T08:12:22Z,5.794,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-720m-tm120,63321987,submitted,regular,cpu,node,720,120,2026-12-16T08:12:26Z,5.793,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-10m,63321990,submitted,shared,cpu,shared,10,,2026-12-16T08:12:30Z,5.792,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-60m,63321998,submitted,shared,cpu,shared,60,,2026-12-16T08:12:32Z,5.791,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-360m,,test_only,shared,cpu,shared,360,,2026-12-16T08:12:34Z,5.79,2027-01-12T20:43:34Z,sbatch: Job 63322004 to start at 2027-01-12T20:43:34 a using 32 processors on nodes nid004100 in partition shared_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-720m,,test_only,shared,cpu,shared,720,,2026-12-16T08:12:36Z,5.79,2027-01-12T20:44:36Z,sbatch: Job 63322016 to start at 2027-01-12T20:44:36 a using 32 processors on nodes nid004100 in partition shared_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-360m-tm120,63322019,submitted,shared,cpu,shared,360,120,2026-12-16T08:12:38Z,5.789,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-720m-tm120,63322025,submitted,shared,cpu,shared,720,120,2026-12-16T08:12:41Z,5.789,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-preempt-node-360m,,test_only,preempt,cpu,node,360,,2026-12-16T08:12:43Z,5.788,2026-12-23T14:00:00Z,sbatch: Job 63322032 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004176 in partition regular_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-preempt-node-360m-tm120,63322038,submitted,preempt,cpu,node,360,120,2026-12-16T08:12:47Z,5.787,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-preempt-node-720m,,test_only,preempt,cpu,node,720,,2026-12-16T08:12:49Z,5.786,2026-12-23T14:00:00Z,sbatch: Job 63322039 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004176 in partition regular_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-preempt-node-720m-tm120,63322042,submitted,preempt,cpu,node,720,120,2026-12-16T08:12:51Z,5.786,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-debug-node-10m,63322045,submitted,debug,gpu,node,10,,2026-12-16T08:12:53Z,5.785,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-debug_preempt-node-10m,63322048,submitted,debug_preempt,gpu,node,10,,2026-12-16T08:12:56Z,5.784,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-10m,63322051,submitted,regular,gpu,node,10,,2026-12-16T08:12:58Z,5.784,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-60m,63322054,submitted,regular,gpu,node,60,,2026-12-16T08:13:00Z,5.783,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-360m,,test_only,regular,gpu,node,360,,2026-12-16T08:13:02Z,5.783,2026-12-23T14:00:00Z,sbatch: Job 63322062 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001137 in partition gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-720m,,test_only,regular,gpu,node,720,,2026-12-16T08:13:08Z,5.781,2026-12-23T14:00:00Z,sbatch: Job 63322075 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001137 in partition gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-360m-tm120,63322081,submitted,regular,gpu,node,360,120,2026-12-16T08:13:13Z,5.78,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-720m-tm120,63322086,submitted,regular,gpu,node,720,120,2026-12-16T08:13:15Z,5.779,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-10m,63322093,submitted,shared,gpu,shared,10,,2026-12-16T08:13:17Z,5.778,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-60m,63322098,submitted,shared,gpu,shared,60,,2026-12-16T08:13:19Z,5.778,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-360m,,test_only,shared,gpu,shared,360,,2026-12-16T08:13:22Z,5.777,2026-12-23T14:00:00Z,sbatch: Job 63322107 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001137 in partition shared_gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-720m,,test_only,shared,gpu,shared,720,,2026-12-16T08:13:26Z,5.776,2026-12-23T14:00:00Z,sbatch: Job 63322108 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001137 in partition shared_gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-360m-tm120,63322111,submitted,shared,gpu,shared,360,120,2026-12-16T08:13:28Z,5.775,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-720m-tm120,63322115,submitted,shared,gpu,shared,720,120,2026-12-16T08:13:30Z,5.775,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-preempt-node-360m,,test_only,preempt,gpu,node,360,,2026-12-16T08:13:32Z,5.774,2026-12-23T14:00:00Z,sbatch: Job 63322121 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001137 in partition gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-preempt-node-360m-tm120,63322122,submitted,preempt,gpu,node,360,120,2026-12-16T08:13:36Z,5.773,,
+r1216-0812,prep-q-probe-r1216-0812-gpu-preempt-node-720m,,test_only,preempt,gpu,node,720,,2026-12-16T08:13:38Z,5.773,2026-12-23T14:00:00Z,sbatch: Job 63322128 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001137 in partition gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-preempt-node-720m-tm120,63322136,submitted,preempt,gpu,node,720,120,2026-12-16T08:13:40Z,5.772,,
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-16T08:13:42Z,5.771,2026-12-23T14:00:00Z,sbatch: Job 63322141 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004162 in partition regular_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-16T08:13:45Z,5.771,2026-12-23T14:00:00Z,sbatch: Job 63322146 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004194 in partition regular_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-16T08:13:49Z,5.77,2027-01-12T20:35:50Z,sbatch: Job 63322155 to start at 2027-01-12T20:35:50 a using 32 processors on nodes nid004093 in partition shared_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-16T08:13:52Z,5.769,2027-01-12T20:35:52Z,sbatch: Job 63322157 to start at 2027-01-12T20:35:52 a using 32 processors on nodes nid004093 in partition shared_milan_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-16T08:13:54Z,5.768,2026-12-23T14:00:00Z,sbatch: Job 63322165 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001137 in partition gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-16T08:13:57Z,5.767,2026-12-23T14:00:00Z,sbatch: Job 63322167 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001137 in partition gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-16T08:13:59Z,5.767,2026-12-23T14:00:00Z,sbatch: Job 63322170 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001137 in partition shared_gpu_ss11
+r1216-0812,prep-q-probe-r1216-0812-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-16T08:14:01Z,5.766,2026-12-23T14:00:00Z,sbatch: Job 63322176 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001137 in partition shared_gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-debug-node-10m,63335731,submitted,debug,cpu,node,10,,2026-12-16T11:12:11Z,2.797,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-debug_preempt-node-10m,63335732,submitted,debug_preempt,cpu,node,10,,2026-12-16T11:12:13Z,2.796,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-10m,63335734,submitted,regular,cpu,node,10,,2026-12-16T11:12:15Z,2.796,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-60m,63335736,submitted,regular,cpu,node,60,,2026-12-16T11:12:17Z,2.795,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-360m,,test_only,regular,cpu,node,360,,2026-12-16T11:12:19Z,2.795,2026-12-23T14:00:00Z,sbatch: Job 63335738 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004146 in partition regular_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-720m,,test_only,regular,cpu,node,720,,2026-12-16T11:12:21Z,2.794,2026-12-23T14:00:00Z,sbatch: Job 63335741 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004226 in partition regular_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-360m-tm120,63335742,submitted,regular,cpu,node,360,120,2026-12-16T11:12:24Z,2.793,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-720m-tm120,63335747,submitted,regular,cpu,node,720,120,2026-12-16T11:12:26Z,2.793,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-10m,63335751,submitted,shared,cpu,shared,10,,2026-12-16T11:12:28Z,2.792,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-60m,63335753,submitted,shared,cpu,shared,60,,2026-12-16T11:12:30Z,2.791,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-360m,,test_only,shared,cpu,shared,360,,2026-12-16T11:12:33Z,2.791,2027-01-13T00:44:33Z,sbatch: Job 63335755 to start at 2027-01-13T00:44:33 a using 32 processors on nodes nid004086 in partition shared_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-720m,,test_only,shared,cpu,shared,720,,2026-12-16T11:12:35Z,2.79,2027-01-13T00:44:35Z,sbatch: Job 63335757 to start at 2027-01-13T00:44:35 a using 32 processors on nodes nid004086 in partition shared_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-360m-tm120,63335759,submitted,shared,cpu,shared,360,120,2026-12-16T11:12:37Z,2.79,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-720m-tm120,63335762,submitted,shared,cpu,shared,720,120,2026-12-16T11:12:39Z,2.789,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-preempt-node-360m,,test_only,preempt,cpu,node,360,,2026-12-16T11:12:43Z,2.788,2026-12-23T14:00:00Z,sbatch: Job 63335768 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004189 in partition regular_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-preempt-node-360m-tm120,63335779,submitted,preempt,cpu,node,360,120,2026-12-16T11:12:47Z,2.787,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-preempt-node-720m,,test_only,preempt,cpu,node,720,,2026-12-16T11:12:50Z,2.786,2026-12-23T14:00:00Z,sbatch: Job 63335795 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004189 in partition regular_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-preempt-node-720m-tm120,63335803,submitted,preempt,cpu,node,720,120,2026-12-16T11:12:52Z,2.785,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-debug-node-10m,63335811,submitted,debug,gpu,node,10,,2026-12-16T11:12:55Z,2.785,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-debug_preempt-node-10m,63335813,submitted,debug_preempt,gpu,node,10,,2026-12-16T11:12:57Z,2.784,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-10m,63335815,submitted,regular,gpu,node,10,,2026-12-16T11:12:59Z,2.783,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-60m,63335817,submitted,regular,gpu,node,60,,2026-12-16T11:13:01Z,2.783,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-360m,,test_only,regular,gpu,node,360,,2026-12-16T11:13:04Z,2.782,2026-12-23T14:00:00Z,sbatch: Job 63335819 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001024 in partition gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-720m,,test_only,regular,gpu,node,720,,2026-12-16T11:13:06Z,2.782,2026-12-23T14:00:00Z,sbatch: Job 63335822 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001024 in partition gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-360m-tm120,63335825,submitted,regular,gpu,node,360,120,2026-12-16T11:13:08Z,2.781,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-720m-tm120,63335836,submitted,regular,gpu,node,720,120,2026-12-16T11:13:10Z,2.78,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-10m,63335857,submitted,shared,gpu,shared,10,,2026-12-16T11:13:12Z,2.78,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-60m,63335864,submitted,shared,gpu,shared,60,,2026-12-16T11:13:14Z,2.779,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-360m,,test_only,shared,gpu,shared,360,,2026-12-16T11:13:17Z,2.779,2026-12-23T14:00:00Z,sbatch: Job 63335869 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001005 in partition shared_gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-720m,,test_only,shared,gpu,shared,720,,2026-12-16T11:13:20Z,2.778,2026-12-23T14:00:00Z,sbatch: Job 63335875 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001037 in partition shared_gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-360m-tm120,63335891,submitted,shared,gpu,shared,360,120,2026-12-16T11:13:22Z,2.777,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-720m-tm120,63335907,submitted,shared,gpu,shared,720,120,2026-12-16T11:13:24Z,2.776,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-preempt-node-360m,,test_only,preempt,gpu,node,360,,2026-12-16T11:13:28Z,2.775,2026-12-23T14:00:00Z,sbatch: Job 63335924 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001229 in partition gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-preempt-node-360m-tm120,63335935,submitted,preempt,gpu,node,360,120,2026-12-16T11:13:30Z,2.775,,
+r1216-1112,prep-q-probe-r1216-1112-gpu-preempt-node-720m,,test_only,preempt,gpu,node,720,,2026-12-16T11:13:33Z,2.774,2026-12-23T14:00:00Z,sbatch: Job 63335952 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001229 in partition gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-preempt-node-720m-tm120,63335956,submitted,preempt,gpu,node,720,120,2026-12-16T11:13:35Z,2.773,,
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-1440m,,test_only,regular,cpu,node,1440,,2026-12-16T11:13:37Z,2.773,2026-12-23T14:00:00Z,sbatch: Job 63335958 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004146 in partition regular_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-regular-node-2880m,,test_only,regular,cpu,node,2880,,2026-12-16T11:13:39Z,2.772,2026-12-23T14:00:00Z,sbatch: Job 63335961 to start at 2026-12-23T14:00:00 a using 256 processors on nodes nid004146 in partition regular_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-1440m,,test_only,shared,cpu,shared,1440,,2026-12-16T11:13:41Z,2.772,2027-01-13T18:21:42Z,sbatch: Job 63335963 to start at 2027-01-13T18:21:42 a using 32 processors on nodes nid004084 in partition shared_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-cpu-shared-shared-2880m,,test_only,shared,cpu,shared,2880,,2026-12-16T11:13:44Z,2.771,2027-01-13T18:21:44Z,sbatch: Job 63335964 to start at 2027-01-13T18:21:44 a using 32 processors on nodes nid004084 in partition shared_milan_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-1440m,,test_only,regular,gpu,node,1440,,2026-12-16T11:13:46Z,2.77,2026-12-23T14:00:00Z,sbatch: Job 63335966 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001229 in partition gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-regular-node-2880m,,test_only,regular,gpu,node,2880,,2026-12-16T11:13:48Z,2.77,2026-12-23T14:00:00Z,sbatch: Job 63335968 to start at 2026-12-23T14:00:00 a using 128 processors on nodes nid001208 in partition gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-1440m,,test_only,shared,gpu,shared,1440,,2026-12-16T11:13:50Z,2.769,2026-12-23T14:00:00Z,sbatch: Job 63335972 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001037 in partition shared_gpu_ss11
+r1216-1112,prep-q-probe-r1216-1112-gpu-shared-shared-2880m,,test_only,shared,gpu,shared,2880,,2026-12-16T11:13:56Z,2.768,2026-12-23T14:00:00Z,sbatch: Job 63335976 to start at 2026-12-23T14:00:00 a using 32 processors on nodes nid001037 in partition shared_gpu_ss11
