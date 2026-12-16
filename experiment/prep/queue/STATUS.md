@@ -1,6 +1,6 @@
-# Status (updated 2026-12-16 02:55 UTC)
+# Status (updated 2026-12-16 04:56 UTC)
 
-- Done: build; QOS limits; mechanics; bundling b1, b2; history reference; probe rounds 1-5 (round 5 at 11.8 h to maintenance: 12 h requests test-only); class-M runtimes (CPU 4:02-4:09 h, GPU node 3:37 h); REPORT.md sections 2, 3, 6, 7, 8 drafted.
-- Running: bundling b3 (6 variants, submitted 02:54); two M runs packed on one CPU node (started 01:08, in OBDM); scrontab sampler OK; probe rounds (next 05:12); NERSC snapshot hourly.
-- Ledger: 51.4 CPU + 43.9 GPU node-hours.
-- Next: bundle report b1-b3 ~04:00; recipe text and queue_policy.json; stop at 12:00 UTC; final push by 13:00 UTC.
+- Done: build; QOS limits; mechanics; bundling b1-b3 (288 runs OK); history reference; probe rounds 1-5; class-M runs incl. packed pair (3:29/3:33 h, beats single 4:02-4:09 h); REPORT.md recipe + sections 2, 3, 6-8; queue_policy.json draft.
+- Running: scrontab sampler OK; probe rounds (next 05:12, 08:12, 11:12); NERSC snapshot hourly.
+- Ledger: 55.9 CPU + 44.6 GPU node-hours.
+- Next: stop at 12:00 UTC (collect cancels pending probes); final analyze + report tables; remove scrontab block; push by 13:00 UTC.
