@@ -109,6 +109,18 @@ int main(int argc, char** argv){
   }
   printf("CPU emax=%d threads=%d comm222_phss=%.4f comm222_pp_hhss=%.4f comm122ss=%.4f\n",emax,omp_get_max_threads(),tph,tpp,t122); fflush(stdout);
   if (mode=="cpu") return 0;
+  if (mode=="cpuflat"){
+    std::vector<double> Xf(T.opSize), Yf(T.opSize), Zf(T.opSize,0.0), Zcf(T.opSize);
+    for (int ch=0; ch<T.nch; ch++){ int n=T.chN[ch]; if (!n) continue;
+      std::copy(X.TwoBody.GetMatrix(ch,ch).memptr(), X.TwoBody.GetMatrix(ch,ch).memptr()+(long)n*n, Xf.begin()+T.chOff[ch]);
+      std::copy(Y.TwoBody.GetMatrix(ch,ch).memptr(), Y.TwoBody.GetMatrix(ch,ch).memptr()+(long)n*n, Yf.begin()+T.chOff[ch]);
+      std::copy(Zc.TwoBody.GetMatrix(ch,ch).memptr(), Zc.TwoBody.GetMatrix(ch,ch).memptr()+(long)n*n, Zcf.begin()+T.chOff[ch]); }
+    G222Timing tf; g222_cpuflat_run(T, Xf.data(), Yf.data(), Zf.data(), reps, tf);
+    double md=0, mz=0; for (long i=0;i<T.opSize;i++){ md=std::max(md,std::fabs(Zf[i]-Zcf[i])); mz=std::max(mz,std::fabs(Zcf[i])); }
+    printf("CPUFLAT emax=%d threads=%d fwd=%.4f zbar_gemm=%.4f zbar_sym=%.4f inv=%.4f pphh=%.4f total=%.4f\n",emax,omp_get_max_threads(),tf.pandya_fwd,tf.zbar_gemm,tf.zbar_sym,tf.inv_pandya,tf.pphh,tf.total);
+    printf("CHECKFLAT emax=%d max_abs_diff=%.3e max_abs_Z=%.3e rel=%.3e %s\n",emax,md,mz,md/std::max(mz,1e-300),(md<=1e-10*std::max(mz,1.0))?"PASS":"FAIL");
+    return 0;
+  }
 
   std::vector<double> Xf(T.opSize), Yf(T.opSize), Zf(T.opSize,0.0), Zcf(T.opSize);
   for (int ch=0; ch<T.nch; ch++){

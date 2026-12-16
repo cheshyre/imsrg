@@ -36,7 +36,7 @@ for res in sorted(glob.glob(os.path.join(root, "*", "results.txt"))):
         seen[f[0]] = dict(x.split("=", 1) for x in f[1:] if "=" in x)
     for tag, r in seen.items():
         d = os.path.join(root, job, tag)
-        if not os.path.isdir(d): continue
+        if not os.path.isdir(d) or tag.startswith("g222"): continue  # g222 benchmark: see collect_g222.py
         cmd = open(os.path.join(d, "cmdline")).read().strip()
         env = open(os.path.join(d, "env.txt")).read() if os.path.exists(os.path.join(d, "env.txt")) else ""
         p = kv(cmd)
@@ -55,7 +55,8 @@ for res in sorted(glob.glob(os.path.join(root, "*", "results.txt"))):
             config = "cpu"
         if perf: config += "+perf"
         if "pack" in tag: config += "-packed"
-        if "IMSRG_GPU" in env: config = "IMSRG_USE_GPU"
+        if build in ("gpu", "gpu2"):
+            config = ("comm222-offload" if build == "gpu" else "comm122+comm222-offload") + ("-packed" if "pack" in tag else "")
         out = open(os.path.join(d, "out.txt"), errors="replace").read().splitlines()
         def ts(pat):
             for l in out:
@@ -93,7 +94,7 @@ for res in sorted(glob.glob(os.path.join(root, "*", "results.txt"))):
             input=("Minnesota" if p.get("2bme") == "Minnesota" else ("EM1.8/2.0 NN-only" if p.get("3bme","none") == "none" else "EM1.8/2.0 NN+3N")),
             nucleus=p.get("reference", ""), emax=p.get("emax", ""), e3max_imsrg=p.get("e3max_imsrg", ""),
             imsrg3=p.get("IMSRG3", "false"), obdm=p.get("compute_obdm", "false"),
-            threads=r.get("threads", ""), gpus=gpus_of(config, env),
+            threads=r.get("threads", ""), gpus=("1" if build in ("gpu", "gpu2") else gpus_of(config, env)),
             rc=r.get("rc"), wall_s=r.get("wall_s"), peak_rss_gb=r.get("peak_rss_gb"), gpu_mem_gb=r.get("gpu_mem_gb"),
             gs_s=(t_core - t0) if (t_core and t0) else "", flow_steps=nsteps, s_per_flow_step=sps, core_energy=core or "",
             obdm_n=nobdm or "", obdm_s=(t_obdm1 - t_obdm0) if (t_obdm0 and t_obdm1) else "",

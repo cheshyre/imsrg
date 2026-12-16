@@ -25,4 +25,5 @@ struct G222Timing {
 
 // Runs the GPU version of comm222_phss + comm222_pp_hhss: Z += [X,Y]_2b(pp/hh + ph).
 // Z must be zero on entry. Times are per call (mean over reps after one warm-up), in seconds.
+void g222_cpuflat_run(const G222Tables& T, const double* X, const double* Y, double* Z, int reps, G222Timing& t);
 void g222_gpu_run(const G222Tables& T, const double* X, const double* Y, double* Z, int reps, G222Timing& t);
