@@ -223,3 +223,37 @@ utc,hours_to_maint,jobid,name,qos,time_limit,est_start_utc,reason
 2026-12-16T00:30:11Z,13.497,63248046,prep-q-mech-scron,cron,5:00,2027-12-15T15:20:00Z,BeginTime
 2026-12-16T00:30:11Z,13.497,63286903,prep-q-probe-r1215-2312-cpu-regular-node-360m-tm120,regular_1,6:00:00,N/A,Priority
 2026-12-16T00:30:11Z,13.497,63286905,prep-q-probe-r1215-2312-cpu-regular-node-720m-tm120,regular_1,12:00:00,N/A,Priority
+2026-12-16T01:00:18Z,12.995,63248045,prep-q-nersc,cron,10:00,2026-12-16T01:07:00Z,BeginTime
+2026-12-16T01:00:18Z,12.995,63248044,prep-q-proberound,cron,20:00,2026-12-16T02:12:00Z,BeginTime
+2026-12-16T01:00:18Z,12.995,63248084,prep-q-mech-survive-cron,cron,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T01:00:18Z,12.995,63248085,prep-q-mech-survive-shared,shared,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T01:00:18Z,12.995,63248046,prep-q-mech-scron,cron,5:00,2027-12-15T15:20:00Z,BeginTime
+2026-12-16T01:00:18Z,12.995,63286935,prep-q-probe-r1215-2312-gpu-debug_preempt-node-10m,debug_preempt,10:00,N/A,None
+2026-12-16T01:00:18Z,12.995,63286946,prep-q-probe-r1215-2312-gpu-regular-node-720m,gpu_regular,12:00:00,N/A,Priority
+2026-12-16T01:00:18Z,12.995,63286956,prep-q-probe-r1215-2312-gpu-regular-node-720m-tm120,gpu_regular,12:00:00,N/A,Priority
+2026-12-16T01:00:18Z,12.995,63291968,prep-q-M-cpu-e10-pack2,regular_1,6:30:00,N/A,Priority
+2026-12-16T01:30:14Z,12.496,63248045,prep-q-nersc,cron,10:00,2026-12-16T02:07:00Z,BeginTime
+2026-12-16T01:30:14Z,12.496,63248044,prep-q-proberound,cron,20:00,2026-12-16T02:12:00Z,BeginTime
+2026-12-16T01:30:14Z,12.496,63248084,prep-q-mech-survive-cron,cron,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T01:30:14Z,12.496,63248085,prep-q-mech-survive-shared,shared,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T01:30:14Z,12.496,63248046,prep-q-mech-scron,cron,5:00,2027-12-15T15:20:00Z,BeginTime
+2026-12-16T01:30:14Z,12.496,63286935,prep-q-probe-r1215-2312-gpu-debug_preempt-node-10m,debug_preempt,10:00,N/A,Resources
+2026-12-16T02:00:12Z,11.996,63286935,prep-q-probe-r1215-2312-gpu-debug_preempt-node-10m,debug_preempt,10:00,2026-12-16T02:02:16Z,Resources
+2026-12-16T02:00:12Z,11.996,63248045,prep-q-nersc,cron,10:00,2026-12-16T02:07:00Z,BeginTime
+2026-12-16T02:00:12Z,11.996,63248044,prep-q-proberound,cron,20:00,2026-12-16T02:12:00Z,BeginTime
+2026-12-16T02:00:12Z,11.996,63248084,prep-q-mech-survive-cron,cron,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T02:00:12Z,11.996,63248085,prep-q-mech-survive-shared,shared,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T02:00:12Z,11.996,63248046,prep-q-mech-scron,cron,5:00,2027-12-15T15:20:00Z,BeginTime
+2026-12-16T02:30:12Z,11.497,63286935,prep-q-probe-r1215-2312-gpu-debug_preempt-node-10m,debug_preempt,10:00,2026-12-16T02:32:17Z,Resources
+2026-12-16T02:30:12Z,11.497,63296207,prep-q-probe-r1216-0212-cpu-debug_preempt-node-10m,debug_preempt,10:00,2026-12-16T02:32:17Z,Priority
+2026-12-16T02:30:12Z,11.497,63296213,prep-q-probe-r1216-0212-cpu-regular-node-360m,regular_1,6:00:00,2026-12-16T02:32:17Z,Priority
+2026-12-16T02:30:12Z,11.497,63296230,prep-q-probe-r1216-0212-cpu-regular-node-360m-tm120,regular_1,6:00:00,2026-12-16T02:32:17Z,Priority
+2026-12-16T02:30:12Z,11.497,63296231,prep-q-probe-r1216-0212-cpu-regular-node-720m-tm120,regular_1,12:00:00,2026-12-16T02:32:17Z,"ReqNodeNotAvail, Reserved for maintenance"
+2026-12-16T02:30:12Z,11.497,63296248,prep-q-probe-r1216-0212-cpu-preempt-node-720m-tm120,preempt,12:00:00,2026-12-16T02:32:17Z,"ReqNodeNotAvail, Reserved for maintenance"
+2026-12-16T02:30:12Z,11.497,63296255,prep-q-probe-r1216-0212-gpu-debug_preempt-node-10m,debug_preempt,10:00,2026-12-16T02:32:17Z,Resources
+2026-12-16T02:30:12Z,11.497,63296281,prep-q-probe-r1216-0212-gpu-regular-node-720m-tm120,gpu_regular,12:00:00,2026-12-16T02:32:17Z,"ReqNodeNotAvail, Reserved for maintenance"
+2026-12-16T02:30:12Z,11.497,63248045,prep-q-nersc,cron,10:00,2026-12-16T03:07:00Z,BeginTime
+2026-12-16T02:30:12Z,11.497,63248044,prep-q-proberound,cron,20:00,2026-12-16T05:12:00Z,BeginTime
+2026-12-16T02:30:12Z,11.497,63248084,prep-q-mech-survive-cron,cron,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T02:30:12Z,11.497,63248085,prep-q-mech-survive-shared,shared,2:00,2026-12-17T08:00:00Z,BeginTime
+2026-12-16T02:30:12Z,11.497,63248046,prep-q-mech-scron,cron,5:00,2027-12-15T15:20:00Z,BeginTime

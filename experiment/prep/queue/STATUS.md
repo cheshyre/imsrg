@@ -1,7 +1,6 @@
-# Status (updated 2026-12-16 00:55 UTC)
+# Status (updated 2026-12-16 02:55 UTC)
 
-- Done: build; QOS limits; mechanics; bundling b1 and b2 (192 runs OK); history reference; probe rounds 1-4; REPORT.md limits and mechanics sections.
-- Class M (emax 10, e3max 24, OBDM): CPU node 4:09 h (128 threads) / 4:02 h (64 threads); GPU node 3:37 h (64 threads); 29 GB RSS.
-- Running: two M runs packed on one CPU node (job 63291968, submitted 00:54); scrontab sampler OK; probe rounds every 3 h (next 02:12); NERSC snapshot hourly.
-- Ledger: 45.9 CPU + 35.7 GPU node-hours.
-- Next: b3 ~03:00 UTC; recipe text; stop at 12:00 UTC Dec 16; final push by 13:00 UTC.
+- Done: build; QOS limits; mechanics; bundling b1, b2; history reference; probe rounds 1-5 (round 5 at 11.8 h to maintenance: 12 h requests test-only); class-M runtimes (CPU 4:02-4:09 h, GPU node 3:37 h); REPORT.md sections 2, 3, 6, 7, 8 drafted.
+- Running: bundling b3 (6 variants, submitted 02:54); two M runs packed on one CPU node (started 01:08, in OBDM); scrontab sampler OK; probe rounds (next 05:12); NERSC snapshot hourly.
+- Ledger: 51.4 CPU + 43.9 GPU node-hours.
+- Next: bundle report b1-b3 ~04:00; recipe text and queue_policy.json; stop at 12:00 UTC; final push by 13:00 UTC.
