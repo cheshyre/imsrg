@@ -1,0 +1,197 @@
+{
+  "updated": "2026-12-15T23:25Z",
+  "measured_on": "Perlmutter CPU (2x EPYC 7763, 128 cores, 8 NUMA domains x 16 cores, 503 GB)",
+  "build": {
+    "name": "libsci-zen3",
+    "binary": "/pscratch/sd/h/heinzm/nat-prep/cpu/builds/libsci-zen3/imsrg++",
+    "recipe": "tools/build-perlmutter.sh libsci-zen3",
+    "modules": [
+      "PrgEnv-gnu/8.7.0",
+      "cray-libsci/26.03.0",
+      "cmake/3.30.2",
+      "cpu"
+    ],
+    "flags": "-O3 -DNDEBUG -march=znver3",
+    "commit": "f16af77bd8cff7ff41db3c2d3f983d37a2317bdc"
+  },
+  "interaction": "EM1.8/2.0 NN me2j emax16 e2max32 + 3N NO2B e3max=24 single precision, hw=16",
+  "binding": {
+    "packed": "OMP_PROC_BIND=close OMP_PLACES={i*T}:T",
+    "note": "differences between bindings < 10%"
+  },
+  "memory_rule": "mem request = measured peak * 1.1; peaks reproducible within 0.3%",
+  "wall_rule": "wall limit = measured * 1.5",
+  "workloads": {
+    "imsrg2_gs": {
+      "6": {
+        "runs_per_node": 16,
+        "threads": 8,
+        "mem_gb": 2,
+        "wall_limit_min": 10,
+        "measured": false,
+        "note": "packed not measured; 61-66 s at 128 threads"
+      },
+      "8": {
+        "runs_per_node": 16,
+        "threads": 8,
+        "mem_gb": 10,
+        "wall_limit_min": 13,
+        "measured_wall_s": 448,
+        "runs_per_node_hour": 128.7
+      },
+      "10": {
+        "runs_per_node": 16,
+        "threads": 8,
+        "mem_gb": 30,
+        "wall_limit_min": 64,
+        "measured_wall_s": 2554,
+        "runs_per_node_hour": 22.6,
+        "ca48": {
+          "measured_wall_s": 2948,
+          "wall_limit_min": 74,
+          "runs_per_node_hour": 19.5
+        }
+      },
+      "12": {
+        "runs_per_node": 8,
+        "threads": 16,
+        "mem_gb": 63,
+        "wall_limit_min": 142,
+        "measured_wall_s": 5676,
+        "runs_per_node_hour": 5.07,
+        "ca48": {
+          "measured_wall_s": 6145,
+          "wall_limit_min": 154,
+          "runs_per_node_hour": 4.69
+        }
+      },
+      "14": {
+        "runs_per_node": 1,
+        "threads": 128,
+        "mem_gb": {
+          "O16": 131,
+          "Ca48": 158
+        },
+        "wall_limit_min": {
+          "O16": 390,
+          "Ca48": 430
+        },
+        "measured_wall_s": {
+          "O16": 15604,
+          "Ca48": 17125
+        },
+        "note": "packing not measured; 3x32 fits memory (estimate)"
+      }
+    },
+    "obdm_full": {
+      "8": {
+        "runs_per_node": 8,
+        "threads": 16,
+        "mem_gb": 10,
+        "wall_limit_min": 43,
+        "measured_wall_s": 1700,
+        "n_transforms": 190,
+        "s_per_transform": 7.3
+      },
+      "10": {
+        "runs_per_node": 8,
+        "threads": 16,
+        "mem_gb": 31,
+        "wall_limit_min": 425,
+        "measured_wall_s": 16842,
+        "n_transforms": 322,
+        "s_per_transform": 47.4,
+        "densities_per_node_hour": 1.71,
+        "alternative_4x32": {
+          "measured_wall_s": 14338,
+          "densities_per_node_hour": 1
+        },
+        "ca48_wall_limit_min_estimate": 842
+      },
+      "12": {
+        "runs_per_node": 4,
+        "threads": 32,
+        "mem_gb": 63,
+        "wall_limit_min": 1980,
+        "measured": false,
+        "derived_wall_s": 78400,
+        "n_transforms": 504,
+        "note": "derived from 156 s per transformation at 128 threads"
+      },
+      "ca48_factor": 2,
+      "ca48_e10_single_128thr": {
+        "measured_wall_s": 28926,
+        "density_s": 27737,
+        "s_per_transform": 86.1
+      }
+    },
+    "nat_basis_plus_imsrg2": {
+      "12to8": {
+        "runs_per_node": 1,
+        "threads": 128,
+        "mem_gb": 63,
+        "wall_limit_min": 21,
+        "measured_wall_s": 841
+      },
+      "12to10": {
+        "runs_per_node": 1,
+        "threads": 128,
+        "mem_gb": 63,
+        "wall_limit_min": 37,
+        "measured_wall_s": 1469
+      },
+      "14to8": {
+        "runs_per_node": 1,
+        "threads": 128,
+        "mem_gb": 85,
+        "wall_limit_min": 35,
+        "measured_wall_s": 1385
+      },
+      "14to10": {
+        "runs_per_node": 4,
+        "threads": 32,
+        "mem_gb": 85,
+        "wall_limit_min": 81,
+        "measured_wall_s": 3211
+      },
+      "16to8": {
+        "runs_per_node": 1,
+        "threads": 128,
+        "mem_gb": 107,
+        "wall_limit_min": 64,
+        "measured_wall_s": 2531
+      },
+      "16to10": {
+        "runs_per_node": 4,
+        "threads": 32,
+        "mem_gb": 107,
+        "wall_limit_min": 125,
+        "measured_wall_s": 4992
+      }
+    },
+    "perturbative_triples": {
+      "extra_s_128thr": {
+        "6": 2.6,
+        "8": 21.5,
+        "10": 144
+      },
+      "rule": "IMSRG(2) shape, wall +15%"
+    },
+    "imsrg3": {
+      "usable": false,
+      "reason": "segfault with >=2 threads in comm233_pp_hhss; >430 GB at 16O emax=6 with any tested truncation"
+    }
+  },
+  "ca48_vs_o16": {
+    "imsrg2_time": 1.05,
+    "memory": 1,
+    "per_transform": 2
+  },
+  "shared_qos": {
+    "cores": 8,
+    "cpus_per_task": 16,
+    "e8_wall_s": 415,
+    "e10_wall_s": 2355
+  },
+  "status": "final"
+}
