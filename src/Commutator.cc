@@ -397,18 +397,19 @@ Operator CommutatorScalarScalar( const Operator& X, const Operator& Y)
 
    comm111ss(X, Y, Z);
    comm121ss(X, Y, Z);
+#ifdef IMSRG_USE_GPU
+   // comm122ss + comm222_pp_hh_221ss + comm222_phss on the GPU when supported
+   if ( not (X.particle_rank>1 and Y.particle_rank>1 and CommutatorGPU::comm122_222ss(X, Y, Z)) )
+#endif
+   {
    comm122ss(X, Y, Z); 
 
 
    if (X.particle_rank>1 and Y.particle_rank>1)
    {
-#ifdef IMSRG_USE_GPU
-     if ( not CommutatorGPU::comm222ss(X, Y, Z) )
-#endif
-     {
-       comm222_pp_hh_221ss(X, Y, Z);
-       comm222_phss(X, Y, Z);
-     }
+     comm222_pp_hh_221ss(X, Y, Z);
+     comm222_phss(X, Y, Z);
+   }
    }
 
    // TODO: I don't like that this gets done here. It should be in the individual commutator expressions themselves

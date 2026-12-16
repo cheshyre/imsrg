@@ -19,7 +19,7 @@ struct DevT {
   const int *chJ,*chN,*chKetOff; const long* chOff; const int *ketP,*ketQ; const double *wpp,*whh; const int* ketmapStd;
   const int *ccJ,*ccN,*ccNph,*ccKetOff,*ccPhOff; const long *ccZbarOff,*ccXbOff,*ccBOff;
   const int *ccKetP,*ccKetQ,*ccPhKets,*ketmapCC; const double* sixj;
-  const int *obI,*obJ;
+  const int *obI,*obJ,*obcOff,*obcList;
 };
 
 __device__ __forceinline__ int ph(int x){ return (x&1) ? -1 : 1; }
@@ -186,12 +186,45 @@ __global__ void k_221(DevT t, int npairs, const double* __restrict__ Mpp, const 
   if (i!=j) Z1[j + (long)i*t.norb] += t.hZ*v;
 }
 
+// comm122ss: W2(:,ij) = sum_a [Y2(:,aj) X1(a,i) - X2(:,aj) Y1(a,i)] f_ia + sum_a [Y2(:,ai) X1(a,j) - X2(:,ai) Y1(a,j)] f_ja
+__global__ void k_122_w(DevT t, int ch, const double* __restrict__ X, const double* __restrict__ Y,
+                        const double* __restrict__ X1, const double* __restrict__ Y1, double* W){
+  const int n=t.chN[ch];
+  const int r = blockIdx.x*blockDim.x+threadIdx.x, cij = blockIdx.y*blockDim.y+threadIdx.y;
+  if (r>=n || cij>=n) return;
+  const int J=t.chJ[ch], off=t.chKetOff[ch];
+  const int i=t.ketP[off+cij], j=t.ketQ[off+cij];
+  const double flip = -(double)ph((t.j2[i]+t.j2[j])/2 - J);
+  const double* X2=X+t.chOff[ch]; const double* Y2=Y+t.chOff[ch];
+  const long base=(long)ch*t.nkg; const int N=t.norb;
+  double w=0;
+  for (int q=t.obcOff[i]; q<t.obcOff[i+1]; q++){
+    const int a=t.obcList[q];
+    const int k = t.ketmapStd[base + idx2(min(a,j),max(a,j),N)]; if (k<0) continue;
+    double f = a>j ? flip : (a==j ? M_SQRT2 : 1.0); if (i==j) f*=M_SQRT1_2;
+    w += (Y2[r+(long)k*n]*X1[a+(long)i*N] - X2[r+(long)k*n]*Y1[a+(long)i*N])*f;
+  }
+  if (i!=j) for (int q=t.obcOff[j]; q<t.obcOff[j+1]; q++){
+    const int a=t.obcList[q];
+    const int k = t.ketmapStd[base + idx2(min(a,i),max(a,i),N)]; if (k<0) continue;
+    double f = i>a ? flip : (i==a ? M_SQRT2 : 1.0);
+    w += (Y2[r+(long)k*n]*X1[a+(long)j*N] - X2[r+(long)k*n]*Y1[a+(long)j*N])*f;
+  }
+  if (i==j) w*=2;
+  W[r+(long)cij*n] = w;
+}
+__global__ void k_122_add(int n, double hZ, const double* __restrict__ W, double* Z){
+  const int i = blockIdx.x*blockDim.x+threadIdx.x, k = blockIdx.y*blockDim.y+threadIdx.y;
+  if (i>=n || k>=n) return;
+  Z[i+(long)k*n] -= W[i+(long)k*n] + hZ*W[k+(long)i*n];
+}
+
 // ---------------------------------------------------------------- context
 static const int NS=4;
 struct Ctx {
   bool ok=false; DevT d; Tables T;
-  double *dX=0,*dY=0,*dZ=0,*dPool=0,*dXb=0,*dB=0,*dZ1=0,*dS[NS]={0},*dS2[NS]={0};
-  double *hX=0,*hY=0,*hZ=0,*hZ1=0;
+  double *dX=0,*dY=0,*dZ=0,*dPool=0,*dXb=0,*dB=0,*dZ1=0,*dX1=0,*dY1=0,*dS[NS]={0},*dS2[NS]={0};
+  double *hX=0,*hY=0,*hZ=0,*hZ1=0,*hX1=0,*hY1=0;
   std::vector<void*> tabs;
   cudaStream_t st[NS]; cublasHandle_t hb[NS];
 };
@@ -205,9 +238,9 @@ template<class V> static auto up(const V& v) -> decltype(&v[0]) {
 void Release(){
   if (!C.ok) return;
   for (auto p: C.tabs) cudaFree(p); C.tabs.clear();
-  cudaFree(C.dX); cudaFree(C.dY); cudaFree(C.dZ); cudaFree(C.dPool); cudaFree(C.dXb); cudaFree(C.dB); cudaFree(C.dZ1);
+  cudaFree(C.dX); cudaFree(C.dY); cudaFree(C.dZ); cudaFree(C.dPool); cudaFree(C.dXb); cudaFree(C.dB); cudaFree(C.dZ1); cudaFree(C.dX1); cudaFree(C.dY1);
   for(int s=0;s<NS;s++){ cudaFree(C.dS[s]); cudaFree(C.dS2[s]); cublasDestroy(C.hb[s]); cudaStreamDestroy(C.st[s]); }
-  cudaFreeHost(C.hX); cudaFreeHost(C.hY); cudaFreeHost(C.hZ); cudaFreeHost(C.hZ1);
+  cudaFreeHost(C.hX); cudaFreeHost(C.hY); cudaFreeHost(C.hZ); cudaFreeHost(C.hZ1); cudaFreeHost(C.hX1); cudaFreeHost(C.hY1);
   C = Ctx();
 }
 
@@ -228,23 +261,25 @@ bool Setup(const Tables& T){
   d.ccJ=up(T.ccJ); d.ccN=up(T.ccN); d.ccNph=up(T.ccNph); d.ccKetOff=up(T.ccKetOff); d.ccPhOff=up(T.ccPhOff);
   d.ccZbarOff=up(T.ccZbarOff); d.ccXbOff=up(T.ccXbOff); d.ccBOff=up(T.ccBOff);
   d.ccKetP=up(T.ccKetP); d.ccKetQ=up(T.ccKetQ); d.ccPhKets=up(T.ccPhKets); d.ketmapCC=up(T.ketmapCC);
-  d.sixj=up(T.sixj); d.obI=up(T.obI); d.obJ=up(T.obJ);
+  d.sixj=up(T.sixj); d.obI=up(T.obI); d.obJ=up(T.obJ); d.obcOff=up(T.obcOff); d.obcList=up(T.obcList);
   size_t obs=(size_t)T.opSize*8;
   CK(cudaMalloc(&C.dX,obs)); CK(cudaMalloc(&C.dY,obs)); CK(cudaMalloc(&C.dZ,obs));
   CK(cudaMalloc(&C.dPool,(size_t)pool)); CK(cudaMalloc(&C.dXb,std::max<long>(1,T.xbSize)*8)); CK(cudaMalloc(&C.dB,std::max<long>(1,T.bSize)*8));
-  CK(cudaMalloc(&C.dZ1,(size_t)T.norb*T.norb*8));
+  CK(cudaMalloc(&C.dZ1,(size_t)T.norb*T.norb*8)); CK(cudaMalloc(&C.dX1,(size_t)T.norb*T.norb*8)); CK(cudaMalloc(&C.dY1,(size_t)T.norb*T.norb*8));
   for(int s=0;s<NS;s++){ CK(cudaMalloc(&C.dS[s],(size_t)T.maxN*T.maxN*8)); CK(cudaMalloc(&C.dS2[s],(size_t)T.maxN*T.maxN*8));
     CK(cudaStreamCreate(&C.st[s])); CB(cublasCreate(&C.hb[s])); CB(cublasSetStream(C.hb[s],C.st[s])); }
   CK(cudaMallocHost(&C.hX,obs)); CK(cudaMallocHost(&C.hY,obs)); CK(cudaMallocHost(&C.hZ,obs)); CK(cudaMallocHost(&C.hZ1,(size_t)T.norb*T.norb*8));
+  CK(cudaMallocHost(&C.hX1,(size_t)T.norb*T.norb*8)); CK(cudaMallocHost(&C.hY1,(size_t)T.norb*T.norb*8));
   C.ok=true;
   return true;
 }
 
 double* StageX(){return C.hX;} double* StageY(){return C.hY;} double* StageZ(){return C.hZ;} double* StageZ1(){return C.hZ1;}
+double* StageX1(){return C.hX1;} double* StageY1(){return C.hY1;}
 
 static double now_s(){ timespec ts; clock_gettime(CLOCK_MONOTONIC,&ts); return ts.tv_sec + 1e-9*ts.tv_nsec; }
 
-void Run(int hX, int hY, int hZ, Times& tm){
+void Run(int hX, int hY, int hZ, bool with122, Times& tm){
   (void)hX;
   const Tables& T=C.T; DevT d=C.d; d.hY=hY; d.hZ=hZ;
   const size_t obs=(size_t)T.opSize*8;
@@ -252,6 +287,8 @@ void Run(int hX, int hY, int hZ, Times& tm){
   CK(cudaMemcpyAsync(C.dX,C.hX,obs,cudaMemcpyHostToDevice,C.st[0]));
   CK(cudaMemcpyAsync(C.dY,C.hY,obs,cudaMemcpyHostToDevice,C.st[0]));
   CK(cudaMemsetAsync(C.dZ,0,obs,C.st[0])); CK(cudaMemsetAsync(C.dZ1,0,(size_t)T.norb*T.norb*8,C.st[0]));
+  if (with122){ CK(cudaMemcpyAsync(C.dX1,C.hX1,(size_t)T.norb*T.norb*8,cudaMemcpyHostToDevice,C.st[0]));
+                CK(cudaMemcpyAsync(C.dY1,C.hY1,(size_t)T.norb*T.norb*8,cudaMemcpyHostToDevice,C.st[0])); }
   CK(cudaStreamSynchronize(C.st[0]));
   double t1=now_s();
   const double one=1, zero=0;
@@ -284,6 +321,14 @@ void Run(int hX, int hY, int hZ, Times& tm){
     CB(cublasDgemm(C.hb[s],CUBLAS_OP_N,CUBLAS_OP_N,n,n,n,&one,C.dX+T.chOff[ch],n,C.dS2[s],n,&zero,dMhh+T.chOff[ch],n));
     dim3 bl(16,16), gr((n+15)/16,(n+15)/16);
     k_pphh_sym_add<<<gr,bl,0,C.st[s]>>>(n,(double)hZ,dMpp+T.chOff[ch],dMhh+T.chOff[ch],C.dZ+T.chOff[ch]);
+  }
+  if (with122){
+    for (int ch=0; ch<T.nch; ch++){
+      int n=T.chN[ch]; if (n==0) continue; int s=ch%NS;
+      dim3 bl(32,8), gr((n+31)/32,(n+7)/8);
+      k_122_w<<<gr,bl,0,C.st[s]>>>(d,ch,C.dX,C.dY,C.dX1,C.dY1,C.dS[s]);
+      k_122_add<<<gr,bl,0,C.st[s]>>>(n,(double)hZ,C.dS[s],C.dZ+T.chOff[ch]);
+    }
   }
   CK(cudaDeviceSynchronize());
   int np=T.obI.size();

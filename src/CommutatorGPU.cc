@@ -92,6 +92,9 @@ static bool Build(ModelSpace& ms){
    }
   for (int i=0;i<T.norb;i++) for (int j=i;j<T.norb;j++)
     if (T.l[i]==T.l[j] and T.j2[i]==T.j2[j] and T.tz2[i]==T.tz2[j]) { T.obI.push_back(i); T.obJ.push_back(j); }
+  for (int i=0;i<T.norb;i++){ T.obcOff.push_back(T.obcList.size());
+    for (int a=0;a<T.norb;a++) if (T.l[i]==T.l[a] and T.j2[i]==T.j2[a] and T.tz2[i]==T.tz2[a]) T.obcList.push_back(a); }
+  T.obcOff.push_back(T.obcList.size());
   if (not cgpu::Setup(T)) return false;
   nch_cached=T.nch; chOff_cached=T.chOff; chN_cached=T.chN; norb_cached=T.norb;
   return true;
@@ -102,7 +105,11 @@ static bool Supported(const Operator& O){
          and (O.IsHermitian() or O.IsAntiHermitian());
 }
 
-bool comm222ss(const Operator& X, const Operator& Y, Operator& Z){
+static bool Offload(const Operator& X, const Operator& Y, Operator& Z, bool with122);
+bool comm222ss(const Operator& X, const Operator& Y, Operator& Z){ return Offload(X,Y,Z,false); }
+bool comm122_222ss(const Operator& X, const Operator& Y, Operator& Z){ return Offload(X,Y,Z,true); }
+
+static bool Offload(const Operator& X, const Operator& Y, Operator& Z, bool with122){
   static bool first=true;
   if (first){ first=false; const char* e=getenv("IMSRG_GPU"); if (e and std::string(e)=="0") disabled=true;
               std::cout << "CommutatorGPU: comm222 offload " << (disabled? "disabled (IMSRG_GPU=0)" : "enabled") << std::endl; }
@@ -126,9 +133,13 @@ bool comm222ss(const Operator& X, const Operator& Y, Operator& Z){
     std::memcpy(hX+chOff_cached[ch], X.TwoBody.GetMatrix(ch,ch).memptr(), ne*8);
     std::memcpy(hY+chOff_cached[ch], Y.TwoBody.GetMatrix(ch,ch).memptr(), ne*8);
   }
+  if (with122){
+    std::memcpy(cgpu::StageX1(), X.OneBody.memptr(), (size_t)norb_cached*norb_cached*8);
+    std::memcpy(cgpu::StageY1(), Y.OneBody.memptr(), (size_t)norb_cached*norb_cached*8);
+  }
   double t1 = omp_get_wtime();
   cgpu::Times tm;
-  cgpu::Run(X.IsHermitian()?1:-1, Y.IsHermitian()?1:-1, Z.IsHermitian()?1:-1, tm);
+  cgpu::Run(X.IsHermitian()?1:-1, Y.IsHermitian()?1:-1, Z.IsHermitian()?1:-1, with122, tm);
   double t2 = omp_get_wtime();
   #pragma omp parallel for schedule(dynamic,1)
   for (int ch=0; ch<nch_cached; ch++){
@@ -146,6 +157,7 @@ bool comm222ss(const Operator& X, const Operator& Y, Operator& Z){
   X.profiler.timer["comm222_gpu_unpack"] += t3-t2;
   X.profiler.timer["comm222_gpu"] += t3-t0;
   X.profiler.counter["N_comm222_gpu"] += 1;
+  if (with122) X.profiler.counter["N_comm122_gpu"] += 1;
   return true;
 }
 

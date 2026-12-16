@@ -7,5 +7,7 @@ namespace CommutatorGPU {
   // Returns false without touching Z when the case is not supported (caller then runs the CPU code).
   // Runtime switch: IMSRG_GPU=0 disables the offload.
   bool comm222ss(const Operator& X, const Operator& Y, Operator& Z);
+  // Same, plus comm122ss.
+  bool comm122_222ss(const Operator& X, const Operator& Y, Operator& Z);
 }
 #endif

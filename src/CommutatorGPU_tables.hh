@@ -19,6 +19,7 @@ struct Tables {
   std::vector<int> ketmapCC;                                           // nchcc*nkg
   std::vector<double> sixj;                                            // D1^4*D2^2, ((((a*D1+b)*D2+J)*D1+c)*D1+d)*D2+J6
   std::vector<int> obI, obJ;                                           // one-body pairs (i<=j, same l,j2,tz)
+  std::vector<int> obcOff, obcList;                                    // per orbit: orbits with the same l,j2,tz (norb+1 offsets)
   long opSize=0, zbarSize=0, xbSize=0, bSize=0;
 };
 
@@ -27,10 +28,10 @@ struct Times { double h2d=0, kernels=0, d2h=0; };
 // Upload tables and allocate device + pinned host buffers. Returns false (and frees everything) if it does not fit.
 bool Setup(const Tables& T);
 void Release();
-// Pinned host staging buffers of size opSize (X, Y in; Z out) and norb*norb (Z1 out).
-double* StageX(); double* StageY(); double* StageZ(); double* StageZ1();
-// Z2 = [X,Y]_(pp/hh + ph) two-body part, Z1 = 221 one-body part, from the staged X, Y.
-void Run(int hX, int hY, int hZ, Times& t);
+// Pinned host staging buffers of size opSize (X, Y in; Z out) and norb*norb (X1, Y1 in; Z1 out).
+double* StageX(); double* StageY(); double* StageZ(); double* StageZ1(); double* StageX1(); double* StageY1();
+// Z2 = [X,Y]_(pp/hh + ph) two-body part (+ comm122 if with122), Z1 = 221 one-body part, from the staged X, Y (X1, Y1).
+void Run(int hX, int hY, int hZ, bool with122, Times& t);
 
 } // namespace cgpu
 #endif
