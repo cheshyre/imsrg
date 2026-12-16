@@ -1,6 +1,6 @@
 # Getting jobs through the Perlmutter queue: recipe for the 10-day study (Dec 18-28, 2026)
 
-Measured 2026-12-15 12:00 UTC to 2026-12-16 12:00 UTC (the 24 h before the Dec 16 maintenance) by preparation session 3.
+Measured 2026-12-15 14:00 UTC to 2026-12-16 12:00 UTC (the 24 h before the Dec 16 maintenance) by preparation session 3.
 Project m5410 (CPU) and m5410_g (GPU). Every job of this session is named `prep-q-*`.
 All times are UTC. Waits are submit to start, in minutes.
 
@@ -75,9 +75,9 @@ Per-job statistics are in `data/history_waits.csv`.
 <!-- auto:recipe -->
 | class | submission | probes: median / p90 wait (min) | probe count | Dec 1-12 2026: median (p90) of per-user median wait, min | Dec 18-28 2025 holidays: same | 48 h after Nov 11 maintenance: same |
 |---|---|---|---|---|---|---|
-| S | CPU shared, 32 cores, <=1 h | 1.0 / 6.9 | 14 of 14 started | 9.9 (59) | 0.8 (20) | 8.9 (56) |
-| S | CPU full node bundle (16 runs), <=1 h | 2.2 / 24 | 14 of 14 started | 47 (268) | 13 (168) | 25 (81) |
-| S | GPU shared (1 GPU, 32 threads), <=1 h | 0.5 / 14 | 14 of 14 started | 3.0 (14) | 5.1 (37) | 4.5 (43) |
+| S | CPU shared, 32 cores, <=1 h | 1.0 / 6.9 | 16 of 16 started | 9.9 (59) | 0.8 (20) | 8.9 (56) |
+| S | CPU full node bundle (16 runs), <=1 h | 2.2 / 24 | 16 of 16 started | 47 (268) | 13 (168) | 25 (81) |
+| S | GPU shared (1 GPU, 32 threads), <=1 h | 0.5 / 14 | 16 of 16 started | 3.0 (14) | 5.1 (37) | 4.5 (43) |
 | M | CPU full node, 6-12 h | 2.2 / 61 | 10 of 10 started | 68 (270) | 16 (190) | 41 (159) |
 | M | GPU full node, 6-12 h | 41 / 218 | 10 of 10 started | 292 (1397) | 144 (1482) | 1019 (2637) |
 | M | CPU preempt node, 6-12 h | 1.8 / 30 | 10 of 10 started | 92 (993) | 10 (84) | 99 (169) |
@@ -129,7 +129,7 @@ Each test, with the exact commands and output, is in `data/mechanics.log`.
 | Mechanic | Verdict | Evidence |
 |---|---|---|
 | sbatch from a scrontab job | **Works only with the workaround.** The sbatch itself succeeds, but the child inherits `SLURM_MEM_PER_CPU=2048` from scrontab, and its first `srun` dies with "SLURM_MEM_PER_CPU, SLURM_MEM_PER_GPU, and SLURM_MEM_PER_NODE are mutually exclusive". With `unset ${!SLURM_@}` before sbatch, the child runs normally. | Real scrontab entry (job 63248046, 15:20 UTC) and a login-submitted cron job, both with and without the workaround. All our scrontab entries use `tools/queue/cron_wrap.sh`, which unsets `SLURM_*`. |
-| scrontab as a 10-day driver | **Works** (this measurement ran from scrontab: sampler every 30 min, probe rounds every 3 h, NERSC snapshot hourly; see the run count in section 5). Times are in UTC. Editing scrontab cancels and resubmits every entry with new job IDs. | `logs/cron-*.out`, `data/sampling.csv` |
+| scrontab as a 10-day driver | **Works** (this measurement ran from scrontab: sampler every 30 min, probe rounds every 3 h, NERSC snapshot hourly: 44 of 44 sampler runs from 14:30 to 12:00 with no gap, 7 of 7 scheduled probe rounds, 21 of 21 hourly snapshots). Times are in UTC. Editing scrontab cancels and resubmits every entry with new job IDs. | `logs/cron-*.out`, `data/sampling.csv` |
 | `--begin` in the cron QOS | **Works**, exact to the second (`--begin=now+10minutes` started at the begin time). Limits: `-c` at most 2, wall at most 24 h (25 h rejected), `-C cron` required, 40 cron jobs per user. `--begin=now+30days` is accepted. | mechanics.log, 14:16-14:27 |
 | `afterok` | **Works on success.** When the parent fails, the child stays PENDING forever with reason DependencyNeverSatisfied (no `kill_invalid_depend` in the config) and still counts against the 100-job backfill limit. | job 63246577, cancelled by hand |
 | `afterok` + `--kill-on-invalid-dep=yes` | **Works**: the child was cancelled 3 s after the parent failed. Use it on every dependent job. | jobs 63263214/63263228 |
@@ -196,6 +196,7 @@ Per round (median wait over the 10 min to 12 h requests of a cell; started/submi
 | r1216-0212 | 12 | 26 (5/5) | 6.0 (5/5) | 8.1 (3/3) | 12 (5/5) | 0.4 (5/5) | 4.0 (3/3) |
 | r1216-0512 | 8.8 | 2.2 (5/5) | 11 (5/5) | 1.7 (3/3) | 3.3 (5/5) | 0.5 (5/5) | 3.7 (3/3) |
 | r1216-0812 | 5.8 | 0.3 (4/4) | 0.6 (4/4) | 1.3 (2/2) | 0.4 (4/4) | 0.4 (4/4) | 0.2 (2/2) |
+| r1216-1112 | 2.8 | 0.4 (4/4) | 0.3 (4/4) | 0.5 (2/2) | 14 (4/4) | 0.3 (4/4) | 27 (2/2) |
 <!-- /auto:rounds -->
 
 All cells, all rounds:
@@ -203,71 +204,71 @@ All cells, all rounds:
 <!-- auto:probe_summary -->
 | node | qos | size | request (min) | --time-min (min) | probes | started | cancelled at 6 h | pending | median wait | p90 wait | max wait | granted limits |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| cpu | debug | node | 10 | - | 7 | 7 | 0 | 0 | 0.1 | 0.1 | 0.1 | 00:10:00 |
-| cpu | debug_preempt | node | 10 | - | 7 | 7 | 0 | 0 | 32 | 219 | 273 | 00:10:00 |
+| cpu | debug | node | 10 | - | 8 | 8 | 0 | 0 | 0.1 | 0.1 | 0.2 | 00:10:00 |
+| cpu | debug_preempt | node | 10 | - | 8 | 8 | 0 | 0 | 32 | 219 | 273 | 00:10:00 |
 | cpu | preempt | node | 360 | - | 6 | 6 | 0 | 0 | 1.8 | 11 | 24 | 06:00:00 |
-| cpu | preempt | node | 360 | 120 | 7 | 7 | 0 | 0 | 1.7 | 11 | 24 | 05:46:00;06:00:00 |
+| cpu | preempt | node | 360 | 120 | 8 | 8 | 0 | 0 | 1.7 | 11 | 24 | 02:46:00;05:46:00;06:00:00 |
 | cpu | preempt | node | 720 | - | 4 | 4 | 0 | 0 | 30 | 65 | 65 | 12:00:00 |
-| cpu | preempt | node | 720 | 120 | 7 | 7 | 0 | 0 | 1.6 | 30 | 65 | 05:45:00;08:45:00;11:21:00;12:00:00 |
-| cpu | regular | node | 10 | - | 7 | 7 | 0 | 0 | 2.3 | 12 | 25 | 00:10:00 |
-| cpu | regular | node | 60 | - | 7 | 7 | 0 | 0 | 2.2 | 12 | 24 | 01:00:00 |
+| cpu | preempt | node | 720 | 120 | 8 | 8 | 0 | 0 | 1.6 | 30 | 65 | 02:46:00;05:45:00;08:45:00;11:21:00;12:00:00 |
+| cpu | regular | node | 10 | - | 8 | 8 | 0 | 0 | 2.3 | 12 | 25 | 00:10:00 |
+| cpu | regular | node | 60 | - | 8 | 8 | 0 | 0 | 2.2 | 12 | 24 | 01:00:00 |
 | cpu | regular | node | 360 | - | 6 | 6 | 0 | 0 | 2.2 | 30 | 61 | 06:00:00 |
-| cpu | regular | node | 360 | 120 | 7 | 7 | 0 | 0 | 2.1 | 36 | 89 | 05:47:00;06:00:00 |
+| cpu | regular | node | 360 | 120 | 8 | 8 | 0 | 0 | 2.1 | 36 | 89 | 02:47:00;05:47:00;06:00:00 |
 | cpu | regular | node | 720 | - | 4 | 4 | 0 | 0 | 30 | 65 | 65 | 12:00:00 |
-| cpu | regular | node | 720 | 120 | 7 | 7 | 0 | 0 | 2.1 | 36 | 89 | 05:46:00;08:45:00;11:14:00;12:00:00 |
-| cpu | shared | shared | 10 | - | 7 | 7 | 0 | 0 | 0.7 | 4.8 | 6.9 | 00:10:00 |
-| cpu | shared | shared | 60 | - | 7 | 7 | 0 | 0 | 1.1 | 4.8 | 7.6 | 01:00:00 |
+| cpu | regular | node | 720 | 120 | 8 | 8 | 0 | 0 | 2.1 | 36 | 89 | 02:47:00;05:46:00;08:45:00;11:14:00;12:00:00 |
+| cpu | shared | shared | 10 | - | 8 | 8 | 0 | 0 | 0.7 | 4.8 | 6.9 | 00:10:00 |
+| cpu | shared | shared | 60 | - | 8 | 8 | 0 | 0 | 1.1 | 4.8 | 7.6 | 01:00:00 |
 | cpu | shared | shared | 360 | - | 6 | 6 | 0 | 0 | 1.0 | 11 | 12 | 06:00:00 |
-| cpu | shared | shared | 360 | 120 | 7 | 7 | 0 | 0 | 0.9 | 11 | 27 | 05:46:00;06:00:00 |
+| cpu | shared | shared | 360 | 120 | 8 | 8 | 0 | 0 | 0.9 | 11 | 27 | 02:47:00;05:46:00;06:00:00 |
 | cpu | shared | shared | 720 | - | 4 | 4 | 0 | 0 | 0.9 | 12 | 12 | 12:00:00 |
-| cpu | shared | shared | 720 | 120 | 7 | 7 | 0 | 0 | 0.8 | 15 | 28 | 05:46:00;08:32:00;11:32:00;12:00:00 |
-| gpu | debug | node | 10 | - | 7 | 7 | 0 | 0 | 0.5 | 0.7 | 0.8 | 00:10:00 |
-| gpu | debug_preempt | node | 10 | - | 7 | 7 | 0 | 0 | 47 | 183 | 354 | 00:10:00 |
+| cpu | shared | shared | 720 | 120 | 8 | 8 | 0 | 0 | 0.8 | 15 | 28 | 02:46:00;05:46:00;08:32:00;11:32:00;12:00:00 |
+| gpu | debug | node | 10 | - | 8 | 8 | 0 | 0 | 0.5 | 0.7 | 0.8 | 00:10:00 |
+| gpu | debug_preempt | node | 10 | - | 8 | 8 | 0 | 0 | 47 | 183 | 354 | 00:10:00 |
 | gpu | preempt | node | 360 | - | 6 | 6 | 0 | 0 | 4.0 | 17 | 90 | 06:00:00 |
-| gpu | preempt | node | 360 | 120 | 7 | 7 | 0 | 0 | 3.9 | 30 | 44 | 04:11:00;04:56:00;06:00:00 |
+| gpu | preempt | node | 360 | 120 | 8 | 8 | 0 | 0 | 8.6 | 30 | 44 | 02:19:00;04:11:00;04:56:00;06:00:00 |
 | gpu | preempt | node | 720 | - | 4 | 4 | 0 | 0 | 218 | 276 | 276 | 12:00:00 |
-| gpu | preempt | node | 720 | 120 | 7 | 7 | 0 | 0 | 12 | 44 | 73 | 04:11:00;04:56:00;06:52:00;07:57:00;08:42:00;10:44:00;11:33:00 |
-| gpu | regular | node | 10 | - | 7 | 7 | 0 | 0 | 4.5 | 11 | 16 | 00:10:00 |
-| gpu | regular | node | 60 | - | 7 | 7 | 0 | 0 | 4.5 | 16 | 27 | 01:00:00 |
+| gpu | preempt | node | 720 | 120 | 8 | 8 | 0 | 0 | 28 | 44 | 73 | 02:18:00;04:11:00;04:56:00;06:52:00;07:57:00;08:42:00;10:44:00;11:33:00 |
+| gpu | regular | node | 10 | - | 8 | 8 | 0 | 0 | 4.5 | 11 | 16 | 00:10:00 |
+| gpu | regular | node | 60 | - | 8 | 8 | 0 | 0 | 4.5 | 16 | 27 | 01:00:00 |
 | gpu | regular | node | 360 | - | 6 | 6 | 0 | 0 | 12 | 41 | 90 | 06:00:00 |
-| gpu | regular | node | 360 | 120 | 7 | 7 | 0 | 0 | 13 | 43 | 83 | 04:13:00;04:56:00;06:00:00 |
+| gpu | regular | node | 360 | 120 | 8 | 8 | 0 | 0 | 27 | 43 | 83 | 02:19:00;04:13:00;04:56:00;06:00:00 |
 | gpu | regular | node | 720 | - | 4 | 4 | 0 | 0 | 218 | 277 | 277 | 12:00:00 |
-| gpu | regular | node | 720 | 120 | 7 | 7 | 0 | 0 | 24 | 59 | 112 | 04:13:00;04:56:00;06:24:00;07:13:00;07:57:00;10:18:00;11:22:00 |
-| gpu | shared | shared | 10 | - | 7 | 7 | 0 | 0 | 0.5 | 2.8 | 14 | 00:10:00 |
-| gpu | shared | shared | 60 | - | 7 | 7 | 0 | 0 | 0.5 | 2.8 | 14 | 01:00:00 |
+| gpu | regular | node | 720 | 120 | 8 | 8 | 0 | 0 | 27 | 59 | 112 | 02:19:00;04:13:00;04:56:00;06:24:00;07:13:00;07:57:00;10:18:00;11:22:00 |
+| gpu | shared | shared | 10 | - | 8 | 8 | 0 | 0 | 0.5 | 2.8 | 14 | 00:10:00 |
+| gpu | shared | shared | 60 | - | 8 | 8 | 0 | 0 | 0.5 | 2.8 | 14 | 01:00:00 |
 | gpu | shared | shared | 360 | - | 6 | 6 | 0 | 0 | 0.5 | 2.7 | 22 | 06:00:00 |
-| gpu | shared | shared | 360 | 120 | 7 | 7 | 0 | 0 | 0.3 | 2.6 | 22 | 04:55:00;05:46:00;06:00:00 |
+| gpu | shared | shared | 360 | 120 | 8 | 8 | 0 | 0 | 0.4 | 2.6 | 22 | 02:46:00;04:55:00;05:46:00;06:00:00 |
 | gpu | shared | shared | 720 | - | 4 | 4 | 0 | 0 | 3.4 | 24 | 24 | 12:00:00 |
-| gpu | shared | shared | 720 | 120 | 7 | 7 | 0 | 0 | 0.3 | 2.5 | 24 | 04:55:00;04:56:00;07:16:00;07:22:00;07:57:00;11:13:00;11:46:00 |
+| gpu | shared | shared | 720 | 120 | 8 | 8 | 0 | 0 | 0.3 | 2.5 | 24 | 02:46:00;04:55:00;04:56:00;07:16:00;07:22:00;07:57:00;11:13:00;11:46:00 |
 <!-- /auto:probe_summary -->
 
 ### Background sampling (squeue/sinfo every 30 min)
 
 <!-- auto:sampling -->
-41 samples, 2026-12-15T14:30:11Z to 2026-12-16T10:30:08Z.
+44 samples, 2026-12-15T14:30:11Z to 2026-12-16T12:00:22Z.
 
 | quantity | qos / partition | samples | min | median | max |
 |---|---|---|---|---|---|
-| idle nodes | cron | 41 | 0 | 0 | 2 |
-| idle nodes | gpu_ss11 | 41 | 3 | 31 | 255 |
-| idle nodes | regular_milan_ss11 | 41 | 3 | 21 | 134 |
-| idle nodes | shared_gpu_ss11 | 41 | 3 | 31 | 255 |
-| idle nodes | shared_milan_ss11 | 41 | 0 | 1 | 12 |
-| idle nodes | shared_urgent_milan_ss11 | 41 | 111 | 152 | 211 |
-| idle nodes | urgent_gpu_ss11 | 41 | 9 | 39 | 256 |
-| idle nodes | urgent_milan_ss11 | 41 | 121 | 166 | 300 |
-| pending jobs | gpu_preempt | 41 | 22 | 23 | 29 |
-| pending jobs | gpu_regular | 41 | 1733 | 1959 | 2108 |
-| pending jobs | gpu_shared | 41 | 696 | 813 | 1547 |
-| pending jobs | preempt | 41 | 571 | 582 | 646 |
-| pending jobs | regular_1 | 41 | 2654 | 3217 | 3844 |
-| pending jobs | shared | 41 | 662 | 1843 | 1924 |
-| pending nodes | gpu_preempt | 41 | 78 | 79 | 86 |
-| pending nodes | gpu_regular | 41 | 18110 | 20877 | 23104 |
-| pending nodes | gpu_shared | 41 | 696 | 813 | 1547 |
-| pending nodes | preempt | 41 | 699 | 741 | 1032 |
-| pending nodes | regular_1 | 41 | 7965 | 9018 | 10462 |
-| pending nodes | shared | 41 | 662 | 1843 | 1924 |
+| idle nodes | cron | 44 | 0 | 0 | 2 |
+| idle nodes | gpu_ss11 | 44 | 3 | 33 | 255 |
+| idle nodes | regular_milan_ss11 | 44 | 3 | 22 | 1283 |
+| idle nodes | shared_gpu_ss11 | 44 | 3 | 33 | 255 |
+| idle nodes | shared_milan_ss11 | 44 | 0 | 1 | 13 |
+| idle nodes | shared_urgent_milan_ss11 | 44 | 111 | 152 | 235 |
+| idle nodes | urgent_gpu_ss11 | 44 | 9 | 43 | 256 |
+| idle nodes | urgent_milan_ss11 | 44 | 121 | 173 | 1506 |
+| pending jobs | gpu_preempt | 44 | 22 | 23 | 29 |
+| pending jobs | gpu_regular | 44 | 1733 | 1950 | 2108 |
+| pending jobs | gpu_shared | 44 | 696 | 816 | 1547 |
+| pending jobs | preempt | 44 | 571 | 582 | 646 |
+| pending jobs | regular_1 | 44 | 2654 | 3214 | 3844 |
+| pending jobs | shared | 44 | 662 | 1850 | 1924 |
+| pending nodes | gpu_preempt | 44 | 78 | 79 | 86 |
+| pending nodes | gpu_regular | 44 | 18110 | 20551 | 23104 |
+| pending nodes | gpu_shared | 44 | 696 | 816 | 1547 |
+| pending nodes | preempt | 44 | 699 | 738 | 1032 |
+| pending nodes | regular_1 | 44 | 7965 | 9007 | 10462 |
+| pending nodes | shared | 44 | 662 | 1850 | 1924 |
 <!-- /auto:sampling -->
 
 ## 6. Comparison with NERSC's wait-time data
@@ -285,15 +286,19 @@ The aggregates in `data/history_waits.csv` give, per period × QOS × node type 
 - the fraction started within 1 h;
 - the median and p90 over users of each user's median wait.
 
-How the probes compare with the history:
-- **CPU regular full node.** Probes waited about 1 min, against a normal-operation per-user median of 47-78 min (p90 235-402).
+How the probes compare with the history (probe numbers: section 1 table and the per-round table in section 5):
+- **CPU regular full node.** Probe waits: median 2.2 min for ≤1 h and for 6-12 h requests. The p90 was 24 and 61 min.
+  Per round, the median went from under 1 min (24 h and the last 6 h before the maintenance) to 63 min (round r1215-2312, 15 h before, US afternoon).
+  Normal-operation per-user median: 47-78 min (p90 235-402).
   The probes ran in the pre-maintenance drain, when the backfill fills idle nodes that the reservation keeps free. The history for the 24 h before the Nov 11 maintenance shows the same: about 1 min for CPU regular up to 8 h.
   Probe waits for this class are therefore **not** representative of the study period.
-- **CPU shared.** Probes waited 0.4-28 min, comparable to the normal per-user median of 10-21 min.
-  The shared partition has only 70 nodes, so this class does not profit from the drain.
-- **GPU regular full node.** Short probes started at once, but 6-12 h requests were often pending for hours, matching the large GPU backlog (about 1,700-2,100 pending gpu_regular jobs, 19,000 nodes).
+- **CPU shared.** Probe medians per round 0.3-12 min (max 28 min); normal per-user median 10-21 min.
+  The shared partition has only 70 nodes, so this class does not profit from the drain. Bundling round b3 shows how quickly it fills up (last of 16 jobs started after 40 min).
+- **GPU regular full node.** Probe medians per round 0.4-62 min; 6-12 h requests median 41 min, p90 218 min, and 277 min without `--time-min` in round 1.
+  This matches the large GPU backlog (about 1,700-2,100 pending gpu_regular jobs, 19,000 nodes, in every sample).
   History: 17 min (≤30 min requests) to 977 min (24-48 h) per-user medians in normal operation, and worse after a maintenance.
-- **GPU shared.** Probes about 0.5 min; history 3-17 min per-user median for up to 8 h. This class is consistently fast.
+- **GPU shared.** Probe medians per round 0.3-22 min, overall median 0.5 min (p90 14); history 3-17 min per-user median for up to 8 h. This class is consistently fast.
+- **debug_preempt.** It waited up to 354 min (GPU) and 273 min (CPU), so it is useless even for tests near a maintenance.
 
 Status snapshots: Perlmutter was "active" the whole time. The planned outages listed were the Dec 16 maintenance (06:00-22:00 PST) and **2027-01-11 06:00 to 2027-01-15 22:00 PST**.
 <!-- /nersc-text -->
@@ -311,6 +316,7 @@ The study (Dec 18-28) starts about 2 days after the maintenance and runs through
 - **Does not hold:**
   - the ~1 min waits for CPU regular full nodes. Expect the history numbers instead: per-user median about 1 h in early December, about 15 min in the 2025 holidays, and 0.5-2.5 h in the 48 h after a maintenance.
   - The success of `--time-min` was specific to the drain: it lets the scheduler shrink the job to fit before a reservation. In normal operation it only helps backfill, and only if the job can use a shorter limit.
+- **The drain is not monotonic:** CPU regular round medians were 0.6, 1.3, 30, 63, 26, 2.2, 0.3 and 0.4 min, from 24 h to 2.8 h before the maintenance. Waits peaked in the US afternoon and evening (20:00-02:00 UTC) and fell to under 1 min in the last 6 h, when only short jobs can still start. Time of day matters in normal operation too; no measurement here separates the two effects.
 - **First 48 h after the maintenance (Dec 16 22:00 PST to Dec 18):** the queue refills with everything held back during the maintenance. History after Nov 11: CPU regular per-user medians 25-150 min, GPU regular hours to days.
   The study starts Dec 18, mostly after this peak. Submitting the first L jobs on Dec 17 (pending, they keep their age) gives them priority from age.
 <!-- /bias-text -->
@@ -333,7 +339,7 @@ The study (Dec 18-28) starts about 2 days after the maintenance and runs through
 ## 9. Budget
 
 <!-- auto:ledger -->
-CPU (m5410): 66.8 node-hours; GPU (m5410_g): 55.6 node-hours; total 122.4 of the 2,000 budget.
+CPU (m5410): 70.9 node-hours; GPU (m5410_g): 59.8 node-hours; total 130.6 of the 2,000 budget.
 <!-- /auto:ledger -->
 
 Ledger per job: `data/ledger.csv`. Charges are computed from sacct with the NERSC charging rules (shared by node fraction, preempt 2 h minimum then 0.5 CPU / 0.25 GPU, cron 0).

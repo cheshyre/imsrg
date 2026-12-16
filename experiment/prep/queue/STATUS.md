@@ -1,6 +1,7 @@
-# Status (updated 2026-12-16 10:55 UTC)
+# Status (updated 2026-12-16 12:06 UTC) — FINAL
 
-- Done: build; QOS limits; mechanics; bundling b1-b4 (384 runs OK); history reference; probe rounds 1-7 (all started, none cancelled); class-M runs incl. packed pair (3:29/3:33 h, beats single 4:02-4:09 h); REPORT.md recipe + sections 2, 3, 6-8; queue_policy.json draft.
-- Running: scrontab sampler OK; probe rounds (last 11:12); NERSC snapshot hourly.
-- Ledger: 66.8 CPU + 55.6 GPU node-hours.
-- Next: stop at 12:00 UTC (collect cancels pending probes); final analyze + report tables; remove scrontab block; push by 13:00 UTC.
+- Done: measurement 2026-12-15 14:00 to 2026-12-16 12:00 UTC; 8 probe rounds (252 probes, all started), 44 samples, 4 bundling rounds (384 runs OK), class-M runs incl. packed pair; REPORT.md and queue_policy.json final.
+- Recipe: S = 16-run bundles on a full CPU node (regular), GPU shared array as fast lane; M = 2 runs per CPU node (one per socket), -t 1.4x runtime; L = CPU regular full node, submit early, <=24 h singleton chains if restartable.
+- Running: nothing. scrontab block removed. Two prep-q-mech-survive-* jobs left pending on purpose (begin Dec 17 08:00 UTC).
+- Ledger: 70.9 CPU + 59.8 GPU = 130.6 node-hours of 2,000.
+- Next (after maintenance): check survival jobs, scrontab #DISABLED, holiday QOS (REPORT.md section 3).

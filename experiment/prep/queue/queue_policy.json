@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16 (preparation session 3; final numbers refreshed at the end of the measurement)",
+  "generated": "2026-12-16 12:05 UTC, final (measurement 2026-12-15 14:00 to 2026-12-16 12:00 UTC, pre-maintenance drain)",
   "scope": "Perlmutter, project m5410 / m5410_g, study 2026-12-18 to 2026-12-28",
   "global": {
     "forbidden_qos": [
@@ -140,12 +140,131 @@
       }
     }
   },
-  "waits_min": "see REPORT.md section 1 table (probes median/p90; history per-user median (p90))",
+  "waits_min": {
+    "note": "probes = median/p90 over this session's probes (drain); history = median (p90) over users of per-user median wait",
+    "S_cpu_node_bundle": {
+      "probes": [
+        2.2,
+        24
+      ],
+      "history_normal": [
+        47,
+        268
+      ],
+      "history_holiday_2025": [
+        13,
+        168
+      ]
+    },
+    "S_gpu_shared": {
+      "probes": [
+        0.5,
+        14
+      ],
+      "history_normal": [
+        3,
+        14
+      ],
+      "history_holiday_2025": [
+        5.1,
+        37
+      ]
+    },
+    "S_cpu_shared": {
+      "probes": [
+        1,
+        6.9
+      ],
+      "history_normal": [
+        9.9,
+        59
+      ],
+      "history_holiday_2025": [
+        0.8,
+        20
+      ]
+    },
+    "M_cpu_node": {
+      "probes": [
+        2.2,
+        61
+      ],
+      "real_jobs": [
+        0.5,
+        6,
+        6,
+        14.2
+      ],
+      "history_normal": [
+        68,
+        270
+      ],
+      "history_holiday_2025": [
+        16,
+        190
+      ]
+    },
+    "M_gpu_node": {
+      "probes": [
+        41,
+        218
+      ],
+      "history_normal": [
+        292,
+        1397
+      ],
+      "history_holiday_2025": [
+        144,
+        1482
+      ]
+    },
+    "L_cpu_node": {
+      "probes": null,
+      "history_normal": [
+        65,
+        402
+      ],
+      "history_holiday_2025": [
+        17,
+        193
+      ],
+      "history_post_maint": [
+        50,
+        210
+      ]
+    },
+    "L_gpu_node": {
+      "probes": null,
+      "history_normal": [
+        977,
+        2384
+      ],
+      "history_holiday_2025": [
+        1055,
+        3124
+      ]
+    }
+  },
   "budget_estimate_cpu_node_hours": {
     "S": 6,
     "M": 180,
     "L": 1080,
     "total": 1270,
     "balance_2026_12_15": 3444
+  },
+  "not_measured": [
+    "Iris queue-wait data (blocked)",
+    "24-48 h requests (reservation)",
+    "job survival across maintenance (check prep-q-mech-survive-*)",
+    "holiday QOS (disabled)",
+    "normal-operation probe waits",
+    "premium (rule)",
+    "workflow QOS (no access)"
+  ],
+  "ledger_node_hours": {
+    "cpu": 70.9,
+    "gpu": 59.8,
+    "total": 130.6,
+    "budget": 2000
   }
 }
