@@ -10,3 +10,5 @@
 - 2026-12-17T13:20Z. F-D2-001 restated after the checker did not confirm the broad version: the missing tests in comm331ss/comm232ss matter only with input 3N kept. Reason: generators and 3-body-output commutators already cut their outputs.
 - 2026-12-17T13:20Z. Merged branch nat-experiment/D2.unittest into nat-experiment/D2 so code checkouts include the unit_test driver.
 - 2026-12-17T13:25Z. Submitted the unit-test baseline myself (prepared script, run directory runs/D2/unit-base) instead of a card. Reason: one command, and the build had already passed CHECK.
+- 2026-12-17T13:30Z. 16O Minnesota hw 20 at emax 2 is dropped as a check case: IMSRG(2) diverged (ref-mn/mn-e2-im2, energy ~1e40 at s=200, rc 0) and N7 e3b1/E3 diverged (rc 134, 500 Omegas). Both retried once with dsmax=0.25 (rule 9; runs/D2/ref-mn-retry). Checks use emax 3 and 4. The chk14 c1-mn-e2-* runs are kept only as a no-cut equality test of the divergent numbers, not as physics.
+- 2026-12-17T13:30Z. chk14 (check 1 and 4, build e1c1a4f = interface + guards + param fix) submitted as job 63359617; mn-e4-n7-e3b4-E8 excluded (about 90 min per run at 8 threads, measured progress in ref-mn).
