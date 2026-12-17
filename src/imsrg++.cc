@@ -549,7 +549,7 @@ if (opff.file2name != "") {
 
   if (scale_interaction != 1.0)
   {
-    if (Hbare.ZeroBody != 0.0 or Hbare.OneBody.norm() != 0.0)
+    if (Hbare.ZeroBody != 0.0 or arma::norm(Hbare.OneBody, "fro") != 0.0)
       std::cout << "WARNING: scale_interaction: zero- or one-body part of Hbare is nonzero before scaling (it is scaled too)" << std::endl;
     Hbare *= scale_interaction; // scales 2N and (if particle_rank>2) the 3N storage; Trel is added afterwards
     std::cout << "scale_interaction = " << scale_interaction << std::endl;
