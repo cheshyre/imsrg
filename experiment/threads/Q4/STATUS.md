@@ -1,3 +1,5 @@
+Cycle 2, 2026-12-17T13:07Z, started.
+
 Waiting for jobs: all Level-1 EM1.8/2.0 run sets for H1, H3, H4, H5 (74 runs, 16 jobs) are queued; next milestone is the first H1/H3/H5 verdicts in cycle 2.
 
 Cycle 1, 2026-12-17T13:00Z. Done criteria met: 0 of 6.
