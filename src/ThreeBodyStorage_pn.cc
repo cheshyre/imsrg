@@ -349,7 +349,7 @@ void ThreeBodyStorage_pn::WriteBinary(std::ofstream& f)
 {
   f.write((char*)&E3max,sizeof(E3max));
   f.write((char*)&total_dimension,sizeof(total_dimension));
-  f.write((char*)&MatEl[0],total_dimension);
+  f.write((char*)&MatEl[0],total_dimension*sizeof(ThreeBodyStorage_pn::pnME_type));
 }
 
 void ThreeBodyStorage_pn::ReadBinary(std::ifstream& f)
