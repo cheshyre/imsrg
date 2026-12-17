@@ -1,4 +1,4 @@
-Open: no B4/B5 energy or radius has been measured by Q2 yet; the first pilot sets (16O and 40Ca at e_big 8 -> 6 and 4, 16O at e_big 10 -> 6 and 8, four other interactions at 8 -> 6) are queued. Confidence: open.
+Open: no B4/B5 energy or radius has been measured by Q2 yet; pilot sets at e_big 8 (6 systems) and e_big 10 (16O, 40Ca, 48Ca) are queued, and T4 waits for a rebuild (47d593f). Confidence: open.
 
 ## Supporting findings
 
