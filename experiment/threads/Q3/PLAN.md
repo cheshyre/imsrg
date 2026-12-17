@@ -6,22 +6,23 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 2, hour 0.5. B0 N7 cost points e4-e8 up to (4,8) finished (memory <9 GB, 3-90 s/step at 32 threads); B0 triples e4-e8 finished. N7 production grid for B0/B1/B2 at e4-10 x {t2E6,t4E6,t4E8} (+B0 t4E10) submitted.
+Cycle 3, hour ~1.5. N7 cost map written (B0, B1, B2 rows). At fixed (2,6) the N7 correction is nearly e_small-independent in B1/B2 and drifts in B0 (F-Q3-001), but it is not converged in e3max_imsrg (F-Q3-002). The triples printed so far use only the last Omega piece (F-Q3-003); no-split reruns queued.
 
 ## Hypotheses under test
 
 | ID | Hypothesis | Test | Expected if true | Status |
 |---|---|---|---|---|
-| H3a | Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-*, 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | running (cycle 1) |
-| H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7c-* then a production set | smaller differences for B2 | cost map first |
+| H3a | Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-ns-* (no Omega split), 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | split-run numbers invalid (F-Q3-003); rerun queued cycle 3 |
+| H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 | true at fixed (2,6) (F-Q3-001), open at converged truncation (F-Q3-002) |
 | H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | level 3, needs D1 build and Q2/Q4 basis | smaller differences for B4/B5 | waiting for D1 |
 
 ## Next cycles
 
 1. Cycle 1 (done): 11 jobs submitted (38 runs, 55 node-hours reserved); collector `tools/collect.py` reproduces prep Part E numbers.
 2. Cycle 2 (done): preliminary products/Q3/N7_COSTS.md; q3-n7p-b0 and q3-n7p-nat submitted (28 runs).
-3. Cycle 3: collect triples B1/B2 (16O, 40Ca) and B2 cost rows; first B0-vs-B1/B2 triples table and a finding with checker; complete N7_COSTS.md; queue tier 2 (t4E10, t4E12, t6E9 in B1/B2; B0 t6 at e8) for 48 h.
-4. Later: verdict table N7 + triples vs e_small; level 3 with B4/B5 when D1's build exists.
+3. Cycle 3 (done): collected 66 runs, full N7_COSTS.md, findings F-Q3-001..003, queued q3-tri-ns-b0/nat and q3-n7t2-nat.
+4. Cycle 4: collect no-split triples and B0/NAT (4,10),(4,12); fit the e3max_imsrg curve; size and queue tier 3 (emax_3body 6 in NAT at e6, truncations scaled with e_small) for 48 h.
+5. Later: verdict table N7 + triples vs e_small; level 3 with B4/B5 when D1's build exists.
 
 ## Run sets
 
@@ -34,6 +35,10 @@ Cycle 2, hour 0.5. B0 N7 cost points e4-e8 up to (4,8) finished (memory <9 GB, 3
 | q3-n7c-nat | N7 cost map, B2 NAT14 -> 4/6/8 | 4 | cpu-2x64, 04:00:00 | <= 8 | running |
 | q3-n7p-b0 | N7 production B0 (e4-10, t2E6..t4E10) | 8 | cpu-4x32, 06:00:00 | <= 12 | submitted cycle 2 (63358817/18) |
 | q3-n7p-nat | N7 production B1 + B2 (e4-10, t2E6/t4E6/t4E8) | 20 | cpu-4x32, 07:00:00 | <= 35 | submitted cycle 2 (63358820-24) |
+
+| q3-tri-ns-b0 | triples, no Omega split, B0 16O/40Ca e4-10 | 8 | cpu-8x16, 01:30:00 | <= 1.5 | submitted cycle 3 (63362121) |
+| q3-tri-ns-nat | triples, no Omega split, B1/B2 16O/40Ca e4-10 | 16 | cpu-4x32, 03:00:00 | <= 12 | submitted cycle 3 (63362122-25) |
+| q3-n7t2-nat | N7 e3max convergence B1/B2: e4 (4,10),(4,12), e6/e8 (4,10) | 8 | cpu-4x32, 07:00:00 | <= 14 | submitted cycle 3 (63362126/27) |
 
 ## Stop rule
 
