@@ -100,9 +100,21 @@ Three runs side by side on one node, limit 00:30:00:
 
 Done when: for each run `REPORT.md` says crash or no crash, flow steps completed, seconds per flow step, and peak memory. A run cut by the time limit after at least one flow step counts as no crash.
 
+## Part F. Rehearsal of the study's driver (start it early; it runs by itself for 20 to 75 minutes)
+
+As soon as the CPU binary has passed the build check, start once, in the background:
+
+```
+bash tools/nat/rehearse.sh > /pscratch/sd/h/heinzm/nat-prep/e8/rehearse.log 2>&1 &
+```
+
+It tests the driver of the 10-day study in its own work directory (`/pscratch/sd/h/heinzm/nat-rehearsal-*`): a headless `claude -p` call inside a cron-QOS job, a packed bundle of two build-check runs, and two short agent cycles. Its jobs are named `nat-...` and its work directory is outside yours; these are the only exceptions to rules 4 and 7. Do not change the script or its files.
+
+Done when: the table from its `REHEARSAL.md` is in `REPORT.md`, and for every FAIL the cause as far as the logs show it (`ping.err`, `state/cycles/R0/*/stderr.txt`, `slurm.out`, `bundle.log` in that work directory).
+
 ## Deliver (in `experiment/prep/e8/`, committed and pushed)
 
-- `REPORT.md`: first the best layout per workload and the CPU-or-GPU verdict, then Part E, then the queue table, then what was not measured.
+- `REPORT.md`: first the best layout per workload and the CPU-or-GPU verdict, then Part E, then the rehearsal table (Part F), then the queue table, then what was not measured.
 - `summary.json`: per workload the recommended node type, runs per node, threads per run, time limit to request, and memory per run.
 - `data/*.csv`: one row per run and per probe, with job ids.
 - `DECISIONS.md`, `STATUS.md`.

@@ -1,0 +1,8 @@
+{
+  "cpu-16x8":  {"node": "cpu", "runs_per_node": 16, "threads": 8,   "use": "IMSRG(2) at emax 8 (8 GB) and emax 10 (28 GB per run)"},
+  "cpu-8x16":  {"node": "cpu", "runs_per_node": 8,  "threads": 16,  "use": "densities at emax 8 and 10; IMSRG(2) at emax 12 (57 GB per run)"},
+  "cpu-4x32":  {"node": "cpu", "runs_per_node": 4,  "threads": 32,  "use": "natural-orbital bases built at emax 14 or 16 (85 to 105 GB per run); IMSRG(2) at emax 14"},
+  "cpu-2x64":  {"node": "cpu", "runs_per_node": 2,  "threads": 64,  "use": "IMSRG(3)-N7 runs; memory-heavy runs up to 220 GB"},
+  "cpu-1x128": {"node": "cpu", "runs_per_node": 1,  "threads": 128, "use": "one run that needs most of the 503 GB"},
+  "gpu-4x16":  {"node": "gpu", "runs_per_node": 4,  "threads": 16,  "use": "offload build only, one A100 per run; validate digits against a CPU run before the first use"}
+}

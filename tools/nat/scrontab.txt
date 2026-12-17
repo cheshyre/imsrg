@@ -1,0 +1,9 @@
+# BEGIN nat-study (hourly driver of the natural-orbital study; remove this block to stop it)
+#SCRON -q cron
+#SCRON -A m5410
+#SCRON -t 00:20:00
+#SCRON -J nat-pulse
+#SCRON -o /pscratch/sd/h/heinzm/nat-study/state/logs/cron-%j.out
+#SCRON --open-mode=append
+7 * * * * /pscratch/sd/h/heinzm/nat-study/main/tools/nat/cron_entry.sh pulse
+# END nat-study

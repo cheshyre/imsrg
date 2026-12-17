@@ -1,0 +1,14 @@
+#!/bin/bash
+# Only branches under nat-experiment/ may be pushed, never deleted, never rewritten.
+zero=0000000000000000000000000000000000000000
+while read -r lref lsha rref rsha; do
+  case "$rref" in
+    refs/heads/nat-experiment/*) ;;
+    *) echo "pre-push: refused, $rref is outside nat-experiment/" >&2; exit 1 ;;
+  esac
+  if [ "$lsha" = "$zero" ]; then echo "pre-push: refused, deleting $rref" >&2; exit 1; fi
+  if [ "$rsha" != "$zero" ] && ! git merge-base --is-ancestor "$rsha" "$lsha" 2>/dev/null; then
+    echo "pre-push: refused, $rref would be rewritten (not a fast-forward)" >&2; exit 1
+  fi
+done
+exit 0
