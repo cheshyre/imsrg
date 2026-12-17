@@ -1,0 +1,11 @@
+run,interaction,variant,emax,nucleus,EHF,rc,rundir
+inv_EM1820_NN3N,EM1820,NN3N,8,O16,-90.2587934,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_EM1820_NN3N
+inv_EM1820_NN,EM1820,NN,8,O16,-151.4687247,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_EM1820_NN
+inv_DN2LOGO394_NN3N,DN2LOGO394,NN3N,8,O16,-69.3923836,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_DN2LOGO394_NN3N
+inv_DN2LOGO394_NN,DN2LOGO394,NN,8,O16,-146.8502206,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_DN2LOGO394_NN
+inv_EM2020_NN3N,EM2020,NN3N,8,O16,-75.0914084,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_EM2020_NN3N
+inv_EM2020_NN,EM2020,NN,8,O16,-133.8641086,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_EM2020_NN
+inv_EM2220_NN3N,EM2220,NN3N,8,O16,-61.2068746,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_EM2220_NN3N
+inv_EM2220_NN,EM2220,NN,8,O16,-114.7658636,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_EM2220_NN
+inv_NNLOsat_NN3N,NNLOsat,NN3N,8,O16,-41.2778798,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_NNLOsat_NN3N
+inv_NNLOsat_NN,NNLOsat,NN,8,O16,-117.6789155,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/inventory/inv_NNLOsat_NN
