@@ -2,6 +2,9 @@
 #include "HFMBPT.hh"
 #include "HartreeFock.hh"
 #include "PhysicalConstants.hh"
+#include "imsrg_util.hh"
+#include <fstream>
+#include <sstream>
 
 #include <omp.h>
 
@@ -27,13 +30,75 @@ HFMBPT::HFMBPT(Operator& hbare)
 // (which will be most of them) are set to zero and labeled as "particle". To maintain the right particle number,
 // we "back-fill" the hole states using a somewhat arbitrary but not totally outlandish procedure.
 //*********************************************************************
+void HFMBPT::SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis)
+{
+  write_density = write;
+  density_file_out = outfile;
+  density_file_in = infile;
+  density_basis = basis;
+}
+
+void HFMBPT::ReadDensityMatrix(std::string path)
+{
+  if (density_basis != "HF" and density_basis != "HO")
+  {
+    std::cout << "ERROR: NAT_density_basis must be HF or HO, got " << density_basis << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  std::ifstream infile(path);
+  if (not infile.good())
+  {
+    std::cout << "ERROR: cannot open density file " << path << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  rho.zeros();
+  std::string line;
+  int nread = 0, nskipped = 0;
+  while (std::getline(infile, line))
+  {
+    if (line.empty() or line[0] == '#') continue;
+    std::istringstream iss(line);
+    int i_file, j_file, l, j2, tz2, ni, nj;
+    double gamma;
+    if (not (iss >> i_file >> j_file >> l >> j2 >> tz2 >> ni >> nj >> gamma)) continue;
+    size_t a = HartreeFock::modelspace->GetOrbitIndex(ni, l, j2, tz2);
+    size_t b = HartreeFock::modelspace->GetOrbitIndex(nj, l, j2, tz2);
+    if (a == ModelSpace::NOT_AN_ORBIT or b == ModelSpace::NOT_AN_ORBIT)
+    {
+      ++nskipped;
+      continue;
+    }
+    rho(a, b) = gamma;
+    rho(b, a) = gamma;
+    ++nread;
+  }
+  std::cout << "ReadDensityMatrix: read " << nread << " entries from " << path << ", skipped " << nskipped << " not in modelspace" << std::endl;
+  if (density_basis == "HO") rho = C.t() * rho * C;
+  double tr = 0.0;
+  for (size_t i = 0; i < rho.n_rows; ++i)
+    tr += rho(i, i) * (HartreeFock::modelspace->GetOrbit(i).j2 + 1);
+  std::cout << "ReadDensityMatrix: trace sum_i rho_ii (2j_i+1) = " << tr << std::endl;
+}
+
 void HFMBPT::GetNaturalOrbitals()
 {
 
   int norbits = HartreeFock::modelspace->GetNumberOrbits();
   int A = HartreeFock::modelspace->GetTargetMass();
   Occ      = arma::vec(norbits,arma::fill::zeros);  // Occupations are the eigenvalues of the density matrix
-  GetDensityMatrix();  // Include 2nd order MBPT corrections to rho
+  if (density_file_in != "none")
+  {
+    ReadDensityMatrix(density_file_in);
+  }
+  else
+  {
+    GetDensityMatrix();  // Include 2nd order MBPT corrections to rho
+    if (write_density)
+    {
+      imsrg_util::WriteOneBodyDensityMatrix(*HartreeFock::modelspace, rho, density_file_out + "_MP2_OBDM.dat");
+      C.save(density_file_out + "_C_HO2HF.mat");
+    }
+  }
   DiagonalizeRho();  // Find the 1b transformation that diagonalizes rho, but don't apply it to anything yet.
 
   double AfromTr = 0.0;
