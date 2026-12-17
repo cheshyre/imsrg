@@ -1,3 +1,5 @@
+Cycle 5, 2026-12-17T23:07Z, started.
+
 All D1 tests are queued and nothing finished this cycle except build 27b2492 (CHECK passed); transform retest xform2, crash tests crashA-D are pending in the queue, triples validation waits for build 0fb82ab.
 
 Cycle 4, 2026-12-17T22:25Z. Done criteria met: 2 of 2 (charter); director items: 2 closed or tested (dset, F-D1-003), 3 waiting for jobs.
