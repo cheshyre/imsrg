@@ -118,7 +118,6 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"NAT_frozen",   "false"},       // frozen natural orbitals: keep HF hole orbitals, diagonalize only the particle-particle block of the MP2 density
   {"NAT_density_basis",   "HF"},       // Basis of the density read from NAT_density_file: HF, HO, or transform
   {"NAT_density_transform",   "none"},       // For NAT_density_basis=transform: path of the writing run's C.mat (HO -> its basis, large modelspace)
-  {"NAT_density_emax",   "-1"},       // For NAT_density_basis=transform: emax of the writing run's large modelspace (-1 = same as this run)
   {"use_HF_valence_in_NAT",   "false"},       // Use HF valence states after constructing NAT, virtual orbitals will still approximately be NAT (does nothing if no use_HF_reference_in_NAT)
   {"spb_file", "none"},                         // SP basis file for use with the ORNL format
   {"name_prefix", "default"},                   // prefix for output files (default = NO2B_3BME_{system}_hw_{hw}_e_{emax}_E3_{e3max})
@@ -153,6 +152,7 @@ std::map<std::string,double> Parameters::double_par = {
 
 std::map<std::string,int> Parameters::int_par = {
   {"A",	-1},	// Aeff for kinetic energy. -1 means take A of reference
+  {"NAT_density_emax",   -1},       // For NAT_density_basis=transform: emax of the writing run's large modelspace (-1 = same as this run)
   {"e3max",		12},
   {"emax",		6},
   {"lmax",              99999}, // lmax for the whole calculation
