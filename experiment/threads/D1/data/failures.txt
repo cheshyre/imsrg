@@ -1,0 +1,13 @@
+== t5-read/R_B1_e14_s8 rc=
+Read 168066656 matrix elements 
+done reading 2N
+ReadFile. from the input, I extracted /pscratch/sd/h/heinzm/MEs/1820_EM_magic/NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin  18 36 24 18
+ReadFile  reading/storing with 32  bit floats. filemode is bin
+Allocated a vector of size 8589934592
+
+== t5-read/R_B2_e14_s8 rc=
+Read 168066656 matrix elements 
+done reading 2N
+ReadFile. from the input, I extracted /pscratch/sd/h/heinzm/MEs/1820_EM_magic/NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin  18 36 24 18
+ReadFile  reading/storing with 32  bit floats. filemode is bin
+Allocated a vector of size 8589934592

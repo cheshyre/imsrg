@@ -1,0 +1,17 @@
+set,run,dir,rc,wall_s,emax,emax_imsrg,use_HF_reference_in_NAT,NAT_write_density,NAT_density_file,NAT_frozen,EHF,e3Nat,EMP2_1,EMP2_2,E0_final,Core_Energy,Rp2_IMSRG,Rn2_IMSRG,R2_p1_IMSRG,read_entries,read_skipped,read_trace,FrozenNAT_max,HybridRemovedNorm_max
+fno,B2n_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/fno/B2n_e14_s8,0,3270.61,14,8,true,,,,-90.3188661,38.7384376,-35.61347821,-35.541235,-126.999648926,-126.999649,6.010586,5.913201,50.184443,,,,,2.5715732698e-04
+fno,B2n_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/fno/B2n_e8_s6,0,182.58,8,6,true,,,,-90.2587733,38.8514836,-35.32203014,-34.909867,-126.382450918,-126.382451,6.002795,5.905162,50.105260,,,,,2.6456798596e-04
+fno,B3_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/fno/B3_e14_s8,0,3266.03,14,8,,,,true,-90.3188661,38.7384376,-35.67505437,-35.628318,-127.028044411,-127.028044,6.009667,5.910483,50.175168,,,,0.0000000000e+00,
+fno,B3_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/fno/B3_e8_s6,0,182.58,8,6,,,,true,-90.2587733,38.8514836,-35.37036661,-34.943035,-126.386424359,-126.386424,6.000982,5.904077,50.088301,,,,0.0000000000e+00,
+ref-b12,B1_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/ref-b12/B1_e14_s8,0,3509.93,14,8,,,,,-90.3188661,38.5979037,-35.84664093,-35.773232,-126.987701825,-126.987702,6.007622,5.909364,50.144811,,,,,
+ref-b12,B1_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/ref-b12/B1_e8_s6,0,304.28,8,6,,,,,-90.2587733,38.5907826,-35.53989130,-35.125027,-126.392345185,-126.392345,5.992704,5.897125,50.003128,,,,,
+ref-b12,B2_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/ref-b12/B2_e14_s8,0,3554.75,14,8,true,,,,-90.3188661,38.7384376,-35.61347821,-35.541235,-126.999648926,-126.999649,6.010586,5.913201,50.184443,,,,,
+ref-b12,B2_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/ref-b12/B2_e8_s6,0,301.50,8,6,true,,,,-90.2587733,38.8514836,-35.32203014,-34.909867,-126.382450918,-126.382451,6.002795,5.905162,50.105260,,,,,
+t5-read,R_B1_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-read/R_B1_e14_s8,,,14,8,,,W_B1_e14_s8_Rank0_MP2_OBDM.dat,,,,,,,,,,,,,,,
+t5-read,R_B1_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-read/R_B1_e8_s6,0,171.72,8,6,,,W_B1_e8_s6_Rank0_MP2_OBDM.dat,,-90.2587733,38.5907826,-35.53989130,-35.125027,-126.392345185,-126.392345,5.992704,5.897125,50.003128,190,0,16.0000000,,
+t5-read,R_B2_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-read/R_B2_e14_s8,,,14,8,true,,W_B1_e14_s8_Rank0_MP2_OBDM.dat,,,,,,,,,,,,,,,
+t5-read,R_B2_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-read/R_B2_e8_s6,0,174.63,8,6,true,,W_B1_e8_s6_Rank0_MP2_OBDM.dat,,-90.2587733,38.8514836,-35.32203014,-34.909867,-126.382450918,-126.382451,6.002795,5.905162,50.105260,190,0,16.0000000,,
+t5-write,W_B1_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-write/W_B1_e14_s8,0,3370.33,14,8,,true,,,-90.3188661,38.5979037,-35.84664093,-35.773232,-126.987701825,-126.987702,6.007622,5.909364,50.144811,,,,,
+t5-write,W_B1_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-write/W_B1_e8_s6,0,186.13,8,6,,true,,,-90.2587733,38.5907826,-35.53989130,-35.125027,-126.392345185,-126.392345,5.992704,5.897125,50.003128,,,,,
+t5-write,W_B2_e14_s8,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-write/W_B2_e14_s8,0,3378.37,14,8,true,true,,,-90.3188661,38.7384376,-35.61347821,-35.541235,-126.999648926,-126.999649,6.010586,5.913201,50.184443,,,,,
+t5-write,W_B2_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-write/W_B2_e8_s6,0,184.34,8,6,true,true,,,-90.2587733,38.8514836,-35.32203014,-34.909867,-126.382450918,-126.382451,6.002795,5.905162,50.105260,,,,,
