@@ -28,7 +28,7 @@ ACCT=$(python3 -c "import json;print(json.load(open('$NAT_CONFIG'))['accounts'][
 
 # 1. headless call inside a cron-QOS job, with the same extra arguments as a cycle
 PING=$(unset ${!SLURM_@}; sbatch --parsable -q cron -C cron -A "$ACCT" -c 2 -t 00:10:00 -J nat-rehearse-ping -o "$W/ping.slurm" \
-  --wrap "unset \${!SLURM_@}; cd $W/main && $CLAUDE -p 'Reply with the single word ok' --model sonnet --permission-mode auto --output-format json --settings $W/main/experiment/framework/agent-settings.json --append-system-prompt-file $W/main/experiment/framework/RULES.md > $W/ping.json 2> $W/ping.err" 2> "$W/ping.sbatch.err")
+  --wrap "unset \${!SLURM_@}; cd $W/main && env -u CLAUDECODE -u CLAUDE_CODE_ENTRYPOINT -u CLAUDE_CODE_SSE_PORT $CLAUDE -p 'Reply with the single word ok' --model sonnet --permission-mode auto --output-format json --settings $W/main/experiment/framework/agent-settings.json --append-system-prompt-file $W/main/experiment/framework/RULES.md > $W/ping.json 2> $W/ping.err" 2> "$W/ping.sbatch.err")
 [ -n "$PING" ] && note ping-submit "PASS (job $PING)" || note ping-submit "FAIL ($(head -c 200 "$W/ping.sbatch.err"))"
 
 # 2. a packed bundle of two build-check runs on one CPU node

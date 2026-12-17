@@ -521,11 +521,13 @@ def cmd_cycle(c, a):
     extra = [x.replace("{MAIN}", c.main) for x in c.cfg.get("claude_extra_args", [])]
     t0 = time.time()
     fallback = False
+    # If the driver was started from inside a Claude Code session, do not pass that session's markers on.
+    cenv = dict((k, v) for k, v in os.environ.items() if k not in ("CLAUDECODE", "CLAUDE_CODE_ENTRYPOINT", "CLAUDE_CODE_SSE_PORT"))
     for cmd in (base + extra, base):
         t1 = time.time()
         with open(os.path.join(cdir, "result.json"), "w") as out, open(os.path.join(cdir, "stderr.txt"), "w") as err:
             try:
-                rc = subprocess.run(cmd, cwd=c.wt(T), stdout=out, stderr=err, stdin=subprocess.DEVNULL,
+                rc = subprocess.run(cmd, cwd=c.wt(T), stdout=out, stderr=err, stdin=subprocess.DEVNULL, env=cenv,
                                     timeout=c.cfg["cycle_timeout_s"]).returncode
             except subprocess.TimeoutExpired:
                 rc = 124
