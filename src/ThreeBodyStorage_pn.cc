@@ -284,6 +284,56 @@ void ThreeBodyStorage_pn::Erase()
    MatEl.assign( MatEl.size(), 0. );
 }
 
+// D2: zero every stored element whose bra or ket triple is not in the projection set. No-op if inactive.
+void ThreeBodyStorage_pn::ProjectOntoKept()
+{
+  if (not is_allocated) return;
+  if (not modelspace->use_threebody_projection_) return;
+  size_t nch = modelspace->GetNumberThreeBodyChannels();
+  std::vector<std::vector<char>> keep(nch);
+  for (size_t ch=0; ch<nch; ch++)
+  {
+    ThreeBodyChannel& Tbc = modelspace->GetThreeBodyChannel(ch);
+    size_t nk = Tbc.GetNumber3bKets();
+    keep[ch].resize(nk);
+    for (size_t i=0; i<nk; i++)
+    {
+      Ket3& k = Tbc.GetKet(i);
+      keep[ch][i] = modelspace->IsTripleProjected(k.p,k.q,k.r) ? 1 : 0;
+    }
+  }
+  for (auto& it : ch_start)
+  {
+    size_t ch_1 = it.first.ch_bra;
+    size_t ch_2 = it.first.ch_ket;
+    size_t start = it.second;
+    size_t n1 = keep[ch_1].size();
+    size_t n2 = keep[ch_2].size();
+    if (ch_1==ch_2)
+    {
+      for (size_t i1=0; i1<n1; i1++)
+      {
+        for (size_t i2=i1; i2<n1; i2++)
+        {
+          if (keep[ch_1][i1] and keep[ch_1][i2]) continue;
+          MatEl.at( start + (2*n1 - i1 - 1)*i1/2 + i2 ) = 0.;
+        }
+      }
+    }
+    else
+    {
+      for (size_t i1=0; i1<n1; i1++)
+      {
+        for (size_t i2=0; i2<n2; i2++)
+        {
+          if (keep[ch_1][i1] and keep[ch_2][i2]) continue;
+          MatEl.at( start + n2*i1 + i2 ) = 0.;
+        }
+      }
+    }
+  }
+}
+
 void ThreeBodyStorage_pn::Deallocate()
 {
     std::vector<ThreeBodyStorage_pn::pnME_type>().swap( MatEl);

@@ -463,6 +463,11 @@ void ThreeBodyME::Erase()
   threebody_storage->Erase();
 }
 
+void ThreeBodyME::ProjectOntoKept()
+{
+  if (threebody_storage and modelspace and modelspace->use_threebody_projection_) threebody_storage->ProjectOntoKept();
+}
+
 void ThreeBodyME::Deallocate()
 {
   threebody_storage->Deallocate();

@@ -915,10 +915,16 @@ if (opff.file2name != "") {
 //  ModelSpace modelspace_imsrg = ( reference=="default" ? ModelSpace(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,valence_space) : ModelSpace(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,reference,valence_space) );
   ModelSpace modelspace_imsrg = modelspace;
   // D2: file-driven kept-triple cut on the three-body kets of the IMSRG model space (default: none).
+  // D2: threebody_projection=true builds the same list but only stores it as a projection set (storage stays full).
+  const bool tb_projection = (parameters.s("threebody_projection") == "true" or parameters.s("threebody_projection") == "1");
   auto apply_threebody_cut = [&]()
   {
     std::string tb_cut = parameters.s("threebody_cut");
-    if (tb_cut == "none") return;
+    if (tb_cut == "none")
+    {
+      if (tb_projection) { std::cout << "ERROR: threebody_projection=true needs threebody_cut != none" << std::endl; std::exit(EXIT_FAILURE); }
+      return;
+    }
     std::set<std::array<int,3>> tb_triples;
     if (tb_cut == "occnat" or tb_cut == "thesis" or tb_cut == "dE")
     {
@@ -936,7 +942,8 @@ if (opff.file2name != "") {
       tb_triples = BuildKeptTriples(modelspace_imsrg, tb_cut, tb_eps);
       std::string tb_write = parameters.s("threebody_cut_write");
       if (tb_write != "") WriteKeptTriples(tb_triples, tb_write);
-      modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+      if (tb_projection) modelspace_imsrg.SetThreeBodyProjectionTriples(tb_triples); else modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+      if (tb_projection) std::cout << "THREEBODY_PROJECTION triples=" << tb_triples.size() << " of " << modelspace_imsrg.Kets3.size() << " kets3 (full storage; total triples counted below)" << std::endl;
       std::cout << "THREEBODY_CUT metric=" << tb_cut << " eps=" << std::scientific << tb_eps << std::fixed << " triples=" << tb_triples.size()
                 << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
       return;
@@ -962,7 +969,8 @@ if (opff.file2name != "") {
       int tp, tq, tr;
       if (tb_ss >> tp >> tq >> tr) tb_triples.insert({tp,tq,tr});
     }
-    modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+    if (tb_projection) modelspace_imsrg.SetThreeBodyProjectionTriples(tb_triples); else modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+    if (tb_projection) std::cout << "THREEBODY_PROJECTION triples=" << tb_triples.size() << " of " << modelspace_imsrg.Kets3.size() << " kets3 (full storage; total triples counted below)" << std::endl;
     std::cout << "THREEBODY_CUT file=" << tb_cut_file << " triples=" << modelspace_imsrg.threebody_kept_triples_.size()
               << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
   };
@@ -1053,6 +1061,7 @@ if (opff.file2name != "") {
 
   // std::cout << " " << __FILE__ << " line " << __LINE__ << "noperators = " << HNO.profiler.counter["N_Operators"] << std::endl;
 
+  if (IMSRG3 and modelspace_imsrg.use_threebody_projection_) HNO.ThreeBody.ProjectOntoKept(); // D2: project H once before the flow (call 1: H at start)
   IMSRGSolver imsrgsolver(HNO);
   Operator H_unevolved = HNO;
   // std::cout << " " << __FILE__ << " line " << __LINE__ << "noperators = " << HNO.profiler.counter["N_Operators"] << std::endl;

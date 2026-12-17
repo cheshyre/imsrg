@@ -171,6 +171,7 @@ class ThreeBodyME
   double Norm() const;
   size_t Dimension() const;
   void Erase(); // set all three-body terms to zero
+  void ProjectOntoKept(); // D2: zero elements outside the projection set (no-op if inactive)
   void Deallocate();
   size_t size();
   void Print();
