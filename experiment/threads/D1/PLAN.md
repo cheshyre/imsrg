@@ -6,7 +6,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Where we are
 
-Cycle 1: nothing built yet. Hook point for (a)/(b) is `HFMBPT::GetNaturalOrbitals` -> `GetDensityMatrix` (src/HFMBPT.cc:36); the hybrid and ordering logic sit downstream and need no change.
+(a), (b), (c), (5) implemented (builds e8c2cef, e0f6d48, both CHECK passed). T5 passes at 8->6 for B1 and B2 (|dE0| < 1e-9 MeV, F-D1-001); 14->8 read-back runs finish about 14:40Z. Frozen NAT keeps HF holes exactly (F-D1-002). Open: reading IMSRG-basis densities (B4-B6) and (d).
 
 ## Hypotheses under test
 
@@ -17,17 +17,18 @@ Cycle 1: nothing built yet. Hook point for (a)/(b) is `HFMBPT::GetNaturalOrbital
 
 ## Next cycles
 
-1. Cycle 1: A knowledge file; B baseline reference runs B1/B2 at 8->6 and 14->8; C implement (a)+(b) in `agents/density-io`, commit, submit build.
-2. Cycle 2: if the build CHECK passes: T5 bundle W (new build, B1+write and B2+write at 8->6 and 14->8), bundle R (--after W: read-back B1/B2). If it fails: fix in the same checkout.
-3. Cycle 3+: evaluate T5 (finding + checker), product files BUILD/USAGE.md; then (c) frozen NAT, (d) occupations for 3-body cuts, (5) printed removed norm in the hybrid orthogonalization; transform for IMSRG-basis densities.
+1. Cycle 1 (done): knowledge file, (a)+(b), (c)+(5), T5 runs, FNO runs, extraction, findings F-D1-001/002 to checkers.
+2. Cycle 2: extract R_*_e14_s8 (rerun tools/extract.py); extend F-D1-001 to 14->8, checker; if pass: products/D1/BUILD (e0f6d48 after one 8->6 read-back run with it, or e8c2cef) and USAGE.md. Implement `NAT_density_basis=NAT` + `NAT_density_transform=<writer C.mat>` + writer emax (label map small->large, gamma_HO = C gamma C^T, knowledge file) for IMSRG densities; test: IMSRG(2) density at HF emax 8 (compute_obdm) read into a NAT 8->6 run, trace = A, and a self-consistency test reading a density written in the HO basis.
+3. Cycle 3: (d) test: basis=HF, IMSRG3/perturbative_triples with OccNat3Cut and NAT_density_file, occ_nat from file printed; parked hybrid occ_nat item. Then serve Q2/Q4/Q5.
 
 ## Run sets
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
-| ref-b12 | baseline B1/B2 at 8->6 and 14->8 | 4 | cpu-4x32 | 1.5 | cycle 1 |
-| t5-write | new build, B1/B2 + write density | 4 | cpu-4x32 | 1.5 | after build |
-| t5-read | new build, B1/B2 from file | 4 | cpu-4x32 | 1.5 | after t5-write |
+| ref-b12 | baseline B1/B2 at 8->6 and 14->8 | 4 | cpu-4x32 | 1.5 | done |
+| t5-write | new build, B1/B2 + write density | 4 | cpu-4x32 | 1.5 | done |
+| t5-read | new build, B1/B2 from file | 4 | cpu-4x32 | 1.5 | 8->6 done, 14->8 running (63357866) |
+| fno | B3 and B2 with build e0f6d48 | 4 | cpu-4x32 | 1.5 | done |
 
 ## Stop rule
 
