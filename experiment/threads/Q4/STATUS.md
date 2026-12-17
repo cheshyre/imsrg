@@ -1,3 +1,5 @@
+Cycle 3, 2026-12-17T14:07Z, started.
+
 Waiting for jobs: b0small is back (6/6 ok, data/b0small.csv); 15 EM1.8/2.0 jobs run and 6 new DN2LOGO394/NNLOsat 16O jobs are queued; first H1/H3/H5 verdicts next cycle.
 
 Cycle 2, 2026-12-17T13:20Z. Done criteria met: 0 of 6.
