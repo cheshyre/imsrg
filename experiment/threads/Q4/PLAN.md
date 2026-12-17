@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 1: nothing measured yet. Level-1 run sets (EM1.8/2.0, hw 16, MP2 densities) are written in `runsets/` and submitted this cycle. Working hypothesis: B1 and B2 converge alike in energy (H1), B2 removes the reference-energy shift (H3).
+Cycle 2: only b0small is back (B0 es 6/8, 16O/40Ca/48Ca, data/b0small.csv); all other Level-1 sets run. DN2LOGO394 and NNLOsat 16O repeats (intb0, intnat, intref14) submitted cycle 2. Working hypothesis: B1 and B2 converge alike in energy (H1), B2 removes the reference-energy shift (H3).
 
 ## Hypotheses under test
 
@@ -21,22 +21,26 @@ Cycle 1: nothing measured yet. Level-1 run sets (EM1.8/2.0, hw 16, MP2 densities
 ## Next cycles
 
 1. Cycle 1 (done): submitted ref12, ref14, b0small, h1nat, h5ord, h4, h4e12, hwb0, hwnat; wrote `tools/extract.py`.
-2. Cycle 2 (jobs done): extract to `data/level1.csv`, first verdicts for H1, H3, H5; findings to the checker. Submit DN2LOGO394 and NNLOsat repeats of H1/H3 for 16O once Q1's ME_INVENTORY.md lists them; add hw 12/20 for 16O (EM1.8/2.0 has arrived) if H1 needs the hw spread.
-3. Later: H4 verdict (48Ca), H2 with D1's print, B3 and B4/B5 with D1's build.
+2. Cycle 2 (done): b0small extracted, extract.py fixed for production logs; submitted intb0, intnat, intref14.
+3. Cycle 3 (jobs done): extract to `data/level1.csv`, first verdicts for H1, H3, H5; findings to the checker. Submit DN2LOGO394 and NNLOsat repeats of H1/H3 for 16O once Q1's ME_INVENTORY.md lists them; add hw 12/20 for 16O (EM1.8/2.0 has arrived) if H1 needs the hw spread.
+4. Later: H4 verdict (48Ca), H2 with D1's print, B3 and B4/B5 with D1's build.
 
 ## Run sets
 
 | Set | Purpose | Runs | Layout | Node-hours (limit) | State |
 |---|---|---|---|---|---|
-| ref12 | HF emax 12 refs, B0 es 10, 48Ca B2 12->12 | 7 | cpu-8x16 | 5 | pending |
-| ref14 | 16O HF emax 14 | 1 | cpu-1x128 | 8 | pending |
-| b0small | B0 es 6, 8 for 3 nuclei | 6 | cpu-16x8 | 1.5 | pending |
-| h1nat | B1, B2 eb14 es 6/8/10, 16O 40Ca | 12 | cpu-4x32 | 10.5 | pending |
-| h5ord | B2 NAT_order energy/mp2, es 6/8 | 8 | cpu-4x32 | 7 | pending |
-| h4 | 48Ca B2 eb12/14/16 x es6/8/10; B1 eb14 | 12 | cpu-4x32 | 15 | pending |
-| h4e12 | 48Ca B2 eb14/16 es12 | 2 | cpu-2x64 | 7 | pending |
-| hwb0 | 16O HF emax 6-12 at hw 12, 20 | 8 | cpu-8x16 | 5 | pending |
-| hwnat | 16O B1/B2 eb14 es6/8/10 at hw 12, 20 | 12 | cpu-4x32 | 10.5 | pending |
+| ref12 | HF emax 12 refs, B0 es 10, 48Ca B2 12->12 | 7 | cpu-8x16 | 5 | running |
+| ref14 | 16O HF emax 14 | 1 | cpu-1x128 | 8 | running |
+| b0small | B0 es 6, 8 for 3 nuclei | 6 | cpu-16x8 | 1.5 | done, 6/6 rc 0, data/b0small.csv |
+| h1nat | B1, B2 eb14 es 6/8/10, 16O 40Ca | 12 | cpu-4x32 | 10.5 | running |
+| h5ord | B2 NAT_order energy/mp2, es 6/8 | 8 | cpu-4x32 | 7 | running |
+| h4 | 48Ca B2 eb12/14/16 x es6/8/10; B1 eb14 | 12 | cpu-4x32 | 15 | running |
+| h4e12 | 48Ca B2 eb14/16 es12 | 2 | cpu-2x64 | 7 | running |
+| hwb0 | 16O HF emax 6-12 at hw 12, 20 | 8 | cpu-8x16 | 5 | running |
+| hwnat | 16O B1/B2 eb14 es6/8/10 at hw 12, 20 | 12 | cpu-4x32 | 10.5 | running |
+| intb0 | 16O HF e6-12, DN2LOGO394 + NNLOsat | 8 | cpu-8x16 | 5 | pending |
+| intnat | 16O B1/B2 eb14 es6/8/10, DN2LOGO394 + NNLOsat | 12 | cpu-4x32 | 10.5 | pending |
+| intref14 | 16O HF e14, DN2LOGO394 + NNLOsat | 2 | cpu-1x128 | 16 | pending |
 
 ## Stop rule
 
