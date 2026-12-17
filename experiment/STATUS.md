@@ -1,8 +1,8 @@
 # Status
 
-Agents are paused until 2026-12-17T20:07Z (usage limit); compute jobs continue.
+Running: hour 7 of 240, 1 agent cycles active.
 
-Written by the driver at 2026-12-17T19:07Z. No model wrote this file.
+Written by the driver at 2026-12-17T20:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Written by the driver at 2026-12-17T19:07Z. No model wrote this file.
 | D2 | idle | 3 | 2026-12-17T16:07Z ok | jobs | 0 / 0 / 18 | 1 of 100 | 0 of 100 | Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level. Check 1 is complete (15 of 15 cases equal to the present code |
 | Q2 | waiting for inputs | 0 | - | - | 0 / 0 / 0 | 0 of 400 | 0 of 2500 | Open: no cycle has run yet. Confidence: open. |
 | Q5 | waiting for inputs | 0 | - | - | 0 / 0 / 0 | 0 of 250 | 0 of 1500 | Open: no cycle has run yet. Confidence: open. |
-| director | idle | 0 | - | - | 0 / 0 / 0 | 0 of 0 | 0 of 0 | Open: no cycle has run yet. |
+| director | running | 1 | - | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | Open: no cycle has run yet. |
 
 Node-hours, all threads: CPU 208 of 3200, GPU 0 of 15000.
 Agent cost estimate: 55 USD-equivalent today, 55 in total (client-side estimate, not a bill).
