@@ -35,7 +35,7 @@ Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check
 | chk2b | check 2, nontrivial eps incl. E3max | 16 | cpu-16x8 | 0.75 | job 63386922 |
 | fix9 | F-D2-009 test: chk2 nontrivial pairs + none refs on 97a9ca8 | 8 | cpu-8x16 | 0.5 | job 63386924 |
 | lowE3f | checks 2, 5 at e3max < 3*emax_3body, build 97a9ca8 | 16 | cpu-16x8 | 0.75 | job 63386920 |
-| unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.06 | after build of card AD |
+| unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | job 63387211, after build 1d0d6f6 (63386993) |
 | unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.06 | job 63386926 (97a9ca8) |
 | lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
