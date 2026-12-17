@@ -966,7 +966,7 @@ if (opff.file2name != "") {
     std::cout << "THREEBODY_CUT file=" << tb_cut_file << " triples=" << modelspace_imsrg.threebody_kept_triples_.size()
               << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
   };
-  if ( (eMax_imsrg != -1) or (e2Max_imsrg != -1) or (e3Max_imsrg != -1) or (eMax_3body_imsrg != -1))
+  if ( (eMax_imsrg != -1) or (e2Max_imsrg != -1) or (e3Max_imsrg != -1) or (eMax_3body_imsrg != -1) or (parameters.s("threebody_cut") != "none"))
   {
     
      if ( eMax_imsrg==-1 ) eMax_imsrg = eMax;
@@ -1010,7 +1010,6 @@ if (opff.file2name != "") {
   }
   else
   {
-    apply_threebody_cut();
     HNO.SetModelSpace(modelspace_imsrg);
     if (IMSRG3) {
       HNO.ThreeBody.SwitchToPN_and_discard();
