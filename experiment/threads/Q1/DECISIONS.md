@@ -35,3 +35,10 @@
 22. **The first IMSRG-side analysis (Q1-3-D) uses the occupation eigenvalues**, which need no common basis: B0, B1, and B2 at 16O e8, and B0 over five interactions.
 23. **F-Q1-002 and F-Q1-003 established** after checks. F-Q1-003 was narrowed as the checker asked: the B0-vs-B1/B2 offset is reported for EM1.8/2.0 only, without attributing it to the basis (e_big and build also differ); the hw/e8 convergence caveat was added. Separating basis from e_big is parked (PARKED.md), because it does not bear on MP2-vs-IMSRG(2).
 24. **NEXT = jobs.** The mp2e8 job (~1 h) triggers the next cycle; 48 h of work stays queued (d12 48 h, d10 18 h).
+
+## Cycle 4, 2026-12-17T15:10Z
+
+25. **All four finished jobs are complete (rc 0 for all 11 mp2e8 runs, d8cpu, hard8gpu_Ca40, hard8cpu_O16).** Five task cards: A, B publish the 14 remaining e8 densities; C checks the MP2 densities and tabulates occupation differences (H1, H2); D computes block distances and subspace angles at e_small 4, 6 (first H4 data); E submits MP2 at e10/e12.
+26. **Phase check in the comparison (D):** the MP2 and B0 runs come from different builds, so HF orbit signs may differ; D reports results with and without sign alignment. Eigenvalue-based numbers (C) are phase-independent.
+27. **MP2 at e10 and e12 run with emax_imsrg = 6**, because the writer outputs the MP2 density in the HF basis of the full emax space before the truncation (Q1-3-C); a small emax_imsrg keeps the flow cheap. The file dimension is checked when the runs return. 16O at e12 pairs with the d12 B0 run for e_small 10 angles (H4).
+28. **Parked B2 e_big 8 -> 8 run not submitted:** it would need the baseline build, and the only bundle this cycle uses D1's build.
