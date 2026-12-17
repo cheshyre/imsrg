@@ -137,6 +137,7 @@ int main(int argc, char** argv)
   bool write_HO_ops = parameters.s("write_HO_ops") == "true";  // added by Antoine Belley
   bool write_HF_ops = parameters.s("write_HF_ops") == "true";  // added by Antoine Belley
   bool use_HF_reference_in_NAT = parameters.s("use_HF_reference_in_NAT") == "true";
+  bool NAT_occ_imsrg = parameters.s("NAT_occ_imsrg") == "true";
   bool use_HF_valence_in_NAT = parameters.s("use_HF_valence_in_NAT") == "true";
   bool NAT_write_density = parameters.s("NAT_write_density") == "true";
   std::string NAT_density_file = parameters.s("NAT_density_file");
@@ -958,6 +959,29 @@ if (opff.file2name != "") {
         hole_map[i_new] = oi_old.occ;
      }
      modelspace_imsrg.SetReference( hole_map );
+     if (NAT_occ_imsrg)
+     {
+       auto saved_flags = std::cout.flags();
+       auto saved_prec = std::cout.precision();
+       for ( auto& i_new : modelspace_imsrg.all_orbits )
+       {
+          Orbit& oi_new = modelspace_imsrg.GetOrbit(i_new);
+          index_t i_old = modelspace.GetOrbitIndex( oi_new.n, oi_new.l, oi_new.j2, oi_new.tz2 );
+          oi_new.occ_nat = modelspace.GetOrbit(i_old).occ_nat;
+          std::cout << "occ_nat_imsrg " << oi_new.n << " " << oi_new.l << " " << oi_new.j2 << " " << oi_new.tz2
+                    << " " << oi_new.occ << " " << std::setprecision(10) << oi_new.occ_nat << std::endl;
+          std::cout.flags(saved_flags);
+          std::cout.precision(saved_prec);
+       }
+       if (OccNat3Cut > 0)
+       {
+         modelspace_imsrg.SetOccNat3Cut(OccNat3Cut);
+         auto ns = modelspace_imsrg.CountThreeBodyStatesInsideCut();
+         std::cout << "OccNat3Cut_imsrg kept " << ns[0] << " of " << ns[1] << std::endl;
+         std::cout.flags(saved_flags);
+         std::cout.precision(saved_prec);
+       }
+     }
 
 
      HNO = HNO.Truncate(modelspace_imsrg);
