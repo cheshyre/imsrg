@@ -14,7 +14,7 @@ Cycle 4, hour ~2.5. N7 cost map has B0/B1/B2 rows up to (4,10) and (6,9). dE_N7 
 |---|---|---|---|---|
 | H3a | Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-ns-* (no Omega split), 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | no-split steps equal in B0 and B1/B2 (e6->e8 -0.24 vs -0.21), but values doubtful (F-Q3-004); not usable without a code fix (P1) |
 | H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 at converged truncation | fixed-cut comparison not meaningful (F-Q3-001); e3max curve needed (F-Q3-002); open |
-| H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | q3-l3p-s/m (e_big 8, e_small 4/6, equal-binary B1/B2 partners) | smaller differences for B4/B5 | pilot submitted cycle 4 if density check passes |
+| H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | q3-l3p-s/m (e_big 8, e_small 4/6, equal-binary B1/B2 partners) | smaller differences for B4/B5 | pilot submitted cycle 4 (format and signs checked, Q3-4-B) |
 
 ## Next cycles
 
@@ -39,11 +39,11 @@ Cycle 4, hour ~2.5. N7 cost map has B0/B1/B2 rows up to (4,10) and (6,9). dE_N7 
 | q3-tri-ns-b0 | triples, no Omega split, B0 16O/40Ca e4-10 | 8 | cpu-8x16, 01:30:00 | <= 1.5 | submitted cycle 3 (63362121) |
 | q3-tri-ns-nat | triples, no Omega split, B1/B2 16O/40Ca e4-10 | 16 | cpu-4x32, 03:00:00 | <= 12 | submitted cycle 3 (63362122-25) |
 | q3-n7t2-nat | N7 e3max convergence B1/B2: e4 (4,10),(4,12), e6/e8 (4,10) | 8 | cpu-4x32, 07:00:00 | <= 14 | submitted cycle 3 (63362126/27) |
-| q3-n7t3-m | N7 B0/B2 e6, e8 at (4,12) | 4 | cpu-4x32, 11:00:00 | <= 11 | cycle 4 (Q3-4-A) |
-| q3-n7t3-l | N7 B2 e6 (6,9), B0/B2 e8 (6,9) | 3 | cpu-1x128, 10:00:00 | <= 30 | cycle 4 (Q3-4-A) |
-| q3-n7t3-xl | N7 B0/B2 e6 (6,12) | 2 | cpu-1x128, 24:00:00 | <= 48 | cycle 4 (Q3-4-A) |
-| q3-l3p-s | B1/B2/B4/B5 at e_big 8: IMSRG2+triples e4/6, N7 (2,6),(4,8) | 24 | cpu-4x32, 01:30:00 | <= 9 | cycle 4 (Q3-4-B, conditional) |
-| q3-l3p-m | same bases: N7 e4 (4,12), e6 (4,10) | 8 | cpu-4x32, 05:00:00 | <= 10 | cycle 4 (Q3-4-B, conditional) |
+| q3-n7t3-m | N7 B0/B2 e6, e8 at (4,12) | 4 | cpu-4x32, 11:00:00 | <= 11 | submitted cycle 4 (63365589-603) |
+| q3-n7t3-l | N7 B2 e6 (6,9), B0/B2 e8 (6,9) | 3 | cpu-1x128, 10:00:00 | <= 30 | submitted cycle 4 (63365589-603) |
+| q3-n7t3-xl | N7 B0/B2 e6 (6,12) | 2 | cpu-1x128, 24:00:00 | <= 48 | submitted cycle 4 (63365589-603) |
+| q3-l3p-s | B1/B2/B4/B5 at e_big 8: IMSRG2+triples e4/6, N7 (2,6),(4,8) | 24 | cpu-4x32, 01:30:00 | <= 9 | submitted cycle 4 (63365620-28), density check passed 20/20 signs |
+| q3-l3p-m | same bases: N7 e4 (4,12), e6 (4,10) | 8 | cpu-4x32, 05:00:00 | <= 10 | submitted cycle 4 (63365620-28), density check passed 20/20 signs |
 
 ## Stop rule
 
