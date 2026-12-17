@@ -1,3 +1,5 @@
+Cycle 4, 2026-12-17T15:07Z, started.
+
 Waiting for jobs: the N7 correction is not converged in e3max_imsrg (F-Q3-002), so B0 vs NAT must be compared at converged truncation; no-split triples and the NAT e3max curve are queued.
 
 Cycle 3, 2026-12-17T15:05Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md with B0/B1/B2 rows).
