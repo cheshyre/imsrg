@@ -1,3 +1,5 @@
+Cycle 4, 2026-12-17T21:07Z, started.
+
 Waiting for jobs: part (check 5 and cut runs), build 654e758 (projection mode for check 2), unit-e3scan (check 3 blocker); check 3 is blocked by m-scheme reference failures at e3max 6 that occur without any list.
 
 Cycle 3, 2026-12-17T15:55Z. Done criteria met: 2 of 5 (check 1; check 4 for the empty list only).
