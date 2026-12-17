@@ -12,3 +12,5 @@
 8. **Basis to carry forward: B2** (Q4, F-Q4-004), told to Q3 as the main MP2 basis. No disagreement between threads yet. Q4's verdict is spot-checked by a nat-checker this cycle; result in REPORT.md.
 9. **D2: cap the m-scheme-reference debugging at 2 cycles**, then fall back to projection mode as the reference (charter allows "a clear statement of what is proven" at hour 144).
 10. **G2/T4 is owned by Q2.** Nobody had run T4. Q3's B4/B5 runs stay pilots until it passes (PLAN.md gate G2).
+11. **F-Q4-004 confirmed by the director's nat-checker**, with two caveats (B1-B2 gap grows with e_small; 16O NAT-vs-HF gap at es10 persists against the e14 reference). B2 stays the basis to carry forward.
+12. **The crash is the top risk, and D1 works on it in parallel with the transform** (time box raised to 3 cycles / 15 CPU node-hours). It also kills EM1.8/2.0 NN+3N runs at es 12 / e14 (h1e12 rc 139 x4, ref14ca rc 134 'stack smashing detected' and 139, director read), while ref12 and 16O ref14 succeeded. Q4 must not resubmit the crashed sets until D1 reports.

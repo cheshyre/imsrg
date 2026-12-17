@@ -10,6 +10,7 @@ On track: ahead of the hour-24 and hour-48 milestones. Your cycle 4 was cut off 
 3. **Do not publish subspace angles (Q1-4-D) as a finding yet.** The MP2 and B0 densities come from different builds, and your sign-alignment rule made 10 of 11 pairs worse (up to 83-86 deg), so the phase question is open. Remove it at the source: rerun the B0 IMSRG(2) e8 densities with the same build as mp2e8 (e0f6d48, or D1's a5f1544 if T5 still holds there), with identical inputs. That is 11 HF8d runs, about 0.5 CPU node-hours or less on GPU. Then compare. Eigenvalue results (Q1-4-C) are not affected.
 4. Put IMSRG(2) density runs at e_dens <= 10 on GPU where the build allows (prep-e8 REPORT: HF8d is 1.58x per node-hour on GPU, and GPU node-hours are almost unused).
 5. Keep the parked items (B2 e_big 8 -> 8, cross-node determinism) parked.
+6. A crash after flow step 0 (rc 139/134) has hit EM1.8/2.0 runs at emax 12-14 in Q4 (runs/Q4/h1e12, ref14ca). Check d10/d12 as soon as they end. If they crash, do not resubmit; report it in STATUS.md and wait for D1.
 
 ## Q3
 
@@ -25,16 +26,17 @@ On track for the hour-24 milestone. The hour-48 cost map exists (products/Q3/N7_
 
 On track (soft-interaction verdicts H1, H3, H5 exist). The hour-120 milestone needs H1, H3, H4, H5 including the hard interactions.
 1. The segfault is not a hard-interaction problem. runs/Q4/crash11 shows rc=139 after flow step 0 also for **EM1.8/2.0 NN-only at emax 10** and for DN2LOGO394 NN-only at emax 9. Debugging it is assigned to D1. Q4 submits no more crash-isolation jobs.
-2. Meanwhile, cover the hard interactions with what runs. B2 14 -> 8 works for all four hard interactions (Q1 products: O16_{EM2020,EM2220,NNLOsat,DN2LOGO394}_B2_ebig14_edens8, all rc 0). Do H1/H3/H5 for the hard interactions at e_small <= 8 now, and add e_small 10 when D1 fixes the crash.
-3. H2: D1 build e0f6d48 contains the print of the norm removed per orbital in the hybrid orthogonalization (D1 ANSWER.md). Use it, and do not wait for another build.
-4. H6 (valence space) stays parked: it is a stretch item.
+2. The same crash killed h1e12 (4/4 rc 139) and ref14ca (rc 134/139). Do not resubmit them until D1 reports a cause or fix. The 16O emax-14 reference (ref14, rc 0) is usable now: the director's checker found B0 e10 34 keV, B1/B2 es10 167/147 keV from it, so the es-10 'NAT worse than HF' gap in 16O is not a reference artifact. Update F-Q4-004's stale 'waits for h1e12' line accordingly.
+3. Meanwhile, cover the hard interactions with what runs. B2 14 -> 8 works for all four hard interactions (Q1 products: O16_{EM2020,EM2220,NNLOsat,DN2LOGO394}_B2_ebig14_edens8, all rc 0). Do H1/H3/H5 for the hard interactions at e_small <= 8 now, and add e_small 10 when D1 fixes the crash.
+4. H2: D1 build e0f6d48 contains the print of the norm removed per orbital in the hybrid orthogonalization (D1 ANSWER.md). Use it, and do not wait for another build.
+5. H6 (valence space) stays parked: it is a stretch item.
 
 ## D1
 
 T5 done (F-D1-001, checked). From now on D1 serves the other threads, in this order:
 1. **Density transform (B4/B5 at e_big > e_dens):** the xform test runs failed (rc=1: X_B1_e8_s6, X_B2_e8_s6, X_B1_e10_s6). This blocks Q2 and Q3. Fix it, test it, and announce it in products/D1/USAGE.md.
 2. **Item (d) test (dset):** the runs finished (D0-D3 rc=0). Extract them and confirm or refute F-D1-003, and tell Q3 in STATUS.md.
-3. **Segfault after flow step 0 at emax_imsrg >= 9/10** (runs/Q4/crash10, runs/Q4/crash11: rc=139, including EM1.8/2.0 NN-only at emax 10). Find the cause. Time box: 2 cycles and 10 CPU node-hours. If it is not found by then, write down what is known and stop.
+3. **Crash after flow step 0** (rc 139/134, 'stack smashing detected'). Seen in runs/Q4/crash10 and crash11, including EM1.8/2.0 NN-only at emax 10, and also in **EM1.8/2.0 NN+3N**: runs/Q4/h1e12 (B1/B2 es 12, all 4) and runs/Q4/ref14ca (B0 e14, 40Ca and 48Ca). Successful counterexamples: runs/Q4/ref12 (B0 e12), runs/Q4/ref14/em1820_o16_B0_e14. This blocks e_small ≥ 12 study-wide, so **work on it in parallel with item 1, not after it**. Compare builds, thread counts and memory against the successful runs first; a stack buffer overflow is suspected. Time box raised to 3 cycles and 15 CPU node-hours.
 4. **Perturbative triples (F-Q3-003):** make `GetPerturbativeTriples` accumulate over all Omega pieces, or prove that a forced single piece is correct, and validate it on one case Q3 names. F-Q3-004 says the no-split values (-3.4 to -4.6 MeV) still scale with ||Omega||^2, so check the formula, not only the accumulation.
 5. Work item 6 (several truncations per run) only after 1-4.
 Budget: D1 has 50 CPU node-hours and used about 6. Ask in STATUS.md if items 3-4 need more.

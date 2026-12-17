@@ -33,10 +33,10 @@ Director cycle 1. Sources: each thread's ANSWER.md, findings/, and tasks/*.RESUL
 ## Q4: Which orbitals should the occupied states and the reference use?
 
 **Current answer: likely B2 for EM1.8/2.0 only.** Hard interactions, H2, H4 and B3 are open.
-- H1 supported, soft (F-Q4-004, checked): B2 converges like B1, with max |B2 − B1| = 65 keV and 0.004 fm. The 16O ħω spread is 12/41/27 keV for B2 and 10/42/27 keV for B1, against 4835/1730/529 keV for B0 (e_big 14). Director spot check by nat-checker: **pending at the time of writing.**
+- H1 supported, soft (F-Q4-004, checked): B2 converges like B1, with max |B2 − B1| = 65 keV and 0.004 fm. The 16O ħω spread is 12/41/27 keV for B2 and 10/42/27 keV for B1, against 4835/1730/529 keV for B0 (e_big 14). Director spot check by nat-checker (cycle 1): **confirmed**. All 27 table cells, the 3 references and the 18 ħω-spread values were recomputed from runs/Q4/{ref12,b0small,h1nat,h4,hwb0,hwnat}/*/out.txt. Two caveats from the checker. (i) The B1-B2 gap grows with e_small (40Ca 19.5/34.7/59.7 keV at es 6/8/10), so 'like B1' is shown only up to es 10. (ii) Against the finished 16O emax-14 reference (runs/Q4/ref14/em1820_o16_B0_e14, rc 0, E = -127.201031 MeV, measured), B0 e10 is 34.2 keV away and B1/B2 es10 are 167.3/146.7 keV away (derived). So 'NAT worse than HF at es 10' in 16O is not a reference artifact.
 - H3 supported, soft (F-Q4-002, checked): B2 keeps E_ref = E_HF. The B1 shift is +86/+171/+312 keV (16O/40Ca/48Ca). After IMSRG(2) at e_small 10, B2 − B1 is −21 keV (16O) and −60 keV (40Ca).
 - H5 supported (F-Q4-001, F-Q4-003, checked): energy ordering is worse by 0.4-4.4 MeV. mp2 ordering equals occupation ordering within 2.2 keV and costs 1.5x the wall time.
-- Open: whether NAT beats HF at e_small 10 (h1e12 and the emax-14 references). H4 for 48Ca: e_big 16 is running.
+- Open: whether NAT beats HF at e_small 10. The runs meant to decide it crashed (director read rc files): h1e12 4/4 rc 139, ref14ca 40Ca rc 134 ('stack smashing detected' after flow step 0), 48Ca rc 139. H4 for 48Ca: e_big 16 is running.
 
 ## D1: basis tooling
 
@@ -54,7 +54,7 @@ Not started (driver: hour 120).
 ## Open risks
 
 1. **Agent usage limit.** Q1's cycle 4 hit the limit, and no thread ran 18:07-20:07Z (state/logs/pulse.log). Agent spend was about 55 USD-equivalent in the first 7 hours (driver estimate). Compute keeps running while agents pause only if the threads keep about 48 h queued.
-2. **Segfault at emax_imsrg ≥ 9/10** (rc 139 after flow step 0). Seen for the hard interactions with NN+3N and for NN only, including EM1.8/2.0 NN-only at emax 10 (runs/Q4/crash10, crash11). It blocks the hard-interaction checks of H1/H3 at e_small 10, and possibly Q1/Q2 at e10. Owner: D1.
+2. **Top risk: crash after flow step 0 at large emax_imsrg** (rc 139/134, 'stack smashing detected' = memory corruption). Seen for the hard interactions with NN+3N at emax ≥ 10, for NN-only EM1.8/2.0 at emax 10 (runs/Q4/crash10, crash11), and for **EM1.8/2.0 NN+3N** at es 12 (runs/Q4/h1e12, B1/B2) and B0 emax 14 in 40Ca/48Ca (runs/Q4/ref14ca). It is not universal: ref12 B0 e12 (3 nuclei) and ref14 16O e14 finished with rc 0. It threatens Q1's d10/d12, the Q4 references, and every e_small ≥ 12 point. It blocks the hard-interaction checks of H1/H3 at e_small 10, and possibly Q1/Q2 at e10. Owner: D1.
 3. **Density transform broken** (xform rc=1). It blocks B4/B5 at e_big 14, the central comparison of Q2 and Q3. Owner: D1.
 4. **Triples unusable** (F-Q3-003/004). Q3's hour-192 triples comparison depends on D1's fix.
 5. **Phase consistency between builds** in Q1's MP2-vs-IMSRG(2) angles. A same-build rerun has been ordered.
