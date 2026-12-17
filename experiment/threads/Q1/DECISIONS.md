@@ -27,3 +27,9 @@
 17. **Level 2 comparison basis:** the MP2 and IMSRG(2) densities must be compared in the same single-particle basis; task Q1-2-C determines in which basis `_OBDM.dat` is written. Working plan: compare in the HF basis at e_dens (B0 IMSRG(2) density vs MP2 density at the same emax), where no basis transformation is needed.
 18. **F-Q1-001 corrected after the checker did not confirm it** ('bit-for-bit' false: OBDM differs ≤2.1e-15, B1 flow last digit). G0 itself passes (criterion 1e-6 MeV). Finding stays 'likely' until a re-check next cycle; d10/d12/hard8 proceed since the gate criterion holds. Build check now cited from the prep check logs (baseline); GPU build check not verified — GPU B0 products are accepted on the GPU-vs-CPU agreement (1e-15) instead.
 19. **F-Q1-001 established** after re-check. GPU products at e8 need their own T1-T3 (checker caveat); no extra CPU comparison run submitted, because B0 e8 CPU vs GPU is covered by T3 and the e6 agreement.
+
+## Cycle 3, 2026-12-17T14:15Z
+
+20. **MP2 densities submitted now with D1's build e0f6d48** (task Q1-3-C), not after D1's products/BUILD file. Reason: a second agent checked the writer at 16O 8 -> 6 (F-D1-001), and the build passes the build check. Our runs use emax = emax_imsrg = 8 (no truncation, HF basis), the setting closest to the checked case. Cost is about 1 cpu node-hour. If D1's 14->8 check later fails for a reason that touches the writer, the mp2e8 runs are redone.
+21. **The MP2-vs-IMSRG(2) comparison at e8 uses B0 (HF basis, emax 8) on the IMSRG side** and the MP2 density in the HF basis at emax 8, with the same 2-body file and inputs. Both HF solutions come from the same calculation, so the orbit-by-orbit comparison is valid if the HF energies agree (checked when comparing).
+22. **The first IMSRG-side analysis (Q1-3-D) uses the occupation eigenvalues**, which need no common basis: B0, B1, and B2 at 16O e8, and B0 over five interactions.
