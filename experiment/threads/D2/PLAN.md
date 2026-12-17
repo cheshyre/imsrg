@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Cycle 1: nothing established. Reading the storage and cut code; building a unit-test driver; queuing reference runs with the present code.
+Storage and cuts read (knowledge/*.md), design fixed (kept orbit-triple list filtered in Setup3bKets; cut-design.md). Interface code 0792f8b committed, N7 guards in progress (card F). References (ref-mn) and unit-test baseline queued.
 
 ## Hypotheses under test
 
@@ -17,15 +17,16 @@ Cycle 1: nothing established. Reading the storage and cut code; building a unit-
 
 ## Next cycles
 
-1. Cycle 1: A storage doc, B existing-cuts doc, C unit-test driver + build, D reference runs (baseline build, Minnesota 16O emax 2-4).
-2. Cycle 2: merge docs, write `knowledge/cut-design.md`; run unit tests on the present code (baseline pass/fail per N7 commutator); start implementation in a code checkout behind a new parameter.
-3. Later: projection-reference mode (full storage, project after each step), the five checks, product.
+1. Cycle 1 (done): docs A, B; design; unit-test driver (c13a0ed, build passes CHECK); interface E (0792f8b); counter G; guards F; jobs ref-mn, unit-base.
+2. Cycle 2: read ref-mn and unit-base; when the guard build passes CHECK: bundle check-1 (same ref-mn lines, threebody_cut=none) and check-4 (empty list file) and a kept-list run with a nontrivial list (emax 3, from count3b.py --triples-out) to compare THREEBODY_STORAGE with count3b (check 5, after fixing Pauli exclusions in count3b). Cards: metric builders (occnat, thesis, dE) in code; unit_test driver option to apply a kept list.
+3. Cycle 3+: projection-reference mode, check 2, check 3 with lists, product BUILD/USAGE.
 
 ## Run sets
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
-| ref-mn | Present-code references: IMSRG(2), N7 at several emax_3body/e3max_imsrg, dE3max and OccNat3Cut diagnostics | about 16 | cpu-16x8 | about 1 | cycle 1 |
+| ref-mn | Present-code references: IMSRG(2), N7 at several emax_3body/e3max_imsrg, dE3max and OccNat3Cut diagnostics | 16 | cpu-16x8 | 1.5 | job 63357381 pending |
+| unit-base | N7 m-scheme unit tests, present code, He4 emax 2, seeds 1-2 | 2 | shared 8 cpus | 0.06 | job 63358281 pending |
 
 ## Stop rule
 

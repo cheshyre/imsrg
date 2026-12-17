@@ -16,7 +16,7 @@ All N7 terms that fetch a 3-body element or ket for a triple not taken from a ch
 | comm231ss | Commutator.cc:2668 | triples (a,b,i) and (c,d,j) before xabicdj, yabicdj |
 | comm132ss | Commutator.cc:2993 | triple (k,l,a) of the summed orbit a: skip (`continue`) |
 | comm132ss | Commutator.cc:3017 | triple (i,j,b) of the summed orbit b: skip |
-| comm133ss (active, 6181) | Commutator.cc:~6297 (line before `Z3.IsKetValid`) | replaced triple (I,J,K): skip, before GetKetIndex_withRecoupling |
+| comm133ss (active, 6181) | Commutator.cc:6301 (line before `Z3.IsKetValid`) | replaced triple (I,J,K): skip, before GetKetIndex_withRecoupling |
 | comm223ss (active, 7045) | none | bra and ket from Z3 channel ket lists (kept); inputs are 2-body only. No change. |
 | comm331ss (Commutator331.cc) | :537, :560, :594, :630 | kept test added in both counting and filling loops of `From2BAnd1BBasis` and `MinFrom2BAnd1BBasis` (prestored 3-body bases, next to the e3max test) |
 | comm232ss (Commutator232.cc, both impls) | :781, :800 | same, in `ThreeBodyBasis::From2BAnd1BBasis` (counting and filling); both PrestoreBases and PrestoreBasesFull use it |
