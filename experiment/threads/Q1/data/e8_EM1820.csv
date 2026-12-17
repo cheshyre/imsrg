@@ -4,3 +4,5 @@ run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/d8gpu/Ca48_EM1820_B0_ebig8_edens8,0,-302.4281113,-411.850194,-2.4000001985768904e-09,-2.0999983973979397e-09,True,True,True,0,2.293087200227e-05
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/d8cpu/O16_EM1820_B1_ebig14_edens8,0,-90.3188861,-126.987722,-2.3000001903028533e-09,-2.3000001903028533e-09,True,True,True,0,1.283540104185e-07
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/d8cpu/O16_EM1820_B2_ebig14_edens8,0,-90.3188861,-126.999669,-2.3000001903028533e-09,-2.3000001903028533e-09,True,True,True,0,1.297021363504e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d8cpu/Ca40_EM1820_B2_ebig14_edens8,0,-247.1993044,-342.830248,-3.000000248221113e-09,-3.200000264769187e-09,True,True,True,0,1.326232604251e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d8cpu/Ca48_EM1820_B2_ebig14_edens8,0,-303.5811995,-413.517534,-2.6999984470421623e-09,-2.6000002151249646e-09,True,True,True,0,2.450225804728e-05

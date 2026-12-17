@@ -69,7 +69,7 @@ def principal_angles(u, v):
     return np.degrees(ang)
 
 
-def compare(A, B, keep=None):
+def compare(A, B, keep=None, esmall=None, align=False):
     res = []
     tot = 0.0
     maxang = 0.0
@@ -80,15 +80,27 @@ def compare(A, B, keep=None):
             res.append(r)
             continue
         ma, mb = A[key][1], B[key][1]
-        wa, ua = top_vecs(ma, keep or 1)
-        wb, ub = top_vecs(mb, keep or 1)
+        nflip = 0
+        if align:
+            mb = mb.copy()
+            for j in range(1, len(ma)):
+                if ma[0, j] * mb[0, j] < 0 and abs(ma[0, j]) > 1e-6:
+                    mb[j, :] *= -1; mb[:, j] *= -1; nflip += 1
+            r['n_flips'] = nflip
+        kk = keep
+        if esmall is not None:
+            K = (esmall - key[0]) // 2 + 1 if key[0] <= esmall else 0
+            kk = K if 0 < K < len(ma) else None
+            r['K'] = K
+        wa, ua = top_vecs(ma, kk or 1)
+        wb, ub = top_vecs(mb, kk or 1)
         fro = float(np.linalg.norm(ma - mb))
         r.update(comparable=True, dim=len(ma), frob=fro,
                  max_eig_diff=float(np.max(np.abs(wa - wb))),
                  neg_A=int(np.sum(wa < 0)), neg_B=int(np.sum(wb < 0)))
         tot += (key[1] + 1) * fro ** 2
-        if keep:
-            k = min(keep, len(ma))
+        if kk:
+            k = min(kk, len(ma))
             ang = principal_angles(ua[:, :k], ub[:, :k])
             r['angles_deg'] = [float(a) for a in ang]
             maxang = max(maxang, float(ang.max()))
@@ -100,8 +112,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument('a'); p.add_argument('b')
     p.add_argument('--json'); p.add_argument('--keep', type=int)
+    p.add_argument('--esmall', type=int); p.add_argument('--align-signs', action='store_true')
     a = p.parse_args()
-    res, tot, maxang = compare(read_obdm(a.a), read_obdm(a.b), a.keep)
+    res, tot, maxang = compare(read_obdm(a.a), read_obdm(a.b), a.keep, a.esmall, a.align_signs)
     for r in res:
         if not r['comparable']:
             print(f"l={r['l']} j2={r['j2']} tz2={r['tz2']}: NOT COMPARABLE")
@@ -117,7 +130,8 @@ def main():
     if a.json:
         with open(a.json, 'w') as f:
             json.dump({'blocks': res, 'total_weighted_frob2': tot,
-                       'largest_angle_deg': maxang, 'not_comparable': nc}, f, indent=1)
+                       'largest_angle_deg': maxang, 'not_comparable': nc,
+                       'n_flips': sum(r.get('n_flips', 0) for r in res)}, f, indent=1)
 
 
 if __name__ == '__main__':

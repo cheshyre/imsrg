@@ -1,4 +1,4 @@
-Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level. Check 1 is complete (15 of 15 cases equal to the present code in every flow row), check 4 passes for the empty list, and the storage count script matches the code on 6 no-cut/empty runs; checks 2, 3, 5 with nontrivial lists are not run yet. Confidence: open (checks 1 and 4-trivial established).
+Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level. Check 1 is complete (15 of 15 cases equal to the present code in every flow row), check 4 passes for the empty list, and the storage count script matches the code on 6 no-cut/empty runs; checks 2, 3, 5 with nontrivial lists are not passed yet; check 3 is blocked because the m-scheme reference itself fails comm231ss/132ss/232ss at e3max 6 without any list. Confidence: open (checks 1 and 4-trivial established).
 
 ## Evidence
 
@@ -14,9 +14,9 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 ## What is still open
 
-- Check 2: projection mode written (agents/proj, commit 3843f0d, build pending); run list data/chk2-runs.txt (16 runs, both sides on one build).
-- Check 3: unit tests in reference-implementation mode with random kept lists (job unit-chk3, after build 628d4c0).
-- Check 5: tools/check5.py matches 6 of 6 no-cut/empty runs (data/check5-nocut.csv; not a finding yet, the cut lists are the real test); run set `part` (data/part-runs.txt) after build 1ed0a9e.
+- Check 2: projection mode written (agents/proj; build 3843f0d failed on a parameter type, fixed in 654e758, build job 63365497 pending); run list data/chk2-runs.txt (16 runs, both sides on one build).
+- Check 3: unit-chk3 read (data/unit-chk3.csv, tasks/D2-3-P): ref mode passes all 7 with a random 184-of-364 kept list (consistency only, both sides on cut storage); m-scheme mode (= the charter's check 3) fails comm331ss/231ss/132ss/232ss/133ss with and without the list at e3max 6, so the failure is in the reference or its setup, cause open (tasks/D2-3-R: suspected GetMschemeMatrixElement_3b on E3>=3 kets, not verified). Job unit-e3scan (63365606) localizes it in e3max.
+- Check 5: tools/check5.py matches 6 of 6 no-cut/empty runs (data/check5-nocut.csv; not a finding yet, the cut lists are the real test); run set `part` (data/part-runs.txt, job 63365462, build 1ed0a9e) pending.
 - dE3max: builder written (4ebff99), not tested.
 
 ## For the new production code

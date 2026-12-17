@@ -1,9 +1,9 @@
-On track, waiting for builds: check 1 complete (15/15, F-D2-005, checked), check 4 trivial; projection mode and check-5 script ready; builds 1ed0a9e, 628d4c0, 3843f0d still queued.
+Waiting for jobs: part (check 5 and cut runs), build 654e758 (projection mode for check 2), unit-e3scan (check 3 blocker); check 3 is blocked by m-scheme reference failures at e3max 6 that occur without any list.
 
-Cycle 2, 2026-12-17T14:50Z. Done criteria met: 2 of 5 (check 1; check 4 for the empty list only).
+Cycle 3, 2026-12-17T15:55Z. Done criteria met: 2 of 5 (check 1; check 4 for the empty list only).
 
-- Done this cycle: F-D2-005 (check 1 complete); projection mode (agents/proj 3843f0d, build job 63362166); tools/check5.py 6/6 match on no-cut runs; run list data/chk2-runs.txt; cancelled mislabeled build 4ebff99.
-- Running: builds 1ed0a9e (63360399), 628d4c0 (63360421), 3843f0d (63362166); unit-chk3 (63360747).
-- Next: bundle part and chk2 when their builds pass CHECK; read unit-chk3.
-- Blocked by / needs: shared-queue wait for builds. Never edit agents/kept, unittest, proj while their builds are pending.
-- Node-hours used: cpu 1.7 of 100 (incl. pending), gpu 0 of 100
+- Done this cycle: builds 1ed0a9e, 628d4c0 passed CHECK; bundle part submitted (63365462); build 3843f0d failure fixed (654e758, job 63365497); unit-chk3 read (data/unit-chk3.csv): ref mode 7/7 pass with kept list, m-scheme mode fails 5 of 7 with and without list; cause suspected in m-scheme accessor (D2-3-R, not verified).
+- Running: part 63365462, build 63365497, unit-e3scan 63365606 (all PENDING).
+- Next: read part (check5.py on kept files); if 654e758 CHECK ok bundle chk2 with that build (edit data/chk2-runs.txt build path); read unit-e3scan.
+- Blocked by / needs: shared-queue wait. Never edit agents/proj while build 654e758 is pending.
+- Node-hours used: cpu 2.0 of 100 (incl. pending), gpu 0 of 100

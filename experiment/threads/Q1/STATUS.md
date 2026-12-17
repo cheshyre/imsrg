@@ -1,3 +1,5 @@
+Cycle 4, 2026-12-17T15:07Z, started.
+
 On track: 9 IMSRG(2) densities at e_dens 8 published (none negative, F-Q1-002); hardness trend on the IMSRG side established (F-Q1-003); MP2 densities at e8 submitted (mp2e8, 63362115).
 
 Cycle 3, 2026-12-17T14:15Z. Done criteria met: 0 of 2.
