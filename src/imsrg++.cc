@@ -63,6 +63,7 @@
 #include "PhysicalConstants.hh"
 #include "imsrg_util.hh"
 #include "version.hh"
+#include "ThreeBodyCut.hh"
 
 struct OpFromFile {
    std::string file2name,file3name,opname;
@@ -608,7 +609,7 @@ if (opff.file2name != "") {
   if (basis == "HF" and method !="HF")
   {
     HNO = hf.GetNormalOrderedH( hno_particle_rank );
-    if ((IMSRG3 or perturbative_triples) and OccNat3Cut>0 ) hf.GetNaturalOrbitals();
+    if (((IMSRG3 or perturbative_triples) and OccNat3Cut>0) or parameters.s("threebody_cut")=="occnat" or parameters.s("threebody_cut")=="thesis") hf.GetNaturalOrbitals();
   }
   else if (basis == "NAT") // we want to use the natural orbital basis
   {
@@ -918,9 +919,31 @@ if (opff.file2name != "") {
   {
     std::string tb_cut = parameters.s("threebody_cut");
     if (tb_cut == "none") return;
+    std::set<std::array<int,3>> tb_triples;
+    if (tb_cut == "occnat" or tb_cut == "thesis" or tb_cut == "dE")
+    {
+      if (tb_cut != "dE")
+      {
+        // SetReference/Init on modelspace_imsrg reset occ_nat to occ: copy occ_nat from the full model space.
+        for (auto& i_new : modelspace_imsrg.all_orbits)
+        {
+          Orbit& oi_new = modelspace_imsrg.GetOrbit(i_new);
+          index_t i_old = modelspace.GetOrbitIndex( oi_new.n, oi_new.l, oi_new.j2, oi_new.tz2 );
+          oi_new.occ_nat = modelspace.GetOrbit(i_old).occ_nat;
+        }
+      }
+      double tb_eps = parameters.d("threebody_cut_eps");
+      tb_triples = BuildKeptTriples(modelspace_imsrg, tb_cut, tb_eps);
+      std::string tb_write = parameters.s("threebody_cut_write");
+      if (tb_write != "") WriteKeptTriples(tb_triples, tb_write);
+      modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+      std::cout << "THREEBODY_CUT metric=" << tb_cut << " eps=" << std::scientific << tb_eps << std::fixed << " triples=" << tb_triples.size()
+                << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
+      return;
+    }
     if (tb_cut != "file")
     {
-      std::cout << "ERROR: threebody_cut must be none or file, got " << tb_cut << std::endl;
+      std::cout << "ERROR: threebody_cut must be none, file, occnat, thesis or dE, got " << tb_cut << std::endl;
       std::exit(EXIT_FAILURE);
     }
     std::string tb_cut_file = parameters.s("threebody_cut_file");
@@ -930,7 +953,6 @@ if (opff.file2name != "") {
       std::cout << "ERROR: cannot open threebody_cut_file " << tb_cut_file << std::endl;
       std::exit(EXIT_FAILURE);
     }
-    std::set<std::array<int,3>> tb_triples;
     std::string tb_line;
     while (std::getline(tb_in, tb_line))
     {

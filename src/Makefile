@@ -186,7 +186,7 @@ OBJ = ModelSpace.o TwoBodyME.o ThreeBodyME.o Operator.o  ReadWrite.o\
 	  Commutator.o Commutator232.o Commutator331.o \
 	  HFMBPT.o  RPA.o\
       M0nu.o DarkMatterNREFT.o Jacobi3BME.o UnitTest.o \
-      TwoBodyChannel.o ThreeBodyChannel.o \
+      TwoBodyChannel.o ThreeBodyChannel.o ThreeBodyCut.o \
       ThreeBodyStorage.o ThreeBodyStorage_pn.o ThreeBodyStorage_iso.o \
       ThreeBodyStorage_no2b.o ThreeBodyStorage_mono.o ThreeLegME.o  \
       boost_src/gzip.o boost_src/zlib.o   version.o  \
