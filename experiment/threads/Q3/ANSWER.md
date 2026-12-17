@@ -5,8 +5,8 @@ Open: at a fixed three-body truncation (2,6) the 16O IMSRG(3)-N7 correction is n
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
 | F-Q3-001 | dE_N7 at (2,6): B1/B2 change < 0.01 MeV per +2 in e_small, B0 0.03-0.09 MeV | B0 +0.329/+0.238/+0.198/+0.172, B2 +0.435/+0.445/+0.449 MeV (e4-e10) | pending |
-| F-Q3-002 | dE_N7 not converged in e3max_imsrg | B0 e4 (4,6)/(4,8)/(4,12): +0.84/+0.51/-0.12 MeV | pending |
-| F-Q3-003 | printed perturbative triples use only the last Magnus Omega piece | 6-11 pieces per run; NAT 16O triples -0.027 (e4) -> -0.0001 (e6) | pending |
+| F-Q3-002 | dE_N7 not converged in e3max_imsrg at E6/E8 (established) | B0 e4 (4,6)/(4,8)/(4,10)/(4,12): +0.84/+0.51/-0.02/-0.12 MeV | yes (2026-12-17) |
+| F-Q3-003 | printed perturbative triples use only the last Magnus Omega piece (established) | value = -(0.9-1.5) x ||Omega_last||^2 in all 24 runs | yes (2026-12-17) |
 
 Numbers: measured energies, derived differences; tables data/n7_correction_cycle3.csv, data/triples_cycle3.csv.
 
