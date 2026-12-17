@@ -1,3 +1,5 @@
+Cycle 4, 2026-12-17T15:07Z, started.
+
 Waiting for jobs: 2 findings are established (F-Q4-001 H5 energy ordering, F-Q4-002 H3 soft). H1 waits for the large-space references. All DN2LOGO394/NNLOsat runs at emax >= 10 crashed (signal 11), and diagnostic job 63362133 is pending.
 
 Cycle 3, 2026-12-17T14:07Z (closed about 14:40Z). Done criteria met: 0 of 6 (H3, H5 partial).
