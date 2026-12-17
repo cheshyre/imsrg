@@ -1,3 +1,5 @@
+Cycle 3, 2026-12-17T21:07Z, started.
+
 Done criteria met: T5 passes at 16O 8->6 and 14->8 (|dE0| = 0 at 9 decimals, checked), and products/D1/{BUILD,USAGE.md,TESTS.md} exist (build e8c2cef); (d) and other-basis densities still open.
 
 Cycle 2, 2026-12-17T15:10Z. Done criteria met: 2 of 2. Product announced: /pscratch/sd/h/heinzm/nat-study/products/D1 (BUILD = builds/e8c2cef/libsci-zen3/imsrg++).
