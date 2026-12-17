@@ -1,3 +1,5 @@
+Cycle 5, 2026-12-17T21:07Z, started.
+
 Waiting for jobs: the N7 correction is not yet converged in e3max_imsrg, so tier 3 (e6/e8 at (4,12), (6,9), (6,12)) and the first B4/B5 pilot (e_big 8) are queued; perturbative triples from this build are not usable (F-Q3-003/004 established).
 
 Cycle 4, 2026-12-17T15:55Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-4 rows appended).
