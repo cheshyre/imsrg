@@ -1,0 +1,10 @@
+run,emax,e3max,mode,kept,comm330ss,comm331ss,comm231ss,comm132ss,comm232ss,comm223ss,comm133ss,rc,file
+ms_e1_E3,1,3,mscheme,none,PASS,FAIL,FAIL,PASS,FAIL,PASS,PASS,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e1_E3.log
+ms_e1_E3_k50,1,3,mscheme,k50,PASS,FAIL,PASS,PASS,PASS,PASS,PASS,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e1_E3_k50.log
+ms_e2_E2,2,2,mscheme,none,PASS,FAIL,PASS,PASS,PASS,PASS,FAIL,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e2_E2.log
+ms_e2_E2_k50,2,2,mscheme,k50,PASS,FAIL,PASS,PASS,PASS,PASS,PASS,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e2_E2_k50.log
+ms_e2_E3,2,3,mscheme,none,PASS,FAIL,FAIL,PASS,FAIL,PASS,FAIL,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e2_E3.log
+ms_e2_E4,2,4,mscheme,none,PASS,FAIL,FAIL,FAIL,FAIL,PASS,FAIL,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e2_E4.log
+ms_e2_E4_k50,2,4,mscheme,k50,PASS,crash,crash,crash,crash,crash,crash,134,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e2_E4_k50.log
+ms_e2_E5,2,5,mscheme,none,PASS,FAIL,FAIL,FAIL,FAIL,PASS,FAIL,1,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ms_e2_E5.log
+ref_e2_E4_k50,2,4,ref,k50,PASS,crash,crash,crash,crash,crash,crash,134,/pscratch/sd/h/heinzm/nat-study/runs/D2/unit-e3scan/ref_e2_E4_k50.log

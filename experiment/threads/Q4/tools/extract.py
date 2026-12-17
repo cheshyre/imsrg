@@ -10,6 +10,7 @@ Columns and the source of each:
  set, run_id, run_dir     directory names
  nucleus                  args "reference=" (e.g. O16)
  basis                    args "basis=": HF -> B0; NAT -> B1; NAT with
+                          NAT_frozen=true -> B3; NAT with
                           use_HF_reference_in_NAT=true -> B2
  emax, emax_imsrg         args "emax=", "emax_imsrg=" (emax_imsrg empty for HF)
  NAT_order                args "NAT_order=" (empty if absent)
@@ -27,6 +28,9 @@ Columns and the source of each:
                           set size (kbytes)"/1e6
  n_neg_occ                number of NAT orbitals with occNAT < 0 in the "NAT Single
                           particle energies" table (empty if no such table)
+ max_removed_norm         max over out lines "HybridRemovedNorm: n l j2 tz2 removed=<x>"
+                          of x (empty if no such line)
+ max_removed_orbit        "n l j2 tz2" of that line
 """
 import csv
 import os
@@ -36,7 +40,7 @@ import sys
 COLS = ["set", "run_id", "run_dir", "nucleus", "basis", "emax", "emax_imsrg",
         "NAT_order", "rc", "EHF", "E_ref", "E_MP2", "E_IMSRG", "Rp2", "Rn2",
         "R2_p1", "R2_n1", "converged", "n_steps", "wall_s", "max_rss_gb",
-        "n_neg_occ"]
+        "n_neg_occ", "max_removed_norm", "max_removed_orbit"]
 NUM = r"(-?\d+\.?\d*(?:[eE][-+]?\d+)?)"
 # optional timestamp prefix (prep logs: "1797501314.18 EHF = ..."); production out.txt has none
 TS = r"(?:\d{9,}\.\d+ )?"
@@ -76,6 +80,8 @@ def parse_run(d, setname):
     b = a.get("basis", "")
     if b == "HF":
         r["basis"] = "B0"
+    elif b == "NAT" and a.get("NAT_frozen", "").lower() == "true":
+        r["basis"] = "B3"
     elif b == "NAT":
         r["basis"] = "B2" if a.get("use_HF_reference_in_NAT", "").lower() == "true" else "B1"
     r["emax"] = a.get("emax", "")
@@ -117,6 +123,11 @@ def parse_run(d, setname):
             elif seen:
                 break
         r["n_neg_occ"] = str(n)
+    hr = re.findall(r"^" + TS + r"HybridRemovedNorm:\s+(-?\d+)\s+(-?\d+)\s+(-?\d+)\s+(-?\d+)\s+removed=" + NUM, out, re.M)
+    if hr:
+        best = max(hr, key=lambda x: float(x[4]))
+        r["max_removed_norm"] = best[4]
+        r["max_removed_orbit"] = " ".join(best[:4])
     t = read(first(["time.txt", "time.log"], d))
     m = re.search(r"Elapsed \(wall clock\) time.*: ([\d:.]+)", t)
     if m:

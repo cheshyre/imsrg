@@ -42,3 +42,15 @@
 26. **Phase check in the comparison (D):** the MP2 and B0 runs come from different builds, so HF orbit signs may differ; D reports results with and without sign alignment. Eigenvalue-based numbers (C) are phase-independent.
 27. **MP2 at e10 and e12 run with emax_imsrg = 6**, because the writer outputs the MP2 density in the HF basis of the full emax space before the truncation (Q1-3-C); a small emax_imsrg keeps the flow cheap. The file dimension is checked when the runs return. 16O at e12 pairs with the d12 B0 run for e_small 10 angles (H4).
 28. **Parked B2 e_big 8 -> 8 run not submitted:** it would need the baseline build, and the only bundle this cycle uses D1's build.
+
+## Cycle 6, 2026-12-17T21:10Z (cycle 5 never ran: api 429)
+
+29. **Cycle 4 results A, C, D, E taken into the records as they stand;** Q1-4-B (40Ca hardness products) was never run and is reissued as Q1-6-A with all 8 runs (Ca40 NNLOsat B2 has finished).
+30. **F-Q1-004 written** from Q1-4-C (MP2 negative eigenvalues 5/11 vs IMSRG(2) 0/11; MP2/IMSRG(2) depletion ratio rises with hardness) and sent to a checker first (directive Q1.2).
+31. **Subspace angles of Q1-4-D are not a finding** (directive Q1.3): builds differ and the sign alignment failed. B0 e8 is rerun with the MP2 build e0f6d48 (set b0e8sb, 11 runs, cpu-16x8, ≤4 node-h); D1's build e0f6d48 has no GPU variant, so this one set stays on CPU.
+32. **Hardness series at e_dens 10 on GPU** (directive Q1.4): 6 B0 runs on gpu-shared-1x16 (only layout with ≥28 GB per run), 12 h limit because GPU e10 time is not measured; the 16O EM1820 run validates against the CPU d10 run. Its MP2 partners at e10 (8 runs, CPU, D1 build). Reason: charter asks for space dependence of the hardness trend; GPU hours are almost unused.
+33. **d10 16O (B0, B2) published now; 40Ca/48Ca d10 and d12 are still running.** Directive Q1.6: if they crash (rc 139/134) they are not resubmitted.
+34. **F-Q1-004 established after a revision:** the first check rejected "MP2 deficit closes with hardness" (40Ca ratio crosses 1); the claim now reads "ratio rises with hardness" and is limited to emax 8, hw 16. The trend stays likely until hard10gpu/mp2e10h return.
+35. **F-Q1-005 written** from Q1-6-C (16O EM1820 ratio stable e8 -> e10; MP2 negatives appear at e10/e12); sent to a checker this cycle.
+36. **No more jobs this cycle.** Queued work: d12 (48 h job, running), d10 40Ca/48Ca, b0e8sb, hard10gpu (6 GPU jobs), mp2e10h. NEXT = jobs; b0e8sb (~2-3 h) is the next trigger, for same-build subspace angles.
+37. **F-Q1-005 established** after the checker confirmed every number; settings text corrected (emax_imsrg 8 at e8, build of the e8 B0 run gpu2, counts are p+n), noise argument replaced by the checker's evidence.

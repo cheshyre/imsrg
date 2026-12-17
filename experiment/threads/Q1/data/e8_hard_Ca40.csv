@@ -1,0 +1,9 @@
+run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_Ca40/Ca40_DN2LOGO394_B0_ebig8_edens8,0,-178.7584993,-336.291448,-3.499998513234459e-09,-3.499998513234459e-09,True,True,True,0,2.016927781266e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_Ca40/Ca40_EM2020_B0_ebig8_edens8,0,-197.5242069,-319.137671,-3.0999984801383107e-09,-3.0999984801383107e-09,True,True,True,0,2.944253082008e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_Ca40/Ca40_EM2220_B0_ebig8_edens8,0,-154.457773,-299.747382,-2.4000001985768904e-09,-2.4000001985768904e-09,True,True,True,0,5.836501903381e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_Ca40/Ca40_NNLOsat_B0_ebig8_edens8,0,-92.775889,-306.915843,-3.200000264769187e-09,-3.200000264769187e-09,True,True,True,0,9.735856008424e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_Ca40/Ca40_DN2LOGO394_B2_ebig14_edens8,0,-180.0677707,-336.398294,-4.200000347509558e-09,-4.299998579426756e-09,True,True,True,0,1.850238498048e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_Ca40/Ca40_EM2020_B2_ebig14_edens8,0,-198.4040777,-321.413744,-3.6999985297825333e-09,-3.6999985297825333e-09,True,True,True,0,4.254785176835e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_Ca40/Ca40_EM2220_B2_ebig14_edens8,0,-155.6827456,-305.110346,-4.099998562878682e-09,-4.099998562878682e-09,True,True,True,0,9.707388280151e-05
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_Ca40/Ca40_NNLOsat_B2_ebig14_edens8,0,-95.5456413,-312.947809,-5.699998695263275e-09,-5.499998678715201e-09,True,True,True,0,0.0001208538775468

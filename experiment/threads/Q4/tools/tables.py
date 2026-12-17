@@ -5,8 +5,8 @@ E = E_IMSRG (MeV). Radii in fm. Rows with empty rc (in progress) are skipped;
 rows with rc != 0 are listed as failed."""
 import csv, math, re, sys
 
-NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (28, 20)}
-ID = re.compile(r"^(?P<pre>[a-z0-9]+?)(?:hw(?P<hw>\d+))?_(?P<nuc>[a-z0-9]+)_(?P<b>B[012])_"
+NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (20, 28)}  # (Z, N)
+ID = re.compile(r"^(?P<pre>[a-z0-9]+?)(?:hw(?P<hw>\d+))?_(?P<nuc>[a-z0-9]+)_(?P<b>B[0123])_"
                 r"(?:e(?P<e>\d+)|eb(?P<eb>\d+)_es(?P<es>\d+)(?:_ord(?P<ord>\w+))?)$")
 
 def f(x):
@@ -33,7 +33,8 @@ def load(path):
                  e=int(m["e"]) if m["e"] else None, eb=int(m["eb"]) if m["eb"] else None,
                  es=int(m["es"]) if m["es"] else None, ord=m["ord"] or "occupation",
                  E=E, EHF=f(r["EHF"]), Eref=f(r["E_ref"]),
-                 conv=r["converged"].strip())
+                 conv=r["converged"].strip(),
+                 rn=f(r.get("max_removed_norm")), ro=r.get("max_removed_orbit", ""))
         d["Rp"] = math.sqrt(rp2); d["Rn"] = math.sqrt(rn2)
         d["Rch"] = math.sqrt(rp2 + 0.7071 + (N / Z) * (-0.1155) + 0.033)
         d["skin"] = d["Rn"] - d["Rp"]
@@ -72,7 +73,7 @@ def main():
         b0 = [d for d in runs if (d["int"], d["hw"], d["nuc"], d["b"]) == (i, hw, nuc, "B0") and d["e"]]
         ref = max(b0, key=lambda d: d["e"]) if b0 else None
         cases = [("B0", dict(b="B0", e=e), f"B0 e{e}") for e in (6, 8, 10, 12, 14)]
-        cases += [(b, dict(b=b, eb=14, es=es), f"{b} eb14 es{es}") for b in ("B1", "B2") for es in (6, 8, 10)]
+        cases += [(b, dict(b=b, eb=14, es=es), f"{b} eb14 es{es}") for b in (("B1", "B2", "B3") if any(d["b"] == "B3" for d in runs) else ("B1", "B2")) for es in (6, 8, 10)]
         for _, k, lab in cases:
             d = get(int=i, hw=hw, nuc=nuc, ord="occupation", **k)
             if d is None:
@@ -142,6 +143,10 @@ def main():
             rows.append(cells + [ids(*used)])
     print(table(["nucleus", "es", "E occ", "R_ch occ", "E energy", "R_ch energy", "dE energy [keV]", "dR_ch energy [fm]",
                  "E mp2", "R_ch mp2", "dE mp2 [keV]", "dR_ch mp2 [fm]", "run ids"], rows))
+
+    print("## H2: removed norm (max over HybridRemovedNorm lines)\n")
+    rows = [[d["id"], "%.4e" % d["rn"], d["ro"]] for d in runs if d["rn"] is not None]
+    print(table(["run id", "max_removed_norm", "max_removed_orbit (n l j2 tz2)"], rows))
 
     print("## Excluded rows\n")
     print("Failed (rc != 0): " + (", ".join(f"{a} (rc {b})" for a, b in failed) or "none") + "\n")

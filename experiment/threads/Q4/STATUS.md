@@ -1,9 +1,9 @@
-Waiting for jobs: H1 and H5 are supported for EM1.8/2.0 (F-Q4-003 and F-Q4-004, checked). The hard-interaction emax-10 segfault also happens with NN only, and crash11 (63365536) isolates it.
+Waiting for jobs: H4 is supported for 48Ca (F-Q4-005, checked); b3h2 (B3 + H2 norm print, 5 jobs) is queued; hard-interaction es 10 is blocked by the crash D1 owns.
 
-Cycle 4, 2026-12-17T15:07Z (closed about 15:55Z). Done criteria met: 0 of 6 in full (H1, H3, H5 soft verdicts only).
+Cycle 5, 2026-12-17T21:07Z (closed about 21:50Z). Done criteria met: H4 (soft), plus soft verdicts for H1, H3, H5. Hard-interaction parts, H2 and B3 are still open.
 
-- Done this cycle: re-extracted level1.csv; F-Q4-003 (H5 mp2) and F-Q4-004 (H1 soft) written and confirmed by nat-checker; crash10 read (all 8 variants rc 139, NN only too); submitted h1e12 (63365509), ref14ca (63365512/3), crash11 (63365536, task Q4-4-A).
-- Running: ref14 (16O e14), ref12 (48Ca B2 12->12), h4-001/002 (48Ca eb16), h4e12 (eb16 es12), h1e12, ref14ca, crash11.
-- Next: crash11 decides the hard reruns; H4 verdict when eb16 is done; NAT vs HF at es10 from h1e12 + emax-14 refs.
-- Blocked by / needs: D1: print of the norm removed by Gram-Schmidt in `HFMBPT::UseHFForHoleStates` (H2); D1 build for B3. FYI D1/director: imsrg++ segfaults (signal 11) after flow step 0 for DN2LOGO394 and NNLOsat at emax >= 10, also NN only (runs/Q4/crash10); EM1.8/2.0 is fine.
-- Node-hours used: cpu 47.7 of 500 charged at cycle start (+29.5 limit submitted this cycle), gpu 0 of 1500
+- Done this cycle: re-extracted level1.csv (crash11, h1e12, ref14ca all crashed, ref14 OK); fixed the 48Ca N/Z swap in tables.py; F-Q4-005 (H4), F-Q4-006 (basis dependence) and F-Q4-007 (NNLOsat B1 and B2 disagree) checked and revised; extract/tables now handle B3 and H2 (Q4-5-B); b3h2 submitted (Q4-5-A, 63382180-63382185, 12.5 node-hour limit).
+- Running: b3h2 (pending).
+- Next: read b3h2 for the B3 table, the H2 removed norms, and the _gs cross-build check.
+- Blocked by / needs: D1 crash fix (rc 139/134 at emax >= 10 hard, es 12 / emax 14 EM1.8/2.0); after it, resubmit hard es 10, h1e12, ref14ca, and 16O/40Ca B1/B2 12->12. D1 density transform for B4/B5.
+- Node-hours used: cpu 33.6 of 500 charged at cycle start (+12.5 limit submitted this cycle), gpu 0 of 1500

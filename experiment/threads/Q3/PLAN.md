@@ -6,15 +6,15 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 4, hour ~2.5. N7 cost map has B0/B1/B2 rows up to (4,10) and (6,9). dE_N7 in B0 still moves by 0.1-0.5 MeV per +2 in e3max_imsrg at e4-e8 (B0 e4: E6..E12 +0.84/+0.51/-0.02/-0.12; full space at e4 is (4,12)). No-split triples are -3.4 to -4.6 MeV and shift E(IMSRG2) by 0.3-0.45 MeV (F-Q3-004, likely): triples not usable for the verdict as printed. Level-3 pilot (B4/B5 from Q1's IMSRG(2) density, e_big 8) prepared.
+Cycle 5, hour ~8. At the full emax_3body-4 space (4,12), dE_N7 in B2 moves <= 0.016 MeV per +2 in e_small (e4-e8), in B0 0.08-0.18 MeV (F-Q3-005). emax_3body 4 -> 6 still changes dE_N7 by 0.2-0.4 MeV, so no truncation is converged yet; (6,12) at e6 is running (q3-n7t3-xl, ~1170 s/step). Level-3 pilot at e_big 8 (B4/B5 from Q1's B0 density) ran: B4x8 dE_N7 at (4,12) e4 -0.034 vs B2x8 -0.118 MeV; e_small steps not yet available at equal truncation beyond (2,6)/(4,8). Triples wait for D1's fix (directive).
 
 ## Hypotheses under test
 
 | ID | Hypothesis | Test | Expected if true | Status |
 |---|---|---|---|---|
 | H3a | Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-ns-* (no Omega split), 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | no-split steps equal in B0 and B1/B2 (e6->e8 -0.24 vs -0.21), but values doubtful (F-Q3-004); not usable without a code fix (P1) |
-| H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 at converged truncation | fixed-cut comparison not meaningful (F-Q3-001); e3max curve needed (F-Q3-002); open |
-| H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | q3-l3p-s/m (e_big 8, e_small 4/6, equal-binary B1/B2 partners) | smaller differences for B4/B5 | pilot submitted cycle 4 (format and signs checked, Q3-4-B) |
+| H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 at converged truncation | at (4,12): B2 steps <= 0.016 MeV, B0 0.08-0.18 (F-Q3-005, established; may reflect B2's fixed three-body orbitals: control q3-hf14-*); emax_3body 6 series queued (q3-n7t3-xl, q3-n7t4-*); open |
+| H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | q3-l3p-s/m (e_big 8, e_small 4/6, equal-binary B1/B2 partners) | smaller differences for B4/B5 | pilot e_big 8 done (density read 190 entries, skipped 0); e6 (4,12)/(6,9) queued (q3-l3p2-*); pilot only until Q2 reports T4 |
 
 ## Next cycles
 
@@ -22,8 +22,9 @@ Cycle 4, hour ~2.5. N7 cost map has B0/B1/B2 rows up to (4,10) and (6,9). dE_N7 
 2. Cycle 2 (done): preliminary products/Q3/N7_COSTS.md; q3-n7p-b0 and q3-n7p-nat submitted (28 runs).
 3. Cycle 3 (done): collected 66 runs, full N7_COSTS.md, findings F-Q3-001..003, queued q3-tri-ns-b0/nat and q3-n7t2-nat.
 4. Cycle 4 (done): collected 99 runs, F-Q3-004; queued tier 3 (q3-n7t3-m/l/xl) and level-3 pilot (q3-l3p-s/m).
-5. Cycle 5+: collect NAT (4,10)/(4,12), tier 3, pilot; e3max/emax_3body curve per basis and e_small; decide whether B4/B5 go to e_big 14 (needs D1 `transform` or a Q1 HF-basis density at e_big 14).
-6. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
+5. Cycle 5 (done): collected 139 runs, F-Q3-005, queued tier 4 (q3-n7t4-m/l/xl), q3-l3p2-m/l and the frozen-HF14 control q3-hf14-n7/i2 (F-Q3-005 check).
+6. Cycle 6+: collect NAT (4,10)/(4,12), tier 3, pilot; e3max/emax_3body curve per basis and e_small; decide whether B4/B5 go to e_big 14 (needs D1 `transform` or a Q1 HF-basis density at e_big 14).
+7. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
 
 ## Run sets
 
@@ -44,6 +45,13 @@ Cycle 4, hour ~2.5. N7 cost map has B0/B1/B2 rows up to (4,10) and (6,9). dE_N7 
 | q3-n7t3-xl | N7 B0/B2 e6 (6,12) | 2 | cpu-1x128, 24:00:00 | <= 48 | submitted cycle 4 (63365589-603) |
 | q3-l3p-s | B1/B2/B4/B5 at e_big 8: IMSRG2+triples e4/6, N7 (2,6),(4,8) | 24 | cpu-4x32, 01:30:00 | <= 9 | submitted cycle 4 (63365620-28), density check passed 20/20 signs |
 | q3-l3p-m | same bases: N7 e4 (4,12), e6 (4,10) | 8 | cpu-4x32, 05:00:00 | <= 10 | submitted cycle 4 (63365620-28), density check passed 20/20 signs |
+| q3-n7t4-m | N7 B0/B2 e10 (4,10),(4,12) | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 5 (63382109) |
+| q3-n7t4-l | N7 B0/B2 e10 (6,9) | 2 | cpu-1x128, 14:00:00 | <= 28 | submitted cycle 5 (63382112/13) |
+| q3-n7t4-xl | N7 B0/B2 e8 (6,12) | 2 | cpu-1x128, 40:00:00 | <= 80 | submitted cycle 5 (63382114/15) |
+| q3-l3p2-m | pilot B1/B2/B4/B5 e_big 8, e6 (4,12) | 4 | cpu-4x32, 04:00:00 | <= 4 | submitted cycle 5 (63382100) |
+| q3-hf14-n7 | control: B0 orbitals from emax-14 HF, N7 (4,12) e4/6/8 + IMSRG2 e4 | 4 | cpu-4x32, 05:00:00 | <= 5 | submitted cycle 5 (63382261) |
+| q3-hf14-i2 | control: IMSRG2 partners e6/e8 | 2 | cpu-4x32, 01:30:00 | <= 1.5 | submitted cycle 5 (63382262) |
+| q3-l3p2-l | pilot B1/B2/B4/B5 e_big 8, e6 (6,9) | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 5 (63382105) |
 
 ## Stop rule
 

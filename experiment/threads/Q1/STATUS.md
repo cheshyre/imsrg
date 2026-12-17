@@ -1,11 +1,9 @@
-Cycle 4, 2026-12-17T15:07Z, started.
+On track, waiting for jobs: F-Q1-004 and F-Q1-005 established (MP2 negatives and depletion ratio vs IMSRG(2)); next milestone is the same-build subspace angles from b0e8sb.
 
-On track: 9 IMSRG(2) densities at e_dens 8 published (none negative, F-Q1-002); hardness trend on the IMSRG side established (F-Q1-003); MP2 densities at e8 submitted (mp2e8, 63362115).
+Cycle 6, 2026-12-17T21:45Z. Done criteria met: 0 of 2 (B2 e8 for 3 nuclei and 16O e10 exist; 40Ca/48Ca e10 running).
 
-Cycle 3, 2026-12-17T14:15Z. Done criteria met: 0 of 2.
-
-- Done this cycle: new products `products/Q1/densities/` {O16,Ca40,Ca48}_EM1820_B0_ebig8_edens8, O16_EM1820_{B1,B2}_ebig14_edens8, O16_{EM2020,EM2220,NNLOsat,DN2LOGO394}_B0_ebig8_edens8 (all T1-T3 pass); F-Q1-002, F-Q1-003 established
-- Running: d8cpu (Ca B2) 63357411, hard8gpu_Ca40 63358988, hard8cpu_O16 63358990, hard8cpu_Ca40 63358992, d10 63357524, d12 63357525; queued mp2e8 63362115 (D1 build e0f6d48)
-- Next: check the MP2 density files, then MP2-vs-IMSRG(2) per block and subspace angles in the HF basis at e8 (H1, H2, H4); publish the remaining e8 densities
-- Blocked by / needs: nothing (D1's writer used before its products/BUILD file, decision 20)
-- Node-hours used: cpu ~77 booked of 600, gpu ~1.1 booked of 4000
+- Done this cycle: new products: products/Q1/densities/Ca40_{EM2020,EM2220,NNLOsat,DN2LOGO394}_{B0_ebig8,B2_ebig14}_edens8 (8) and O16_EM1820_{B0_ebig10,B2_ebig14}_edens10 (2), all pass T1-T3; F-Q1-004, F-Q1-005 established; MP2 e10/e12 checked
+- Running: d10 40Ca/48Ca (63357524), d12 (63357525, ~hour 50); pending: b0e8sb 63382148 (~3 h), hard10gpu 63382141..161 (6 GPU jobs, ≤12 h), mp2e10h 63382163 (~0.5 h)
+- Next: same-build MP2-vs-IMSRG(2) block distances and subspace angles at e_small 4, 6 from b0e8sb (H4); hardness at e10 when hard10gpu + mp2e10h are back
+- Blocked by / needs: nothing
+- Node-hours used: cpu 77.7 of 600 (booked), gpu 18.5 of 4000 (booked)

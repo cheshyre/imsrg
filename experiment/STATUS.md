@@ -1,19 +1,19 @@
 # Status
 
-Running: hour 8 of 240, 6 agent cycles active.
+Running: hour 9 of 240, 2 agent cycles active.
 
-Written by the driver at 2026-12-17T21:07Z. No model wrote this file.
+Written by the driver at 2026-12-17T22:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
-| Q1 | running | 6 | 2026-12-17T18:07Z failed | jobs | 0 / 2 / 10 | 72 of 600 | 0 of 4000 | Open: the MP2 side is not measured yet (mp2e8, job 63362115, submitted). On the IMSRG(2) side at e_dens 8, none of the nine densities has a negative occupation  |
-| Q4 | running | 5 | 2026-12-17T16:07Z ok | jobs | 0 / 0 / 27 | 34 of 500 | 0 of 1500 | Likely, EM1.8/2.0 only: carry B2 (2024 hybrid HF+NAT, occupation ordering) into Q3 and Q5. It converges like B1 (within 65 keV, the same 16O hw spread), keeps t |
-| Q3 | running | 5 | 2026-12-17T16:07Z ok | jobs | 0 / 2 / 37 | 97 of 1300 | 0 of 500 | Open: in 16O the IMSRG(3)-N7 correction is still not converged in e3max_imsrg (B0 e4 E6..E12: +0.84/+0.51/-0.02/-0.12 MeV; established), so B0 and MP2 bases can |
-| D1 | running | 3 | 2026-12-17T16:07Z ok | jobs | 0 / 0 / 12 | 4 of 50 | 0 of 100 | Yes for (a), (b), (c): the code writes the MP2 density and reads it back to build pure (B1) and hybrid (B2) natural orbitals with T5 passed exactly at 16O 8->6  |
-| D2 | running | 4 | 2026-12-17T16:07Z ok | jobs | 0 / 0 / 18 | 1 of 100 | 0 of 100 | Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level. Check 1 is complete (15 of 15 cases equal to the present code |
-| Q2 | running | 1 | - | asap | 0 / 0 / 0 | 0 of 400 | 0 of 2500 | Open: no cycle has run yet. Confidence: open. |
+| Q1 | idle | 6 | 2026-12-17T22:07Z ok | jobs | 2 / 8 / 10 | 78 of 600 | 18 of 4000 | At emax 8 (HF basis), the MP2 density is the one that misbehaves: it has negative occupations in 5 of 11 nucleus-interaction pairs (down to -5.9e-3, 16O NNLOsat |
+| Q4 | idle | 5 | 2026-12-17T22:07Z ok | jobs | 5 / 0 / 27 | 46 of 500 | 0 of 1500 | Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5. For EM1.8/2.0 it converges like B1 and keeps the H |
+| Q3 | idle | 5 | 2026-12-17T22:07Z ok | jobs | 8 / 3 / 37 | 236 of 1300 | 0 of 500 | Open: in 16O at the full emax_3body_imsrg=4 three-body space (4,12) the IMSRG(3)-N7 correction changes by at most 0.016 MeV per +2 in e_small in B2 (MP2 orbital |
+| D1 | running | 4 | 2026-12-17T22:07Z ok | jobs | 4 / 0 / 13 | 5 of 50 | 0 of 100 | Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to build pure (B1) and hybrid (B2) natural orbitals (T5 passed exactly at 16O 8->6 an |
+| D2 | running | 5 | 2026-12-17T22:07Z ok | jobs | 2 / 1 / 20 | 3 of 100 | 0 of 100 | Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check |
+| Q2 | idle | 1 | 2026-12-17T22:07Z ok | jobs | 5 / 1 / 0 | 8 of 400 | 0 of 2500 | Open: no B4/B5 energy or radius has been measured by Q2 yet; the first pilot sets (16O and 40Ca at e_big 8 -> 6 and 4, 16O at e_big 10 -> 6 and 8, four other in |
 | Q5 | waiting for inputs | 0 | - | - | 0 / 0 / 0 | 0 of 250 | 0 of 1500 | Open: no cycle has run yet. Confidence: open. |
 | director | idle | 1 | 2026-12-17T21:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | Open: no cycle has run yet. |
 
-Node-hours, all threads: CPU 208 of 3200, GPU 0 of 15000.
-Agent cost estimate: 57 USD-equivalent today, 57 in total (client-side estimate, not a bill).
+Node-hours, all threads: CPU 375 of 3200, GPU 18 of 15000.
+Agent cost estimate: 81 USD-equivalent today, 81 in total (client-side estimate, not a bill).
