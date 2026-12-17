@@ -11,7 +11,7 @@
 5. H5: `NAT_order` = occupation, energy, mp2 at e_small = 6 and 8.
 6. H2 (orthogonalization): how much norm the Gram-Schmidt step removes per orbital. This needs a small print in the code or D1's tooling; ask D1 through your `STATUS.md` before changing code yourself.
 
-Most of these are emax = 8 or 10 runs: bundle them (see `INPUTS.md`).
+Most of these are emax = 8 or 10 runs: bundle them (see `INPUTS.md`). All of this with EM1.8/2.0 first. Repeat H1 and H3 for 16O with DN2LOGO394 and with the hardest interaction of the series (NNLOsat) once Q1's `ME_INVENTORY.md` lists them.
 
 ## Level 2 work (after D1 and Q1 products exist)
 

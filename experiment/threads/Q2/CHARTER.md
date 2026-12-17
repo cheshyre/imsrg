@@ -10,6 +10,7 @@
 2. Validation T4 (perturbative limit) and T5 (round trip) from `experiment/PLAN.md` if D1 has not done them for your case.
 3. B4 and B5 against B1 and B2 at e_small = 6, 8, 10 for 16O and 40Ca, then 48Ca: energy and radii against Q4's references (reuse Q4's B0 to B2 runs; do not repeat them).
 4. Dependence on e_dens (8 against 10): is the cheaper density enough? (Shared with Q5; do the 16O part.)
+5. 16O along the hardness series (EM2.0/2.0, EM2.2/2.0, NNLOsat) and 16O, 40Ca with DN2LOGO394, at e_small = 6 and 8: does the gain over MP2 orbitals grow with the hardness of the interaction?
 
 ## Done when
 

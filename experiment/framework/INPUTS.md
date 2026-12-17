@@ -4,17 +4,49 @@ Everything here was checked against the code or measured on Perlmutter unless ma
 
 ## Matrix elements (read-only)
 
-Directory: `/pscratch/sd/h/heinzm/MEs/1820_EM_magic/` (1.8/2.0 EM). Other directories may exist under `/pscratch/sd/h/heinzm/MEs/`; thread Q1 lists them in its first cycle in `<workdir>/products/Q1/ME_INVENTORY.md`. The files fix `hw`: these are hw = 16 MeV only.
+Root: `/pscratch/sd/h/heinzm/MEs/` (listing by Matthias, December 17, 2026). Every file is at hw = 16 MeV, so `hw=16` always; an hw scan is not possible.
+
+### Interactions used in the study
+
+| Key | Directory | Two-body file | 3N file (NO2B) | Role |
+|---|---|---|---|---|
+| EM1.8/2.0 | `1820_EM_magic` | `TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin` | Primary. All threads, all nuclei. |
+| DN2LOGO394 | `Delta_N2LOGO_394` | `TwBME-HO_NN-only_DN2LOGO394_bare_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_3NFJmax15_DN2LOGO394_IS_hw16.0_ms18_36_24.stream.bin` (top level, never the copy in `old/`) | Second family. 16O and 40Ca in Q1, Q2, Q4. |
+| EM2.0/2.0 | `2020_EM` | `TwBME-HO_NN-only_N3LO_EM500_srg2.0_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_3NFJmax15_2.0_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin` | Hardness step. 16O. |
+| EM2.2/2.0 | `2220_EM` | `TwBME-HO_NN-only_N3LO_EM500_srg2.2_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_3NFJmax15_2.2_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin` | Hardness step. 16O. |
+| NNLOsat | `NNLOsat` | `TwBME-HO_NN-only_N2LO_sat_bare_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_N2LOsat_3NFJmax15_IS_hw16_ms18_36_24.stream.bin` | Hard case. 16O. |
+
+The hardness series for "where do perturbative natural orbitals fail" is EM1.8/2.0, EM2.0/2.0, EM2.2/2.0 (same family, rising resolution scale of the NN part), then NNLOsat. It replaces the hw scan and the unevolved N3LO interaction of the plan, which are not available.
+
+Also present, not used unless the director decides so: `1820_EM_7.5`, `1820_sim_7.5`, `2020_PWA`, `Delta_N2LOGO_450`, `Fast_rigorous`, `N3LO_texas`, 34 directories `NIsample*` (two-body files only up to emax 14), half-precision files `NO2B_half_*_ms18_36_28` in `1820_EM_magic`, `2020_EM`, `2020_PWA`, `2220_EM`, and files with `ms16_32_24`.
+
+### Input lines
 
 ```
-2bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax16_e2max32.me2j.gz
-fmt2=me2j file2e1max=16 file2e2max=32 file2lmax=16 hw=16
-3bme=/pscratch/sd/h/heinzm/MEs/1820_EM_magic/NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin
+2bme=/pscratch/sd/h/heinzm/MEs/<directory>/<two-body file>
+fmt2=me2j file2e1max=18 file2e2max=36 file2lmax=18 hw=16
+3bme=/pscratch/sd/h/heinzm/MEs/<directory>/<3N file>
 3bme_type=no2b file3e1max=18 file3e2max=36 file3e3max=24 e3max=24 no2b_precision=single
 ```
 
+- The limits follow the file names: `emax18_e2max36` gives `file2e1max=18 file2e2max=36 file2lmax=18`; `emax16_e2max32` gives 16, 32, 16; `ms18_36_24` gives `file3e1max=18 file3e2max=36 file3e3max=24`.
 - NN-only: replace the two 3N lines by `3bme=none`.
-- Pitfalls: the code defaults are `file2e1max=12` and `e3max=12`, both wrong for these files. The 3N file is single precision and the code does not detect a mismatch. The two-body file limits the basis to `emax` 16 or less.
+- The measurements in the cost table below used the `emax16_e2max32` two-body file of EM1.8/2.0; the `emax18` file is larger to read.
+
+### Precision of the 3N files: check before the first use of each file
+
+The code does not detect a wrong `no2b_precision`; the run then gives wrong numbers without an error. Only the EM1.8/2.0 `ms18_36_24` file is confirmed as single precision (by Matthias). For every other file, compare its size in bytes (`ls -l`) with the number of matrix elements:
+
+| Limits in the file name | Elements | Size if single (4 bytes) | Size if half (2 bytes) |
+|---|---|---|---|
+| `ms18_36_24` | 12,928,987,250 | 51,715,949,000 | 25,857,974,500 |
+| `ms18_36_28` | 56,271,875,275 | 225,087,501,100 | 112,543,750,550 |
+| `ms16_32_24` | 12,029,312,490 | 48,117,249,960 | 24,058,624,980 |
+| `ms14_28_24` | 10,062,917,110 | 40,251,668,440 | 20,125,834,220 |
+
+A file whose size matches neither value is not used. Thread Q1 records the check for the five interactions above in `<workdir>/products/Q1/ME_INVENTORY.md` in its first cycle; no thread uses an interaction other than EM1.8/2.0 before its line is there. As a second check, the 16O HF energy with the 3N file must differ from the NN-only one by a physically sensible amount (tens of MeV, not thousands).
+
+Pitfalls: the code defaults are `file2e1max=12` and `e3max=12`, both wrong for these files.
 
 ## Nuclei
 
