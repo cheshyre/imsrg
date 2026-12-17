@@ -9,7 +9,7 @@ jobid,name,account,qos,state,elapsed_s,node_fraction,node_hours
 63352929,prep-e8-c1-alone,m5410,regular_1,COMPLETED,2461,1,0.684
 63352930,prep-e8-c2-hf8,m5410,regular_1,COMPLETED,1223,1,0.340
 63352931,prep-e8-c2-hf8d-16x8,m5410,regular_1,COMPLETED,2669,1,0.741
-63352932,prep-e8-c2-hf8d-32x4,m5410,regular_1,RUNNING,3251,1,0.903
+63352932,prep-e8-c2-hf8d-32x4,m5410,regular_1,COMPLETED,5117,1,1.421
 63352933,prep-e8-e-imsrg3,m5410,regular_1,TIMEOUT,1804,1,0.501
 63352934,prep-e8-d-a,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
 63352935,prep-e8-d-b,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
@@ -24,9 +24,16 @@ jobid,name,account,qos,state,elapsed_s,node_fraction,node_hours
 63353407,prep-e8-c3-nat14-2x64,m5410,regular_1,COMPLETED,1750,1,0.486
 63353415,prep-e8-c3-nat12-6x21,m5410,regular_1,COMPLETED,2076,1,0.577
 63353417,prep-e8-c3-nat12-3x42,m5410,regular_1,COMPLETED,1311,1,0.364
-63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,RUNNING,2069,1,0.575
-63353778,prep-e8-c3-nat14-5x25,m5410,regular_1,RUNNING,1153,1,0.320
-63353779,prep-e8-c3-nat12-7x18,m5410,regular_1,RUNNING,1153,1,0.320
+63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,RUNNING,5427,1,1.508
+63353778,prep-e8-c3-nat14-5x25,m5410,regular_1,COMPLETED,3134,1,0.871
+63353779,prep-e8-c3-nat12-7x18,m5410,regular_1,COMPLETED,2375,1,0.660
 63353866,prep-e8-d-e-gpumem,m5410_g,gpu_shared,COMPLETED,875,0.25,0.061
-63354096,prep-e8-d-f-mps,m5410_g,gpu_shared,PENDING,0,0,0.000
-total,,,,,,cpu=6.59,gpu=1.20
+63354096,prep-e8-d-f-mps,m5410_g,gpu_shared,COMPLETED,2051,0.25,0.142
+63354639,prep-e8-probe-r2-cpu-reg-0030,m5410,regular_1,COMPLETED,63,1,0.018
+63354641,prep-e8-probe-r2-cpu-reg-0400,m5410,regular_1,COMPLETED,63,1,0.018
+63354642,prep-e8-probe-r2-cpu-reg-2400,m5410,regular_1,COMPLETED,61,1,0.017
+63354643,prep-e8-probe-r2-cpu-reg-4800,m5410,regular_1,COMPLETED,61,1,0.017
+63354644,prep-e8-probe-r2-cpu-shared16-0030,m5410,shared,COMPLETED,61,0.125,0.002
+63354645,prep-e8-probe-r2-gpu-shared1-0030,m5410_g,gpu_shared,COMPLETED,63,0.25,0.004
+63354646,prep-e8-probe-r2-gpu-reg-0030,m5410_g,gpu_regular,COMPLETED,63,1,0.018
+total,,,,,,cpu=9.00,gpu=1.37

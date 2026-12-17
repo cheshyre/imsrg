@@ -22,3 +22,4 @@
 - 10:30 Part E run 3 (NAT12-8 IMSRG(3)) has no per-run peak; sacct MaxRSS of the batch step (all three runs together) is 67.9 GB, so run 3 is at most ~66 GB.
 - 10:37 D1 PASS: HF8d with the offload build (1, 2 and 4 runs per GPU) and with the CPU build (16x8) agree in every printed digit: EHF -90.2587733, Core -126.886466, R2_p1_IMSRG 50.238078962370, R2_p1_OBDM_trace 50.238078942659, R2_n1_IMSRG 49.466937671723, R2_n1_OBDM_trace 49.466937653165, OBDM traces Z/N 7.9999999957. Part D continues.
 - 10:46 CUDA MPS: setup is 3 lines in the job (pipe/log dirs in /tmp, nvidia-cuda-mps-control -d, quit at the end), well under 15 minutes, so tried: d-f-mps runs HF8 and HF8d with 4 runs per GPU (4 threads each) under MPS, to compare with the same layout without MPS (d-c, d-e).
+- 11:22 Probe round r2 submitted (2 h after r1, same 7 shapes).

@@ -1,0 +1,48 @@
+===================== COUNTERS =====================
+N_Operators:                                      11
+N_ScalarCommutators:                            6365
+N_TensorCommutators:                               0
+N_Threads:                                         4
+N_comm122_gpu:                                  6365
+N_comm222_gpu:                                  6365
+====================== TIMES (s) ====================
+BCH_Product:                                     22.22566 ( 1.4%) |                    |
+BCH_Transform:                                 1208.06053 (75.7%) |***************     |
+BuildMonopoleV3:                                 29.48683 ( 1.8%) |                    |
+CommutatorScalarScalar:                         692.93216 (43.4%) |********            |
+CountME:                                          2.11533 ( 0.1%) |                    |
+GetMP2_Energy:                                    0.61013 ( 0.0%) |                    |
+GetMP3_Energy:                                    3.52195 ( 0.2%) |                    |
+HF_BuildMonopoleV3_allocate:                      0.01529 ( 0.0%) |                    |
+HF_GetNormalOrderedH:                           196.42643 (12.3%) |**                  |
+HF_Solve:                                        44.50190 ( 2.8%) |                    |
+HF_UpdateF:                                      14.41092 ( 0.9%) |                    |
+PreCalculateMoshinsky:                            0.62820 ( 0.0%) |                    |
+PreCalculateSixJ:                                 3.51141 ( 0.2%) |                    |
+R2_n1:                                            0.02819 ( 0.0%) |                    |
+R2_p1:                                            0.03095 ( 0.0%) |                    |
+SetMode:                                          0.82624 ( 0.1%) |                    |
+SetUpMonopoleV3Keys:                              0.20458 ( 0.0%) |                    |
+TCM_Op:                                           7.65060 ( 0.5%) |                    |
+ThreeBodySpaceNO2B:                               0.29422 ( 0.0%) |                    |
+ThreeBodyStorage_no2b::ReadFile:                 49.70757 ( 3.1%) |                    |
+UpdateEta:                                        1.43494 ( 0.1%) |                    |
+comm110ss:                                        1.03469 ( 0.1%) |                    |
+comm111ss:                                        0.53439 ( 0.0%) |                    |
+comm121ss:                                       18.38140 ( 1.2%) |                    |
+comm220ss:                                        2.96316 ( 0.2%) |                    |
+comm222_gpu:                                    271.14099 (17.0%) |***                 |
+comm222_gpu_d2h:                                 23.09114 ( 1.4%) |                    |
+comm222_gpu_h2d:                                 37.93775 ( 2.4%) |                    |
+comm222_gpu_kernels:                             44.87372 ( 2.8%) |                    |
+comm222_gpu_pack:                               108.62993 ( 6.8%) |*                   |
+comm222_gpu_setup:                                0.38561 ( 0.0%) |                    |
+comm222_gpu_unpack:                              56.60187 ( 3.5%) |                    |
+real:                                     1595.84106
+system:                                     15.39100
+user:                                     3265.10400
+===================== MEMORY (MB) ==================
+DIRTY:                                         0.000
+Kbytes:                                        0.000
+RSS:                                        4431.094
+Max Used:                                   8589.074
