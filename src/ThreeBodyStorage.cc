@@ -228,7 +228,7 @@ bool ThreeBodyStorage::IsOrbitIn3BodyEMaxTruncation(const Orbit& oa) const
 size_t ThreeBodyStorage::GetKetIndex_withRecoupling( int Jab_in, int twoJ, size_t a_in, size_t b_in, size_t c_in, std::vector<size_t>& iket , std::vector<double>& recouple) const
 {
   int a,b,c;
-  if (!IsKetInEMaxTruncations(a_in, b_in, c_in)) {
+  if (!IsKetInEMaxTruncations(a_in, b_in, c_in) and modelspace->IsThreeBodyTripleKept(a_in, b_in, c_in)) { // D2: no warning for kets absent by the kept list
     std::cout << "Warning: Accessing matrix element that is 0 by truncations.\n";
     std::cout << a_in << ", " << b_in << ", " << c_in << "\n";
   }
@@ -243,6 +243,7 @@ size_t ThreeBodyStorage::GetKetIndex_withRecoupling( int Jab_in, int twoJ, size_
   int twoTz = ( oa.tz2 + ob.tz2 + oc.tz2 );
   int ch = modelspace->GetThreeBodyChannelIndex( twoJ, parity, twoTz );
   if ( (2*(oa.n+ob.n+oc.n)+oa.l+ob.l+oc.l) > modelspace->E3max) return ch;
+  if ( !modelspace->IsThreeBodyTripleKept(a,b,c) ) return ch; // D2: absent ket reads as zero (empty lists), no lookup that could throw
 
   if (ch < 0 ) return ch;
   const auto& Tbc = modelspace->GetThreeBodyChannel(ch);

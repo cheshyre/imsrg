@@ -778,7 +778,7 @@ ThreeBodyBasis ThreeBodyBasis::From2BAnd1BBasis(
       const Orbit &oR = Z.modelspace->GetOrbit(r);
       const int er = oR.n * 2 + oR.l;
 
-      if (ep + eq + er <= e3max) {
+      if (ep + eq + er <= e3max && Z.modelspace->IsThreeBodyTripleKept(p, q, r)) { // D2 kept-triple guard
         num_states += 1;
       }
     }
@@ -797,7 +797,7 @@ ThreeBodyBasis ThreeBodyBasis::From2BAnd1BBasis(
       const Orbit &oR = Z.modelspace->GetOrbit(r);
       const int er = oR.n * 2 + oR.l;
 
-      if (ep + eq + er <= e3max) {
+      if (ep + eq + er <= e3max && Z.modelspace->IsThreeBodyTripleKept(p, q, r)) { // D2 kept-triple guard
         pqr_states.push_back(pq * wrap_factor + r);
       }
     }
