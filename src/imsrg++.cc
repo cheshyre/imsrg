@@ -171,6 +171,7 @@ int main(int argc, char** argv)
 ////  if (e3Max_imsrg==-1 and eMax_imsrg != -1) e3Max_imsrg = std::min(E3max, 3*eMax_imsrg);
 
   double hw = parameters.d("hw");
+  double scale_interaction = parameters.d("scale_interaction");
   double smax = parameters.d("smax");
   double ode_tolerance = parameters.d("ode_tolerance");
   double dsmax = parameters.d("dsmax");
@@ -544,6 +545,14 @@ if (opff.file2name != "") {
     Hbare += imsrg_util::VCoulomb_Op(modelspace, lmax) * sqrt((M_ELECTRON*1e6)/M_NUCLEON ) ;  // convert oscillator length from fm with nucleon mass to nm with electon mass (in eV).
     Hbare += imsrg_util::KineticEnergy_Op(modelspace); // Don't need to rescale this, because it's related to the oscillator frequency, which we input.
     Hbare /= PhysConst::HARTREE; // Convert to Hartree
+  }
+
+  if (scale_interaction != 1.0)
+  {
+    if (Hbare.ZeroBody != 0.0 or Hbare.OneBody.norm() != 0.0)
+      std::cout << "WARNING: scale_interaction: zero- or one-body part of Hbare is nonzero before scaling (it is scaled too)" << std::endl;
+    Hbare *= scale_interaction; // scales 2N and (if particle_rank>2) the 3N storage; Trel is added afterwards
+    std::cout << "scale_interaction = " << scale_interaction << std::endl;
   }
 
   if (fmt2 != "nushellx" and physical_system != "atomic" and hw_trap < 0)  // Don't need to add kinetic energy if we read a shell model interaction
