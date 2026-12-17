@@ -1,3 +1,5 @@
+Cycle 2, 2026-12-17T23:07Z, started.
+
 Waiting for jobs: the T4 build (b6b96cc, scale_interaction) and the first B1/B2/B4/B5 pilot sets are queued; no result yet; next milestone is T4 (gate G2) and the first B4/B5 vs B1/B2 table.
 
 Cycle 1, 2026-12-17T21:45Z. Done criteria met: 0 of 2.
