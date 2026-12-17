@@ -53,3 +53,4 @@
 34. **F-Q1-004 established after a revision:** the first check rejected "MP2 deficit closes with hardness" (40Ca ratio crosses 1); the claim now reads "ratio rises with hardness" and is limited to emax 8, hw 16. The trend stays likely until hard10gpu/mp2e10h return.
 35. **F-Q1-005 written** from Q1-6-C (16O EM1820 ratio stable e8 -> e10; MP2 negatives appear at e10/e12); sent to a checker this cycle.
 36. **No more jobs this cycle.** Queued work: d12 (48 h job, running), d10 40Ca/48Ca, b0e8sb, hard10gpu (6 GPU jobs), mp2e10h. NEXT = jobs; b0e8sb (~2-3 h) is the next trigger, for same-build subspace angles.
+37. **F-Q1-005 established** after the checker confirmed every number; settings text corrected (emax_imsrg 8 at e8, build of the e8 B0 run gpu2, counts are p+n), noise argument replaced by the checker's evidence.
