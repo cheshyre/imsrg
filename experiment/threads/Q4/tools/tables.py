@@ -5,7 +5,7 @@ E = E_IMSRG (MeV). Radii in fm. Rows with empty rc (in progress) are skipped;
 rows with rc != 0 are listed as failed."""
 import csv, math, re, sys
 
-NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (28, 20)}
+NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (20, 28)}  # (Z, N)
 ID = re.compile(r"^(?P<pre>[a-z0-9]+?)(?:hw(?P<hw>\d+))?_(?P<nuc>[a-z0-9]+)_(?P<b>B[012])_"
                 r"(?:e(?P<e>\d+)|eb(?P<eb>\d+)_es(?P<es>\d+)(?:_ord(?P<ord>\w+))?)$")
 
