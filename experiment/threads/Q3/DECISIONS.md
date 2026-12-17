@@ -1,0 +1,10 @@
+# Decisions of thread Q3
+
+- 2026-12-17 cycle 1. Interaction for all of Q3 level 1: EM1.8/2.0, hw 16, two-body file emax18_e2max36 (file2e1max=18 file2e2max=36 file2lmax=18), 3N ms18_36_24 single (confirmed in INPUTS). Reason: primary interaction; only file confirmed.
+- cycle 1. Every Q3 run (IMSRG(2), triples, IMSRG(3)-N7) uses the thesis solver settings `eta_criterion=1e-3 ds_0=0.01`. Reason: charter item 5 requires identical solver settings between IMSRG(2) and IMSRG(3); one setting for all keeps every pair comparable.
+- cycle 1. The IMSRG(2)+triples runs (set q3-tri-*) are also the IMSRG(2) partners of the N7 runs: perturbative triples are added after the IMSRG(2) flow, so the same run gives E(IMSRG(2)) and the triples correction. Reason: no duplicate runs.
+- cycle 1. Natural-orbital bases B1, B2 (and later B4, B5) are built at emax=14 for all e_small (4, 6, 8, 10). Reason: one fixed large space across e_small makes the e_small series clean; 12 would leave only 2 shells above e_small 10. Cost: 77-85 GB, 43-54 min per 16O run (INPUTS).
+- cycle 1. No `Operators=` in Q3 runs. Reason: the question is about energy corrections; operator transformation with three-body Omega would distort the cost map.
+- cycle 1. Runs go through `tools/imsrg_stack.sh`, a wrapper that sets OMP_STACKSIZE=1G and execs the baseline binary. Reason: the only measured N7 runs without crash (prep-e8 Part E) had OMP_STACKSIZE=1G; bundle has no way to set env variables.
+- cycle 1. Cost map first tier: HF basis emax 4/6/8 with (emax_3body_imsrg, e3max_imsrg) up to (4,8) at 32 threads (cpu-4x32); the two possibly memory-heavy points (emax 4 (4,12), emax 6 (6,9)) alone on a node (cpu-1x128); B2 NAT14 -> 4/6/8 at 64 threads (cpu-2x64). Reason: measure before scaling; the thesis (6,9) 40Ca run needed 355 GB, so (6,9) must not share a node. Time limits are guesses from Part E (12.5 s/step at emax 6 (4,6) 48 threads, 110 steps) with margin, since no measurement exists for the larger points; cut runs still give seconds per step.
+- cycle 1. Not yet keeping 48 h of work queued: first tier must show costs before larger N7 runs are sized. Revisit next cycle.
