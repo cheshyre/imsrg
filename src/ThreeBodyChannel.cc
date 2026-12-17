@@ -27,6 +27,7 @@ void ThreeBodyChannel::Initialize()
       KetMap[iket3] = KetList.size()-1; // a mapping of global ket index to where it sits in this channels KetList (-1 means it doesn't participate)
     }
   }
+  if (KetMap.size() < modelspace->Kets3.size()) KetMap.resize(modelspace->Kets3.size(), -1);
 //  std::cout << "Initializing ThreeBodyChannel with JPT " << twoJ << " " << parity << " " << twoTz << " and KetMap looks like" << std::endl;
 //  for ( auto k : KetMap ) std::cout << " " << k;
 //  std::cout << std::endl;
