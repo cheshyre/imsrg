@@ -1,0 +1,79 @@
+# How the natural-orbital (NAT) basis is built in imsrg++
+
+Result: NAT orbitals come from diagonalizing a second-order (MBPT2) one-body density rho, built in the HF basis and diagonalized per (l,j,tz) block, with columns sorted by descending eigenvalue (HFMBPT.cc:30-37, 202-228). Everything below was read from `src/` of `/pscratch/sd/h/heinzm/nat-study/threads/D1/lead` (cited as file:line). Statements marked "not verified" were not pinned to code or were inferred.
+
+## MP2 density
+
+- Entry: `GetNaturalOrbitals()` calls `GetDensityMatrix()` first (HFMBPT.cc:36). `GetDensityMatrix()` (HFMBPT.cc:556-577) takes `H = HartreeFock::GetNormalOrderedH()` (HFMBPT.cc:558), the NO2B Hamiltonian in the HF basis.
+- Zeroth order: `rho` (member of HartreeFock, HartreeFock.hh:46) is zeroed and `rho(i,i) = occ` for every hole (HFMBPT.cc:565-566). So rho is in the HF basis, diagonal at zeroth order, hole = 1 per m-substate (comment at HFMBPT.cc:562-564 and "Set hole occupations to 1").
+- m-substate convention: the J-coupled sums are divided by (2j+1): `rho_pp2 = r*0.5/(oa.j2+1)` (HFMBPT.cc:675), `rho_hh2 = -r*0.5/(oi.j2+1)` (HFMBPT.cc:760), `rho_ph2 -= r*0.5/(oa.j2+1)` (HFMBPT.cc:898). Hence rho(i,j) is per m-substate and the particle number check is sum_i rho(i,i)(2j_i+1) = A (HFMBPT.cc:39-49; mismatch above 1e-8 prints a warning and calls `exit(0)`, HFMBPT.cc:46-50).
+- Corrections added (HFMBPT.cc:572-573 region, calls at lines ~569-571): `DensityMatrixPP` (particle-particle, HFMBPT.cc:622-681, adds at 679), `DensityMatrixHH` (hole-hole, 697-766, adds at 764), `DensityMatrixPH` (particle-hole, 792-904, adds at 902). Energy denominators use diagonal HF one-body energies `H.OneBody(a,a)` (e.g. HFMBPT.cc:625-628).
+- PP and HH terms use a two-level-mixing regularization instead of V*V/Delta: `0.5*(sqrt(tbme+eps^2)-eps)/sqrt(tbme+eps^2)` with `eps = 0.5*sqrt(|e_acij*e_bcij|)` (HFMBPT.cc:661-663 for PP, 746-749 for HH; rationale in comment HFMBPT.cc:605-613). The PH term uses the plain MBPT expression `tbme/(e_ai*e_abkj)` (HFMBPT.cc:896).
+- Occupation factors (1-n) and n multiply tbme so fractional occupations keep the trace (HFMBPT.cc:615-617, 659, 755).
+- Not verified: whether the three terms are individually sign-consistent with the textbook MP2 density; only the code was read.
+
+## Diagonalization and ordering
+
+- `DiagonalizeRho()` (HFMBPT.cc:202-237) loops over `Hbare.OneBodyChannels` (the (l,j2,tz2) blocks, HFMBPT.cc:204), takes `rho_ch = rho.submat(orbvec,orbvec)` (HFMBPT.cc:210), and calls `arma::eig_sym` (HFMBPT.cc:214), ascending eigenvalues.
+- Descending order: `Occ(orbvec) = reverse(eig)` and `C_HF2NAT.submat(orbvec,orbvec) = reverse(vec,1)` (HFMBPT.cc:225-226). `C_HF2NAT(row=HF orbit, col=NAT orbit)` (HFMBPT.hh:33). `Occ` (HFMBPT.hh:34) is therefore the eigenvalue of NAT orbit `col`, indexed by the orbit index of the column. The NAT orbit label n inside a block = position in descending-occupation order (derived from 225-226; the orbit index inside a block runs in n order, not verified in ModelSpace).
+- Phases: eigenvector signs from LAPACK are not fixed in DiagonalizeRho; the sign fix is `ReorderHFMBPTCoefficients()` first loop: if `C_HF2NAT(i,i) < 0` flip column i (HFMBPT.cc:1425-1428). It is called at HFMBPT.cc:195 (after GetNaturalOrbitals' occupation handling), 1140 (UseHFForHoleStates) and 1379 (UseHFForHoleAndValenceStates). The call inside DiagonalizeRho is commented out (HFMBPT.cc:235).
+- `NAT_order` (HFMBPT.hh:37, set by `OrderNATBy`, HFMBPT.hh:62; default "occupation", HFMBPT.cc:15). In `ReorderHFMBPTCoefficients`: "occupation" = nothing further (descending eigenvalue from the diagonalization); "energy" re-sorts columns per block by ascending NAT diagonal Fock element (HFMBPT.cc:1431-1455); "mp2" re-sorts per block by ascending `GetMP2_Impacts` computed from `GetNormalOrderedHNAT(2)` (HFMBPT.cc:1456-1478, impacts at 1530-1604). In imsrg++ `order_NAT_by_energy=true` overrides `NAT_order` to "energy" (imsrg++.cc:616); the parameter `NAT_order` is read at imsrg++.cc:111.
+- Extra block after the occupation handling (HFMBPT.cc:136-187): per orbit, if sorting the HO-channel occupations by |Occ| descending would change the order, columns of C_HF2NAT and Occ are permuted to be ordered by |Occ|, and "_old/_new" lines are printed (HFMBPT.cc:157-169). This handles negative eigenvalues (data, not errors).
+- `use_NAT_occupations` (HFMBPT.hh:36, `UseNATOccupations`, HFMBPT.hh:61; imsrg++.cc:129, 618): default false = naive filling (reference occupations stay 0/1). If true: orbits with Occ > 0.02 become holes with fractional occupation, back-filled in steps of 0.005 up to 1 to restore Z and N (HFMBPT.cc:58-130, threshold at 63, step at 85), then `UpdateReference()` (HFMBPT.cc:119). Then `rho = C_HO2NAT.cols(holeorbs) * diag(hole_occ) * (.)^T` in the HO basis and `UpdateF()` (HFMBPT.cc:191-193).
+- Where the matrices are set: `C` (HO to HF) is from `hf.Solve()` (imsrg++.cc:596-599; HartreeFock.hh:45, "1st index ho, 2nd HF"). `C_HF2NAT` starts as identity (HFMBPT.cc:14) and is filled at HFMBPT.cc:226 (reordered/rephased at 181-184 and 1425-1478). `C_HO2NAT = C * C_HF2NAT` is set at HFMBPT.cc:51 and again after reordering at HFMBPT.cc:196 (comment "bug fix suggested by Emily Love"). UseHF* variants set it at 1053 and 1141 / 1380 (second one: not verified by line, inferred from the identical block).
+
+## Hybrid (HF occupied)
+
+Enabled with `use_HF_reference_in_NAT=true` (imsrg++.cc:139, 625-631); `use_HF_valence_in_NAT=true` as well selects the hole-and-valence variant (imsrg++.cc:140, 626-627). Call order: `GetNaturalOrbitals()` then `UseHFForHoleStates()` (imsrg++.cc:624-631), then `GetNormalOrderedHNAT` (imsrg++.cc:632).
+
+`UseHFForHoleStates()` (HFMBPT.cc:906-1143), in order:
+1. For each orbit i with `oi.occ > 1e-8` (hole): column i of C_HF2NAT becomes the unit vector e_i (HF orbit i), and row i of every other column is zeroed (HFMBPT.cc:926-937: `C_HF2NAT(j,i)=1 if j==i else 0; C_HF2NAT(i,j)=0`). Note this zeroes the HF-hole component of the other NAT columns; it does not project (no subtraction of the overlap and no renormalization at this point).
+2. Gram-Schmidt on all columns (HFMBPT.cc:957-983): for each orbit i and each j in the same (l,j2,tz2) block with j < i, subtract `ij_overlap/jj_overlap * column j` from column i (HFMBPT.cc:972-979). It runs sequentially in index order and uses the already-modified lower columns. The projected-out vectors are all lower-index columns in the block, which are the HF hole columns (unit vectors) and the previously orthogonalized NAT columns.
+3. Renormalization of every column (HFMBPT.cc:1006-1017): `ii_overlap = sum_j C(j,i)^2` at 1011, scale by `1/sqrt(ii_overlap)` at 1016.
+4. Then the copied tail of GetNaturalOrbitals (HFMBPT.cc:1038-1141): the same A-from-trace check (1044-1051, uses the old rho), `C_HO2NAT = C*C_HF2NAT` (1053), `occ_nat = |Occ(i)|` (1055-1059), optional fractional occupations (1062-1132), `ReorderHFMBPTCoefficients()` (1140). `Occ` is not recomputed after the orthogonalization, so `occ_nat` and `Occ` are still the eigenvalues of the original NAT orbits, not expectation values in the new orbitals (derived, not verified by a test).
+5. `UseHFForHoleAndValenceStates()` (HFMBPT.cc:1144-) is the same except step 1 applies to orbits with `cvq < 2` (core and valence, HFMBPT.cc:1166-1176) instead of `occ > 1e-8`.
+
+Where a removed norm per orbital could be printed (hook, no code written): in step 3, for each orbit i the norm of the column before renormalization is `ii_overlap` (HFMBPT.cc:1011-1016); `1 - ii_overlap` is the weight removed by the zeroing plus Gram-Schmidt, if the column was unit norm before step 1 (it is unit norm from `eig_sym` eigenvectors, HFMBPT.cc:214). A per-j breakdown is `ij_overlap^2/jj_overlap` at HFMBPT.cc:972-979. Snapshot of the column before step 1 would be needed to separate the zeroing part from the Gram-Schmidt part (before HFMBPT.cc:926).
+
+## Truncation to emax_imsrg and orbit labels
+
+- imsrg++ builds a smaller `modelspace_imsrg` when `emax_imsrg`, `e2max_imsrg`, `e3max_imsrg` or `emax_3body_imsrg` differ from -1 (imsrg++.cc:915-930; emax_imsrg read at imsrg++.cc:156; defaults at 918-921). `modelspace_imsrg.Init(eMax_imsrg, reference, valence_space)` (imsrg++.cc:930).
+- Hole occupations are carried over by orbit label: for each new orbit, the old index is `modelspace.GetOrbitIndex(n,l,j2,tz2)` and `hole_map[i_new] = oi_old.occ` (imsrg++.cc:940-947).
+- The Hamiltonian is truncated by `HNO.Truncate(modelspace_imsrg)` (imsrg++.cc:950): the one-body part is `OneBody.submat(old_orbs, old_orbs)` with `old_orbs(i) = GetOrbitIndex(oi.n,oi.l,oi.j2,oi.tz2)` (Operator.cc:841-849). Two- and three-body parts are mapped ket by ket by the same label lookup (Operator.cc:860-). It errors if the new emax exceeds the old one (Operator.cc:826-831).
+- Meaning for NAT: the NAT orbit with label (n,l,j2,tz2) is the n-th NAT orbit of the block in the order chosen by `NAT_order`; the truncation keeps the orbits whose label n and l satisfy the new emax (2n+l <= emax_imsrg), i.e. for each block the first (largest-occupation, for "occupation" order) NAT orbits (derived from Operator.cc:841-849 plus ordering above; the condition 2n+l <= emax is the standard emax definition used elsewhere, e.g. ModelSpace.cc:1576-1578 uses 2n+l; not verified for orbit generation in `Init`).
+- The IMSRG, observables and the OBDM then live in the small space; the HO-to-NAT matrix `C_HO2NAT` stays the large-space matrix (see below).
+
+## Occupations for 3-body cuts (OccNat3Cut, occ_nat)
+
+- `oi.occ_nat` (ModelSpace.hh:48; copy constructor ModelSpace.hh:56) is set to `|Occ(i)|` in GetNaturalOrbitals (HFMBPT.cc:54-58), reset after `UpdateReference()` (HFMBPT.cc:121-127, because UpdateReference overwrites it), re-set after energy and mp2 reorderings (HFMBPT.cc:1448-1453, 1470-1475), and in the UseHF* variants (HFMBPT.cc:1055-1059). Absolute value, so negative eigenvalues become positive.
+- `OccNat3Cut` is read at imsrg++.cc:183, passed to `modelspace.SetOccNat3Cut` (imsrg++.cc:657, 666; stored ModelSpace.hh:495-497, "0 or less makes no cut, 0.25 cuts out everything").
+- In the HF basis, `GetNaturalOrbitals()` is also called when `(IMSRG3 or perturbative_triples) and OccNat3Cut>0` just to set occ_nat (imsrg++.cc:609-611); the HF basis is kept.
+- Use: a 3-body ket (i,j,k) is kept iff `n_i(1-n_i) n_j(1-n_j) n_k(1-n_k) >= OccNat3Cut` (ModelSpace.cc:1583-1588, counting; the same in the IMSRG(3) commutators, Commutator.cc:2326-2333 and 2347-2357, and 2430-2443 for the 1-body-index version, lines read only partly) together with `d_e1+d_e2+d_e3 <= dE3max` (ModelSpace.cc:1576-1587).
+- Written to `<intfile>_occ_nat.dat` for basis NAT only: one line per orbit of the large `modelspace` with |occ_nat| > 1e-6, columns n l j2 tz2 occ_nat in scientific format (imsrg++.cc:1802-1816).
+- Note: with `modelspace_imsrg` the occ_nat values of the small space are the ones of the orbits in the new `Init` (a new ModelSpace copy `modelspace_imsrg = modelspace` at imsrg++.cc:915 copies occ_nat, then `Init` is called, imsrg++.cc:930; whether `Init` resets occ_nat of the small space is not verified).
+
+## Carrying a density back to the HO basis
+
+- Stored matrix: `hf.C_HO2NAT.save(intfile + "C.mat")` for basis NAT (imsrg++.cc:1824-1827), `hf.C` for basis HF (imsrg++.cc:1821-1823). Armadillo binary format via `arma::mat::save` (default arma_binary; not verified for this call). Convention: rows = HO orbit index, columns = NAT orbit index of the large `modelspace` (HFMBPT.hh:32), `C_HO2NAT = C * C_HF2NAT` (HFMBPT.cc:196, 1141).
+- Transformation of operators uses `OpNAT.OneBody = C_HO2NAT^T * OpHO.OneBody * C_HO2NAT` (HFMBPT.cc:311), consistent with that convention. Operators on the way in: imsrg++.cc:799-801 and 1525-1538.
+- Density formula. For a one-body density gamma^NAT (per m-substate, block-diagonal in (l,j,tz)), defined as in `OneBodyDensityMatrix` (imsrg_util.cc:826-853; below) in the NAT basis of `modelspace_imsrg`, the HO-basis density is gamma^HO = C_HO2NAT * gamma^NAT * C_HO2NAT^T, with `gamma^NAT` embedded into the large-space index set (zero for NAT orbits cut by emax_imsrg). Derived from operator transformation O^NAT = C^T O^HO C and the trace rule `<O> = sum_ij (2j_i+1) O_ij gamma_ji` (imsrg_util.cc:821-824, 855-869): trace(O^NAT gamma^NAT) = trace(O^HO C gamma^NAT C^T). Not run here; not verified numerically. Embedding needs the label map (n,l,j2,tz2) from the small to the large space (as in Operator.cc:841-849). Rows and columns of C belong only to the same (l,j2,tz2) block, so the product can be done block by block with `Hbare.OneBodyChannels`.
+- Also useful: the MP2 rho itself in the HO basis is rebuilt as `C_HO2NAT.cols(holeorbs) * diag(hole_occ) * (.)^T` only for the reference occupations (HFMBPT.cc:191-192), not for the full MP2 rho.
+
+## Hook points for new code
+
+- Print removed norm per orbital in the hybrid orthogonalization: HFMBPT.cc:1011-1016 (`ii_overlap`), per-pair overlaps HFMBPT.cc:972-979; snapshot of C_HF2NAT before HFMBPT.cc:926. Same in the valence variant at HFMBPT.cc:1250-1255 and 1211-1217.
+- Dump the MP2 rho and its eigenvalues per block: after `DiagonalizeRho()` call at HFMBPT.cc:37 (`rho` in HF basis, `Occ` per orbit); eigenvalue loop at HFMBPT.cc:210-226.
+- Dump C_HF2NAT as well as C_HO2NAT: next to the save at imsrg++.cc:1824-1827 (only `C_HO2NAT` is saved now; `C_HF2NAT` and `Occ` are not written; `occ_nat` is written at 1802-1816).
+- Fix or select orbital ordering: `ReorderHFMBPTCoefficients` (HFMBPT.cc:1423-1480); `NAT_order` plumbing imsrg++.cc:111, 616-619.
+- Basis selection and NAT call sequence: imsrg++.cc:613-632 (`basis == "NAT"`).
+- Truncation to the IMSRG space and label map: imsrg++.cc:915-950, Operator.cc:822-849.
+- Density output (compute_obdm): the call is imsrg++.cc:1411-1423; function definitions imsrg_util.cc:826-853 (OneBodyDensityMatrix), 872-891 (WriteOneBodyDensityMatrix), 809-816 (OneBodyDensity operator). A back-transformation to the HO basis would go right after imsrg++.cc:1423, using `hf.C_HO2NAT` (still in scope at that point; not verified) and the label map.
+- occ_nat use in 3-body cuts: ModelSpace.cc:1583-1588 and Commutator.cc:2326-2357.
+
+## The density file (compute_obdm) and its convention
+
+- Block at imsrg++.cc:1411-1424: `obdm = OneBodyDensityMatrix(modelspace_imsrg, imsrgsolver)`; traces `OBDM_trace_Z`, `OBDM_trace_N` printed with `sum (2j+1) obdm(i,i)` (imsrg++.cc:1415-1421); written to `<intfile>_OBDM.dat` (imsrg++.cc:1423).
+- Definition: `gamma_ji = <Psi| 0.5 (a+_i a_j + a+_j a_i) |Psi>` per m-substate (imsrg_util.cc:820-824). Computed as `OneBodyDensity(i,j)` (OneBody(i,j) = OneBody(j,i) = 0.5, imsrg_util.cc:809-816), normal ordered, transformed by the IMSRG solver, zero-body part divided by (2j+1) (imsrg_util.cc:826-853, line 846-847). Only same (l,j,tz) block pairs i<=j are computed (imsrg_util.cc:838-851).
+- Basis: that of `modelspace_imsrg`, i.e. the NAT (or HF, or HO) orbitals of the calculation, with the small-space labels (imsrg_util.cc:822-823 comment, 826).
+- File format (imsrg_util.cc:872-891): comment header lines starting `#`; one line per block pair i<=j: `i j l j2 tz2 n_i n_j gamma_ij` in scientific, 12 digits (lines 877-889); then comment lines `# l j2 tz2 occupations...` with the eigenvalues of each block, largest first (lines 891-897; the eigenvalues are of the small-space block).
+- Same convention as the HFMBPT rho: yes, per m-substate with hole = 1 (trace sum (2j+1) gamma_ii = A, imsrg_util.cc:823-824 vs HFMBPT.cc:39-49). Differences: the HFMBPT rho is MP2 in the HF basis with `rho(i,j)` for i,j in one block as well (HFMBPT.cc:675), while the IMSRG one is nonperturbative in the NAT basis. Symmetrization: both symmetric (HFMBPT.cc:675-676; imsrg_util.cc:845-846).

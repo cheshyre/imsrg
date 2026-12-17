@@ -1,0 +1,56 @@
+# Existing three-body cuts in the N7 commutators
+
+Source tree: `/pscratch/sd/h/heinzm/nat-study/threads/D2/lead/src/` (read only). All line numbers are in that tree. `C.cc` = `Commutator.cc`. Statements are read from the code, not run.
+
+Notation: n(1-n) = `occ_nat*(1-occ_nat)`; "dE" = sum of |2n+l - e_fermi(tz)| over the listed orbits; "OccCut" = product of three n(1-n) compared with `GetOccNat3Cut()`.
+
+## Definitions
+
+- `OccNat3Cut`, `dE3max`: members of ModelSpace, defaults `occnat3cut=-1.0`, `dE3max=999` (ModelSpace.cc:56,151,162,177,185); setters/getters ModelSpace.hh:494-497. Comment at ModelSpace.hh:497: "setting this to zero or less makes no cut, setting to 0.25 cuts out everything". Set from input in imsrg++.cc:656-657 (perturbative triples) and 665-666 (IMSRG3); read at imsrg++.cc:182-183.
+- Occupation source: `Orbit::occ_nat` defaults to `occ` (ModelSpace.hh:54, so 0/1 in a HF basis, hole=1 particle=0, ModelSpace.hh:48). It is overwritten only by `HFMBPT::GetNaturalOrbitals`, as `occ_nat = abs(Occ(i))` (HFMBPT.cc:57, also :127) with Occ the eigenvalue of the (MBPT2) one-body density matrix (HFMBPT.cc:30-36). That call happens only if `(IMSRG3 or perturbative_triples) and OccNat3Cut>0` and basis is HF (imsrg++.cc:609-611).
+  So in a HF basis with no natural-orbital call, n(1-n)=0 for every orbit, and any `OccNat3Cut>0` would cut everything; with `OccNat3Cut<=0` nothing is cut by the `<` tests (but see "Differences", strict `>`).
+- Cut form: kept if `n_a(1-n_a) n_b(1-n_b) n_c(1-n_c) >= OccNat3Cut`; dropped with `continue` if `<` (e.g. C.cc:2333, 2990, 6239). Counting version: ModelSpace.cc:1587-1588 (`CountThreeBodyStatesInsideCut`, reporting only, ModelSpace.cc:1559-1593; printed at imsrg++.cc:660, 669).
+- dE3max form: kept if sum of three |e - e_fermi| <= dE3max (e.g. C.cc:2332). `e_fermi` is per-tz map from the model space.
+- `E3max` (integer, energy-quanta sum 2n+l): `ModelSpace::E3max` (ModelSpace.hh:256); used for storage layout (ModelSpace.cc:1465, `ThreeBodyStorage.cc:240`) and in `IsKetInEMaxTruncations` (ThreeBodyStorage.cc:199-201).
+- `emax_3body`: per-orbit limit `2n+l <= emax_3body_` defines the 3-body orbit set (ModelSpace.cc:1193-1194) and `IsOrbitIn3BodyEMaxTruncation` (ThreeBodyStorage.cc:207-221); `IsKetInEMaxTruncations` checks each e_a,e_b,e_c <= emax_3body (ThreeBodyStorage.cc:192-197).
+- `IsKetValid(Jab,twoJ,a,b,c)` (ThreeBodyStorage.cc:147-178 and following): returns false if `IsKetInEMaxTruncations` fails (emax_3body per orbit, E3max on the sum, ThreeBodyStorage.cc:149 and 180-203), then checks the Jab/j_a,j_b and twoJ/Jab,j_c triangle conditions (:161-175). It has no occupation or dE3max test.
+- At the end of the flow with `imsrg3_at_end`, `E3max` is lowered to `min(E3max, ceil(3*max(e_fermi)+dE3max))` before H3 is allocated (imsrg++.cc:1147-1152). This is the only place dE3max changes a stored size.
+
+## Per-commutator table
+
+Active definitions only: `comm133ss` at C.cc:6370, `comm223ss` at C.cc:6476 and 8494 are inside `/* ... */` (C.cc:6369-6453, 6475-7035, 8493-8796); the active ones are `comm133ss` C.cc:6177 and `comm223ss` C.cc:7040. `comm331ss` calls `comm331ss_expand` (C.cc:2393-2397, 2540-2543) which calls `comm331::comm331ss_expand_impl` (Commutator331.cc:45). `comm232ss` calls `comm232ss_expand_reduced` or `_full` (C.cc:3041-3050) which are in Commutator232.cc (:44, :257). Which one is used is set by `use_reduced_232_impl` (imsrg++.cc:1055-1056 prints it).
+
+| Commutator | Defined | dE3max | OccCut | E3max / emax_3body / IsKetValid | Indices and form |
+|---|---|---|---|---|---|
+| comm330ss | C.cc:2274 | C.cc:2332 (bra abc), 2356 (ket def) | C.cc:2333 (bra), 2357 (ket) | none (kets come from the 3-body channel enumeration, C.cc:2284-2300) | Bra and ket triples, separately, as `continue`. dE test: sum of three abs; Occ test: product of three n(1-n) `<` cut. No internal sum. |
+| comm331ss | C.cc:2393 -> Commutator331.cc:45 | none | none | E3max only: pair `ep+eq<=e3max` (Commutator331.cc:372, 408, 445) and triple `ep+eq+er<=e3max` (:537, 560, 594, 630); `emax_3body` read (:57) but not used in a test in this file (grep) | Cut on the 3 external/internal index triples of the PRESTORED bases (p,q,r). No occupation or dE test. Reads e3max from `Z.modelspace->GetE3max()` (:58). |
+| comm231ss | C.cc:2560 | C.cc:2612 (a,b with min(i,j)), 2633 (c,d with min(i,j)), 2655-2656, 2664-2665 (max of two triples) | C.cc:2613 (a,b with max of n(1-n) of i,j), 2634, 2656-2657, 2665-2666 (strict `>`) | E3max: C.cc:2611, 2632, 2654, 2663 (same min/max forms with energies). emax_3body per orbit: C.cc:2578, 2587, 2603-2604, 2624-2625 (`IsOrbitIn3BodyEMaxTruncation`). No `IsKetValid` | Two stages. Pre-filter on pairs (a,b) and (c,d) uses `min(e_i,e_j)` and `max(n(1-n)_i, n(1-n)_j)` so a pair survives if either of i or j could pass. Final test at the ME fetch tests each of the two triples (a,b,j / c,d,i, and crossed) with `>` and E3max as `max(ea+eb+ej, ec+ed+ei) <= E3max`. If the final test fails, the 3-body ME is set to 0 (xcdiabj etc. stay 0), not skipped. |
+| comm132ss | C.cc:2927 | C.cc:2989 (k,l,a), 3012 (i,j,b) | C.cc:2990, 3013 | E3max: C.cc:2988, 3011; emax_3body per orbit: C.cc:2958-2959, 2969-2970, 2983, 3006. No `IsKetValid` | Two triples, (k,l,a) and (i,j,b), the summed orbits a and b are the third member. |
+| comm232ss | C.cc:3041 -> Commutator232.cc:44 (reduced), :257 (full) | none (grep: 0 hits for occ_nat/occnat/OccNat/dE3max in Commutator232.cc) | none | `e3max` and `emax_3body` read (Commutator232.cc:57-58, 270-271); used through prestored bases `basis_ab_e3max`, `basis_ij_e3max` (:138, :151, :160-168) and `PrestoreBases(..., e3max)` (:70). Reduced version: comm232ss restricted to emax_3body (imsrg++.cc:1056; comment C.cc:3549-3567) | Energy-only cut, applied to the intermediate pair/triple bases; no occupation or dE cut. The older `comm232ss_srs_optimized` (C.cc:3087, not dispatched) and `comm232ss_mh_optimized` (C.cc:3654, helpers :3762-4260) do carry the n(1-n) and dE tests (C.cc:3835, 3889-3890, 3970-3975, 4206-4209, `IsKetValid` 4037, 4219-4220), but are not what comm232ss calls. |
+| comm223ss | C.cc:7040 (active) | C.cc:7127 (bra ijk), 7156 (ket lmn) | C.cc:7128, 7157 | none in the active function (no `IsKetValid`, no E3max line between 7040 and 7349 by grep); kets come from `Z.ThreeBody.Get_ch_start()` / 3-body channel enumeration (C.cc:7057-7097) | Bra triple (i,j,k) and ket triple (l,m,n) tested independently as `continue`. A later version `comm223ss_new` (C.cc:7349) has the max-factor pre-filter (C.cc:7394-7439, 7451-7452) but is not the one defined at 7040. |
+| comm133ss | C.cc:6177 (active) | C.cc:6238 (ket ijk kept list), 6295 (I,J,K after replacing one index by a) | C.cc:6239, 6296 (nnbar product) | `Z3.IsKetValid(Jij,twoJ,I,J,K)` at C.cc:6297 ("checks triangle conditions and emax cuts", i.e. emax_3body and E3max, ThreeBodyStorage.cc:149, 199-201) | Outer kept-ket list is built once per channel with dE+Occ (C.cc:6225-6240). Inner: each of 3 index replacements a in the same 1-body channel re-tests the new triple. |
+| Commutator331.cc (file) | | none | none | E3max on pair/triple prestored bases only (see comm331ss row) | The expand implementation has no n(1-n) or dE3max logic at all. |
+| Commutator232.cc (file) | | none | none | e3max on bases (see comm232ss row) | Same. |
+
+## Generator and solver
+
+- `Generator.cc`: `ConstructGenerator_SingleRef_3body` (Generator.cc:242): bra triple abc dE3max at :269, OccCut :270 (hh... bra, after the cvq core skip at :257); ket triple ijk at :286-287. `ConstructGenerator_ShellModel_3body` (Generator.cc:450): ijk at :478-479, abc at :495-496. These tests `continue` on both bra and ket as in the commutators (same forms). The older `ConstructGenerator_ShellModel_3body` at Generator.cc:524 is commented out (:520-626); it carries `E3cut = modelspace->E3max` (:528), dE3max (:557, 592) but is inactive.
+- `IMSRGSolver.cc`: grep for `OccNat3Cut|dE3max|IsKetValid|E3max|emax_3body` gives no hits. No cut on Omega in the solver code. Omega is a 3-body operator only through the commutators above.
+
+## Storage effect
+
+- OccNat3Cut and dE3max do not change allocation of 3-body matrix elements. Allocation follows `E3max` and `emax_3body` (ModelSpace.cc:1193-1194, 1465; ThreeBodyStorage.cc:11-29, 240). `CountThreeBodyStatesInsideCut` only counts (ModelSpace.cc:1559-1593) and its result is printed (imsrg++.cc:660, 669). Expected "no", confirmed.
+- One exception: with `imsrg3_at_end`, E3max is lowered from dE3max before H3 is constructed (imsrg++.cc:1147-1152), which does reduce storage, but through E3max, not through the occupation test.
+- The IMSRG-space truncation (`emax_imsrg`, `e3max_imsrg`, `emax_3body_imsrg`) shrinks storage by building a smaller model space (imsrg++.cc:915-930; `e3Max_imsrg` default `min(E3max,3*eMax_imsrg)` at :921).
+
+## Differences from a projection
+
+A clean projection would zero every ME with bra or ket outside the kept set and be applied identically in all commutators. Not so here:
+
+1. Different commutators apply different cuts. comm331ss and comm232ss (active versions, Commutator331.cc and Commutator232.cc) apply only E3max/emax_3body, with no n(1-n) or dE3max test. comm330ss, comm231ss, comm132ss, comm223ss, comm133ss do apply them. Hence one set of cut inputs does not give one projected operator across all N7 terms.
+2. In comm231ss the pre-filter uses `min(e_i,e_j)`, `min(d_ei,d_ej)`, `max(n(1-n)_i, n(1-n)_j)` (C.cc:2611-2613, 2632-2634) so the pair filter is looser than the final test (C.cc:2654-2666), which tests each triple. Final test uses strict `>` for the occupation (C.cc:2656-2657) while all other places use `<` to drop. For `OccNat3Cut=0` and occupations exactly 0 or 1 (product 0), the final test fails (0 > 0 is false) and the ME is zeroed, while the pre-filter and other commutators keep it. For the default `-1` the test passes.
+3. In comm231ss a failed final test sets the ME to 0 but the term remains in the loop; elsewhere the term is skipped.
+4. The product of three n(1-n) is tested, not each orbit; a triple with one n(1-n) near 0.25 and two near 0 behaves differently from a per-orbit cut. In comm231ss and comm223ss_new, the max-factor pre-filter assumes the unknown third orbit can supply the largest n(1-n) over all orbits (`occnat_factor_max`, C.cc:7394-7398, 7438).
+5. comm133ss tests the replaced triple (I,J,K) after replacing one index of a stored ket (C.cc:6291-6297), so a ket that is kept in the outer list can still give cut inner triples and vice versa; the cut is on triples, not on the stored (bra,ket) pair.
+6. Occupations used in the cut are |occ| of the natural-orbital density (HFMBPT.cc:57), a basis property; dE3max uses |e - e_fermi| per orbit, a sum over orbits and not a bra-ket energy difference. The cut is not symmetric under changing bra and ket role in comm231ss/132ss, where only one side carries the external 2-body indices (i,j) / (k,l).
+7. `OccNat3Cut` with default -1 and `occ_nat=occ` (HF basis, no NAT call) gives n(1-n)=0, so any positive cut would remove everything (ModelSpace.hh:497 comment says the same for 0.25); the cut only makes sense after `GetNaturalOrbitals` (imsrg++.cc:611).
