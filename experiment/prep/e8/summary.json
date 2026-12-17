@@ -1,0 +1,83 @@
+{
+ "session": "prep-e8, 2026-12-17",
+ "note": "Runs per node; time limit = ~1.4 x slowest measured run, rounded up; memory = peak RSS per run (/usr/bin/time -v). 16O, 1.8/2.0 EM NN+3N, e3max 24.",
+ "workloads": {
+  "HF8": {
+   "node_type": "cpu",
+   "qos": "regular",
+   "runs_per_node": 32,
+   "threads_per_run": 4,
+   "time_limit": "00:30:00",
+   "memory_gb_per_run": 8.2,
+   "wall_s": 772,
+   "runs_per_node_hour": 149,
+   "gpu_alternative": "4 runs per GPU x 4 threads: 132 per GPU node-hour (0.88x), overflow only"
+  },
+  "HF8d": {
+   "node_type": "gpu",
+   "qos": "shared, 1 GPU slot (-c 32 --gpus-per-node=1, srun --gpus=1)",
+   "runs_per_gpu": 4,
+   "runs_per_node": 16,
+   "threads_per_run": 4,
+   "time_limit": "00:45:00",
+   "memory_gb_per_run": 8.4,
+   "gpu_memory_gb_per_run": 0.83,
+   "wall_s": 1622,
+   "runs_per_node_hour": 35.5,
+   "cpu_alternative": "32 x 4 threads: 22.5 per CPU node-hour, wall 5111 s, limit 02:00:00",
+   "build": "nat-prep/gpu/builds/gpu2 (IMSRG_USE_GPU=ON)",
+   "mps": "no gain"
+  },
+  "NAT12-8": {
+   "node_type": "cpu",
+   "qos": "regular",
+   "runs_per_node": 7,
+   "threads_per_run": 18,
+   "time_limit": "01:00:00",
+   "memory_gb_per_run": 57.2,
+   "wall_s": 2373,
+   "runs_per_node_hour": 10.6,
+   "equivalent": "6 x 21 threads, 2073 s, 10.4 per node-hour, limit 00:50:00"
+  },
+  "NAT14-8": {
+   "node_type": "cpu",
+   "qos": "regular",
+   "runs_per_node": 5,
+   "threads_per_run": 25,
+   "time_limit": "01:15:00",
+   "memory_gb_per_run": 76.9,
+   "wall_s": 3131,
+   "runs_per_node_hour": 5.7,
+   "equivalent": "4 x 32 threads, 2554 s, 5.6 per node-hour, limit 01:00:00"
+  },
+  "NAT14-8d": {
+   "node_type": "cpu",
+   "qos": "regular",
+   "runs_per_node": 4,
+   "threads_per_run": 32,
+   "time_limit": "01:30:00",
+   "memory_gb_per_run": 76.8,
+   "wall_s": 3714,
+   "runs_per_node_hour": 3.9
+  },
+  "NAT14-8d-Ca48": {
+   "node_type": "cpu",
+   "qos": "regular",
+   "runs_per_node": 4,
+   "threads_per_run": 32,
+   "time_limit": "02:15:00",
+   "memory_gb_per_run": 76.8,
+   "wall_s": 5614,
+   "runs_per_node_hour": 2.6,
+   "note": "one 48Ca run measured beside 3 16O runs; setup 3119 s, density 2291 s (2.0x 16O); runs per node-hour derived for 4 48Ca runs"
+  },
+  "IMSRG3-N7": {
+   "status": "no crash at 16, 48, 64 threads (emax 4, 6, NAT12->8)",
+   "s_per_flow_step": {
+    "HF4_e3b2_E36_T16": 1.31,
+    "HF6_e3b4_E36_T48": 12.5,
+    "NAT12-8_e3b4_E36_T64": 28.2
+   }
+  }
+ }
+}
