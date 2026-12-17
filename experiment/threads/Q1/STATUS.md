@@ -1,3 +1,5 @@
+Cycle 2, 2026-12-17T13:07Z, started.
+
 Waiting for jobs: inventory, G0, and e_dens 8 densities are queued; next milestone is G0 + T1-T3 pass and the first density products (16O, 40Ca, 48Ca at e_dens 8).
 
 Cycle 1, 2026-12-17T13:05Z. Done criteria met: 0 of 2.
