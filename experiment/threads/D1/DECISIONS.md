@@ -1,0 +1,11 @@
+# Decisions of thread D1
+
+- 2026-12-17T12:50Z (cycle 1) Knowledge file goes to `experiment/threads/D1/knowledge/nat-construction.md` (rule 2: only the thread directory is writable). Reason: charter names `knowledge/nat-construction.md` without a root.
+- 2026-12-17T12:50Z Parameter design, fixed by the lead so the implementation does not drift (all default to old behavior):
+  - `NAT_write_density=true`: after the MP2 density is computed (HFMBPT::GetDensityMatrix, HF basis of the large space, before diagonalization) write it to `<intfile>_MP2_OBDM.dat` with `imsrg_util::WriteOneBodyDensityMatrix` (same format as `compute_obdm`), and save the HO->HF matrix `hf.C` to `<intfile>_C_HO2HF.mat`.
+  - `NAT_density_file=<path>`: instead of computing the MP2 density, read it from the file (rows `i j l j2 tz2 n_i n_j gamma`), matching orbits by (n,l,j2,tz2), not by index, symmetrize, then continue as before (DiagonalizeRho, ordering, hybrid via `use_HF_reference_in_NAT`).
+  - `NAT_density_basis=HF` (default) or `HO`: basis of the file's matrix. `HO` is converted with rho_HF = C^T rho_HO C. Densities in a truncated NAT/IMSRG basis (B4-B6) come later via `NAT_density_transform=<C.mat>`; not in cycle 1.
+  Reason: hooking at GetDensityMatrix leaves the diagonalization, ordering, and hybrid code untouched, so B1/B2 from a read-back density must reproduce built-in B1/B2 exactly up to the 12-digit file precision.
+- 2026-12-17T12:50Z T5 and reference runs use the `emax16_e2max32` two-body file of EM1.8/2.0 (file2e1max=16 file2e2max=32 file2lmax=16), as in the prep cost measurements; hw 16, 3N ms18_36_24 single, e3max=24. Reason: equal settings to the measured costs, cheaper read; T5 compares runs at identical settings anyway.
+- 2026-12-17T12:50Z Implementation (card C) runs in parallel with the code-reading card A instead of after it. Reason: the hook point is already identified (imsrg++.cc:624, HFMBPT.cc:36), and parallel work lets the build finish within cycle 1; the knowledge file is still written as a deliverable.
+- 2026-12-17T12:50Z The "keep 48 h queued" rule is not followed by D1: it is a development thread with a 50 node-hour cap and no production runs. Reason: budget and purpose.
