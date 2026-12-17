@@ -1,9 +1,9 @@
-Waiting for jobs: 11 jobs (triples sets and N7 cost-map sets, 38 runs) pending since 12:43Z; next milestone is products/Q3/N7_COSTS.md (due hour 48).
+Waiting for jobs: B0 cost map and triples are in, the preliminary cost map is written, and the N7 production grid for B0/B1/B2 is queued (28 runs).
 
-Cycle 1, 2026-12-17T13:05Z. Done criteria met: 0 of 2.
+Cycle 2, 2026-12-17T13:20Z. Done criteria met: 0 of 2 (cost map preliminary, due hour 48).
 
-- Done this cycle: submitted q3-tri-b0 (63357420), q3-tri-nat (63357422/24/25/27), q3-n7c-s (63357418/19), q3-n7c-l (63357421/23), q3-n7c-nat (63357426/28); wrote tools/collect.py (reproduces Part E EHF/Core/steps; triples parsing not yet tested on real output).
-- Running: all 11 pending; triples within ~3 h of start, N7 cost map within 4-8 h.
-- Next: collect with tools/collect.py, write N7_COSTS.md, size the N7 production set, queue 48 h of work.
+- Done this cycle: collected q3-n7c-s (6 runs) and q3-tri-b0 (6 runs) into data/runs_cycle2.csv and data/n7_correction_cycle2.csv; wrote products/Q3/N7_COSTS.md (B0 rows); submitted q3-n7p-b0 (63358817/18) and q3-n7p-nat (63358820-24).
+- Running: q3-n7c-s (2), q3-n7c-l (2), q3-n7c-nat (4), q3-tri-b0 (2), q3-tri-nat (16), plus the new sets.
+- Next: B0-vs-B1/B2 triples table and first finding (with checker); B2 cost rows; size and queue tier 2 for 48 h.
 - Blocked by / needs: nothing (level 3 needs D1's build later).
-- Node-hours used: cpu 0 of 1300 (55 reserved), gpu 0 of 500
+- Node-hours used: cpu 47 of 1300 (about 47 more reserved by the new sets), gpu 0 of 500

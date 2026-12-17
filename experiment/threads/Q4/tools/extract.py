@@ -38,6 +38,8 @@ COLS = ["set", "run_id", "run_dir", "nucleus", "basis", "emax", "emax_imsrg",
         "R2_p1", "R2_n1", "converged", "n_steps", "wall_s", "max_rss_gb",
         "n_neg_occ"]
 NUM = r"(-?\d+\.?\d*(?:[eE][-+]?\d+)?)"
+# optional timestamp prefix (prep logs: "1797501314.18 EHF = ..."); production out.txt has none
+TS = r"(?:\d{9,}\.\d+ )?"
 
 
 def first(files, d):
@@ -90,13 +92,13 @@ def parse_run(d, setname):
     def last(pat):
         ms = re.findall(pat, out, re.M)
         return ms[-1] if ms else ""
-    r["EHF"] = last(r"^\S+ EHF = " + NUM)
-    r["E_ref"] = last(r"^\S+ E_Nat = " + NUM) or last(r"^\S+ Hbare 0b = " + NUM)
-    r["E_MP2"] = last(r"^\S+ EMP2 = " + NUM)
-    r["E_IMSRG"] = last(r"^\S+ Core Energy = " + NUM)
+    r["EHF"] = last(r"^" + TS + r"EHF = " + NUM)
+    r["E_ref"] = last(r"^" + TS + r"E_Nat = " + NUM) or last(r"^" + TS + r"Hbare 0b = " + NUM)
+    r["E_MP2"] = last(r"^" + TS + r"EMP2 = " + NUM)
+    r["E_IMSRG"] = last(r"^" + TS + r"Core Energy = " + NUM)
     for op in ("Rp2", "Rn2", "R2_p1", "R2_n1"):
-        r[op] = last(r"^\S+ " + op + r"_IMSRG: " + NUM)
-    rows = re.findall(r"^\S+\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+\d+\.\d+\s+", out, re.M)
+        r[op] = last(r"^" + TS + r"" + op + r"_IMSRG: " + NUM)
+    rows = re.findall(r"^(?:\d{9,}\.\d+)?\s+(\d+)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+\d+\.\d+\s+", out, re.M)
     if rows:
         r["n_steps"] = rows[-1][0]
         if len(rows) > 1 and r["E_IMSRG"]:
@@ -108,7 +110,7 @@ def parse_run(d, setname):
         n = 0
         seen = 0
         for line in out[i:].splitlines()[2:]:
-            m = re.match(r"^\S+\s+\d+:\s+\d+\s+\d+\s+\d+\s+-?\d+\s+" + NUM + r"\s+" + NUM + r"\s+" + NUM + r"\s+\|", line)
+            m = re.match(r"^(?:\d{9,}\.\d+)?\s+\d+:\s+\d+\s+\d+\s+\d+\s+-?\d+\s+" + NUM + r"\s+" + NUM + r"\s+" + NUM + r"\s+\|", line)
             if m:
                 seen += 1
                 n += float(m.group(3)) < 0

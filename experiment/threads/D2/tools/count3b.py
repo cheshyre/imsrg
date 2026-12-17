@@ -9,9 +9,19 @@ Sources used (see knowledge/three-body-storage.md and ThreeBodyStorage_pn.cc All
  - Channels (twoJ, parity, twoTz): parity of l-sum, twoTz = sum tz2, |Jpq-jr| <= J <= Jpq+jr.
  - Elements: scalar operator (rank_J=rank_T=0, parity 0) => only bra channel == ket channel,
    n(n+1)/2 per channel; element type double = 8 bytes.
+Exclusion rules of the C++ code, implemented here (read from ModelSpace::Setup3bKets, ModelSpace.cc:1437-1480, and
+ThreeBodyChannel::CheckChannel_ket, ThreeBodyChannel.cc:53-70); the last four are applied per (ket, twoJ) with --pauli (default):
+ R1 orbits only with e=2n+l <= emax_3body (AddOrbit, ModelSpace.cc:1193); R2 p<=q<=r by orbit index and e_p+e_q+e_r <= E3max;
+ R3 Jpq from |jp-jq| to jp+jq; skip p==q with odd Jpq; skip p==q==r with j=1/2;
+ R4 channel twoJ = 1..6*emax_3body+1 (odd), parity, twoTz=-3..3; triangle |2Jpq-jr|<=twoJ<=2Jpq+jr;
+ R5 (CheckChannel_ket) twoJ == jp+jq+jr (2j values) and any two of p,q,r equal -> excluded;
+ R6 p==q and |twoJ - jr| == 2*jp -> excluded;  R7 q==r and |twoJ - jp| == 2*jq -> excluded;
+ R8 p==q==r and twoJ > 3*jp - 3 -> excluded.
+Code-comparable number = "kets" of the COUNT line (sum over channels of kets) with --pauli --jcap doc.
+E3max default is the parameter e3max=12 (Parameters.hh:149), so for emax<=4 the cut min(.,3*emax) is not active unless
+e3max_imsrg is given; without emax_*_imsrg the count is taken in the HF model space (emax, emax_3body=emax, E3max=12).
 ASSUMPTIONS (not settled from the allowed sources):
- (a) The extra "Pauli-type exclusions of stretched states with repeated orbits" in CheckChannel_ket are NOT
-     modelled (the storage doc does not state them); the count is an upper bound by that amount.
+ (a) [superseded: R5-R8 are now modelled with --pauli, default on; --no-pauli restores the earlier upper bound.]
  (b) Channel list is twoJ=1..6*emax3b+1 (doc). Kets with larger twoJ are in Kets3 but in no channel, so they are
      not counted in the default (--jcap doc). With --jcap full the twoJ cap is 6*emax3b+3 (3*jmax_max).
  (c) Hole occupations for --reference O16: protons and neutrons 0s1/2, 0p3/2, 0p1/2 occupied (occ=1), rest 0.
@@ -64,7 +74,7 @@ def triple_kept(trip, orbs, occ, ref, metric, eps, eF):
 
 
 def count(emax, emax3b, e3max, metric="none", eps=0.0, occ_file=None, triples_in=None,
-          triples_out=None, jcap="doc", full_too=True):
+          triples_out=None, jcap="doc", full_too=True, pauli=True):
     orbs = orbits(emax)
     ref = {o["idx"]: ref_occ(o) for o in orbs}
     occ = dict(ref)
@@ -108,6 +118,17 @@ def count(emax, emax3b, e3max, metric="none", eps=0.0, occ_file=None, triples_in
                     for J2 in range(abs(Jpq2 - r["j2"]), Jpq2 + r["j2"] + 1, 2):
                         if J2 > twoJmax:
                             continue
+                        if pauli:
+                            jp, jq, jr = p["j2"], q["j2"], r["j2"]
+                            pq, qr = p["idx"] == q["idx"], q["idx"] == r["idx"]
+                            if J2 == jp + jq + jr and (pq or qr or p["idx"] == r["idx"]):
+                                continue
+                            if pq and abs(J2 - jr) == 2 * jp:
+                                continue
+                            if qr and abs(J2 - jp) == 2 * jq:
+                                continue
+                            if pq and qr and J2 > 3 * jp - 3:
+                                continue
                         ch_full[(J2, par, tz)] += 1
                         if keep:
                             ch[(J2, par, tz)] += 1
@@ -129,9 +150,9 @@ def selftest():
     # (0,1,1): Jpq=0 -> twoJ=1; Jpq=1 -> twoJ=1,3; twoTz=+1: 3 kets (2 in twoJ=1, 1 in twoJ=3).
     # doc cap twoJ<=6*0+1=1: channels (1,0,-1):1 ket, (1,0,+1):2 kets -> channels=2 kets=3 elements=1+3=4 bytes=32.
     # full cap (twoJ<=3): adds (3,0,+1):1 ket -> channels=3 kets=4 elements=5 bytes=40.
-    a, _, _ = count(0, 0, 0, jcap="doc")
+    a, _, _ = count(0, 0, 0, jcap="doc", pauli=False)
     assert a == (2, 3, 4, 32), a
-    b, _, _ = count(0, 0, 0, jcap="full")
+    b, _, _ = count(0, 0, 0, jcap="full", pauli=False)
     assert b == (3, 4, 5, 40), b
     print("PASS")
 
@@ -144,6 +165,7 @@ if __name__ == "__main__":
     ap.add_argument("--eps", type=float, default=0.0)
     ap.add_argument("--triples-out"); ap.add_argument("--triples-in")
     ap.add_argument("--jcap", default="doc", choices=["doc", "full"])
+    ap.add_argument("--no-pauli", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -151,7 +173,7 @@ if __name__ == "__main__":
     if None in (a.emax, a.emax3b, a.e3max):
         ap.error("need --emax --emax3b --e3max")
     (c, k, el, by), (cf, kf, elf, byf), nt = count(a.emax, a.emax3b, a.e3max, a.metric, a.eps, a.occ,
-                                                   a.triples_in, a.triples_out, a.jcap)
+                                                   a.triples_in, a.triples_out, a.jcap, pauli=not a.no_pauli)
     print("COUNT channels=%d kets=%d elements=%d bytes=%d" % (c, k, el, by))
     print("TOTAL_NO_CUT channels=%d kets=%d elements=%d bytes=%d" % (cf, kf, elf, byf))
     print("KEPT_TRIPLES %d" % nt)

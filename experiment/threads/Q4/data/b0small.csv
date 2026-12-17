@@ -1,0 +1,7 @@
+set,run_id,run_dir,nucleus,basis,emax,emax_imsrg,NAT_order,rc,EHF,E_ref,E_MP2,E_IMSRG,Rp2,Rn2,R2_p1,R2_n1,converged,n_steps,wall_s,max_rss_gb,n_neg_occ
+b0small,em1820_ca40_B0_e6,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b0small/em1820_ca40_B0_e6,Ca40,B0,6,,,0,-245.8206763,-245.82067628,-80.656635,-332.507686,10.200725,9.976288,206.623139,202.129145,1,95,56.4,1.70,
+b0small,em1820_ca40_B0_e8,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b0small/em1820_ca40_B0_e8,Ca40,B0,8,,,0,-246.5975503,-246.59755032,-89.093562,-342.030244,10.287606,10.043775,208.438686,203.540345,1,95,527.6,8.63,
+b0small,em1820_ca48_B0_e6,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b0small/em1820_ca48_B0_e6,Ca48,B0,6,,,0,-301.6127322,-301.61273223,-90.384304,-397.559848,10.159727,11.039639,207.011050,311.841691,1,91,61.3,1.69,
+b0small,em1820_ca48_B0_e8,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b0small/em1820_ca48_B0_e8,Ca48,B0,8,,,0,-302.4281113,-302.42811126,-103.152560,-411.850194,10.238462,11.193505,208.653417,316.324405,1,98,537.5,8.64,
+b0small,em1820_o16_B0_e6,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b0small/em1820_o16_B0_e6,O16,B0,6,,,0,-90.0183415,-90.01834153,-31.895615,-125.298604,6.029358,5.938312,50.352297,49.620147,1,109,46.5,1.69,
+b0small,em1820_o16_B0_e8,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b0small/em1820_o16_B0_e8,O16,B0,8,,,0,-90.2587934,-90.25879338,-33.221488,-126.886485,6.017178,5.921795,50.238075,49.466935,1,104,419.0,8.63,

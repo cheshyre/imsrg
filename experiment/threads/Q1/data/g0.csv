@@ -1,0 +1,6 @@
+run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/g0/g0_O16_B0_e6_a,0,-90.0183415,-125.298604,-3.10000025649515e-09,-3.10000025649515e-09,True,True,True,0,3.141167699458e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/g0/g0_O16_B0_e6_b,0,-90.0183415,-125.298604,-3.10000025649515e-09,-3.10000025649515e-09,True,True,True,0,3.141167699458e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/g0/g0_O16_B1_e12-6_a,0,-90.3135171,-126.560178,-2.200000182028816e-09,-2.3000001903028533e-09,True,True,True,0,5.653485143709e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/g0/g0_O16_B1_e12-6_b,0,-90.3135171,-126.560178,-2.200000182028816e-09,-2.3000001903028533e-09,True,True,True,0,5.653485143714e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d8gpu/gpuchk_O16_EM1820_B0_ebig6_edens6,0,-90.0183415,-125.298604,-3.10000025649515e-09,-3.10000025649515e-09,True,True,True,0,3.141167699458e-06
