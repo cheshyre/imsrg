@@ -1,11 +1,10 @@
-Cycle 4, 2026-12-17T21:07Z, started.
+Waiting for jobs: chk2 and lowE3 (check 2, and checks 2/5 at e3max < 3*emax_3body), unit-ketscan (m-scheme reference cause), unit-crash (gdb of the kept-list crash), and build dba0388 (KetMap fix).
 
-Waiting for jobs: part (check 5 and cut runs), build 654e758 (projection mode for check 2), unit-e3scan (check 3 blocker); check 3 is blocked by m-scheme reference failures at e3max 6 that occur without any list.
+Cycle 4, 2026-12-17T22:20Z (closed). Done criteria met: 2 of 5 established (check 1; check 4 empty list), check 5 established for dE/occnat/thesis lists, E3max not yet (F-D2-006, checked).
 
-Cycle 3, 2026-12-17T15:55Z. Done criteria met: 2 of 5 (check 1; check 4 for the empty list only).
-
-- Done this cycle: builds 1ed0a9e, 628d4c0 passed CHECK; bundle part submitted (63365462); build 3843f0d failure fixed (654e758, job 63365497); unit-chk3 read (data/unit-chk3.csv): ref mode 7/7 pass with kept list, m-scheme mode fails 5 of 7 with and without list; cause suspected in m-scheme accessor (D2-3-R, not verified).
-- Running: part 63365462, build 63365497, unit-e3scan 63365606 (all PENDING).
-- Next: read part (check5.py on kept files); if 654e758 CHECK ok bundle chk2 with that build (edit data/chk2-runs.txt build path); read unit-e3scan.
-- Blocked by / needs: shared-queue wait. Never edit agents/proj while build 654e758 is pending.
-- Node-hours used: cpu 2.0 of 100 (incl. pending), gpu 0 of 100
+- Done this cycle: build 654e758 ok, chk2 submitted (63381964); part read: check5 13/13 match (data/check5-part.csv, F-D2-006); unit-e3scan read (data/unit-e3scan.csv): m-scheme fails at emax 1 e3max 3 with no truncation, kept list crashes at e3max 4 (cause: ThreeBodyChannel KetMap, D2-4-T, unverified); lowE3 submitted (63382166); products/D2/USAGE.md + BUILD.draft (DRAFT).
+- Running: chk2 63381964, lowE3 63382166, unit-ketscan 63382171, unit-crash 63382190, build dba0388 (KetMap fix, job 63382230).
+- Next: evaluate s-* vs j-* (chk2, lowE3) for check 2; check5 on lowE3; gdb.log + ketscan; if fix build ok, rerun unit-e3scan k50 cases on it.
+- Blocked by / needs: nothing external. Never edit agents/proj while its build is pending.
+- Node-hours used: cpu 2.7 of 100 (incl. pending), gpu 0 of 100
+- lowE3 runs use build 654e758 without the KetMap fix; a crash there is data for D2-4-T, and the runs are repeated on dba0388 next cycle if so.
