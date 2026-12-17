@@ -1,9 +1,10 @@
-Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level. Check 1 passes (11 runs equal to the present code at 9 decimals), and check 4 passes for the empty list (0 stored 3-body elements, IMSRG(2) reproduced exactly). Checks 2, 3 and 5 and the nontrivial metrics are not tested yet. Confidence: open (2 of 5 checks, check 4 only for the trivial list).
+Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level. Check 1 is complete (15 of 15 cases equal to the present code in every flow row), check 4 passes for the empty list, and the storage count script matches the code on 6 no-cut/empty runs; checks 2, 3, 5 with nontrivial lists are not run yet. Confidence: open (checks 1 and 4-trivial established).
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-D2-005 | Check 1 complete: 15 of 15 cases equal to the present code (13 converged, 2 diverge identically) | all flow rows identical | yes |
 | F-D2-004 | Check 1 holds (cut none = present code); check 4 holds for the empty list with a separate IMSRG model space; the other branch crashed (fixed in 1ed0a9e, not yet tested) | emax 3 and 4: E = -127.811509989 / -142.649618054 = IMSRG(2), elements=0 | yes |
 | F-D2-003 | The unit-test failures on the present code (comm331ss, comm223ss, comm133ss) are test artifacts except one comm133ss element pair | comm223ss: 1,808,626 of 1,808,626 mismatches outside e3max | yes |
 | F-D2-001 | comm331ss/comm232ss lack the in-commutator cut; this matters only with input 3N kept | code reading | yes (restated) |
@@ -13,9 +14,9 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 ## What is still open
 
-- Check 2: the projection-reference mode is not written yet.
+- Check 2: projection mode written (agents/proj, commit 3843f0d, build pending); run list data/chk2-runs.txt (16 runs, both sides on one build).
 - Check 3: unit tests in reference-implementation mode with random kept lists (job unit-chk3, after build 628d4c0).
-- Check 4 with a nontrivial list, and check 5 (THREEBODY_STORAGE vs count3b): run set `part` (data/part-runs.txt) after build 1ed0a9e.
+- Check 5: tools/check5.py matches 6 of 6 no-cut/empty runs (data/check5-nocut.csv; not a finding yet, the cut lists are the real test); run set `part` (data/part-runs.txt) after build 1ed0a9e.
 - dE3max: builder written (4ebff99), not tested.
 
 ## For the new production code

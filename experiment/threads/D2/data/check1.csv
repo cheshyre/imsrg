@@ -1,0 +1,16 @@
+case,rc_new,rc_ref,e0_new,e0_ref,diff_MeV,kept3_new,kept3_ref,dir_new,dir_ref
+mn-e2-im2,0,0,-9799.615806324,-9799.615806324,0.000e+00,,,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e2-im2,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e2-im2
+mn-e2-n7,0,0,-82.995982095,-82.995982095,0.000e+00,2099,2099,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e2-n7,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e2-n7
+mn-e2-n7-e3b1-E3,134,134,-9799.615806324,-9799.615806324,0.000e+00,2099,2099,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e2-n7-e3b1-E3,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e2-n7-e3b1-E3
+mn-e3-im2,0,0,-127.811509989,-127.811509989,0.000e+00,,,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-im2,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e3-im2
+mn-e3-n7,0,0,-127.719484445,-127.719484445,0.000e+00,13223,13223,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-n7,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e3-n7
+mn-e3-n7-dE2,0,0,-127.409008716,-127.409008716,0.000e+00,1474,1474,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-n7-dE2,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e3-n7-dE2
+mn-e3-n7-dE4,0,0,-127.711900163,-127.711900163,0.000e+00,11178,11178,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-n7-dE4,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e3-n7-dE4
+mn-e3-n7-e3b2-E6,0,0,-127.588673783,-127.588673783,0.000e+00,13223,13223,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-n7-e3b2-E6,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e3-n7-e3b2-E6
+mn-e4-im2,0,0,-142.649618054,-142.649618054,0.000e+00,,,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e4-im2,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e4-im2
+mn-e4-n7-e3b2-E6,0,0,-142.416005909,-142.416005909,0.000e+00,58246,58246,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e4-n7-e3b2-E6,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-e4-n7-e3b2-E6
+mn-nat3-im2,0,0,-127.775434886,-127.775434886,0.000e+00,,,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-nat3-im2,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-nat3-im2
+mn-nat3-n7,0,0,-127.724532779,-127.724532779,0.000e+00,13223,13223,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-nat3-n7,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-nat3-n7
+mn-nat3-n7-occ1,0,0,-127.775434886,-127.775434886,0.000e+00,0,0,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-nat3-n7-occ1,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-nat3-n7-occ1
+mn-nat3-n7-occ1e-4,0,0,-127.575040187,-127.575040187,0.000e+00,762,762,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-nat3-n7-occ1e-4,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-nat3-n7-occ1e-4
+mn-nat3-n7-occ1e-6,0,0,-127.687251887,-127.687251887,0.000e+00,12714,12714,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-nat3-n7-occ1e-6,/pscratch/sd/h/heinzm/nat-study/runs/D2/ref-mn/mn-nat3-n7-occ1e-6
