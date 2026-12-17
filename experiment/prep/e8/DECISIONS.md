@@ -23,3 +23,5 @@
 - 10:37 D1 PASS: HF8d with the offload build (1, 2 and 4 runs per GPU) and with the CPU build (16x8) agree in every printed digit: EHF -90.2587733, Core -126.886466, R2_p1_IMSRG 50.238078962370, R2_p1_OBDM_trace 50.238078942659, R2_n1_IMSRG 49.466937671723, R2_n1_OBDM_trace 49.466937653165, OBDM traces Z/N 7.9999999957. Part D continues.
 - 10:46 CUDA MPS: setup is 3 lines in the job (pipe/log dirs in /tmp, nvidia-cuda-mps-control -d, quit at the end), well under 15 minutes, so tried: d-f-mps runs HF8 and HF8d with 4 runs per GPU (4 threads each) under MPS, to compare with the same layout without MPS (d-c, d-e).
 - 11:22 Probe round r2 submitted (2 h after r1, same 7 shapes).
+- 11:46 Measurements stopped (48Ca run finished; nothing else worth a new job in the remaining hour: NAT14-8d in another layout would end after 12:52). All 14 probes started, so none had to be cancelled.
+- 11:46 Verdicts: best layout = most runs per node-hour; when two layouts differ by under 3%, the report names both and summary.json takes the measured best. Time limits in summary.json = ~1.4 x the slowest run of the layout, rounded up to 15 min.

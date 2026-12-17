@@ -1,9 +1,9 @@
 # emax = 8 efficiency and queue check (prep session 4, 2026-12-17)
 
-Branch `nat-experiment/prep-e8`. Session 09:22-13:22 UTC; measurements 09:22-12:15 UTC. All numbers measured unless marked **derived**.
+Branch `nat-experiment/prep-e8`. Session 09:22-13:22 UTC; measurements 09:22-11:46 UTC. All numbers measured unless marked **derived**.
 Input: 1.8/2.0 EM NN+3N (NO2B, e3max 24, single precision), hw 16; 16O unless stated. CPU build `nat-prep/cpu/builds/libsci-zen3`, GPU offload build `nat-prep/gpu/builds/gpu2` (IMSRG_USE_GPU=ON, comm122+comm222); both pass the build check.
 Raw data: `data/runs.csv` (one row per run), `data/probes.csv`, `data/ledger.csv`, profiles in `data/profiles/`. Decisions: `DECISIONS.md`.
-Budget used: 9.0 CPU + 1.4 GPU node-hours = 10.4 of 60.
+Budget used: 9.1 CPU + 1.4 GPU node-hours = 10.4 of 60.
 
 ## 1. Best layout per workload and CPU-or-GPU verdict
 
@@ -16,11 +16,11 @@ Runs per node-hour = runs per node x 3600 / (slowest run of the layout). GPU nod
 | NAT12-8 | 7 x 18 threads (6 x 21: 10.4, same within 2%) | CPU | 2373 s (40 min) | 57.2 GB | **10.6** | 93% | GPU: does not fit 64 GB per GPU (OOM); 2 per node: 3.1 | **CPU.** |
 | NAT14-8 | 5 x 25 threads (4 x 32: 5.6, same within 2%) | CPU | 3131 s (52 min) | 76.9 GB | **5.7** | 94% | GPU: 1.8 (2 per node measured), at most ~2.7 with 3 per node (**derived**) | **CPU.** |
 | NAT14-8d | 4 x 32 threads | CPU | 3714 s (62 min) | 76.8 GB | **3.9** | 64% (density 32%) | GPU not run: setup alone takes 3830 s on a GPU slot (16 threads), at most 3 runs fit per node: < 2.8 (**derived**) | **CPU.** |
-| NAT14-8d, 48Ca | 4 x 32 (one 48Ca run beside 3 16O runs) | CPU | running at 11:41 (setup 3119 s, flow 153 s) | 77 GB (job) | - | - | - | CPU |
+| NAT14-8d, 48Ca | 4 x 32 (one 48Ca run beside 3 16O runs) | CPU | 5614 s (94 min) | 76.8 GB | 2.6 (**derived** for 4 x 48Ca) | 56% (density 41%, 2291 s = 2.0x 16O) | - | CPU |
 
 Findings:
 - **Natural-orbital runs are all setup.** At emax 14 -> 8 the IMSRG(2) flow takes 2 min (135 steps, 0.9 s per step); 91-96% of the wall is the 3N read (~5 min), HF at emax 12/14 and the normal ordering `HF_GetNormalOrderedH` (29-33% of the profile), HF_Solve (10%). So the GPU offload, which speeds up only commutators, cannot help them, and more threads per run help little (NAT14-8: 1747 s at 64 threads, 2456 s at 32, 3131 s at 25). Throughput is limited by memory: 77 GB (NAT14) and 57 GB (NAT12) per run, flat from the 3N read on.
-- **Packing beyond ~4 NAT14 or ~6 NAT12 runs gains nothing** (5x25 vs 4x32: +2%; 7x18 vs 6x21: +2%): the setup phases share memory bandwidth and the file system. Prefer the smaller count (shorter wall, more memory headroom).
+- **Packing beyond ~4 NAT14 or ~6 NAT12 runs gains nothing** (5x25 vs 4x32: +2%; 7x18 vs 6x21: +2%): the setup phases share memory bandwidth and the file system. `summary.json` takes the measured best (5x25, 7x18); the smaller counts (4x32, 6x21) are just as good and have a shorter wall and more memory headroom.
 - **Densities are where the offload pays.** HF8d: the density step (190 operator transformations) goes through the offloaded commutators, so a 1-GPU run with 16 threads does the density in 480 s against 2186 s for a CPU run with 8 threads. Several runs per GPU raise throughput: 1 / 2 / 4 runs per GPU give 22.2 / 31.9 / 35.5 runs per GPU node-hour.
 - **GPU memory is not a constraint**: 0.83 GB per run on the A100 (HF8 offload, per process; 3.4 GB total for 4 runs). Host memory (64 GB per GPU) is.
 - **CUDA MPS** (set up in 3 lines, started and served 4 clients) changes nothing: HF8 436 vs 437 s, HF8d 1607 vs 1622 s. Not needed.
@@ -107,7 +107,7 @@ r1 submitted 09:22 UTC (the morning after the Dec 16 maintenance), r2 submitted 
 | gpu-shared1-0030 | 3.0 | 0.3 |
 | gpu-reg-0030 | 8.6 | 0.3 |
 
-All 14 probes started; none had to be cancelled. Waits were 0.3-9.4 min in normal operation the day after the maintenance, including 24 h and 48 h full CPU nodes and a GPU regular node. The measurement jobs themselves (CPU regular, 1-2.5 h limits) waited 5-30 min around 09:25-10:25 (`data/ledger.csv` has the job ids; sacct has submit and start).
+All 14 probes started; none had to be cancelled. Waits were 0.3-9.4 min in normal operation the day after the maintenance, including 24 h and 48 h full CPU nodes and a GPU regular node. The measurement jobs themselves waited 3.8-26 min (CPU regular, 30 min-2.5 h limits, submitted 09:25-10:22) and 0.3-13 min (GPU shared) (`data/jobs.csv`).
 
 ## Part A. State after the maintenance (checked 2026-12-17 09:22 UTC)
 

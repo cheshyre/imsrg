@@ -24,7 +24,7 @@ jobid,name,account,qos,state,elapsed_s,node_fraction,node_hours
 63353407,prep-e8-c3-nat14-2x64,m5410,regular_1,COMPLETED,1750,1,0.486
 63353415,prep-e8-c3-nat12-6x21,m5410,regular_1,COMPLETED,2076,1,0.577
 63353417,prep-e8-c3-nat12-3x42,m5410,regular_1,COMPLETED,1311,1,0.364
-63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,RUNNING,5427,1,1.508
+63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,COMPLETED,5617,1,1.560
 63353778,prep-e8-c3-nat14-5x25,m5410,regular_1,COMPLETED,3134,1,0.871
 63353779,prep-e8-c3-nat12-7x18,m5410,regular_1,COMPLETED,2375,1,0.660
 63353866,prep-e8-d-e-gpumem,m5410_g,gpu_shared,COMPLETED,875,0.25,0.061
@@ -36,4 +36,4 @@ jobid,name,account,qos,state,elapsed_s,node_fraction,node_hours
 63354644,prep-e8-probe-r2-cpu-shared16-0030,m5410,shared,COMPLETED,61,0.125,0.002
 63354645,prep-e8-probe-r2-gpu-shared1-0030,m5410_g,gpu_shared,COMPLETED,63,0.25,0.004
 63354646,prep-e8-probe-r2-gpu-reg-0030,m5410_g,gpu_regular,COMPLETED,63,1,0.018
-total,,,,,,cpu=9.00,gpu=1.37
+total,,,,,,cpu=9.06,gpu=1.37
