@@ -1,3 +1,5 @@
+Cycle 2, 2026-12-17T13:07Z, started.
+
 Waiting for jobs: 11 jobs (triples sets and N7 cost-map sets, 38 runs) pending since 12:43Z; next milestone is products/Q3/N7_COSTS.md (due hour 48).
 
 Cycle 1, 2026-12-17T13:05Z. Done criteria met: 0 of 2.
