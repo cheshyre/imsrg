@@ -1,15 +1,18 @@
-Open: the MP2 side is not measured yet (mp2e8, job 63362115, submitted). On the IMSRG(2) side at e_dens 8, none of the nine densities has a negative occupation (F-Q1-002), and the 16O depletion rises monotonically with hardness: particle occupation per isospin is 0.559 / 0.639 / 0.709 / 0.837 for EM1.8 / 2.0 / 2.2 / NNLOsat (F-Q1-003). Confidence: open.
+At emax 8 (HF basis), the MP2 density is the one that misbehaves: it has negative occupations in 5 of 11 nucleus-interaction pairs (down to -5.9e-3, 16O NNLOsat) while IMSRG(2) has none, and the MP2/IMSRG(2) ratio of the total depletion rises with hardness from 0.72 (16O EM1.8/2.0) past 1 (40Ca NNLOsat 1.11), with the largest per-orbit differences (0.02-0.04) in near-Fermi hole orbits; subspace angles and the emax dependence are not measured yet. Confidence: likely (F-Q1-004 in re-check); open for subspaces.
 
 ## Supporting findings
+
+- F-Q1-004 (H1, H2, H3; likely, re-check pending): MP2 negatives 5/11 (16O EM2020, EM2220, NNLOsat, DN2LOGO394; 40Ca NNLOsat), IMSRG(2) 0/11; depletion ratio MP2/IMSRG(2), protons: 16O 0.72/0.77/0.81/1.00/0.91, 40Ca 0.83/0.88/0.92/1.11/1.05 (EM1820/EM2020/EM2220/NNLOsat/DN2LOGO394); emax 8 only.
 
 - F-Q1-002 (H3, established): 0 negative eigenvalues in 9 IMSRG(2) densities at e8 (16O/40Ca/48Ca B0, 16O B1/B2, 16O B0 for 4 more interactions); smallest 4.3e-8 (DN2LOGO394) to 2.3e-5 (48Ca).
 - F-Q1-003 (IMSRG side of H2, established): monotonic rise of 16O hole depletion (p3/2 0.067 -> 0.099) and particle occupation (0.559 -> 0.837) along the hardness series; B1/B2 1.8% below B0 for EM1.8/2.0 (cause: basis or e_big, open).
 
 - F-Q1-001 (G0 + T1-T3 at e6 + GPU = CPU; established, checked 2026-12-17): replicas agree to 9 decimals in energy and 2e-15 in the OBDM; T1 deviations ~3e-9.
 
-Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities: 9 at e_dens 8 under `products/Q1/densities/` (cycle 3).
+Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities under `products/Q1/densities/`: 23 at e_dens 8 (16O/40Ca/48Ca EM1820 B0+B2, 16O B1, 16O and 40Ca B0+B2 for 4 more interactions), 2 at e_dens 10 (16O EM1820 B0, B2; cycle 6).
 
 ## Known so far (not a finding)
 
-- MP2 occupations are not output by the code (`src/HFMBPT.cc`, `GetNaturalOrbitals`); the MP2 side of the comparison needs thread D1's MP2 density.
+- MP2 densities come from D1's writer (build e0f6d48), in the HF basis of the full emax space.
+- Subspace angles at e_small 4, 6 from Q1-4-D (3.8-40 deg) are not used: builds differ and sign alignment failed; same-build rerun b0e8sb is queued.
 - The `_OBDM.dat` file is written in the run's own basis (HF for basis=HF, NAT for basis=NAT) without basis coefficients (task Q1-2-C, `src/imsrg++.cc:1410-1423`); MP2-vs-IMSRG(2) comparisons are therefore made in the HF basis at equal emax.
