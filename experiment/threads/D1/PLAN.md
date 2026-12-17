@@ -18,7 +18,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 ## Next cycles
 
 1. Cycle 1 (done): knowledge file, (a)+(b), (c)+(5), T5 runs, FNO runs, extraction, findings F-D1-001/002 to checkers.
-2. Cycle 2: extract R_*_e14_s8 (rerun tools/extract.py); extend F-D1-001 to 14->8, checker; if pass: products/D1/BUILD (e0f6d48 after one 8->6 read-back run with it, or e8c2cef) and USAGE.md. Implement `NAT_density_basis=NAT` + `NAT_density_transform=<writer C.mat>` + writer emax (label map small->large, gamma_HO = C gamma C^T, knowledge file) for IMSRG densities; test: IMSRG(2) density at HF emax 8 (compute_obdm) read into a NAT 8->6 run, trace = A, and a self-consistency test reading a density written in the HO basis.
+2. Cycle 2: check build a1e4b71; submit the transform tests listed in DECISIONS.md (13:57Z entry) together with T5 bookkeeping; extract R_*_e14_s8 (rerun tools/extract.py); extend F-D1-001 to 14->8, checker; if pass: products/D1/BUILD (e0f6d48 after one 8->6 read-back run with it, or e8c2cef) and USAGE.md. Implement `NAT_density_basis=NAT` + `NAT_density_transform=<writer C.mat>` + writer emax (label map small->large, gamma_HO = C gamma C^T, knowledge file) for IMSRG densities; test: IMSRG(2) density at HF emax 8 (compute_obdm) read into a NAT 8->6 run, trace = A, and a self-consistency test reading a density written in the HO basis.
 3. Cycle 3: (d) test: basis=HF, IMSRG3/perturbative_triples with OccNat3Cut and NAT_density_file, occ_nat from file printed; parked hybrid occ_nat item. Then serve Q2/Q4/Q5.
 
 ## Run sets
