@@ -335,7 +335,9 @@ void HFMBPT::DiagonalizeRho()
     double maxdev = 0.0;
     for (auto h : modelspace->holes)
       maxdev = std::max(maxdev, std::abs(C_HF2NAT(h, h) - 1.0));
+    std::ios_base::fmtflags f_old = std::cout.flags(); std::streamsize p_old = std::cout.precision();
     std::cout << "FrozenNAT: max |C_HF2NAT(h,h)-1| over holes = " << std::scientific << std::setprecision(10) << maxdev << std::endl;
+    std::cout.flags(f_old); std::cout.precision(p_old);
   }
  // Choose ordering and phases so that C_HF2NAT looks as close to the identity as possible
  // NB: Rather than C_HF2NAT being close to the identity, we really want the orbits for a given (l,j,tz) ordered
@@ -1109,6 +1111,7 @@ void HFMBPT::UseHFForHoleStates() {
   // }
 
   std::cout << "Re-normalizing orbitals\n";
+  std::ios_base::fmtflags f_old = std::cout.flags(); std::streamsize p_old = std::cout.precision();
   double removed_max = 0.0;
   // Gram Schmidt for all orbitals
   for (auto i : modelspace->all_orbits) {
@@ -1132,6 +1135,7 @@ void HFMBPT::UseHFForHoleStates() {
     }
   }
   std::cout << "HybridRemovedNorm: max=" << std::scientific << std::setprecision(10) << removed_max << std::endl;
+  std::cout.flags(f_old); std::cout.precision(p_old);
 
   // std::cout << "Final overlaps\n";
   // for (auto i : modelspace->all_orbits) {
@@ -1356,6 +1360,7 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
   // }
 
   std::cout << "Re-normalizing orbitals\n";
+  std::ios_base::fmtflags f_old = std::cout.flags(); std::streamsize p_old = std::cout.precision();
   double removed_max = 0.0;
   // Gram Schmidt for all orbitals
   for (auto i : modelspace->all_orbits) {
@@ -1379,6 +1384,7 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
     }
   }
   std::cout << "HybridRemovedNorm: max=" << std::scientific << std::setprecision(10) << removed_max << std::endl;
+  std::cout.flags(f_old); std::cout.precision(p_old);
 
   // std::cout << "Final overlaps\n";
   // for (auto i : modelspace->all_orbits) {
