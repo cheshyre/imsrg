@@ -3,3 +3,7 @@ run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_EM2220_B0_ebig8_edens8,0,-61.2068746,-117.466149,-6.099999616537843e-09,-6.299999633085918e-09,True,True,True,0,1.380015641453e-06
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_NNLOsat_B0_ebig8_edens8,0,-41.2778798,-120.993523,-8.099999782018585e-09,-7.999999773744548e-09,True,True,True,0,1.054460550841e-06
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_DN2LOGO394_B0_ebig8_edens8,0,-69.3923836,-125.983177,-5.599999575167658e-09,-5.799999591715732e-09,True,True,True,0,4.290080007723e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_O16/O16_EM2020_B2_ebig14_edens8,0,-75.1874496,-122.475079,-3.4000002813172614e-09,-3.200000264769187e-09,True,True,True,0,7.336890704276e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_O16/O16_EM2220_B2_ebig14_edens8,0,-61.3510065,-119.615586,-4.000000330961484e-09,-3.900000322687447e-09,True,True,True,0,2.500860073864e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_O16/O16_NNLOsat_B2_ebig14_edens8,0,-41.597508,-123.46957,-6.1999996248118805e-09,-6.399999641359955e-09,True,True,True,0,1.529427404008e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8cpu_O16/O16_DN2LOGO394_B2_ebig14_edens8,0,-69.5048622,-125.821527,-3.10000025649515e-09,-3.200000264769187e-09,True,True,True,0,4.335622016141e-08
