@@ -1,0 +1,3 @@
+run_dir: /pscratch/sd/h/heinzm/nat-study/runs/D2/unit-crash (job 63382190, build 628d4c0, unit_test emax=2 e3max=4 reference=He4 mode=ref kept_random=0.5 seed=1)
+throw stack (gdb.log lines 18-28): std::__throw_out_of_range_fmt <- ThreeBodyChannel::GetLocalIndex <- ThreeBodyStorage::GetKetIndex_withRecoupling <- comm331::internal::ThreeBodyBasis::ThreeBodyBasis <- MinFrom2BAnd1BBasis <- PrestoreCDEBases_PPP <- comm331::comm331ss_expand_impl (omp)
+caller handles index==size_t(-1) with continue (agents/proj src/ThreeBodyStorage.cc GetKetIndex_withRecoupling), so the KetMap resize in dba03885 turns the throw into "absent" for this caller.

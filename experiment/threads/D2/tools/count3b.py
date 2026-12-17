@@ -27,7 +27,9 @@ ASSUMPTIONS (not settled from the allowed sources):
  (c) Hole occupations for --reference O16: protons and neutrons 0s1/2, 0p3/2, 0p1/2 occupied (occ=1), rest 0.
  (d) Metrics (keep if): occnat: prod n(1-n) >= eps (|n| used); thesis: prod ntilde >= eps, ntilde = 1-n holes
      (occ>=0.5 in reference sense: n_ref=1), n particles (n_ref=0); dE: sum |e_i-eF(tz)| <= eps with e=2n+l and
-     eF(tz) = highest e of reference-occupied orbit of that tz.
+     eF(tz) = highest e of reference-occupied orbit of that tz ("old" rule, --dE-rule old). Default "code" rule
+     (ThreeBodyCut.cc:61-65, ModelSpace::FindEFermi ModelSpace.cc:1224-1260): eF = 0.5*(e_hole_max + e_particle_min)
+     = 1.5 for O16, and kept = sum |e_i-eF(tz)| <= eps, over orbits e<=emax_3body, e_p+e_q+e_r <= E3max.
 Triples file: lines 'p q r' (orbit indices, p<=q<=r), '#' comments.
 """
 import argparse, sys
@@ -74,7 +76,7 @@ def triple_kept(trip, orbs, occ, ref, metric, eps, eF):
 
 
 def count(emax, emax3b, e3max, metric="none", eps=0.0, occ_file=None, triples_in=None,
-          triples_out=None, jcap="doc", full_too=True, pauli=True):
+          triples_out=None, jcap="doc", full_too=True, pauli=True, dE_rule="code"):
     orbs = orbits(emax)
     ref = {o["idx"]: ref_occ(o) for o in orbs}
     occ = dict(ref)
@@ -84,6 +86,12 @@ def count(emax, emax3b, e3max, metric="none", eps=0.0, occ_file=None, triples_in
             if len(s) >= 2:
                 occ[int(s[0])] = float(s[1])
     eF = {tz: max(o["e"] for o in orbs if o["tz2"] == tz and ref[o["idx"]] > 0.5) for tz in (-1, 1)}
+    if dE_rule == "code":
+        # ModelSpace::FindEFermi (ModelSpace.cc:1224-1260): highest hole e, then if that orbit is full (occ>0.99)
+        # eF = 0.5*(e_hole_max + e_particle_min) over particle orbits of the same tz (reference occupations 0).
+        for tz in (-1, 1):
+            pm = [o["e"] for o in orbs if o["tz2"] == tz and ref[o["idx"]] < 0.5]
+            eF[tz] = 0.5 * (eF[tz] + (min(pm) if pm else eF[tz]))
     space = [o for o in orbs if o["e"] <= emax3b]
     kept_list = None
     if triples_in:
@@ -166,6 +174,7 @@ if __name__ == "__main__":
     ap.add_argument("--triples-out"); ap.add_argument("--triples-in")
     ap.add_argument("--jcap", default="doc", choices=["doc", "full"])
     ap.add_argument("--no-pauli", action="store_true")
+    ap.add_argument("--dE-rule", default="code", choices=["code", "old"])
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
@@ -173,7 +182,7 @@ if __name__ == "__main__":
     if None in (a.emax, a.emax3b, a.e3max):
         ap.error("need --emax --emax3b --e3max")
     (c, k, el, by), (cf, kf, elf, byf), nt = count(a.emax, a.emax3b, a.e3max, a.metric, a.eps, a.occ,
-                                                   a.triples_in, a.triples_out, a.jcap, pauli=not a.no_pauli)
+                                                   a.triples_in, a.triples_out, a.jcap, pauli=not a.no_pauli, dE_rule=a.dE_rule)
     print("COUNT channels=%d kets=%d elements=%d bytes=%d" % (c, k, el, by))
     print("TOTAL_NO_CUT channels=%d kets=%d elements=%d bytes=%d" % (cf, kf, elf, byf))
     print("KEPT_TRIPLES %d" % nt)
