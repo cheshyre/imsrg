@@ -1,9 +1,11 @@
-Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check 4 passes for the empty list, and check 5 matches exactly for 9 nontrivial dE/occnat/thesis lists (F-D2-006, checked; E3max cut not yet covered, lowE3 queued); check 2 runs are queued (chk2, lowE3), check 3 is blocked by an m-scheme reference that fails even without any truncation (emax 1, e3max 3), and a unit_test crash with a kept list at e3max 4 < 3*emax_3body is not understood. Confidence: open (checks 1, 4-trivial, and 5 for dE/occnat/thesis established).
+Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check 4 passes for the empty list, check 5 matches exactly for 9 dE/occnat/thesis lists (F-D2-006), check 2 gives equal energies (1e-9 MeV) in the 2 nontrivial cases so far but the evolved Rp2 differs by 1.77e-4 fm^2 there (F-D2-008, cause open), and check 3 passes with the m-scheme reference for lists without repeated orbits (6/7 commutators nontrivially at emax 2 e3max 4, comm330ss untested; F-D2-007); E3max lists and the kept-list crash fix (build dba0388) are not yet tested. Confidence: open (checks 1, 4-trivial, 5 for dE/occnat/thesis established; 2 energy and 3 norep established in narrow scope).
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-D2-008 | Check 2, energy: storage = projection to 1e-9 MeV in 6 distinct pairs, 2 with real 3-body flow (dE4, occnat 1e-6); Rp2 differs +1.77e-4 fm^2 in exactly those 2 | E -127.717250236 both (dE4) | yes (restated) |
+| F-D2-007 | m-scheme failures occur only with repeated-orbit kets; norep lists pass (6/7 nontrivial at e2E4, 5/7 at e1E3; comm330ss 0=0) | max norep error 2.4e-24 | yes (restated) |
 | F-D2-006 | Check 5 for dE/occnat/thesis lists: code storage = count3b in 9 of 9 nontrivial-list runs (13/13 incl. none/empty); E3max not covered | e.g. dE2 35256 elements both, occnat1e-4 12400 both | yes |
 | F-D2-005 | Check 1 complete: 15 of 15 cases equal to the present code (13 converged, 2 diverge identically) | all flow rows identical | yes |
 | F-D2-004 | Check 1 holds (cut none = present code); check 4 holds for the empty list with a separate IMSRG model space; the other branch crashed (fixed in 1ed0a9e, not yet tested) | emax 3 and 4: E = -127.811509989 / -142.649618054 = IMSRG(2), elements=0 | yes |
@@ -15,10 +17,11 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 ## What is still open
 
-- Check 2: projection mode written (agents/proj; build 3843f0d failed on a parameter type, fixed in 654e758, build job 63365497 pending); run list data/chk2-runs.txt (16 runs, both sides on one build).
-- Check 3: unit-chk3 read (data/unit-chk3.csv, tasks/D2-3-P): ref mode passes all 7 with a random 184-of-364 kept list (consistency only, both sides on cut storage); m-scheme mode (= the charter's check 3) fails comm331ss/231ss/132ss/232ss/133ss with and without the list at e3max 6, so the failure is in the reference or its setup, cause open (tasks/D2-3-R: suspected GetMschemeMatrixElement_3b on E3>=3 kets, not verified). Job unit-e3scan (63365606) localizes it in e3max.
-- Check 5: tools/check5.py matches 6 of 6 no-cut/empty runs (data/check5-nocut.csv; not a finding yet, the cut lists are the real test); run set `part` (data/part-runs.txt, job 63365462, build 1ed0a9e) pending.
-- dE3max: builder written (4ebff99), not tested.
+- Check 2: Rp2 differs in both nontrivial pairs (card D2-5-Z reads code); more nontrivial pairs incl. e3max < 3*emax_3body in run list chk2b (data/chk2b-runs.txt, on build dba0388). lowE3 (job 63382166, build 654e758) uses only trivial eps; it counts for check 5 E3max and as a crash test.
+- Check 3: comm330ss (and comm132ss at e1E3) is not tested by norep lists with He4; needs the projection reference. Repeated-orbit failures may be a test-harness artifact (RandomOp), PARKED. unit-norep (runs/D2/unit-norep, 10 runs) waits for build dba0388.
+- Kept-list crash at e3max < 3*emax_3body: located (gdb, comm331ss_expand_impl -> GetKetIndex_withRecoupling -> GetLocalIndex); fix dba03885 builds in job 63382230 (pending).
+- Check 4 with a nontrivial list; dE3max builder tested only as the 'dE' list (count3b now reproduces it independently, data/count3b-dE.csv).
+- The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2), OccNat3Cut 1e-6 does not.
 
 ## For the new production code
 

@@ -1,0 +1,17 @@
+run,rc,core_energy,rp2_imsrg,kept3,total3,tb_storage_elements,flow_steps,e0_last9,wall_s,maxrss_kb,dir
+j-e3-dE2,0,-127.409009,6.330664,13223,13223,2261446,27,-127.409008716,409.8,265464,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-e3-dE2
+j-e3-dE4,0,-127.717250,6.337726,13223,13223,2261446,32,-127.717250236,431.4,268108,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-e3-dE4
+j-e4-e3b2-dE2,0,-142.346161,6.533467,58246,58246,74497,42,-142.346160594,46.0,115484,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-e4-e3b2-dE2
+j-nat3-occnat1e-4,0,-127.575040,6.331170,13223,13223,2261446,28,-127.575040187,392.7,269040,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-nat3-occnat1e-4
+j-nat3-occnat1e-6,0,-127.687252,6.341917,13223,13223,2261446,32,-127.687251887,443.3,264132,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-nat3-occnat1e-6
+j-nat3-thesis1e-4,0,-127.575040,6.331170,13223,13223,2261446,28,-127.575040187,391.6,266556,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-nat3-thesis1e-4
+j-nat3-thesis1e-6,0,-127.687252,6.341917,13223,13223,2261446,32,-127.687251887,441.2,266744,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-nat3-thesis1e-6
+j-nat4-e3b2-occnat1e-4,0,-142.078214,6.540491,58246,58246,74497,57,-142.078213914,63.7,109188,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/j-nat4-e3b2-occnat1e-4
+s-e3-dE2,0,-127.409009,6.330663,13223,13223,35256,27,-127.409008716,31.3,37484,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-e3-dE2
+s-e3-dE4,0,-127.717250,6.337903,13223,13223,1671136,32,-127.717250236,332.2,211056,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-e3-dE4
+s-e4-e3b2-dE2,0,-142.346161,6.533468,58246,58246,35256,42,-142.346160594,38.0,94356,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-e4-e3b2-dE2
+s-nat3-occnat1e-4,0,-127.575040,6.331170,13223,13223,12400,28,-127.575040187,22.8,30652,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-nat3-occnat1e-4
+s-nat3-occnat1e-6,0,-127.687252,6.342094,13223,13223,2131638,32,-127.687251887,420.6,251000,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-nat3-occnat1e-6
+s-nat3-thesis1e-4,0,-127.575040,6.331170,13223,13223,12400,28,-127.575040187,22.8,34372,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-nat3-thesis1e-4
+s-nat3-thesis1e-6,0,-127.687252,6.342094,13223,13223,2131638,32,-127.687251887,417.9,256828,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-nat3-thesis1e-6
+s-nat4-e3b2-occnat1e-4,0,-142.078214,6.540491,58246,58246,52006,57,-142.078213914,53.1,93140,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2/s-nat4-e3b2-occnat1e-4

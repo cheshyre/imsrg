@@ -12,7 +12,7 @@ Product: `products/D1/BUILD` = builds/a5f1544 since cycle 3 (H2: O_B1_e8_s6 E0 =
 
 ## What is still open
 
-- Transform (densities from another basis, B4-B6): a5f1544 reads NAT_density_emax as 0 (string map read with parameters.i), so runs/D1/xform/X_* stop with rc 1. Fixed in 27b2492 (build 63382131 pending); set xform2 (tasks/D1-3-D/xform2.runs: X_B1/X_B2 8->6 must give B1/B2 E0, X_B1_e10, Y_B1 reading the IMSRG(2) density of O_B1_e8_s6, trace 16 measured) waits for it.
+- Transform (densities from another basis, B4-B6): a5f1544 reads NAT_density_emax as 0 (string map read with parameters.i), so runs/D1/xform/X_* stop with rc 1. Fixed in 27b2492 (built, CHECK passed, cycle 4); set xform2 (job 63384238, queued) (tasks/D1-3-D/xform2.runs: X_B1/X_B2 8->6 must give B1/B2 E0, X_B1_e10, Y_B1 reading the IMSRG(2) density of O_B1_e8_s6, trace 16 measured) waits for it.
 - Crash after flow step 0 (director item 3): no single variable separates the 22 crashing from 8 working runs (data/crash_runs.csv, tasks/D1-3-B). Discriminating sets running: crashA (openblas build), crashB (4 threads), crashC (smaller emax).
 - Perturbative triples (director item 4): code computes the [T]-like form from Omega.back() only (tasks/D1-3-C, code reading); ||Omega||^2 scaling is expected for this form. pert_triples_omega=bch (all pieces BCH-combined) in 0fb82ab, build pending, untested.
 - Hybrid occ_nat keeps pre-orthogonalization eigenvalues (PARKED.md, code reading).
