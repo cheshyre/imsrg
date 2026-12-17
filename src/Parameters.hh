@@ -118,6 +118,7 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"2bme_output_type", "not_binary"},           // either binary or not_binary
   {"2bmeNO2B", "none"},                         // input Jacobi NO2B matrix elements if available
   {"threebody_cut",	"none"},  // D2: none or file; file reads orbit triples p q r from threebody_cut_file
+  {"threebody_projection",	"false"},  // D2: reference mode: build the kept list like threebody_cut but only project onto it (full storage)
   {"threebody_cut_file",	""},
   {"threebody_cut_write",	""},  // D2: if set, write the kept triples to this file
 };
@@ -137,7 +138,6 @@ std::map<std::string,double> Parameters::double_par = {
   {"eta_criterion",     1e-6},  // Threshold on ||eta|| for convergence in the flow
   {"hw_trap",             -1},  // Frequency for harmonic lab-frame trap V = 1/2 M omega**2 * r**2
   {"dE3max",		  99},  // cut on energies which limits the 3-body states considered in IMSRG(3) commutators
-  {"threebody_projection",	"false"},  // D2: reference mode: build the kept list like threebody_cut but only project onto it (full storage)
   {"threebody_cut_eps",	  0},   // D2: threshold for threebody_cut=occnat|thesis|dE
   {"OccNat3Cut",	  -1},  // cut on natural orbital occupations which limits the 3-body states considered in IMSRG(3) commutators
   {"threebody_threshold",  0},   // when the norm of A or B is below threebody_threshold, don't use IMSRG(3) in evaluating [A,B].
