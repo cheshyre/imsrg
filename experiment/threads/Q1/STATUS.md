@@ -1,3 +1,5 @@
+Cycle 3, 2026-12-17T14:07Z, started.
+
 Waiting for jobs: gate G0 passed (F-Q1-001, established) and the ME inventory is final; the e_dens 8 densities are running and e10, e12, and the 16-run hardness series are queued.
 
 Cycle 2, 2026-12-17T13:25Z. Done criteria met: 0 of 2.
