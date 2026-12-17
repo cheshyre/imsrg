@@ -13,7 +13,7 @@ Cycle 3, hour ~1.5. N7 cost map written (B0, B1, B2 rows). At fixed (2,6) the N7
 | ID | Hypothesis | Test | Expected if true | Status |
 |---|---|---|---|---|
 | H3a | Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-ns-* (no Omega split), 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | split-run numbers invalid (F-Q3-003); rerun queued cycle 3 |
-| H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 | true at fixed (2,6) (F-Q3-001), open at converged truncation (F-Q3-002) |
+| H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 at converged truncation | fixed-cut comparison not meaningful (F-Q3-001); e3max curve needed (F-Q3-002); open |
 | H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | level 3, needs D1 build and Q2/Q4 basis | smaller differences for B4/B5 | waiting for D1 |
 
 ## Next cycles
