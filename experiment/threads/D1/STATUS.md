@@ -1,3 +1,4 @@
+Cycle 4, 2026-12-17T22:07Z, started.
 F-D1-003 established: in truncated IMSRG(3) runs OccNat3Cut > 0 cuts all of IMSRG(3) unless NAT_occ_imsrg=true (build a5f1544, now products/D1/BUILD); transform bug found and fixed (27b2492, untested); crash and triples work under way.
 
 Cycle 3, 2026-12-17T22:10Z. Done criteria met: 2 of 2 (charter); director items: 2 of 4 advanced to tests, 1 closed (dset).
