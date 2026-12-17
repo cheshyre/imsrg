@@ -1,3 +1,5 @@
+Cycle 5, 2026-12-17T21:07Z, started.
+
 Waiting for jobs: H1 and H5 are supported for EM1.8/2.0 (F-Q4-003 and F-Q4-004, checked). The hard-interaction emax-10 segfault also happens with NN only, and crash11 (63365536) isolates it.
 
 Cycle 4, 2026-12-17T15:07Z (closed about 15:55Z). Done criteria met: 0 of 6 in full (H1, H3, H5 soft verdicts only).
