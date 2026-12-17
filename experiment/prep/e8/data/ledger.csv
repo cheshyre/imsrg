@@ -6,23 +6,27 @@ jobid,name,account,qos,state,elapsed_s,node_fraction,node_hours
 63352903,prep-e8-probe-r1-cpu-shared16-0030,m5410,shared,COMPLETED,61,0.125,0.002
 63352904,prep-e8-probe-r1-gpu-shared1-0030,m5410_g,gpu_shared,COMPLETED,64,0.25,0.004
 63352905,prep-e8-probe-r1-gpu-reg-0030,m5410_g,gpu_regular,COMPLETED,64,1,0.018
-63352929,prep-e8-c1-alone,m5410,regular_1,RUNNING,1316,1,0.366
-63352930,prep-e8-c2-hf8,m5410,regular_1,RUNNING,965,1,0.268
-63352931,prep-e8-c2-hf8d-16x8,m5410,regular_1,RUNNING,965,1,0.268
-63352932,prep-e8-c2-hf8d-32x4,m5410,regular_1,RUNNING,649,1,0.180
-63352933,prep-e8-e-imsrg3,m5410,regular_1,RUNNING,649,1,0.180
+63352929,prep-e8-c1-alone,m5410,regular_1,COMPLETED,2461,1,0.684
+63352930,prep-e8-c2-hf8,m5410,regular_1,COMPLETED,1223,1,0.340
+63352931,prep-e8-c2-hf8d-16x8,m5410,regular_1,COMPLETED,2669,1,0.741
+63352932,prep-e8-c2-hf8d-32x4,m5410,regular_1,RUNNING,3251,1,0.903
+63352933,prep-e8-e-imsrg3,m5410,regular_1,TIMEOUT,1804,1,0.501
 63352934,prep-e8-d-a,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
 63352935,prep-e8-d-b,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
 63352936,prep-e8-d-c,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
 63352937,prep-e8-d-d,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
 63352945,prep-e8-d-a,m5410_g,gpu_shared,COMPLETED,841,0.25,0.058
 63352946,prep-e8-d-b,m5410_g,gpu_shared,FAILED,48,0.25,0.003
-63352947,prep-e8-d-c,m5410_g,gpu_shared,RUNNING,1519,0.25,0.105
-63352948,prep-e8-d-d,m5410_g,gpu_shared,RUNNING,1437,0.5,0.200
-63353072,prep-e8-d-b2,m5410_g,gpu_shared,RUNNING,1270,0.5,0.176
-63353405,prep-e8-c3-nat14-4x32,m5410,regular_1,RUNNING,87,1,0.024
-63353407,prep-e8-c3-nat14-2x64,m5410,regular_1,RUNNING,81,1,0.022
-63353415,prep-e8-c3-nat12-6x21,m5410,regular_1,PENDING,0,1,0.000
-63353417,prep-e8-c3-nat12-3x42,m5410,regular_1,PENDING,0,1,0.000
-63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,PENDING,0,1,0.000
-total,,,,,,cpu=1.38,gpu=0.57
+63352947,prep-e8-d-c,m5410_g,gpu_shared,COMPLETED,2532,0.25,0.176
+63352948,prep-e8-d-d,m5410_g,gpu_shared,COMPLETED,4017,0.5,0.558
+63353072,prep-e8-d-b2,m5410_g,gpu_shared,COMPLETED,2344,0.5,0.326
+63353405,prep-e8-c3-nat14-4x32,m5410,regular_1,COMPLETED,2557,1,0.710
+63353407,prep-e8-c3-nat14-2x64,m5410,regular_1,COMPLETED,1750,1,0.486
+63353415,prep-e8-c3-nat12-6x21,m5410,regular_1,COMPLETED,2076,1,0.577
+63353417,prep-e8-c3-nat12-3x42,m5410,regular_1,COMPLETED,1311,1,0.364
+63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,RUNNING,2069,1,0.575
+63353778,prep-e8-c3-nat14-5x25,m5410,regular_1,RUNNING,1153,1,0.320
+63353779,prep-e8-c3-nat12-7x18,m5410,regular_1,RUNNING,1153,1,0.320
+63353866,prep-e8-d-e-gpumem,m5410_g,gpu_shared,COMPLETED,875,0.25,0.061
+63354096,prep-e8-d-f-mps,m5410_g,gpu_shared,PENDING,0,0,0.000
+total,,,,,,cpu=6.59,gpu=1.20

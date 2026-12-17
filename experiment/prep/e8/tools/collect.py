@@ -5,7 +5,7 @@ import csv, glob, os, re
 RUNS = '/pscratch/sd/h/heinzm/nat-prep/e8/runs'
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
 F = ['campaign','tag','workload','exe','nucleus','layout','concurrent','threads','jobid','node','exit','wall_s','peak_rss_gb',
-     'peak_gpu_mem_gb','t_setup_s','t_flow_s','t_obdm_s','t_rest_s','setup_share','n_flow_steps','s_per_flow_step','n_obdm',
+     'peak_gpu_mem_gb','gpu_total_peak_gb','gpu_nprocs_at_peak','t_setup_s','t_flow_s','t_obdm_s','t_rest_s','setup_share','n_flow_steps','s_per_flow_step','n_obdm',
      'EHF','E_core','R2_p1_IMSRG','R2_p1_OBDM_trace','OBDM_trace_Z','OBDM_trace_N','last_line','start','end','args']
 def wall(s):
     t = 0.0
@@ -37,6 +37,10 @@ def one(c, d):
     if os.path.exists(g):
         v = [float(x.split()[1]) for x in open(g) if len(x.split()) == 2]
         if v: r['peak_gpu_mem_gb'] = '%.2f' % (max(v)/1024.0)
+    g = os.path.join(d, 'gputotal.log')
+    if os.path.exists(g):
+        v = [x.split() for x in open(g) if len(x.split()) == 3]
+        if v: b = max(v, key=lambda x: float(x[1])); r['gpu_total_peak_gb'] = '%.2f' % (float(b[1])/1024.0); r['gpu_nprocs_at_peak'] = b[2]
     ts = {}; lines = []; steps = 0
     p = os.path.join(d, 'out.log')
     if os.path.exists(p):
