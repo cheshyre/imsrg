@@ -1,4 +1,4 @@
-Cycle 3, 2026-12-17T14:07Z, started.
+Cycle 3, 2026-12-17T14:07Z, started; tasks Q1-3-A..D dispatched 14:18Z (extract/publish e8, MP2 e8 submission, occupation tables).
 
 Waiting for jobs: gate G0 passed (F-Q1-001, established) and the ME inventory is final; the e_dens 8 densities are running and e10, e12, and the 16-run hardness series are queued.
 
