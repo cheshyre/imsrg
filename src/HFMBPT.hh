@@ -38,6 +38,7 @@ class HFMBPT : public HartreeFock
     bool frozen_NAT=false; // keep HF hole orbitals, diagonalize only the particle block of rho
     bool write_density=false; // write the MP2 density matrix when constructing NAT
     std::string density_file_out, density_file_in="none", density_basis="HF"; // density file IO
+    std::string density_transform="none", density_reference="default", density_valence=""; int density_emax=-1;
 
     ~HFMBPT();
     HFMBPT(Operator& hbare); // same as HartreeFock constructor
@@ -45,7 +46,7 @@ class HFMBPT : public HartreeFock
     void GetDensityMatrix();
     void ReadDensityMatrix(std::string path); // read rho from file written by WriteOneBodyDensityMatrix
     void SetFrozenNAT(bool tf){ frozen_NAT=tf; }
-    void SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis);
+    void SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis, std::string transform="none", int writer_emax=-1, std::string reference="default", std::string valence="");
     void DensityMatrixPP(Operator& H);
     void DensityMatrixHH(Operator& H);
     void DensityMatrixPH(Operator& H);

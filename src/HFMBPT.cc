@@ -30,8 +30,12 @@ HFMBPT::HFMBPT(Operator& hbare)
 // (which will be most of them) are set to zero and labeled as "particle". To maintain the right particle number,
 // we "back-fill" the hole states using a somewhat arbitrary but not totally outlandish procedure.
 //*********************************************************************
-void HFMBPT::SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis)
+void HFMBPT::SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis, std::string transform, int writer_emax, std::string reference, std::string valence)
 {
+  density_transform = transform;
+  density_emax = writer_emax;
+  density_reference = reference;
+  density_valence = valence;
   write_density = write;
   density_file_out = outfile;
   density_file_in = infile;
@@ -40,9 +44,9 @@ void HFMBPT::SetDensityIO(bool write, std::string outfile, std::string infile, s
 
 void HFMBPT::ReadDensityMatrix(std::string path)
 {
-  if (density_basis != "HF" and density_basis != "HO")
+  if (density_basis != "HF" and density_basis != "HO" and density_basis != "transform")
   {
-    std::cout << "ERROR: NAT_density_basis must be HF or HO, got " << density_basis << std::endl;
+    std::cout << "ERROR: NAT_density_basis must be HF, HO or transform, got " << density_basis << std::endl;
     exit(EXIT_FAILURE);
   }
   std::ifstream infile(path);
@@ -52,6 +56,45 @@ void HFMBPT::ReadDensityMatrix(std::string path)
     exit(EXIT_FAILURE);
   }
   rho.zeros();
+  ModelSpace* ms_this = HartreeFock::modelspace;
+  size_t norb_this = ms_this->GetNumberOrbits();
+  ModelSpace* ms_w = ms_this;          // writer's large modelspace
+  ModelSpace ms_w_own;
+  arma::mat T, gamma_w;
+  std::vector<size_t> wmap;            // writer orbit index -> this run's orbit index (NOT_AN_ORBIT if absent)
+  if (density_basis == "transform")
+  {
+    if (density_transform == "none" or not T.load(density_transform))
+    {
+      std::cout << "ERROR: cannot load NAT_density_transform " << density_transform << std::endl;
+      exit(EXIT_FAILURE);
+    }
+    if (density_emax < 0 or density_emax == ms_this->GetEmax())
+    {
+      if (T.n_rows != norb_this or T.n_cols != norb_this)
+      {
+        std::cout << "ERROR: transform matrix is " << T.n_rows << "x" << T.n_cols << ", this modelspace has " << norb_this << " orbits" << std::endl;
+        exit(EXIT_FAILURE);
+      }
+    }
+    else
+    {
+      ms_w_own = ( density_reference=="default" ? ModelSpace(density_emax, density_valence) : ModelSpace(density_emax, density_reference, density_valence) );
+      ms_w = &ms_w_own;
+      if (T.n_rows != ms_w->GetNumberOrbits() or T.n_cols != ms_w->GetNumberOrbits())
+      {
+        std::cout << "ERROR: transform matrix is " << T.n_rows << "x" << T.n_cols << ", writer modelspace (emax " << density_emax << ") has " << ms_w->GetNumberOrbits() << " orbits" << std::endl;
+        exit(EXIT_FAILURE);
+      }
+    }
+    gamma_w.zeros(T.n_rows, T.n_cols);
+    wmap.assign(T.n_rows, ModelSpace::NOT_AN_ORBIT);
+    for (size_t i = 0; i < T.n_rows; ++i)
+    {
+      Orbit& o = ms_w->GetOrbit(i);
+      wmap[i] = ms_this->GetOrbitIndex(o.n, o.l, o.j2, o.tz2);
+    }
+  }
   std::string line;
   int nread = 0, nskipped = 0;
   while (std::getline(infile, line))
@@ -61,19 +104,45 @@ void HFMBPT::ReadDensityMatrix(std::string path)
     int i_file, j_file, l, j2, tz2, ni, nj;
     double gamma;
     if (not (iss >> i_file >> j_file >> l >> j2 >> tz2 >> ni >> nj >> gamma)) continue;
-    size_t a = HartreeFock::modelspace->GetOrbitIndex(ni, l, j2, tz2);
-    size_t b = HartreeFock::modelspace->GetOrbitIndex(nj, l, j2, tz2);
+    size_t a = ms_w->GetOrbitIndex(ni, l, j2, tz2);
+    size_t b = ms_w->GetOrbitIndex(nj, l, j2, tz2);
     if (a == ModelSpace::NOT_AN_ORBIT or b == ModelSpace::NOT_AN_ORBIT)
     {
       ++nskipped;
       continue;
     }
-    rho(a, b) = gamma;
-    rho(b, a) = gamma;
+    if (density_basis == "transform")
+    {
+      gamma_w(a, b) = gamma;
+      gamma_w(b, a) = gamma;
+    }
+    else
+    {
+      rho(a, b) = gamma;
+      rho(b, a) = gamma;
+    }
     ++nread;
   }
   std::cout << "ReadDensityMatrix: read " << nread << " entries from " << path << ", skipped " << nskipped << " not in modelspace" << std::endl;
   if (density_basis == "HO") rho = C.t() * rho * C;
+  if (density_basis == "transform")
+  {
+    arma::mat rho_w = T * gamma_w * T.t();   // writer's HO basis
+    int nmissing = 0;
+    arma::mat rho_ho(norb_this, norb_this, arma::fill::zeros);
+    for (size_t i = 0; i < wmap.size(); ++i)
+    {
+      if (wmap[i] == ModelSpace::NOT_AN_ORBIT) { ++nmissing; continue; }
+      for (size_t j = 0; j < wmap.size(); ++j)
+      {
+        if (wmap[j] == ModelSpace::NOT_AN_ORBIT) continue;
+        rho_ho(wmap[i], wmap[j]) = rho_w(i, j);
+      }
+    }
+    if (nmissing > 0)
+      std::cout << "ReadDensityMatrix: " << nmissing << " writer orbits not in this modelspace, skipped" << std::endl;
+    rho = C.t() * rho_ho * C;
+  }
   double tr = 0.0;
   for (size_t i = 0; i < rho.n_rows; ++i)
     tr += rho(i, i) * (HartreeFock::modelspace->GetOrbit(i).j2 + 1);
