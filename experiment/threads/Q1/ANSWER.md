@@ -2,7 +2,7 @@ Open: no MP2-vs-IMSRG(2) comparison yet; the validated pipeline (gate G0 passed,
 
 ## Supporting findings
 
-- F-Q1-001 (G0 + T1-T3 at e6 + GPU = CPU; likely; first check rejected the word "bit-for-bit", corrected, re-check pending): replicas agree to 9 decimals in energy and 2e-15 in the OBDM; T1 deviations ~3e-9.
+- F-Q1-001 (G0 + T1-T3 at e6 + GPU = CPU; established, checked 2026-12-17): replicas agree to 9 decimals in energy and 2e-15 in the OBDM; T1 deviations ~3e-9.
 
 Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities under `products/Q1/densities/` after G0 and T1-T3 pass.
 

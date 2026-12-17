@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 2: G0 passed (F-Q1-001, check pending): B0 and B1 16O e6 replicas agree (energies to 9 decimals, OBDM within 2.1e-15), T1-T3 pass, GPU = CPU. ME inventory final (all five interactions usable). e_dens 8 densities running; e10, e12 and the hardness series queued. `tools/compare_obdm.py` exists; the OBDM is written in the run's own basis (HF or NAT), so MP2-vs-IMSRG comparisons are done in the HF basis at equal emax (B0) unless coefficients are written. Working hypothesis unchanged.
+Cycle 2: G0 passed (F-Q1-001, established): B0 and B1 16O e6 replicas agree (energies to 9 decimals, OBDM within 2.1e-15), T1-T3 pass, GPU = CPU. ME inventory final (all five interactions usable). e_dens 8 densities running; e10, e12 and the hardness series queued. `tools/compare_obdm.py` exists; the OBDM is written in the run's own basis (HF or NAT), so MP2-vs-IMSRG comparisons are done in the HF basis at equal emax (B0) unless coefficients are written. Working hypothesis unchanged.
 
 ## Hypotheses under test
 

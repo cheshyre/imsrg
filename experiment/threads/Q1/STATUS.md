@@ -1,4 +1,4 @@
-Waiting for jobs: gate G0 passed (F-Q1-001, likely: corrected after check, re-check pending) and the ME inventory is final; the e_dens 8 densities are running and e10, e12, and the 16-run hardness series are queued.
+Waiting for jobs: gate G0 passed (F-Q1-001, established) and the ME inventory is final; the e_dens 8 densities are running and e10, e12, and the 16-run hardness series are queued.
 
 Cycle 2, 2026-12-17T13:25Z. Done criteria met: 0 of 2.
 
