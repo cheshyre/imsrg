@@ -1,3 +1,5 @@
+Cycle 6, 2026-12-17T23:07Z, started.
+
 Waiting for build 97a9ca8 (KetMap + WriteBinary fixes, job 63384390) to rerun check 2 with Rp2 and check 3 on more lists; lowE3 pending.
 
 Cycle 5, 2026-12-17T23:10Z (closed). Done criteria met: 2 of 5 fully (check 1; check 4 empty list); check 5 for dE/occnat/thesis; check 2 energy in 2 nontrivial cases (F-D2-008); check 3 for no-repeated-orbit lists, 6/7 nontrivial (F-D2-007).
