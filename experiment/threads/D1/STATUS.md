@@ -5,4 +5,4 @@ Cycle 3, 2026-12-17T22:10Z. Done criteria met: 2 of 2 (charter); director items:
 - Transform (B4/B5 at e_big > e_dens): cause was NAT_density_emax read as 0; fix 27b2492 building (63382131); xform2 test next cycle. Still do not use transform.
 - Crash after step 0: no single variable separates crash/no-crash (data/crash_runs.csv); tests running: crashA openblas 63382696, crashB 4 threads 63382678, crashC smaller emax 63382679.
 - Triples: code uses Omega.back() only; pert_triples_omega=bch in 0fb82ab (build 63382684), validation next cycle on Q3's tri-O16-B0-e6.
-- Blocked by / needs: nothing. Node-hours: cpu 3.8 of 50 (nat.py jobs), gpu 0.
+- Blocked by / needs: nothing. Node-hours: cpu 5.0 of 50 incl. queued (nat.py jobs), gpu 0.
