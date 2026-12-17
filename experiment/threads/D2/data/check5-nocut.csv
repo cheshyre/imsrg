@@ -1,0 +1,7 @@
+run,K,E,B,count_kets,count_elements,count_bytes,match,dir
+c1-mn-e2-n7,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e2-n7
+c1-mn-e3-n7,13223,2261446,18091568,13223,2261446,18091568,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-n7
+c1-mn-e3-n7-e3b2-E6,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e3-n7-e3b2-E6
+c1-mn-e4-n7-e3b2-E6,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c1-mn-e4-n7-e3b2-E6
+c4-mn-e3-n7-e3b2-E6-empty,0,0,0,0,0,0,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c4-mn-e3-n7-e3b2-E6-empty
+c4-mn-e4-n7-e3b2-E6-empty,0,0,0,0,0,0,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk14/c4-mn-e4-n7-e3b2-E6-empty

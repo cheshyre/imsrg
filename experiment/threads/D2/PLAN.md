@@ -6,30 +6,30 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Interface (kept orbit-triple list in Setup3bKets), N7 guards, file/occnat/thesis/dE builders written. Check 1 passes, check 4 passes for the empty list (F-D2-004). Builds 4ebff99 (builders), 1ed0a9e (cut always via separate IMSRG model space), 628d4c0 (unit-test driver with ref mode and kept lists) are pending.
+Check 1 done (F-D2-005), check 4 trivial list done (F-D2-004). Projection mode committed (agents/proj 3843f0d). check5.py validated on no-cut runs. All further checks wait for builds 1ed0a9e, 628d4c0, 3843f0d (pending in the shared queue since 13:38Z).
 
 ## Hypotheses under test
 
 | ID | Hypothesis | Test | Expected if true | Status |
 |---|---|---|---|---|
-| H1 | The present storage enumerates states per channel in a way a kept-state list can filter without changing the commutator loops (only their index tables). | Reading cards A, B | Storage indexed through per-channel ket lists | open |
-| H2 | OccNat3Cut inside the commutators differs from the projection reference (loose pre-filter). | Check 2 vs diagnostic runs | Difference above 1e-8 MeV | open |
+| H1 | Storage filtered per channel without changing commutator loops | checks 2, 3 with nontrivial lists | equal to projection reference | open |
+| H2 | OccNat3Cut/dE3max inside the commutators differ from the projection reference | ref-mn diagnostics vs chk2 j-* runs | difference above 1e-8 MeV | open |
 
 ## Next cycles
 
-1. Cycle 2: check builds 1ed0a9e and 628d4c0 (CHECK). Bundle `part` (data/part-runs.txt, 13 runs, cpu-16x8, build 1ed0a9e, 00:45:00). Read unit-chk3 (job 63360747). Compare THREEBODY_STORAGE of `part` with count3b using each run's kept.txt (--triples-in): check 5. Card: projection-reference mode (`threebody_projection=true`, cut-design.md section 5) in the kept checkout. Card: fix count3b for the dE/occ cut counts if needed for check 5 (only the list-based count matters).
-2. Cycle 3: check 2 (storage cut vs projection reference, emax 3 and 4, dE, occnat, thesis); check 3 with kept lists; merge kept and unittest branches into nat-experiment/D2; product draft.
-3. Then: products/D2/BUILD, USAGE.md, check outputs; the diagnostic comparison with the in-commutator cut (F-D2-002).
+1. Cycle 3 (when builds finish): if 1ed0a9e CHECK ok, bundle `part` (data/part-runs.txt, 13 runs, cpu-16x8, --build builds/1ed0a9e/libsci-zen3/imsrg++, 00:45:00). If 3843f0d CHECK ok, bundle `chk2` (data/chk2-runs.txt, 16 runs, cpu-16x8, 00:45:00). Read unit-chk3 (check 3). Run tools/check5.py on part runs (check 5). A failed build: card to read build.log and fix in its checkout.
+2. Cycle 4: evaluate check 2 (s-* vs j-*) and the diagnostic (ref-mn in-commutator cuts vs j-*); check 3 with kept lists; merge D2.kept, D2.unittest, D2.proj into nat-experiment/D2; product draft (products/D2/BUILD, USAGE.md).
+3. Then: check 4 with a nontrivial list compared to projection; final products.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
-| ref-mn | Present-code references: IMSRG(2), N7 at several emax_3body/e3max_imsrg, dE3max and OccNat3Cut diagnostics | 16 | cpu-16x8 | 1.5 | 14 done, e2-n7-e3b1-E3 diverged (retry), e4-e3b4-E8 likely to hit the time limit |
-| unit-base | N7 m-scheme unit tests, present code, He4 emax 2, seeds 1-2 | 2 | shared 8 cpus | 0.03 | done (F-D2-003) |
-| chk14 | check 1 (19 runs) and check 4 (4 runs), build e1c1a4f | 19 | cpu-32x4 | 0.75 | job 63359617, 15 of 19 read (F-D2-004) |
-| ref-mn-retry | rule-9 retries dsmax 0.25 of the two diverged emax-2 runs | 2 | shared 4 cpus | 0.01 | jobs 63359618, 63359640 |
-| unit-chk3 | unit tests ref mode and m-scheme, with and without random kept list | 5 | shared 8 cpus | 0.13 | job 63360747 after build 628d4c0 |
-| part | nontrivial kept lists (dE, occnat, thesis), storage for check 5 | 13 | cpu-16x8 | 0.75 | cycle 2, needs build 1ed0a9e |
+| ref-mn | present-code references | 16 | cpu-16x8 | 1.5 | done; emax 2 two cases not converged |
+| ref-mn-retry | rule-9 retries | 2 | shared | 0.01 | done, not converged |
+| chk14 | checks 1 and 4 | 19 | cpu-32x4 | 0.75 | done (F-D2-004, F-D2-005) |
+| unit-chk3 | check 3 | 5 | shared 8 | 0.03 | job 63360747 after build 628d4c0 |
+| part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | waits for build 1ed0a9e |
+| chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | waits for build 3843f0d |
 
 ## Stop rule
 
-`done` when checks 1-5 pass for comm330ss, comm331ss, comm231ss, comm132ss, comm232ss, comm223ss, comm133ss with at least the emax_3body/E3max and the two occupation metrics: no cut equal within 1e-8 MeV; projection reference equal (target 1e-8 MeV); unit tests pass; empty cut equals IMSRG(2); measured storage follows the independent count. Milestone hour 144: deliver what is proven.
+`done` when checks 1-5 pass for comm330ss, comm331ss, comm231ss, comm132ss, comm232ss, comm223ss, comm133ss with at least emax_3body/E3max and the two occupation metrics. Milestone hour 144: deliver what is proven.

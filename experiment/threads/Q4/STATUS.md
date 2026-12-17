@@ -1,9 +1,9 @@
-Waiting for jobs: b0small is back (6/6 ok, data/b0small.csv); 15 EM1.8/2.0 jobs run and 6 new DN2LOGO394/NNLOsat 16O jobs are queued; first H1/H3/H5 verdicts next cycle.
+Waiting for jobs: 2 findings are established (F-Q4-001 H5 energy ordering, F-Q4-002 H3 soft). H1 waits for the large-space references. All DN2LOGO394/NNLOsat runs at emax >= 10 crashed (signal 11), and diagnostic job 63362133 is pending.
 
-Cycle 2, 2026-12-17T13:20Z. Done criteria met: 0 of 6.
+Cycle 3, 2026-12-17T14:07Z (closed about 14:40Z). Done criteria met: 0 of 6 (H3, H5 partial).
 
-- Done this cycle: extracted b0small (measured, e.g. 16O B0 e8 E_IMSRG -126.886485 MeV, runs/Q4/b0small/em1820_o16_B0_e8); fixed extract.py for production logs (no timestamp prefix); submitted intb0, intnat, intref14 (Q1 ME_INVENTORY.md lists both interactions; jobs 63358839-63358846, 31.5 node-hours limit).
-- Running: ref12, ref14, h1nat, h5ord, h4, h4e12, hwb0, hwnat (15 jobs); intb0/intnat/intref14 pending.
-- Next: extract all finished sets into data/level1.csv; H1, H3, H5 verdicts and findings to nat-checker.
-- Blocked by / needs: D1: print of the norm removed per orbital by Gram-Schmidt in `HFMBPT::UseHFForHoleStates` (H2); D1 build for B3. Queue holds < 48 h of work because the remaining items wait on D1.
-- Node-hours used: cpu 99.7 of 500 requested/charged by nat.py, gpu 0 of 1500
+- Done this cycle: extracted all sets into data/level1.csv; tools/tables.py (task Q4-3-B) gives the H1/H3/H4/H5 tables; F-Q4-001 and F-Q4-002 were confirmed by nat-checker; crash10 submitted (task Q4-3-A; code read: no fixed-size array in the Magnus/BCH path, cause open).
+- Running: ref12 (e12), ref14, h1nat-002, h4-001/002, h4e12, h5ord (mp2), hwb0 (e12), hwnat-000, intnat (es8), crash10 (pending).
+- Next: H1, H4, H5 verdicts when the references finish. Retry the crashed hard runs with whichever crash10 variant survives.
+- Blocked by / needs: D1: print of the norm removed by Gram-Schmidt in `HFMBPT::UseHFForHoleStates` (H2); D1 build for B3. FYI D1/director: imsrg++ segfaults after flow step 0 for DN2LOGO394 and NNLOsat at emax >= 10 (runs/Q4/intb0, intnat, intref14).
+- Node-hours used: cpu 66.6 of 500 charged at cycle start (+2 limit for crash10), gpu 0 of 1500
