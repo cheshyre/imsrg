@@ -28,7 +28,7 @@ mkdir -p "$bdir"; cd "$bdir"
 CC=cc CXX=CC cmake "$src" -DIMSRG_BUILD_PYTHON_BINDINGS=OFF -DCMAKE_BUILD_TYPE=Release \
    -DCMAKE_CXX_FLAGS="$flags" -DCMAKE_C_FLAGS="$flags" -DCMAKE_CXX_STANDARD_LIBRARIES=-lz \
    -DBoost_DIR="$tools/cmake/boost-shim" "${extra[@]}" > cmake.log 2>&1
-make -j"$jobs" imsrg++ > make.log 2>&1
+make -j"$jobs" imsrg++ unit_test > make.log 2>&1
 {
   echo "variant: $variant"
   echo "date: $(date -u +%FT%TZ)"
