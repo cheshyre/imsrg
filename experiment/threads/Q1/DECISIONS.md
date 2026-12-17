@@ -10,3 +10,11 @@
 6. **e_dens = 10 and e_dens = 12 are submitted after G0 passes (next cycle, expected within ~2 h)**, not now. Reason: e12 costs up to 48 node-hours per job; not worth risking on an unchecked input. Heavier nucleus for e12: 40Ca (closed shell, no extra open-neutron structure), layout to be chosen next cycle (cpu-2x64 likely, 48:00:00).
 7. **ME inventory HF energies with `method=HF basis=HF emax=8`**, 10 runs in one cpu-16x8 node; precision from the file size.
 8. Run-set files live in `runsets/`; worker results as `tasks/<id>.RESULT.md`.
+
+## Cycle 1, later (2026-12-17T13:05Z)
+
+9. **All five 3N files are single precision** (51,715,949,000 bytes each, measured by `ls -l`, task Q1-1-A); the HF energy check is pending (job 63357404). The ME_INVENTORY.md line for an interaction is not final until its NN+3N vs NN-only HF difference is sensible.
+10. **Build check for G0:** the baseline has no `CHECK` file (Q1-1-B). I accept the prep report's statement (`experiment/prep/e8/REPORT.md` line 4: both builds pass the build check) as the build-check part of G0; marked "from prep report, not re-verified in this study".
+11. **e_dens 10 and 12 submitted now with `--after 63357414` (the G0 job)**, not next cycle, so ~48 h of work is queued (rule "keep 48 h queued"). If G0 or T1-T3 fail, the next cycle (triggered by G0's end) cancels d10 (63357524) and d12 (63357525) with `nat.py cancel`. d10: cpu-8x16, 6 runs (B0 e10 and B2 14->10 for 16O, 40Ca, 48Ca), 18:00:00 (estimate: 16O density e10 4.7 h at 16 threads, heavier nuclei ~2x, plus NAT setup, x1.5). d12: cpu-2x64, 16O and 40Ca B0 at emax 12, 48:00:00 (16O estimate 22-33 h at 32 threads; 40Ca may exceed 48 h: then it is recorded as not finished, and 16O alone is the e12 point).
+12. **MP2 occupations are not written by the code** (Q1-1-D: `src/HFMBPT.cc` `GetNaturalOrbitals` line 30 does not print them; `PrintOccupation` line 582 is never called). The MP2 side of the comparison waits for D1's MP2 density product, as the charter says. No code change in Q1.
+13. **Hardness series and DN2LOGO394 densities wait for the inventory HF energies** (next cycle).
