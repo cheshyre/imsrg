@@ -1,0 +1,28 @@
+jobid,name,account,qos,state,elapsed_s,node_fraction,node_hours
+63352899,prep-e8-probe-r1-cpu-reg-0030,m5410,regular_1,COMPLETED,61,1,0.017
+63352900,prep-e8-probe-r1-cpu-reg-0400,m5410,regular_1,COMPLETED,61,1,0.017
+63352901,prep-e8-probe-r1-cpu-reg-2400,m5410,regular_1,COMPLETED,61,1,0.017
+63352902,prep-e8-probe-r1-cpu-reg-4800,m5410,regular_1,COMPLETED,61,1,0.017
+63352903,prep-e8-probe-r1-cpu-shared16-0030,m5410,shared,COMPLETED,61,0.125,0.002
+63352904,prep-e8-probe-r1-gpu-shared1-0030,m5410_g,gpu_shared,COMPLETED,64,0.25,0.004
+63352905,prep-e8-probe-r1-gpu-reg-0030,m5410_g,gpu_regular,COMPLETED,64,1,0.018
+63352929,prep-e8-c1-alone,m5410,regular_1,RUNNING,1316,1,0.366
+63352930,prep-e8-c2-hf8,m5410,regular_1,RUNNING,965,1,0.268
+63352931,prep-e8-c2-hf8d-16x8,m5410,regular_1,RUNNING,965,1,0.268
+63352932,prep-e8-c2-hf8d-32x4,m5410,regular_1,RUNNING,649,1,0.180
+63352933,prep-e8-e-imsrg3,m5410,regular_1,RUNNING,649,1,0.180
+63352934,prep-e8-d-a,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
+63352935,prep-e8-d-b,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
+63352936,prep-e8-d-c,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
+63352937,prep-e8-d-d,m5410_g,gpu_shared,CANCELLED by 114069,0,0,0.000
+63352945,prep-e8-d-a,m5410_g,gpu_shared,COMPLETED,841,0.25,0.058
+63352946,prep-e8-d-b,m5410_g,gpu_shared,FAILED,48,0.25,0.003
+63352947,prep-e8-d-c,m5410_g,gpu_shared,RUNNING,1519,0.25,0.105
+63352948,prep-e8-d-d,m5410_g,gpu_shared,RUNNING,1437,0.5,0.200
+63353072,prep-e8-d-b2,m5410_g,gpu_shared,RUNNING,1270,0.5,0.176
+63353405,prep-e8-c3-nat14-4x32,m5410,regular_1,RUNNING,87,1,0.024
+63353407,prep-e8-c3-nat14-2x64,m5410,regular_1,RUNNING,81,1,0.022
+63353415,prep-e8-c3-nat12-6x21,m5410,regular_1,PENDING,0,1,0.000
+63353417,prep-e8-c3-nat12-3x42,m5410,regular_1,PENDING,0,1,0.000
+63353418,prep-e8-c4c5-nat14d-4x32,m5410,regular_1,PENDING,0,1,0.000
+total,,,,,,cpu=1.38,gpu=0.57

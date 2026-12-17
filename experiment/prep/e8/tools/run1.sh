@@ -11,7 +11,7 @@ if [ "$c0" != none ]; then export OMP_PROC_BIND=close OMP_PLACES="{$c0}:$T"; els
   echo "cuda_visible=${CUDA_VISIBLE_DEVICES:-}"; echo "args=$*"; } > meta.txt
 /usr/bin/time -v -o time.log "$exe" "$@" > >(python3 -u -c 'import sys,time
 for l in sys.stdin: sys.stdout.write("%.2f %s" % (time.time(), l))' > out.log) 2>&1 &
-tp=$!; sleep 2; ip=$(pgrep -P $tp | head -1); echo "pid=$ip" >> meta.txt
+tp=$!; sleep 3; tt=$(pgrep -P $tp -x time | head -1); [ -z "$tt" ] && tt=$tp; ip=$(pgrep -P $tt -x "$(basename "$exe" | cut -c1-15)" | head -1); [ -z "$ip" ] && ip=$tt; echo "pid=$ip" >> meta.txt
 ( while kill -0 $tp 2>/dev/null; do
     r=$(awk '/VmRSS/{print $2}' /proc/$ip/status 2>/dev/null); echo "$(date +%s) $r" >> rss.log
     if command -v nvidia-smi >/dev/null && [ -n "${GPUMON:-}" ]; then
