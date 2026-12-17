@@ -1,11 +1,8 @@
-Cycle 3, 2026-12-17T14:07Z, started.
+Waiting for jobs: the N7 cost map is complete for measured points, the (2,6) N7 correction converges faster in e_small in B1/B2 than B0 (unchecked), and triples reruns plus the e3max convergence set are queued.
 
-Waiting for jobs: B0 cost map and triples are in, the preliminary cost map is written, and the N7 production grid for B0/B1/B2 is queued (28 runs).
-
-Cycle 2, 2026-12-17T13:20Z. Done criteria met: 0 of 2 (cost map preliminary, due hour 48).
-
-- Done this cycle: collected q3-n7c-s (6 runs) and q3-tri-b0 (6 runs) into data/runs_cycle2.csv and data/n7_correction_cycle2.csv; wrote products/Q3/N7_COSTS.md (B0 rows); submitted q3-n7p-b0 (63358817/18) and q3-n7p-nat (63358820-24).
-- Running: q3-n7c-s (2), q3-n7c-l (2), q3-n7c-nat (4), q3-tri-b0 (2), q3-tri-nat (16), plus the new sets.
-- Next: B0-vs-B1/B2 triples table and first finding (with checker); B2 cost rows; size and queue tier 2 for 48 h.
-- Blocked by / needs: nothing (level 3 needs D1's build later).
-- Node-hours used: cpu 47 of 1300 (about 47 more reserved by the new sets), gpu 0 of 500
+Cycle 3, 2026-12-17T14:50Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md with B0/B1/B2 rows).
+- Done this cycle: collected 66 runs (data/runs_cycle3.csv); correction tables; N7_COSTS.md rewritten; F-Q3-001..003 written, checkers dispatched; submitted q3-tri-ns-b0/nat and q3-n7t2-nat (63362121-27).
+- Running: q3-n7c-l (1), q3-n7p-b0 (2 jobs), q3-n7p-nat (3 jobs), plus the 7 new jobs.
+- Next: collect no-split triples and (4,10)/(4,12) rows; e3max curve; size tier 3 (emax_3body 6 in NAT); queue 48 h.
+- Blocked by / needs: nothing now (level 3 needs D1's build).
+- Node-hours used: cpu 51 of 1300 (~75 more reserved), gpu 0 of 500

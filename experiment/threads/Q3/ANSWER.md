@@ -1,17 +1,23 @@
-Open: only HF-basis (B0) N7 and triples numbers exist so far, so the NAT-vs-HF comparison cannot be made yet. Confidence: open.
-
-Measured in B0, 16O (data/n7_correction_cycle2.csv, not yet checked by a second agent): dE_N7 = E(N7) - E(IMSRG(2)) = +0.33 (e4,t2E6), +0.84 (e4,t4E6), +0.51 (e4,t4E8), +0.55 (e6,t4E6), +0.58 (e6,t6E6), +0.44 (e8,t4E6) MeV; perturbative triples -0.041/-0.051/-0.053 MeV at e4/6/8.
+Open: at a fixed three-body truncation (2,6) the 16O IMSRG(3)-N7 correction is nearly constant in e_small in the MP2 bases B1/B2 (changes < 0.01 MeV) and drifts in B0 (0.03-0.09 MeV), but the correction is not converged in e3max_imsrg and no IMSRG-density basis (B4/B5) has been run yet; the triples numbers so far are invalid. Confidence: open.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-Q3-001 | dE_N7 at (2,6): B1/B2 change < 0.01 MeV per +2 in e_small, B0 0.03-0.09 MeV | B0 +0.329/+0.238/+0.198/+0.172, B2 +0.435/+0.445/+0.449 MeV (e4-e10) | pending |
+| F-Q3-002 | dE_N7 not converged in e3max_imsrg | B0 e4 (4,6)/(4,8)/(4,12): +0.84/+0.51/-0.12 MeV | pending |
+| F-Q3-003 | printed perturbative triples use only the last Magnus Omega piece | 6-11 pieces per run; NAT 16O triples -0.027 (e4) -> -0.0001 (e6) | pending |
+
+Numbers: measured energies, derived differences; tables data/n7_correction_cycle3.csv, data/triples_cycle3.csv.
 
 ## What is still open
 
-- Triples correction vs e_small for B0/B1/B2 (sets q3-tri-b0, q3-tri-nat).
-- N7 cost map: preliminary products/Q3/N7_COSTS.md (B0 rows); B2 rows running.
-- N7 production grid B0/B1/B2 e4-10 (q3-n7p-b0, q3-n7p-nat) submitted cycle 2; later B4/B5.
+- Triples vs e_small with one Omega piece (q3-tri-ns-*, queued).
+- e3max_imsrg convergence of dE_N7 in B0 (q3-n7p-b0) and B1/B2 (q3-n7t2-nat); emax_3body_imsrg > 4.
+- B1/B2 e10 N7 rows (q3-n7p-nat, running).
+- Level 3: B4/B5 (needs D1's build and the basis choice of Q2/Q4).
 
 ## For the new production code
 
+- IMSRGSolver::GetPerturbativeTriples should accumulate over all Omega pieces or the run must force one piece (F-Q3-003).
+- N7 time per step depends on the three-body truncation only; a NAT basis adds only its setup (products/Q3/N7_COSTS.md).
