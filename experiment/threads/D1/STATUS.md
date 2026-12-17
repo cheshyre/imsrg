@@ -1,11 +1,10 @@
-Cycle 2, 2026-12-17T14:07Z, started.
+Done criteria met: T5 passes at 16O 8->6 and 14->8 (|dE0| = 0 at 9 decimals, checked), and products/D1/{BUILD,USAGE.md,TESTS.md} exist (build e8c2cef); (d) and other-basis densities still open.
 
-On track: T5 passes at 8->6 (|dE0| < 1e-9 MeV, checked) and is waiting for the 14->8 read-back runs (job 63357866, expected about 14:40Z); milestone hour 60.
+Cycle 2, 2026-12-17T14:45Z. Done criteria met: 2 of 2. Product announced: /pscratch/sd/h/heinzm/nat-study/products/D1 (BUILD = builds/e8c2cef/libsci-zen3/imsrg++).
 
-Cycle 1, 2026-12-17T13:57Z. Done criteria met: 0 of 2 (T5 half done; product files not yet written).
-
-- Done this cycle: (a)+(b) in build e8c2cef and (c)+(5) in build e0f6d48, both CHECK passed; F-D1-001 (T5 8->6, dE0 = 0) and F-D1-002 (frozen NAT keeps HF holes, max removed norm 2.6e-4), both checked; knowledge/nat-construction.md written.
-- Running: t5-read R_B1_e14_s8, R_B2_e14_s8 (63357866); build a1e4b71 (63361240) with NAT_density_basis=transform (untested).
-- Next: extract the 14->8 runs and extend F-D1-001, then write products/D1/BUILD and USAGE.md, then implement reading IMSRG-basis densities.
+- Done this cycle: T5 14->8 extracted and confirmed by checker (F-D1-001 established); products written; code reading found that truncation to emax_imsrg resets occ_nat used by OccNat3Cut (F-D1-003, likely, not yet run); fix behind NAT_occ_imsrg in commit a5f1544.
+- Note for IMSRG(3) threads (unverified until set dset runs): with emax_imsrg/emax_3body_imsrg/e3max_imsrg set, OccNat3Cut sees occupations 0/1, not NAT occupations.
+- Running: build a5f1544 (63362817, pending). Build a1e4b71 cancelled (superseded).
+- Next: when a5f1544 is built, card D1-2-D submits sets xform and dset; then H2/H3/H4 checks, BUILD -> a5f1544.
 - Blocked by / needs: nothing.
-- Node-hours used: cpu about 6.1 requested of 50 (actual less), gpu 0 of 100.
+- Node-hours used: cpu 4.6 of 50 (nat.py jobs), gpu 0 of 100.
