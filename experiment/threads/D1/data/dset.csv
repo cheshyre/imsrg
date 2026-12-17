@@ -1,0 +1,5 @@
+set,run,dir,rc,NAT_occ_imsrg,OccNat3Cut,NAT_density_file,flow_steps,s_final,E0_final,Omega3_norm_last,Omega3_norm_max,imsrg_kept,imsrg_total,n_occ_nat_imsrg_lines,n_fractional
+dset,D0_e8_s4,/pscratch/sd/h/heinzm/nat-study/runs/D1/dset/D0_e8_s4,0,false,1e-5,,31,13.57150,-122.344316734,0.000000000,0.0,,,0,0
+dset,D1_e8_s4,/pscratch/sd/h/heinzm/nat-study/runs/D1/dset/D1_e8_s4,0,true,1e-5,,30,13.10553,-121.742968581,0.005588235,0.010214424,1886,2099,30,30
+dset,D2_e8_s4,/pscratch/sd/h/heinzm/nat-study/runs/D1/dset/D2_e8_s4,0,true,1e-5,/pscratch/sd/h/heinzm/nat-study/runs/D1/t5-write/W_B1_e8_s6/W_B1_e8_s6_Rank0_MP2_OBDM.dat,30,13.10553,-121.742968581,0.005588235,0.010214424,1886,2099,30,30
+dset,D3_e8_s4,/pscratch/sd/h/heinzm/nat-study/runs/D1/dset/D3_e8_s4,0,true,-1,,30,13.10236,-121.898702845,0.007462951,0.013594141,,,30,30
