@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Checks 1, 4 (empty list), 5 (dE/occnat/thesis) established. Check 2: energies equal in the 2 nontrivial pairs (F-D2-008); Rp2 differs, likely the present code's WriteBinary bug (F-D2-009, fix 97a9ca8 building, job 63384390). Check 3: m-scheme passes for lists without repeated orbits (F-D2-007), comm330ss untested. Kept-list crash located (gdb), fix in the same build 97a9ca8 (KetMap + WriteBinary).
+Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check 2: energies equal in the 2 nontrivial pairs (F-D2-008); Rp2 differs, likely the present code's WriteBinary bug (F-D2-009). Build 97a9ca8 (KetMap + WriteBinary fixes) passed CHECK; lowE3f, chk2b, fix9, unit-norep run on it (cycle 6). Check 3: m-scheme passes for norep lists (F-D2-007); comm330ss and repeated-orbit lists get the unit_test mode=proj (cards AC, AD, cycle 6).
 
 ## Hypotheses under test
 
@@ -17,9 +17,9 @@ Checks 1, 4 (empty list), 5 (dE/occnat/thesis) established. Check 2: energies eq
 
 ## Next cycles
 
-1. Cycle 6 (when build 97a9ca8 passes CHECK): change binary paths in data/chk2b-runs.txt and runs/D2/unit-norep/run_unit.sh to 97a9ca8, add the pairs e3-dE4 and nat3-occnat1e-6 (rerun on the fixed build) to chk2b, submit both; read lowE3 (check 5 for E3max with check5.py; crash or not on 654e758).
-2. Cycle 7: chk2b read: check 2 for energy and Rp2 at nontrivial eps incl. e3max < 3*emax_3body; F-D2-009 tested (dRp2 -> 0). unit-norep read: check 3 on more lists, crash fix. comm330ss check 3 via projection reference (unit job: ref mode vs projection, or imsrg++ pair). Merge D2.kept, D2.unittest, D2.proj into nat-experiment/D2.
-3. Then: check 4 with a nontrivial list vs projection; N7 at emax 4 e3b4 E8 for one cut; products by hour 144.
+1. Cycle 7 (jobs finish): read lowE3f (check 5 E3max via tools/check5.py; check 2 at e3max < 3*emax_3body), chk2b (check 2 energy and Rp2 at nontrivial eps), fix9 (Rp2 old vs new build: F-D2-009 effect size; s/j Rp2 equal?), unit-norep (check 3 norep subsets, k50 no crash). If unit_test build (AD) passed: submit unit-proj (shared 8, ~0.06 node-hours).
+2. Cycle 8: unit-proj read -> check 3 for all 7 incl. comm330ss and repeated-orbit lists; findings + checker. Merge the unittest branch (contains proj) into a product branch; product build = that build.
+3. Then: N7 at emax 4 e3b4 E8 for one cut (storage vs projection, cost ~1 node-hour from mn-e4-n7-e3b4-E8 wall 2820 s); final products by hour 144.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -31,10 +31,13 @@ Checks 1, 4 (empty list), 5 (dE/occnat/thesis) established. Check 2: energies eq
 | unit-ketscan | repeated-orbit lists (D2-4-S) | 7 | shared 8 | 0.03 | done, F-D2-007 |
 | unit-crash | gdb backtrace of k50 crash (D2-4-T) | 1 | shared 4 | 0.01 | done (GetLocalIndex via comm331ss_expand) |
 | build dba0388 | KetMap sized to Kets3 (D2-4-V) | - | build | - | cancelled (folded into 97a9ca8) |
-| build 97a9ca8 | KetMap + WriteBinary fix | - | build | 0.125 | job 63384390 |
-| chk2b | check 2, nontrivial eps, F-D2-009 test | 20 | cpu-16x8 or 32x4 | 0.75 | cycle 6 |
-| unit-norep | check 3 on norep subsets, crash regression | 10 | shared 8 | 0.06 | cycle 6 |
-| lowE3 | checks 2, 5 at e3max < 3*emax_3body | 16 | cpu-16x8 | 0.75 | job 63382166 |
+| build 97a9ca8 | KetMap + WriteBinary fix | - | build | 0.125 | done, CHECK ok |
+| chk2b | check 2, nontrivial eps incl. E3max | 16 | cpu-16x8 | 0.75 | job 63386922 |
+| fix9 | F-D2-009 test: chk2 nontrivial pairs + none refs on 97a9ca8 | 8 | cpu-8x16 | 0.5 | job 63386924 |
+| lowE3f | checks 2, 5 at e3max < 3*emax_3body, build 97a9ca8 | 16 | cpu-16x8 | 0.75 | job 63386920 |
+| unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.06 | after build of card AD |
+| unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.06 | job 63386926 (97a9ca8) |
+| lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
 | chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | done, F-D2-008 |
 
