@@ -266,6 +266,8 @@ class ModelSpace
    int emax_3body_ = Emax;
    public:
 
+   std::set<std::array<int,3>> threebody_kept_triples_; // D2: kept orbit triples p<=q<=r
+   bool use_threebody_kept_list_ = false;
    double dE3max; //  cut on three-body configurations which are considered in the IMSRG(3) commutators, taken relative to the fermi energy.
    double occnat3cut; //  cut on three-body configurations which are considered in the IMSRG(3) commutators, taken relative to the fermi energy.
    std::map<int,double> e_fermi;    // The fermi energy, probably in oscillator units. It's different for protons and neutrons, so index by tz
@@ -411,6 +413,9 @@ class ModelSpace
 
    void SetupKets();
    void Setup3bKets();
+   void SetThreeBodyKeptTriples(const std::set<std::array<int,3>>& triples);
+   void ClearThreeBodyKeptTriples();
+   bool IsThreeBodyTripleKept(int p, int q, int r) const;
    void AddOrbit(Orbit orb);
    void AddOrbit(int n, int l, int j2, int tz2, double occ, int cvq);  // cvq: 0=>core, 1=>valence, 2=>qspace
 //   void AddOrbit(int n, int l, int j2, int tz2, double occ, int io);

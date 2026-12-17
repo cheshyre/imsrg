@@ -201,6 +201,11 @@ bool ThreeBodyStorage::IsKetInEMaxTruncations(size_t a, size_t b, size_t c) cons
     return false;
   }
 
+  // D2: kept-triple list
+  if (!modelspace->IsThreeBodyTripleKept(a, b, c)) {
+    return false;
+  }
+
   return true;
 }
 

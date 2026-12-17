@@ -913,6 +913,37 @@ if (opff.file2name != "") {
   // This is most effective when using natural orbitals or when including 3-body operators.
 //  ModelSpace modelspace_imsrg = ( reference=="default" ? ModelSpace(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,valence_space) : ModelSpace(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,reference,valence_space) );
   ModelSpace modelspace_imsrg = modelspace;
+  // D2: file-driven kept-triple cut on the three-body kets of the IMSRG model space (default: none).
+  auto apply_threebody_cut = [&]()
+  {
+    std::string tb_cut = parameters.s("threebody_cut");
+    if (tb_cut == "none") return;
+    if (tb_cut != "file")
+    {
+      std::cout << "ERROR: threebody_cut must be none or file, got " << tb_cut << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+    std::string tb_cut_file = parameters.s("threebody_cut_file");
+    std::ifstream tb_in(tb_cut_file);
+    if (not tb_in.good())
+    {
+      std::cout << "ERROR: cannot open threebody_cut_file " << tb_cut_file << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+    std::set<std::array<int,3>> tb_triples;
+    std::string tb_line;
+    while (std::getline(tb_in, tb_line))
+    {
+      size_t hash = tb_line.find('#');
+      if (hash != std::string::npos) tb_line = tb_line.substr(0, hash);
+      std::istringstream tb_ss(tb_line);
+      int tp, tq, tr;
+      if (tb_ss >> tp >> tq >> tr) tb_triples.insert({tp,tq,tr});
+    }
+    modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+    std::cout << "THREEBODY_CUT file=" << tb_cut_file << " triples=" << modelspace_imsrg.threebody_kept_triples_.size()
+              << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
+  };
   if ( (eMax_imsrg != -1) or (e2Max_imsrg != -1) or (e3Max_imsrg != -1) or (eMax_3body_imsrg != -1))
   {
     
@@ -945,7 +976,7 @@ if (opff.file2name != "") {
         hole_map[i_new] = oi_old.occ;
      }
      modelspace_imsrg.SetReference( hole_map );
-
+     apply_threebody_cut();
 
      HNO = HNO.Truncate(modelspace_imsrg);
      if (IMSRG3) {
@@ -957,10 +988,19 @@ if (opff.file2name != "") {
   }
   else
   {
+    apply_threebody_cut();
     HNO.SetModelSpace(modelspace_imsrg);
     if (IMSRG3) {
       HNO.ThreeBody.SwitchToPN_and_discard();
     }
+  }
+  if (IMSRG3)
+  {
+    size_t tb_nch = modelspace_imsrg.GetNumberThreeBodyChannels();
+    size_t tb_nkets = 0;
+    for (size_t ich=0; ich<tb_nch; ich++) tb_nkets += modelspace_imsrg.GetThreeBodyChannel(ich).GetNumber3bKets();
+    size_t tb_elems = HNO.ThreeBody.Dimension();
+    std::cout << "THREEBODY_STORAGE channels=" << tb_nch << " kets=" << tb_nkets << " elements=" << tb_elems << " bytes=" << tb_elems*sizeof(double) << std::endl;
   }
 
   const int emax_reference = std::max(modelspace_imsrg.e_fermi.at(-1), modelspace_imsrg.e_fermi.at(1));
