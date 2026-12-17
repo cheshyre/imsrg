@@ -21,7 +21,7 @@ T5 passed and checked at 8->6 and 14->8 (F-D1-001 established); products/D1 writ
 
 1. Cycle 1 (done): knowledge file, (a)+(b), (c)+(5), T5 runs, FNO runs, findings F-D1-001/002.
 2. Cycle 2 (done): T5 14->8 extracted and checked; products/D1; (d) code read -> F-D1-003; NAT_occ_imsrg in a5f1544 (build 63362817 pending); cards D1-2-D (submit xform + dset) ready.
-3. Cycle 3 (when build a5f1544 finishes): dispatch D1-2-D. Then, when xform finishes: check H4 and H2, submit the reader Y_B1_e8_s6 of O_B1_e8_s6's `_OBDM.dat` + `C.mat` (trace 16); when dset finishes: H3, F-D1-003 to checker, tell the director if confirmed (affects other threads' IMSRG(3) runs). Then move BUILD to a5f1544 and extend USAGE.md.
+3. Cycle 3: (D1-2-D dispatched in cycle 2: xform 63365457, dset 63365461.) When xform finishes: check H4 and H2, submit the reader Y_B1_e8_s6 of O_B1_e8_s6's `_OBDM.dat` + `C.mat` (trace 16); when dset finishes: H3, F-D1-003 to checker, tell the director if confirmed (affects other threads' IMSRG(3) runs). Then move BUILD to a5f1544 and extend USAGE.md.
 4. Afterwards: parked hybrid occ_nat; serve Q2/Q4/Q5 requests; charter item 6 (several truncations per run) only if asked.
 
 ## Run sets
@@ -31,8 +31,8 @@ T5 passed and checked at 8->6 and 14->8 (F-D1-001 established); products/D1 writ
 | ref-b12 | baseline B1/B2 at 8->6 and 14->8 | 4 | cpu-4x32 | 1.5 | done |
 | t5-write | new build, B1/B2 + write density | 4 | cpu-4x32 | 1.5 | done |
 | t5-read | new build, B1/B2 from file | 4 | cpu-4x32 | 1.5 | done |
-| xform | transform round trip, 8->10 map, IMSRG density writer (a5f1544) | 4 | cpu-4x32 | 1.0 | card D1-2-D, waits for build |
-| dset | (d): IMSRG(3) 8->4 OccNat3Cut, NAT_occ_imsrg off/on/file/no cut (a5f1544) | 4 | cpu-4x32 | 1.0 | card D1-2-D, waits for build |
+| xform | transform round trip, 8->10 map, IMSRG density writer (a5f1544) | 4 | cpu-4x32 | 1.0 | 63365457 pending |
+| dset | (d): IMSRG(3) 8->4 OccNat3Cut, NAT_occ_imsrg off/on/file/no cut (a5f1544) | 4 | cpu-4x32 | 1.0 | 63365461 pending |
 | fno | B3 and B2 with build e0f6d48 | 4 | cpu-4x32 | 1.5 | done |
 
 ## Stop rule
