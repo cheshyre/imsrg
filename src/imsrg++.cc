@@ -141,6 +141,7 @@ int main(int argc, char** argv)
   bool NAT_write_density = parameters.s("NAT_write_density") == "true";
   std::string NAT_density_file = parameters.s("NAT_density_file");
   std::string NAT_density_basis = parameters.s("NAT_density_basis");
+  bool NAT_frozen = parameters.s("NAT_frozen") == "true";
 
   int eMax = parameters.i("emax");
   int lmax = parameters.i("lmax"); // so far I only use this with atomic systems.
@@ -613,6 +614,7 @@ if (opff.file2name != "") {
     HNO = hf.GetNormalOrderedH( hno_particle_rank );
     if ((IMSRG3 or perturbative_triples) and OccNat3Cut>0 )
     {
+      hf.SetFrozenNAT(NAT_frozen);
       hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis);
       hf.GetNaturalOrbitals();
     }
@@ -628,7 +630,8 @@ if (opff.file2name != "") {
 //  GetNaturalOrbitals() calls GetDensityMatrix(), which computes the 1b density matrix up to MBPT2
 //  using the NO2B Hamiltonian in the HF basis, obtained with GetNormalOrderedH().
 //  Then it calls DiagonalizeRho() which diagonalizes the density matrix, yielding the natural orbital basis.
-    hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis);
+    hf.SetFrozenNAT(NAT_frozen);
+      hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis);
     hf.GetNaturalOrbitals();
     if (use_HF_reference_in_NAT) {
       if (use_HF_valence_in_NAT) {

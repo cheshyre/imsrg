@@ -114,6 +114,7 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"use_HF_reference_in_NAT",   "false"},       // Use HF reference state after constructing NAT, virtual orbitals will still approximately be NAT
   {"NAT_write_density",   "false"},       // Write the MP2 one-body density (HF basis) and C_HO2HF when constructing NAT
   {"NAT_density_file",   "none"},       // If not "none", read the one-body density from this file instead of computing the MP2 density
+  {"NAT_frozen",   "false"},       // frozen natural orbitals: keep HF hole orbitals, diagonalize only the particle-particle block of the MP2 density
   {"NAT_density_basis",   "HF"},       // Basis of the density read from NAT_density_file: HF or HO
   {"use_HF_valence_in_NAT",   "false"},       // Use HF valence states after constructing NAT, virtual orbitals will still approximately be NAT (does nothing if no use_HF_reference_in_NAT)
   {"spb_file", "none"},                         // SP basis file for use with the ORNL format

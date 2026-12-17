@@ -272,6 +272,42 @@ void HFMBPT::DiagonalizeRho()
     arma::uvec orbvec(std::vector<index_t>(it.second.begin(),it.second.end()));
 //    arma::uvec orbvec_d = arma::sort(orbvec, "descend");
 //    arma::uvec orbvec_d = sort(orbvec, "descend");
+    if (frozen_NAT)
+    {
+      // Frozen NAT: HF hole orbitals kept, only the particle block of rho is diagonalized.
+      size_t nh = 0;
+      while (nh < orbvec.n_elem and modelspace->GetOrbit(orbvec(nh)).occ > 0) nh++;
+      for (size_t k = nh; k < orbvec.n_elem; k++)
+      {
+        if (modelspace->GetOrbit(orbvec(k)).occ > 0)
+        {
+          std::cout << "FrozenNAT: error, hole orbits are not the first entries of the one-body channel." << std::endl;
+          exit(0);
+        }
+      }
+      for (size_t k = 0; k < nh; k++)
+      {
+        C_HF2NAT.submat(orbvec, arma::uvec({orbvec(k)})).zeros();
+        C_HF2NAT.submat(arma::uvec({orbvec(k)}), orbvec).zeros();
+        C_HF2NAT(orbvec(k), orbvec(k)) = 1.0;
+        Occ(orbvec(k)) = rho(orbvec(k), orbvec(k));
+      }
+      if (nh < orbvec.n_elem)
+      {
+        arma::uvec pvec = orbvec.subvec(nh, orbvec.n_elem - 1);
+        arma::mat rho_pp = rho.submat(pvec, pvec);
+        arma::mat vecp;
+        arma::vec eigp;
+        if (not arma::eig_sym(eigp, vecp, rho_pp))
+        {
+          std::cout << "Error in diagonalization of particle block of density matrix" << std::endl;
+          exit(0);
+        }
+        Occ(pvec) = arma::reverse(eigp);
+        C_HF2NAT.submat(pvec, pvec) = arma::reverse(vecp, 1);
+      }
+      continue;
+    }
     arma::mat rho_ch = rho.submat(orbvec, orbvec);
     arma::mat vec;
     arma::vec eig;
@@ -293,6 +329,13 @@ void HFMBPT::DiagonalizeRho()
 //    for ( auto x : it.first ) std::cout << x << " ";
 //    std::cout << "  : " << std::endl << Occ(orbvec) << std::endl;
 //    std::cout << " C submat: " << std::endl << C_HF2NAT.submat(orbvec, orbvec ) << std::endl;
+  }
+  if (frozen_NAT)
+  {
+    double maxdev = 0.0;
+    for (auto h : modelspace->holes)
+      maxdev = std::max(maxdev, std::abs(C_HF2NAT(h, h) - 1.0));
+    std::cout << "FrozenNAT: max |C_HF2NAT(h,h)-1| over holes = " << std::scientific << std::setprecision(10) << maxdev << std::endl;
   }
  // Choose ordering and phases so that C_HF2NAT looks as close to the identity as possible
  // NB: Rather than C_HF2NAT being close to the identity, we really want the orbits for a given (l,j,tz) ordered
@@ -1066,6 +1109,7 @@ void HFMBPT::UseHFForHoleStates() {
   // }
 
   std::cout << "Re-normalizing orbitals\n";
+  double removed_max = 0.0;
   // Gram Schmidt for all orbitals
   for (auto i : modelspace->all_orbits) {
     Orbit &oi = modelspace->GetOrbit(i);
@@ -1075,12 +1119,19 @@ void HFMBPT::UseHFForHoleStates() {
     {
       ii_overlap += C_HF2NAT(j, i) * C_HF2NAT(j, i);
     }
+    if (oi.occ <= 1e-8) {
+      double removed = 1.0 - ii_overlap;
+      removed_max = std::max(removed, removed_max);
+      std::cout << "HybridRemovedNorm: " << oi.n << " " << oi.l << " " << oi.j2 << " " << oi.tz2
+                << " removed=" << std::scientific << std::setprecision(10) << removed << std::endl;
+    }
     for (int j : Hbare.OneBodyChannels.at(
              {oi.l, oi.j2, oi.tz2})) // j runs over HO states
     {
       C_HF2NAT(j, i) *= 1 / std::sqrt(ii_overlap);
     }
   }
+  std::cout << "HybridRemovedNorm: max=" << std::scientific << std::setprecision(10) << removed_max << std::endl;
 
   // std::cout << "Final overlaps\n";
   // for (auto i : modelspace->all_orbits) {
@@ -1305,6 +1356,7 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
   // }
 
   std::cout << "Re-normalizing orbitals\n";
+  double removed_max = 0.0;
   // Gram Schmidt for all orbitals
   for (auto i : modelspace->all_orbits) {
     Orbit &oi = modelspace->GetOrbit(i);
@@ -1314,12 +1366,19 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
     {
       ii_overlap += C_HF2NAT(j, i) * C_HF2NAT(j, i);
     }
+    if (oi.cvq >= 2) {
+      double removed = 1.0 - ii_overlap;
+      removed_max = std::max(removed, removed_max);
+      std::cout << "HybridRemovedNorm: " << oi.n << " " << oi.l << " " << oi.j2 << " " << oi.tz2
+                << " removed=" << std::scientific << std::setprecision(10) << removed << std::endl;
+    }
     for (int j : Hbare.OneBodyChannels.at(
              {oi.l, oi.j2, oi.tz2})) // j runs over HO states
     {
       C_HF2NAT(j, i) *= 1 / std::sqrt(ii_overlap);
     }
   }
+  std::cout << "HybridRemovedNorm: max=" << std::scientific << std::setprecision(10) << removed_max << std::endl;
 
   // std::cout << "Final overlaps\n";
   // for (auto i : modelspace->all_orbits) {
