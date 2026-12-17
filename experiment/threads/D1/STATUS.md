@@ -1,3 +1,5 @@
+Cycle 2, 2026-12-17T14:07Z, started.
+
 On track: T5 passes at 8->6 (|dE0| < 1e-9 MeV, checked) and is waiting for the 14->8 read-back runs (job 63357866, expected about 14:40Z); milestone hour 60.
 
 Cycle 1, 2026-12-17T13:57Z. Done criteria met: 0 of 2 (T5 half done; product files not yet written).
