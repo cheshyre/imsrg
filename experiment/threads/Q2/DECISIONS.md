@@ -1,0 +1,11 @@
+# Decisions of thread Q2
+
+## Cycle 1, 2026-12-17T21:07Z
+
+1. **Started at hour 8 on the director's ACTIVATE**, not at hour 72. Reason: DIRECTIVES.md (Q2 section) activates Q2 and makes T4 the first item.
+2. **T4 needs a code change**: imsrg++ has no option to scale the interaction (grep of src/imsrg++.cc for "scale": none). Add `scale_interaction=<lambda>` (multiplies the bare 2N and 3N matrix elements, not Trel), on top of D1's tested build e8c2cef merged into nat-experiment/Q2 (needed for `NAT_write_density`). Reason: smallest change that gives a clean perturbative limit; HF is redone at each lambda, MP2 and IMSRG(2) densities are compared in that HF basis.
+3. **T4 metric by block.** The MP2 density of imsrg++ (unrelaxed, from first-order doubles) has hole-hole and particle-particle blocks at O(lambda^2); the IMSRG(2) density also has a particle-hole block at O(lambda^2) (second-order singles). T4 passes when ||rho_IMSRG - rho_MP2|| / ||rho_MP2 - rho_HF|| over the hh and pp blocks falls roughly linearly with lambda towards 0. The ph block is reported separately and is not part of the pass criterion.
+4. **Only HF-basis densities with e_big = e_dens** (directive Q2.2; D1 transform fails). Sets now: e_big 8 -> e_small 6 (16O, 40Ca, plus 16O for the four other interactions), and e_big 10 -> e_small 6, 8 for 16O from runs/Q1/d10/O16_EM1820_B0_ebig10_edens10 (rc 0, not yet published by Q1; read-only use of its raw output, after the trace check).
+5. **B1 and B2 are rerun at the same e_big as B4/B5** (8 and 10), with the same build. Reason: Q4's B1/B2 are at e_big 14, so they are not at equal settings with B4/B5. Q4's runs are reused for the references (ref14 16O, ref12 40Ca/48Ca, intref14) and B0 (b0small, ref12 e10). This is not a repetition: Q4 has no B1/B2 at e_big 8 or 10 for these cases.
+6. **Build for all B1/B2/B4/B5 runs: products/D1/BUILD (e8c2cef)**, default solver settings (as Q4), density read with `NAT_density_file=... NAT_density_basis=HF` (as Q3's pilots q3-l3p-*).
+7. **HF phase risk.** A density read in the HF basis is only valid if the reading run's HF orbitals have the same signs as the writing run's. The e8 B0 densities were written by the GPU build (gpu2), the readers use e8c2cef (CPU). Card Q2-1-B tests this on Q1's hard8cpu vs hard8gpu densities before the B4/B5 sets are submitted.
