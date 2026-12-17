@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Storage and cuts read (knowledge/*.md), design fixed (kept orbit-triple list filtered in Setup3bKets; cut-design.md). Interface code 0792f8b committed, N7 guards in progress (card F). References (ref-mn) and unit-test baseline queued.
+Interface (kept orbit-triple list in Setup3bKets), N7 guards, file/occnat/thesis/dE builders written. Check 1 passes, check 4 passes for the empty list (F-D2-004). Builds 4ebff99 (builders), 1ed0a9e (cut always via separate IMSRG model space), 628d4c0 (unit-test driver with ref mode and kept lists) are pending.
 
 ## Hypotheses under test
 
@@ -17,16 +17,18 @@ Storage and cuts read (knowledge/*.md), design fixed (kept orbit-triple list fil
 
 ## Next cycles
 
-1. Cycle 1 (done): docs A, B; design; unit-test driver (c13a0ed, build passes CHECK); interface E (0792f8b); counter G; guards F; jobs ref-mn, unit-base.
-2. Cycle 2: read ref-mn and unit-base; when the guard build passes CHECK: bundle check-1 (same ref-mn lines, threebody_cut=none) and check-4 (empty list file) and a kept-list run with a nontrivial list (emax 3, from count3b.py --triples-out) to compare THREEBODY_STORAGE with count3b (check 5, after fixing Pauli exclusions in count3b). Cards: metric builders (occnat, thesis, dE) in code; unit_test driver option to apply a kept list.
-3. Cycle 3+: projection-reference mode, check 2, check 3 with lists, product BUILD/USAGE.
-
-## Run sets
+1. Cycle 2: check builds 1ed0a9e and 628d4c0 (CHECK). Bundle `part` (data/part-runs.txt, 13 runs, cpu-16x8, build 1ed0a9e, 00:45:00). Read unit-chk3 (job 63360747). Compare THREEBODY_STORAGE of `part` with count3b using each run's kept.txt (--triples-in): check 5. Card: projection-reference mode (`threebody_projection=true`, cut-design.md section 5) in the kept checkout. Card: fix count3b for the dE/occ cut counts if needed for check 5 (only the list-based count matters).
+2. Cycle 3: check 2 (storage cut vs projection reference, emax 3 and 4, dE, occnat, thesis); check 3 with kept lists; merge kept and unittest branches into nat-experiment/D2; product draft.
+3. Then: products/D2/BUILD, USAGE.md, check outputs; the diagnostic comparison with the in-commutator cut (F-D2-002).
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
-| ref-mn | Present-code references: IMSRG(2), N7 at several emax_3body/e3max_imsrg, dE3max and OccNat3Cut diagnostics | 16 | cpu-16x8 | 1.5 | job 63357381 pending |
-| unit-base | N7 m-scheme unit tests, present code, He4 emax 2, seeds 1-2 | 2 | shared 8 cpus | 0.06 | job 63358281 pending |
+| ref-mn | Present-code references: IMSRG(2), N7 at several emax_3body/e3max_imsrg, dE3max and OccNat3Cut diagnostics | 16 | cpu-16x8 | 1.5 | 14 done, e2-n7-e3b1-E3 diverged (retry), e4-e3b4-E8 likely to hit the time limit |
+| unit-base | N7 m-scheme unit tests, present code, He4 emax 2, seeds 1-2 | 2 | shared 8 cpus | 0.03 | done (F-D2-003) |
+| chk14 | check 1 (19 runs) and check 4 (4 runs), build e1c1a4f | 19 | cpu-32x4 | 0.75 | job 63359617, 15 of 19 read (F-D2-004) |
+| ref-mn-retry | rule-9 retries dsmax 0.25 of the two diverged emax-2 runs | 2 | shared 4 cpus | 0.01 | jobs 63359618, 63359640 |
+| unit-chk3 | unit tests ref mode and m-scheme, with and without random kept list | 5 | shared 8 cpus | 0.13 | job 63360747 after build 628d4c0 |
+| part | nontrivial kept lists (dE, occnat, thesis), storage for check 5 | 13 | cpu-16x8 | 0.75 | cycle 2, needs build 1ed0a9e |
 
 ## Stop rule
 
