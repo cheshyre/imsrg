@@ -295,6 +295,18 @@ def main():
     check("runs lists states", "O16_e8_a done" in out and "O16_e8_b pending" in out, out)
     rc, out = s.nat_cmd(t, "bundle", "--thread", "Q4", "--name", "set2", "--layout", "nope", "--build", fake_bin, "--runs", runs, "--time", "01:00:00")
     check("bundle refuses an unknown layout", rc != 0)
+    rc, out = s.nat_cmd(t, "bundle", "--thread", "Q1", "--name", "gset", "--layout", "gpu-shared-4x4", "--build", fake_bin,
+                        "--runs", runs, "--time", "00:45:00")
+    gbase = os.path.join(s.W, "runs", "Q1", "gset")
+    outer = open(os.path.join(gbase, "job_000.sh")).read() if os.path.exists(os.path.join(gbase, "job_000.sh")) else ""
+    inner = open(os.path.join(gbase, "job_000.inner.sh")).read() if os.path.exists(os.path.join(gbase, "job_000.inner.sh")) else ""
+    sb = open(os.path.join(s.db, "sbatch.log")).read().splitlines()[-1]
+    check("GPU bundle: runs start inside one srun step with the GPU", rc == 0 and "srun -n1 -c32 --gpus=1 bash" in outer
+          and "taskset" not in inner and inner.count("OMP_NUM_THREADS=4 ") == 3 and "wait" in inner, out)
+    check("GPU bundle goes to a shared GPU slot on the GPU account", "-A m5410_g -C gpu -q shared" in sb and "-c 32 --gpus 1" in sb
+          and sb.endswith("job_000.sh"), sb)
+    check("GPU bundle scripts are valid bash", run(["bash", "-n", os.path.join(gbase, "job_000.sh")])[0] == 0
+          and run(["bash", "-n", os.path.join(gbase, "job_000.inner.sh")])[0] == 0)
 
     # --- push guard
     g = ["git", "-C", q1]

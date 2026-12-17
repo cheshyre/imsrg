@@ -23,7 +23,8 @@
   "accounts": {"cpu": "m5410", "gpu": "m5410_g"},
   "budget": {"cpu_node_hours": 3200, "gpu_node_hours": 15000, "allow_cpu_overrun": false},
   "usage": {"cycle_usd": 25, "daily_usd": 400, "pause_min": 60, "max_pause_min": 300, "max_backoff_min": 240},
-  "builds": {"baseline": "/pscratch/sd/h/heinzm/nat-prep/cpu/builds/libsci-zen3/imsrg++"},
+  "builds": {"baseline": "/pscratch/sd/h/heinzm/nat-prep/cpu/builds/libsci-zen3/imsrg++",
+             "gpu": "/pscratch/sd/h/heinzm/nat-prep/gpu/builds/gpu2/imsrg++"},
   "gpu_build_args": "-DIMSRG_USE_GPU=ON -DIMSRG_CUBLAS_LIBRARY=/opt/nvidia/hpc_sdk/Linux_x86_64/26.5/math_libs/13.2/lib64/libcublas.so",
   "threads": {
     "Q1": {"start": "active", "max_cycles_per_day": 6, "cpu_node_hours": 600, "gpu_node_hours": 4000},

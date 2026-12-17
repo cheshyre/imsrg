@@ -11,6 +11,7 @@ The density file format is the `_OBDM.dat` format written by `compute_obdm=true`
 3. Test T5, the done criterion: the MP2 density written to file and read back reproduces the built-in B1 and B2 energies within 1e-6 MeV (16O, e_big = 8, e_small = 6; then e_big = 14, e_small = 8).
 4. Implement (c) and (d). Test (c) against B2 at the level of expectation: frozen natural orbitals leave the occupied HF orbitals unchanged.
 5. Print the norm removed per orbital in the hybrid orthogonalization (needed by Q4 for H2).
+6. Optional, only if it is simple: let one run build the basis once and then do several truncations (`emax_imsrg` values or orderings) in sequence. A natural-orbital run spends 91 to 96% of its time in the setup (`INPUTS.md`), so this would cut the cost of every e_small scan several times. Ask the director before spending more than two cycles on it.
 
 ## Product
 

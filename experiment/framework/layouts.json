@@ -1,8 +1,58 @@
 {
-  "cpu-16x8":  {"node": "cpu", "runs_per_node": 16, "threads": 8,   "use": "IMSRG(2) at emax 8 (8 GB) and emax 10 (28 GB per run)"},
-  "cpu-8x16":  {"node": "cpu", "runs_per_node": 8,  "threads": 16,  "use": "densities at emax 8 and 10; IMSRG(2) at emax 12 (57 GB per run)"},
-  "cpu-4x32":  {"node": "cpu", "runs_per_node": 4,  "threads": 32,  "use": "natural-orbital bases built at emax 14 or 16 (85 to 105 GB per run); IMSRG(2) at emax 14"},
-  "cpu-2x64":  {"node": "cpu", "runs_per_node": 2,  "threads": 64,  "use": "IMSRG(3)-N7 runs; memory-heavy runs up to 220 GB"},
-  "cpu-1x128": {"node": "cpu", "runs_per_node": 1,  "threads": 128, "use": "one run that needs most of the 503 GB"},
-  "gpu-4x16":  {"node": "gpu", "runs_per_node": 4,  "threads": 16,  "use": "offload build only, one A100 per run; validate digits against a CPU run before the first use"}
+ "cpu-32x4": {
+  "node": "cpu",
+  "runs_per_node": 32,
+  "threads": 4,
+  "use": "IMSRG(2) in the HF basis at emax 8 (8 GB per run): 149 runs per node-hour, 13 min per run"
+ },
+ "cpu-16x8": {
+  "node": "cpu",
+  "runs_per_node": 16,
+  "threads": 8,
+  "use": "IMSRG(2) at emax 8 with a shorter wall (7 min) and at emax 10 (28 GB per run)"
+ },
+ "cpu-8x16": {
+  "node": "cpu",
+  "runs_per_node": 8,
+  "threads": 16,
+  "use": "densities at emax 10 on CPU; IMSRG(2) at emax 12 (57 GB per run)"
+ },
+ "cpu-6x21": {
+  "node": "cpu",
+  "runs_per_node": 6,
+  "threads": 21,
+  "use": "natural orbitals built at emax 12, any emax_imsrg (57 GB per run, 35 min at emax_imsrg 8)"
+ },
+ "cpu-4x32": {
+  "node": "cpu",
+  "runs_per_node": 4,
+  "threads": 32,
+  "use": "natural orbitals built at emax 14 or 16 (77 to 105 GB per run), with or without density; IMSRG(2) at emax 14"
+ },
+ "cpu-2x64": {
+  "node": "cpu",
+  "runs_per_node": 2,
+  "threads": 64,
+  "use": "IMSRG(3)-N7 runs; memory-heavy runs up to 220 GB"
+ },
+ "cpu-1x128": {
+  "node": "cpu",
+  "runs_per_node": 1,
+  "threads": 128,
+  "use": "one run that needs most of the 503 GB"
+ },
+ "gpu-shared-4x4": {
+  "node": "gpu",
+  "mode": "gpu-shared",
+  "runs_per_job": 4,
+  "threads": 4,
+  "use": "offload build only: densities in the HF basis at emax 8 (8 GB host memory per run), 4 runs on one A100; 1.6x a CPU node per node-hour"
+ },
+ "gpu-shared-1x16": {
+  "node": "gpu",
+  "mode": "gpu-shared",
+  "runs_per_job": 1,
+  "threads": 16,
+  "use": "offload build only: one run up to 60 GB host memory on one A100 (densities at emax 10: not measured, validate first)"
+ }
 }

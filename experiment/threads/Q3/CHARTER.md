@@ -4,7 +4,7 @@
 
 ## Level 1 work (baseline with existing bases, starts at hour 0)
 
-1. Establish IMSRG(3)-N7 on Perlmutter with the real input. Start from `experiment/prep/e8/REPORT.md`, Part E, if it exists; otherwise repeat its three runs. Input switches and their meaning: `experiment/knowledge/imsrg3-n7-recipe.md`. Never run the full IMSRG(3).
+1. IMSRG(3)-N7 runs on Perlmutter with the real input: three runs finished or ran without a crash on December 17 (`experiment/prep/e8/REPORT.md`, Part E; the numbers are in `INPUTS.md`). Start from those. Input switches and their meaning: `experiment/knowledge/imsrg3-n7-recipe.md`. Never run the full IMSRG(3).
 2. Cost map for 16O: wall time per flow step and peak memory against `emax_imsrg` (4, 6, 8), `emax_3body_imsrg`, and `e3max_imsrg`, in B0 and B2 bases. Write it as a table into `<workdir>/products/Q3/N7_COSTS.md`; Q5 and the director need it.
 3. Perturbative triples (`perturbative_triples=true`) for B0, B1, B2 at e_small = 6, 8, 10 for 16O and 40Ca.
 4. IMSRG(3)-N7 for 16O in B0, B1, B2 at e_small = 4 and 6 (8 if the cost map allows), with the three-body truncations converged as far as memory allows; record the convergence in `emax_3body_imsrg` and `e3max_imsrg`.

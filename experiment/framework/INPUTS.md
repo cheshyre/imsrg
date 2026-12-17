@@ -1,6 +1,6 @@
 # Inputs, input lines, builds, and measured costs
 
-Everything here was checked against the code or measured on Perlmutter unless marked. Sources: `experiment/prep/SYNTHESIS.md`, `experiment/knowledge/imsrg3-n7-recipe.md`, and `experiment/prep/e8/REPORT.md` if it exists (read it: it is newer than this file for emax = 8 layouts, GPU use, and IMSRG(3)-N7 on Perlmutter).
+Everything here was checked against the code or measured on Perlmutter unless marked. Sources: `experiment/prep/SYNTHESIS.md`, `experiment/knowledge/imsrg3-n7-recipe.md`, and `experiment/prep/e8/REPORT.md`.
 
 ## Matrix elements (read-only)
 
@@ -24,12 +24,12 @@ Also present, not used unless the director decides so: `1820_EM_7.5`, `1820_sim_
 
 | Interaction | Frequencies on the way | Files at those frequencies |
 |---|---|---|
-| EM1.8/2.0, DN2LOGO394, EM2.2/2.0, EM2.0/2.0 | hw = 12 and 20 first, then 10 | Same names as at hw = 16 with `hw12.0`, `hw20.0`, `hw10.0`: two-body `emax18_e2max36`, 3N `ms18_36_24` |
-| NNLOsat | hw = 12, 14, 10 | hw 12 and 10: two-body `emax18_e2max36`, 3N `NO2B_ThBME_N2LOsat_3NFJmax15_IS_hw12.0_ms16_32_24.stream.bin` (limits 16, 32, 24). hw 14: two-body `emax16_e2max32` (limits 16, 32, 16), 3N `..._IS_hw14_ms18_36_24.stream.bin` |
+| EM1.8/2.0, DN2LOGO394, EM2.2/2.0, EM2.0/2.0 | hw = 12 and 20 | Same names as at hw = 16 with `hw12.0`, `hw20.0`: two-body `emax18_e2max36`, 3N `ms18_36_24` |
+| NNLOsat | hw = 12, 14 | hw 12: two-body `emax18_e2max36`, 3N `NO2B_ThBME_N2LOsat_3NFJmax15_IS_hw12.0_ms16_32_24.stream.bin` (limits 16, 32, 24). hw 14: two-body `emax16_e2max32` (limits 16, 32, 16), 3N `..._IS_hw14_ms18_36_24.stream.bin` |
 
 Rules:
-- Transfer order: EM1.8/2.0 (12, 20), DN2LOGO394 (12, 20), EM2.2/2.0 (12, 20), NNLOsat (12, 14), EM2.0/2.0 (12, 20), then hw = 10 for all. `/pscratch/sd/h/heinzm/MEs/transfer.log` gets one line per finished group.
-- A file under its final name is complete; unfinished files sit in `.rsync-partial/` inside each directory. Never read from `.rsync-partial/`.
+- State on December 17: EM1.8/2.0 at hw = 12 and 20 has arrived (both files each). Still on the way, in this order: EM2.0/2.0, EM2.2/2.0, DN2LOGO394 (12 and 20 each), then NNLOsat (12, 14). hw = 10 is not being copied yet. There is no transfer log: list the directory to see what has arrived.
+- A file under its final name is complete; unfinished files sit in `.rsync-partial/` inside each directory. Never read from `.rsync-partial/`. The size check below is the proof that a 3N file is complete.
 - A frequency is usable when both of its files exist and the 3N file passes the size check below. Set `hw=<value>` and the limits from the file names.
 - Use other frequencies for 16O first (Q1: the hw dependence of the gap between MP2 and IMSRG densities; Q2: the gain at hw = 12 and 20 against 16). Other nuclei at other frequencies only if the director allows it.
 
@@ -88,29 +88,47 @@ Every run: `method=magnus`. Observables: `Operators=Rp2,Rn2,R2_p1,R2_n1` (`Rp2c`
 ## Builds
 
 - `baseline`: `/pscratch/sd/h/heinzm/nat-prep/cpu/builds/libsci-zen3/imsrg++` (density code included; passes the build check). Use it unless you need changed code.
+- `gpu`: `/pscratch/sd/h/heinzm/nat-prep/gpu/builds/gpu2/imsrg++` (same code with the GPU offload; passes the build check). Only with the `gpu-shared-*` layouts.
 - Changed code: commit in your checkout, then `nat.py build --thread <T> --worktree <checkout>`. The binary appears under `<workdir>/builds/<commit>/libsci-zen3/imsrg++`; it is usable when the `CHECK` file next to it shows `EHF = -104.7160805` and `Core Energy = -142.649636`.
-- GPU offload build: `nat.py build ... --gpu`. Use it only for the workloads `experiment/prep/e8/REPORT.md` recommends, and only after one run matched the CPU digits.
+- GPU offload build of changed code: `nat.py build ... --gpu`. Before its first use, one run must match the CPU digits.
 
-## Measured costs on a packed CPU node (1.8/2.0 EM NN+3N, 16O; 48Ca costs about 2x per density)
+## Measured costs (1.8/2.0 EM NN+3N, 16O, hw 16; 48Ca costs about 2x per density)
 
-| Workload | Layout | Wall per run | Memory per run | Node-hours per run |
+Sources: `experiment/prep/e8/REPORT.md` (emax 8 workloads, December 17) and `experiment/prep/SYNTHESIS.md` (the rest).
+
+| Workload | Layout | Build | Wall per run | Memory per run | Runs per node-hour |
+|---|---|---|---|---|---|
+| IMSRG(2), HF basis, emax 8 | `cpu-32x4` | baseline | 13 min | 8 GB | 149 |
+| IMSRG(2), HF basis, emax 8, with density | `gpu-shared-4x4` | gpu | 27 min | 8 GB host, 0.8 GB GPU | 35.5 per GPU node (CPU `cpu-32x4`: 22.5, 85 min) |
+| NAT 12 -> 8 + IMSRG(2) | `cpu-6x21` | baseline | 35 min | 57 GB | 10.4 |
+| NAT 14 -> 8 + IMSRG(2) | `cpu-4x32` | baseline | 43 min | 77 GB | 5.6 |
+| NAT 14 -> 8 + IMSRG(2) + density | `cpu-4x32` | baseline | 62 min | 77 GB | 3.9 |
+| NAT 14 -> 8 + IMSRG(2) + density, 48Ca | `cpu-4x32` | baseline | 94 min | 77 GB | 2.6 (derived) |
+| IMSRG(2), emax 10 | `cpu-16x8` | baseline | 42 min | 28 GB | 22.6 |
+| IMSRG(2), emax 12 | `cpu-8x16` | baseline | 1.6 h | 57 GB | 5.1 |
+| IMSRG(2), emax 14 | `cpu-4x32` (derived) | baseline | 4.3 h at 128 threads | 119 to 144 GB | about 0.8 (derived) |
+| NAT 14 -> 10 + IMSRG(2) | `cpu-4x32` | baseline | 54 min | 85 GB | 4.5 |
+| NAT 16 -> 10 + IMSRG(2) | `cpu-4x32` | baseline | 83 min | 105 GB | 2.9 |
+| Density, HF basis, emax 10 | `cpu-8x16` | baseline | 4.7 h | 28 GB | 1.7 |
+| Density, emax 12 | `cpu-4x32` (estimate) | baseline | 22 to 33 h (derived) | 57 to 63 GB | 0.1 to 0.3 (derived) |
+| Density, emax 14 | not affordable | | | | |
+
+What the measurements mean for planning:
+
+- **A natural-orbital run is almost all setup.** At 14 -> 8 the IMSRG(2) flow takes 2 minutes; 91 to 96% of the wall time is reading the 3N file, HF at the large emax, and the normal ordering. The cost of a run is set by `emax` of the basis, not by `emax_imsrg`. Every extra truncation or ordering variant pays the full setup again, so choose scans carefully, and prefer `emax` 12 over 14 where the question allows it.
+- **Packing is limited by memory**: 77 GB per run for a basis at emax 14, 57 GB at emax 12. More than 4 (emax 14) or 6 (emax 12) runs per node gains nothing.
+- **GPU nodes pay only for densities in the HF basis** (the density transformations go through the offloaded commutators): 1.6x a CPU node per node-hour, and the GPU allocation is much larger. Natural-orbital runs stay on CPU nodes. Results with the `gpu` build agree with the CPU build to all printed digits (16O, emax 8). Densities at emax 10 on a GPU are not measured: validate one run first (`gpu-shared-1x16`).
+- **IMSRG(3)-N7 runs with the real input** (no crash at 16, 48, and 64 threads):
+
+| Run (16O) | Threads | Seconds per flow step | Flow steps | Peak memory |
 |---|---|---|---|---|
-| IMSRG(2), emax 8 | cpu-16x8 | 7 min | 8 GB | 0.008 |
-| IMSRG(2), emax 10 | cpu-16x8 | 42 min | 28 GB | 0.044 |
-| IMSRG(2), emax 12 | cpu-8x16 | 1.6 h | 57 GB | 0.20 |
-| IMSRG(2), emax 14 | cpu-4x32 (derived) | 4.3 h at 128 threads | 119 to 144 GB | 1.1 to 1.5 (derived) |
-| NAT 14 -> 10 + IMSRG(2) | cpu-4x32 | 54 min | 85 GB | 0.22 |
-| NAT 16 -> 10 + IMSRG(2) | cpu-4x32 | 83 min | 105 GB | 0.35 |
-| Density, emax 8 | cpu-8x16 | 28 min | 8 GB | 0.06 |
-| Density, emax 10 | cpu-8x16 | 4.7 h | 28 GB | 0.58 |
-| Density, emax 12 | cpu-4x32 (estimate) | 22 to 33 h (derived) | 57 to 63 GB | 3 to 8 (derived) |
-| Density, emax 14 | not affordable | | | |
-
-Building a natural-orbital basis at emax 14 takes about 20 minutes at 128 threads before the IMSRG starts (read 3N, HF, MP2). IMSRG(3)-N7 costs on Perlmutter are not measured yet unless `experiment/prep/e8/REPORT.md` has them.
+| HF emax 4, `emax_3body_imsrg=2 e3max_imsrg=6` | 16 | 1.3 | 111 (finished) | 0.2 GB |
+| HF emax 6, `emax_3body_imsrg=4 e3max_imsrg=6` | 48 | 12.5 | 109 (finished, 26 min) | 1.6 GB |
+| NAT 12 -> 8, `emax_3body_imsrg=4 e3max_imsrg=6` | 64 | 28 (setup 15 min) | 32 of about 110 (cut at 30 min) | under 66 GB |
 
 ## Queue rules (enforced by `nat.py` where possible)
 
 - Time limits as `HH:MM:SS`. Request the measured time times 1.5.
-- Short runs go as bundles on a full node in the regular QOS. Expected wait for a CPU node: 15 minutes to 1 hour.
+- Short runs go as bundles on a full node in the regular QOS. Waits measured on December 17: 0.3 to 10 minutes for every shape, including 24 h and 48 h CPU nodes and GPU slots; expect up to 1 hour on busy days.
 - A job of more than 24 hours is submitted as early as possible.
-- GPU shared (one A100, 16 cores, 64 GB) starts within minutes; full GPU nodes in regular wait hours.
+- GPU work goes through the `gpu-shared-*` layouts (one A100, 16 cores, 64 GB per job). A run on a GPU must start inside an `srun` step that holds the GPU; `nat.py bundle` does that.
