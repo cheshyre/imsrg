@@ -93,6 +93,7 @@ Reading:
 - The crash is **not** reproduced by "NO2B input + threads" or by "large e3max" alone. Remaining candidates (**hypothesis**): the `libsci-zen3` build (flags or library), or the size at emax 4. The GPU session's build ran IMSRG(3) with 16 threads on the same machine, which points at the build or the input, not at the code path in general.
 - The CPU session ran the full IMSRG(3). The thesis calculations used IMSRG(3)-N7 (`imsrg3_n7=true`). N7 skips the most expensive terms.
 - First actions: rerun the crashing case with the GPU session's CPU build, with `imsrg3_n7=true`, and with `OMP_STACKSIZE=1G`. Each is a 1-minute job.
+- Update Dec 17: `imsrg3_n7=true` never calls `comm233_pp_hhss`, the routine of both the crash and the 434 GB allocation. The parameter analysis is in `experiment/knowledge/imsrg3-n7-recipe.md`. A Perlmutter test with the real input is Part E of `experiment/prompts/prep-e8.md`.
 
 ## Budget facts
 
