@@ -1,0 +1,3 @@
+set,run_id,run_dir,nucleus,basis,emax,emax_imsrg,NAT_order,rc,EHF,E_ref,E_MP2,E_IMSRG,Rp2,Rn2,R2_p1,R2_n1,converged,n_steps,wall_s,max_rss_gb,n_neg_occ
+c1,NAT12-8_1x32,/pscratch/sd/h/heinzm/nat-prep/e8/runs/c1/NAT12-8_1x32,O16,B2,12,8,,0,-90.3134971,-90.3134971,-35.544819,-126.994387,,,50.176313,49.391846,1,135,1435.5,59.96,0
+c1,NAT14-8_1x32,/pscratch/sd/h/heinzm/nat-prep/e8/runs/c1/NAT14-8_1x32,O16,B2,14,8,,0,-90.3188661,-90.3188661,-35.541235,-126.999649,,,50.184443,49.394230,1,135,2456.2,80.62,0
