@@ -1,3 +1,4 @@
+Cycle 5, 2026-12-17T22:07Z, started.
 Waiting for jobs: chk2 and lowE3 (check 2, and checks 2/5 at e3max < 3*emax_3body), unit-ketscan (m-scheme reference cause), unit-crash (gdb of the kept-list crash), and build dba0388 (KetMap fix).
 
 Cycle 4, 2026-12-17T22:20Z (closed). Done criteria met: 2 of 5 established (check 1; check 4 empty list), check 5 established for dE/occnat/thesis lists, E3max not yet (F-D2-006, checked).
