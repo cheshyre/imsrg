@@ -1078,19 +1078,44 @@ double IMSRGSolver::GetPerturbativeTriples()
 //  Operator Wbar( (*modelspace), 0,0,0,3);
 //  Wbar.ThreeBody.SwitchToPN_and_discard();
   Operator Wbar( (*modelspace), 0,0,0,2);
-  Operator& omega = Omega.back();
+  Operator omega_copy;  // only filled in bch mode; Omega itself is not modified
+  Operator* omega_ptr = &Omega.back();
 
   Operator& Hs = FlowingOps[0];
 
+  Operator Htilde = *H_0;
+  if (pert_triples_omega == "bch")
+  {
+    if (n_omega_written > 0)
+    {
+      std::cout << "ERROR: pert_triples_omega=bch with Omega on disk not supported" << std::endl;
+      return 0;
+    }
+    Operator omega_tot = Omega[0];
+    for (size_t i=1; i<Omega.size(); ++i)
+    {
+      omega_tot = Commutator::BCH_Product( Omega[i], omega_tot ); // newer piece on the left
+    }
+    std::cout << "pert_triples_omega = bch, pieces = " << Omega.size()
+              << ", ||omega_tot|| = " << omega_tot.Norm() << std::endl;
+    Commutator::SetBCHSkipiEq1(true);
+    Htilde = Commutator::BCH_Transform(*H_0, omega_tot);
+    Commutator::SetBCHSkipiEq1(false);
+    omega_copy = omega_tot;
+    omega_ptr = &omega_copy;
+  }
+  else
+  {
   Commutator::SetBCHSkipiEq1(true);
-  Operator Htilde = Transform(*H_0);
+  Htilde = Transform(*H_0);
   Commutator::SetBCHSkipiEq1(false);
+  }
 
 
   Commutator::perturbative_triples = true;
   Wbar.OneBody = Hs.OneBody;
   Wbar.TwoBody = Hs.TwoBody;
-  Commutator::comm223ss( omega, Htilde, Wbar);
+  Commutator::comm223ss( *omega_ptr, Htilde, Wbar);
   double pert_triples = Wbar.ZeroBody;
 
 //  double pert_triples = Wbar.GetMP2_3BEnergy();

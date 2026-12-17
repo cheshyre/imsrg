@@ -133,6 +133,12 @@ int main(int argc, char** argv)
   bool only_2b_omega = (parameters.s("only_2b_omega")=="true");
   bool only_2b_omega_at_end = (parameters.s("only_2b_omega_at_end")=="true");
   bool perturbative_triples = (parameters.s("perturbative_triples")=="true");
+  std::string pert_triples_omega = parameters.s("pert_triples_omega");
+  if (pert_triples_omega!="last" and pert_triples_omega!="bch")
+  {
+    std::cout << "ERROR: pert_triples_omega must be last or bch, got " << pert_triples_omega << std::endl;
+    exit(EXIT_FAILURE);
+  }
   bool brueckner_restart = false;
   bool write_HO_ops = parameters.s("write_HO_ops") == "true";  // added by Antoine Belley
   bool write_HF_ops = parameters.s("write_HF_ops") == "true";  // added by Antoine Belley
@@ -1041,6 +1047,7 @@ if (opff.file2name != "") {
   imsrgsolver.max_omega_written = 500;
   imsrgsolver.SetHunterGatherer( hunter_gatherer );
   imsrgsolver.SetPerturbativeTriples(perturbative_triples);
+  imsrgsolver.SetPertTriplesOmega(pert_triples_omega);
   imsrgsolver.SetSmax(smax);
   imsrgsolver.SetFlowFile(flowfile);
   imsrgsolver.SetDs(ds_0);

@@ -63,6 +63,7 @@ class IMSRGSolver
   bool magnus_adaptive;
   bool hunter_gatherer;
   bool perturbative_triples;
+  std::string pert_triples_omega = "last";
 
   double Elast;
   double cumulative_error;
@@ -125,6 +126,7 @@ class IMSRGSolver
   void SetMagnusAdaptive(bool b=true){magnus_adaptive = b;};
   void SetHunterGatherer(bool b=true){hunter_gatherer = b;};
   void SetPerturbativeTriples(bool b=true){perturbative_triples = b;};
+  void SetPertTriplesOmega(std::string m){pert_triples_omega = m;};
 
   int GetSystemDimension();
   double GetS(){return s;};

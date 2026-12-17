@@ -108,6 +108,7 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"only_2b_omega",             "false"},       // If we're doing IMSRG3, keep omega (the magnus operator) as 2b 
   {"only_2b_omega_at_end",      "false"},       // If we're doing IMSRG3, evolve other operators at the IMSRG2 level
   {"perturbative_triples",      "false"},       // Compute perturbative energy shift due to [2,2]->3 induced 3-body 
+  {"pert_triples_omega",        "last"},        // perturbative triples: "last" = last Omega piece only (old), "bch" = BCH-combine all pieces
   {"write_HO_ops",              "false"},       // Write the HO operator before doing the HF transormation ;  Added by Antoine Belley
   {"write_HF_ops",              "false"},       // Write the HF operators before doing IMSRG transformation ; Added by Antoine Belley
   {"denominator_partitioning",  "Epstein_Nesbet"}, // Denominators used in IMSRG generators. Can be Moller_Plesset or Epstein_Nesbet.
