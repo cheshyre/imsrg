@@ -4,7 +4,7 @@ Everything here was checked against the code or measured on Perlmutter unless ma
 
 ## Matrix elements (read-only)
 
-Root: `/pscratch/sd/h/heinzm/MEs/` (listing by Matthias, December 17, 2026). Every file is at hw = 16 MeV, so `hw=16` always; an hw scan is not possible.
+Root: `/pscratch/sd/h/heinzm/MEs/` (listing by Matthias, December 17, 2026). On that day every file there was at hw = 16 MeV. More frequencies are being copied from JUDAC; see "Other frequencies" below. Until a frequency has arrived and passed its check, use `hw=16`.
 
 ### Interactions used in the study
 
@@ -16,9 +16,22 @@ Root: `/pscratch/sd/h/heinzm/MEs/` (listing by Matthias, December 17, 2026). Eve
 | EM2.2/2.0 | `2220_EM` | `TwBME-HO_NN-only_N3LO_EM500_srg2.2_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_3NFJmax15_2.2_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin` | Hardness step. 16O. |
 | NNLOsat | `NNLOsat` | `TwBME-HO_NN-only_N2LO_sat_bare_hw16.0_emax18_e2max36.me2j.gz` | `NO2B_ThBME_N2LOsat_3NFJmax15_IS_hw16_ms18_36_24.stream.bin` | Hard case. 16O. |
 
-The hardness series for "where do perturbative natural orbitals fail" is EM1.8/2.0, EM2.0/2.0, EM2.2/2.0 (same family, rising resolution scale of the NN part), then NNLOsat. It replaces the hw scan and the unevolved N3LO interaction of the plan, which are not available.
+The hardness series for "where do perturbative natural orbitals fail" is EM1.8/2.0, EM2.0/2.0, EM2.2/2.0 (same family, rising resolution scale of the NN part), then NNLOsat. The unevolved N3LO interaction of the plan is not available. A frequency away from the optimum is a second way to make the problem harder, once the files below have arrived.
 
 Also present, not used unless the director decides so: `1820_EM_7.5`, `1820_sim_7.5`, `2020_PWA`, `Delta_N2LOGO_450`, `Fast_rigorous`, `N3LO_texas`, 34 directories `NIsample*` (two-body files only up to emax 14), half-precision files `NO2B_half_*_ms18_36_28` in `1820_EM_magic`, `2020_EM`, `2020_PWA`, `2220_EM`, and files with `ms16_32_24`.
+
+### Other frequencies (transfer from JUDAC started December 17, 2026; low bandwidth, may take days)
+
+| Interaction | Frequencies on the way | Files at those frequencies |
+|---|---|---|
+| EM1.8/2.0, DN2LOGO394, EM2.2/2.0, EM2.0/2.0 | hw = 12 and 20 first, then 10 | Same names as at hw = 16 with `hw12.0`, `hw20.0`, `hw10.0`: two-body `emax18_e2max36`, 3N `ms18_36_24` |
+| NNLOsat | hw = 12, 14, 10 | hw 12 and 10: two-body `emax18_e2max36`, 3N `NO2B_ThBME_N2LOsat_3NFJmax15_IS_hw12.0_ms16_32_24.stream.bin` (limits 16, 32, 24). hw 14: two-body `emax16_e2max32` (limits 16, 32, 16), 3N `..._IS_hw14_ms18_36_24.stream.bin` |
+
+Rules:
+- Transfer order: EM1.8/2.0 (12, 20), DN2LOGO394 (12, 20), EM2.2/2.0 (12, 20), NNLOsat (12, 14), EM2.0/2.0 (12, 20), then hw = 10 for all. `/pscratch/sd/h/heinzm/MEs/transfer.log` gets one line per finished group.
+- A file under its final name is complete; unfinished files sit in `.rsync-partial/` inside each directory. Never read from `.rsync-partial/`.
+- A frequency is usable when both of its files exist and the 3N file passes the size check below. Set `hw=<value>` and the limits from the file names.
+- Use other frequencies for 16O first (Q1: the hw dependence of the gap between MP2 and IMSRG densities; Q2: the gain at hw = 12 and 20 against 16). Other nuclei at other frequencies only if the director allows it.
 
 ### Input lines
 
