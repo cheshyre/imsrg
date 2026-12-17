@@ -1,3 +1,5 @@
+Cycle 2, 2026-12-17T14:07Z, started.
+
 On track: checks 1 and 4 (empty list) pass with the storage-level cut; waiting for builds 1ed0a9e/628d4c0 and the unit-chk3 job, next milestone checks 3 and 5 in cycle 2.
 
 Cycle 1, 2026-12-17T13:50Z. Done criteria met: 2 of 5 (check 1; check 4 for the empty list only).
