@@ -118,6 +118,7 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"2bme_output_type", "not_binary"},           // either binary or not_binary
   {"2bmeNO2B", "none"},                         // input Jacobi NO2B matrix elements if available
   {"threebody_cut",	"none"},  // D2: none or file; file reads orbit triples p q r from threebody_cut_file
+  {"threebody_projection",	"false"},  // D2: reference mode: build the kept list like threebody_cut but only project onto it (full storage)
   {"threebody_cut_file",	""},
   {"threebody_cut_write",	""},  // D2: if set, write the kept triples to this file
 };

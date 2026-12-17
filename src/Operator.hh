@@ -129,6 +129,7 @@ class Operator
   void EraseOneBody(); ///< set all one-body terms to zero
   void EraseTwoBody(); ///< set all two-body terms to zero
   void EraseThreeBody(); ///< set all two-body terms to zero
+  void ProjectThreeBody(); ///< D2: zero 3-body elements outside the projection set (no-op if threebody_projection is off)
   void EraseThreeLeg();
 
   void SetHermitian() ;

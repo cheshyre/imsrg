@@ -446,6 +446,8 @@ Operator CommutatorScalarScalar( const Operator& X, const Operator& Y)
 	//    << Z.ThreeBodyDimension() 
 	//    << "\n";
 
+   Z.ProjectThreeBody(); // D2: threebody_projection reference mode (no-op otherwise)
+
    X.profiler.timer["CommutatorScalarScalar"] += omp_get_wtime() - t_css;
    X.profiler.counter["N_ScalarCommutators"] += 1;
    return Z;

@@ -149,6 +149,7 @@ class ThreeBodyStorage
 
   virtual double Norm() const =0;
   virtual void Erase() =0; // set all three-body terms to zero
+  virtual void ProjectOntoKept() {NotImplemented(__func__);}; // D2: zero elements whose bra or ket triple is not in the projection set
   virtual void Deallocate() =0;
   virtual size_t size() const =0;
   virtual size_t Dimension() const { return 0UL;};
