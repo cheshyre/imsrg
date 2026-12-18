@@ -1,8 +1,7 @@
-Waiting for jobs: unit-norep (cycle 6) was invalid (wrong unit_test binary) and is rerun as unit-norep2 on 1d0d6f6; check 2 at emax 4 with N7 (n7e4) is queued; no check changed state this cycle.
+Check 3 advanced: the m-scheme reference passes for 7 kept lists without repeated orbits (F-D2-010, checked), and the projection reference passes for all 7 N7 commutators, with the nontriviality of 5 of them still to be shown; check 2 waits for jobs.
 
-Cycle 7, 2026-12-18T00:45Z (closed). Done criteria met: check 1; check 4 (empty list, both branches); check 5 for dE/occnat/thesis; check 2 energy in 2 nontrivial cases (F-D2-008); check 3 for no-repeated-orbit lists (F-D2-007).
-- Done this cycle: unit-norep read -> invalid (97a9ca8 unit_test ignores kept_file; data/unit-norep.csv); resubmitted as unit-norep2 (63388761, after build 63386993); n7e4 submitted (63388844, 8 runs, cpu-8x16); tools/parse_unit.py (mscheme mode reproduces data/unit-ketscan.csv; proj/ref untested).
-- Running/pending: lowE3f 63386920, chk2b 63386922, fix9 63386924, build 1d0d6f6 63386993, unit-proj 63387211, unit-norep2 63388761, n7e4 63388844.
-- Next: parse unit-proj/unit-norep2 with tools/parse_unit.py (check 3); lowE3f/chk2b/fix9 (checks 2, 5; F-D2-009 effect); n7e4 (check 2 at emax 4); findings to checker.
-- FOR THE DIRECTOR: F-D2-009 effect size still pending (fix9 not started).
-- Node-hours used: cpu 5.7 of 100 (incl. pending), gpu 0 of 100
+Cycle 8, 2026-12-18 (closed). Done criteria met: check 1; check 4 (empty list); check 5 for dE/occnat/thesis lists. Partly: check 2 (energy, 2 nontrivial cases), check 3 (no-repeated-orbit lists, not comm330ss).
+- Done: unit-proj and unit-norep2 read; unit_test mode=proj extended with output norms and a negative control (cc3c88b, not compiled yet); sets e3proj and real4 queued.
+- Pending: lowE3f 63386920, chk2b 63386922, fix9 63386924, n7e4 63388844, e3proj 63391318, real4 63391337, build cc3c88b 63391340, unit-proj2 63391350.
+- Next: chk2b, fix9, e3proj, real4 (check 2 incl. Rp2, E3max, EM1.8/2.0); unit-proj2 (check 3); lowE3f (check 5 for E3max).
+- FOR THE DIRECTOR: the size of the F-D2-009 effect on radii is still unknown (fix9 not started).

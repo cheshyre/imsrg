@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check 2: energies equal in the 2 nontrivial pairs (F-D2-008); Rp2 differs, likely the present code's WriteBinary bug (F-D2-009). Build 97a9ca8 (KetMap + WriteBinary fixes) passed CHECK; lowE3f, chk2b, fix9, unit-norep run on it (cycle 6). Check 3: m-scheme passes for norep lists (F-D2-007); comm330ss and repeated-orbit lists get the unit_test mode=proj (cards AC, AD, cycle 6).
+Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check 2: energies equal in the 2 nontrivial pairs (F-D2-008); Rp2 differs, likely the present code's WriteBinary bug (F-D2-009), reruns pending on 97a9ca8. Check 3: m-scheme passes for 7 lists without repeated orbits (F-D2-007, F-D2-010); projection reference passes 7/7 but without output norms (unit-proj), rerun as unit-proj2.
 
 ## Hypotheses under test
 
@@ -17,9 +17,9 @@ Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check
 
 ## Next cycles
 
-1. Cycle 8 (jobs finish): read lowE3f (check 5 E3max via tools/check5.py; check 2 at e3max < 3*emax_3body), chk2b (check 2 energy and Rp2 at nontrivial eps), fix9 (Rp2 old vs new build: F-D2-009 effect size; s/j Rp2 equal?), unit-norep2 (check 3 norep subsets, k50 no crash), unit-proj (check 3 mode=proj), parsed by tools/parse_unit.py (card AG).
-2. Cycle 8-9: unit-proj read -> check 3 for all 7 incl. comm330ss and repeated-orbit lists; findings + checker. Merge the unittest branch (contains proj) into a product branch; product build = that build.
-3. n7e4 read (check 2 at production-like size, queued in cycle 7); final products by hour 144.
+1. Cycle 9 (jobs finish): lowE3f (check 5 E3max with tools/check5.py; imsrg++ crash regression), chk2b and fix9 (check 2 energy and Rp2, F-D2-009 effect), unit-proj2 (check 3 by projection, nontrivial?), e3proj, real4. Extract with tools/extract.py and tools/parse_unit.py.
+2. Findings: check 3 by projection; check 2 incl. Rp2 and E3max/emax_3body; each to a nat-checker.
+3. n7e4 read. Then choose the product build (one commit holding the imsrg++ fixes and unit_test), write products/D2/BUILD and the five check outputs, final USAGE.md. Milestone hour 144.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -35,10 +35,13 @@ Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check
 | chk2b | check 2, nontrivial eps incl. E3max | 16 | cpu-16x8 | 0.75 | job 63386922 |
 | fix9 | F-D2-009 test: chk2 nontrivial pairs + none refs on 97a9ca8 | 8 | cpu-8x16 | 0.5 | job 63386924 |
 | lowE3f | checks 2, 5 at e3max < 3*emax_3body, build 97a9ca8 | 16 | cpu-16x8 | 0.75 | job 63386920 |
-| unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | job 63387211, after build 1d0d6f6 (63386993) |
+| unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | done: 7/7 PASS in 6 runs, output norms not printed |
 | unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.03 | done, INVALID (97a9ca8 unit_test ignores lists) |
-| unit-norep2 | same as unit-norep on 1d0d6f6 | 8 | shared 8 | 0.06 | job 63388761 (after build) |
+| unit-norep2 | same as unit-norep on 1d0d6f6 | 8 | shared 8 | 0.06 | done, F-D2-010 |
 | n7e4 | check 2 at emax 4 e3b4 E8, N7, 4 s/j pairs | 8 | cpu-8x16 | 1.5 | job 63388844 |
+| unit-proj2 | check 3 by projection with output norms, negative control, O16 | 10 | shared 8 | 0.03 | job 63391350, after build cc3c88b (63391340) |
+| e3proj | check 2 for native emax_3body/E3max | 8 | cpu-8x16 | 0.75 | job 63391318 |
+| real4 | check 2, EM1.8/2.0, NAT 8 -> 4 | 8 | cpu-8x16 | 1.5 | job 63391337 |
 | lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
 | chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | done, F-D2-008 |
