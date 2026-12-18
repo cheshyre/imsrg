@@ -1,9 +1,10 @@
-Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check 4 passes for the empty list (with and without an explicit separate IMSRG model space), check 5 matches exactly for 9 dE/occnat/thesis lists (F-D2-006), check 2 gives equal energies (1e-9 MeV) in the 2 nontrivial cases so far but the evolved Rp2 differs by 1.77e-4 fm^2 there (F-D2-008; likely the present code's WriteBinary bug F-D2-009, rerun fix9 pending), and check 3 passes with the m-scheme reference for lists without repeated orbits (6/7 commutators nontrivially at emax 2 e3max 4, comm330ss untested; F-D2-007); E3max lists, the crash fix, and a projection-reference unit test (mode=proj, for comm330ss and repeated-orbit lists) are on build 97a9ca8 / in preparation. Confidence: open (checks 1, 4, 5 for dE/occnat/thesis established; 2 energy and 3 norep established in narrow scope).
+Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check 4 passes for the empty list (with and without an explicit separate IMSRG model space), check 5 matches exactly for 9 dE/occnat/thesis lists (F-D2-006), check 2 gives equal energies (1e-9 MeV) in the 2 nontrivial cases so far but the evolved Rp2 differs by 1.77e-4 fm^2 there (F-D2-008; likely the present code's WriteBinary bug F-D2-009, rerun fix9 pending), and check 3 passes with the m-scheme reference for lists without repeated orbits (7 distinct lists, 6/7 commutators nontrivially up to emax 2 e3max 6, comm330ss untested; F-D2-007, F-D2-010); the projection-reference unit test passes for all 7 commutators, but whether five of these passes are nontrivial is not yet shown; E3max lists and the real interaction are queued. Confidence: open (checks 1, 4, 5 for dE/occnat/thesis established; 2 energy and 3 norep established in narrow scope).
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-D2-010 | Check 3, m-scheme: five further no-repeated-orbit lists and one rerun pass (7 distinct lists in total with F-D2-007, up to emax 2 e3max 6); the kept-list crash is gone in unit_test | max error 9.4e-24; comm330ss 0 = 0 | yes (restated) |
 | F-D2-008 | Check 2, energy: storage = projection to 1e-9 MeV in 6 distinct pairs, 2 with real 3-body flow (dE4, occnat 1e-6); Rp2 differs +1.77e-4 fm^2 in exactly those 2 | E -127.717250236 both (dE4) | yes (restated) |
 | F-D2-007 | m-scheme failures occur only with repeated-orbit kets; norep lists pass (6/7 nontrivial at e2E4, 5/7 at e1E3; comm330ss 0=0) | max norep error 2.4e-24 | yes (restated) |
 | F-D2-006 | Check 5 for dE/occnat/thesis lists: code storage = count3b in 9 of 9 nontrivial-list runs (13/13 incl. none/empty); E3max not covered | e.g. dE2 35256 elements both, occnat1e-4 12400 both | yes |
@@ -17,16 +18,11 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 ## What is still open
 
-- Check 4, other branch: part/c4-e3-empty-nosep (build 1ed0a9e) rc 0, E = -127.811509989 = IMSRG(2), 0 stored 3b elements (measured, data/part.csv; not separately checked by a second agent).
-- Cycle 6 jobs on build 97a9ca8: lowE3f 63386920 (E3max, check 5 and 2), chk2b 63386922 (check 2, nontrivial eps), fix9 63386924 (F-D2-009 effect on Rp2) still pending at 2026-12-18T00:07Z.
-- unit-norep (job 63386926) is invalid: run with the 97a9ca8 unit_test, which ignores kept lists (data/unit-norep.csv, DECISIONS 2026-12-18T00:20Z). Rerun as unit-norep2 on build 1d0d6f6 (job 63388761). No conclusion drawn from it.
-- n7e4 (cycle 7): check 2 at emax 4, emax_3body 4, e3max 8 with N7, 4 storage/projection pairs (data/n7e4-runs.txt, job 63388844, pending).
-
-- Check 2: Rp2 differs in both nontrivial pairs (card D2-5-Z reads code); more nontrivial pairs incl. e3max < 3*emax_3body in run list chk2b (data/chk2b-runs.txt, on build dba0388). lowE3 (job 63382166, build 654e758) uses only trivial eps; it counts for check 5 E3max and as a crash test.
-- Check 3: comm330ss (and comm132ss at e1E3) is not tested by norep lists with He4; needs the projection reference. Repeated-orbit failures may be a test-harness artifact (RandomOp), PARKED. unit-norep2 (runs/D2/unit-norep2) waits for build 1d0d6f6.
-- Kept-list crash at e3max < 3*emax_3body: located (gdb, comm331ss_expand_impl -> GetKetIndex_withRecoupling -> GetLocalIndex); fix dba03885 builds in job 63382230 (pending).
-- Check 4 with a nontrivial list; dE3max builder tested only as the 'dE' list (count3b now reproduces it independently, data/count3b-dE.csv).
-- The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2), OccNat3Cut 1e-6 does not.
+- Check 2: jobs pending on build 97a9ca8: chk2b 63386922 (nontrivial lists, incl. e3max < 3*emax_3body), fix9 63386924 (F-D2-009 effect on Rp2), lowE3f 63386920 (metric lists inside an E3max space; also check 5 for E3max), n7e4 63388844 (emax 4, emax_3body 4, e3max 8). Cycle 8 adds e3proj 63391318 (native emax_3body/E3max against the same truncation as a projected list) and real4 63391337 (EM1.8/2.0 NN+3N, NAT 8 -> 4).
+- Check 3 by projection (unit_test mode=proj, runs/D2/unit-proj, build 1d0d6f6, data/unit-proj.csv): all 7 N7 commutators PASS for three random 50% lists, the repeated-orbit list, the full list, and the empty list. The 3-body outputs (comm223ss, comm133ss) are nonzero in the five runs with a non-empty list and agree exactly. For the other five commutators the program did not print the size of the output, so it is not shown that those passes are nontrivial; unit-proj2 63391350 (build cc3c88b; output norms and a negative control) decides. Not counted as passed until then.
+- The E3max kept-list crash is fixed in unit_test (F-D2-010); the imsrg++ regression is lowE3f.
+- The m-scheme reference fails for lists with repeated orbits (F-D2-007); whether the accessor, the test input, or the J-scheme code causes it is parked.
+- The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2); OccNat3Cut 1e-6 does not.
 
 ## For the new production code
 
