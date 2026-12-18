@@ -1,3 +1,5 @@
+Cycle 10, 2026-12-18T08:07Z: started.
+
 Waiting for jobs: in 16O the IMSRG(3)-N7 correction with MP2 orbitals (B2) is flat in e_small from 6 to 10 at fixed (6,9) too (steps <= 0.003 MeV; B0 -0.027, -0.017; F-Q3-009, check running), but no three-body truncation is converged yet (F-Q3-008); next milestone is the hour-192 verdict table.
 
 Cycle 9, 2026-12-18T05:20Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md).
