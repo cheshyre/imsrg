@@ -14,6 +14,7 @@ for k in range(0, len(runs), per):
                 % (os.path.basename(src), len(runs[k:k + per])))
         for l in runs[k:k + per]:
             d = l.split()[2]
+            os.makedirs(os.path.join(d, "scr"), exist_ok=True)  # hand-made sets lack it (prodreg, cycle 11)
             l = re.sub(r"taskset -c \S+ ", "", l)
             l, a = re.subn(r"OMP_NUM_THREADS=\d+", "OMP_NUM_THREADS=8", l)
             l, b = re.subn(r"timeout \d+", "timeout %d" % tmo, l)

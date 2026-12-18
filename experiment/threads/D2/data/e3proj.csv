@@ -1,0 +1,9 @@
+run,rc,core_energy,rp2_imsrg,kept3,total3,tb_storage_elements,flow_steps,e0_last9,wall_s,maxrss_kb,dir
+j-q-e3-E6,0,-126.925960,6.333995,13223,13223,2261446,28,-126.925959663,489.8,269464,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-e3-E6
+j-q-e3-b2,0,-127.588674,6.333450,13223,13223,2261446,28,-127.588673783,462.9,269536,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-e3-b2
+j-q-e4-b2,0,-142.416006,6.536476,58246,58246,2261446,42,-142.416005909,840.9,359412,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-e4-b2
+j-q-nat3-E6,0,-126.896431,6.334589,13223,13223,2261446,27,-126.896431213,511.3,264700,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-nat3-E6
+n-q-e3-b2,0,-127.588674,6.333450,13223,13223,74497,28,-127.588673783,29.5,56668,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/n-q-e3-b2
+n-q-e4-b2,0,-142.416006,6.536476,58246,58246,74497,42,-142.416005909,79.9,113220,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/n-q-e4-b2
+s-q-e3-E6,0,-126.925960,6.333995,13223,13223,543830,28,-126.925959663,123.5,90036,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/s-q-e3-E6
+s-q-e3-b2,0,-127.588674,6.333450,13223,13223,74497,28,-127.588673783,42.8,49360,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/s-q-e3-b2

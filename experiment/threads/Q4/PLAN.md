@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 6: b3h2 is back (17 of 20 runs; the 3 at es 10 crashed). B3 and B2 agree within 28 keV for EM1.8/2.0, and B3 is 2 MeV below B2 for NNLOsat at es 6 (F-Q4-008). The code ranks orbitals by |occupation|, so NNLOsat keeps orbitals with negative occupation, and Gram-Schmidt removes up to 2.9 % of their norm in B2 (F-Q4-009). h5hard, hwhard, and the build for h5sgn are submitted. es >= 10 still waits for D1 (crash; hypothesis in F-Q4-010).
+Cycle 7: no new results. The only finished job (b3h2-004) was read in cycle 6. h5hard, hwhard, and the build 68e15ec are still pending. New set same8: B1, B2, B3 without truncation (8 -> 8), to separate the basis and reference dependence of IMSRG(2) from truncation. es >= 10 still waits for D1 (its crash tests are pending).
 
 ## Hypotheses under test
 
@@ -24,8 +24,9 @@ Cycle 6: b3h2 is back (17 of 20 runs; the 3 at es 10 crashed). B3 and B2 agree w
 1. When the build 68e15ec has passed its CHECK: submit runsets/h5sgn.txt (8 runs, cpu-4x32, 02:30:00, set name h5sgn). Expected if the kept negative-occupation orbitals cause the B2 offset: B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64); EM1.8/2.0 changes by a few keV at most.
 2. Read h5hard: H5 verdict for the hard interactions (tables.py already has the rows).
 3. Read hwhard: hw spread of B1/B2/B3 for both hard interactions; H1 verdict at es <= 8.
-4. When D1 reports the crash fix: hard es 10 (intnat, intb0 e10/e12, intref14), B3 es 10, h1e12, ref14ca, 16O/40Ca B1/B2 12->12.
-5. Level 2: B4/B5 once D1 announces the transform; Q2 runs B4/B5 at e_big = e_dens (p8b, p10h), read those first.
+4. Read same8: `python3 experiment/threads/Q4/tools/same_space.py > experiment/threads/Q4/data/same_space.md`. If B2-B1 for 16O NNLOsat is about +1.5 MeV at 8 -> 8 too, the gap at es 8 (F-Q4-007) is a reference effect of IMSRG(2) and not a truncation effect; if it is near zero, it is truncation. The same for B3-B2 (F-Q4-008) and for NAT-HF in 16O (F-Q4-006).
+5. When D1 reports the crash fix: hard es 10 (intnat, intb0 e10/e12, intref14), B3 es 10, h1e12, ref14ca, 16O/40Ca B1/B2 12->12.
+6. Level 2: B4/B5 once D1 announces the transform; Q2 runs B4/B5 at e_big = e_dens (p8b, p10h), read those first.
 
 ## Run sets
 
@@ -51,6 +52,7 @@ Cycle 6: b3h2 is back (17 of 20 runs; the 3 at es 10 crashed). B3 and B2 agree w
 | h5hard | H5 hard: B2 energy/mp2, es 6/8, baseline | 8 | cpu-4x32 | 5 | pending (63398944, 63398947) |
 | h5sgn | B1/B2 NAT_order=occupation_signed, build 68e15ec | 8 | cpu-4x32 | 5 | not submitted, waits for the build (63398940) |
 | hwhard | B1/B2/B3 hard, hw 12/14 (NNLOsat), 12/20 (DN2LOGO394), es 6/8, build e0f6d48 | 24 | cpu-4x32 | 15 | pending (63399659-63399664) |
+| same8 | B1/B2/B3 8 -> 8: EM1.8/2.0 (16O, 40Ca, 48Ca), DN2LOGO394 and NNLOsat (16O, 40Ca), EM2.0/2.0 and EM2.2/2.0 (16O); 6 -> 6: 16O NNLOsat B1/B2/B3, EM1.8/2.0 B1/B2; build e0f6d48 | 32 | cpu-32x4 | 1.5 | pending (63402212) |
 
 ## Stop rule
 

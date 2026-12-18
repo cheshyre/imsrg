@@ -1,0 +1,9 @@
+run,K,E,B,count_kets,count_elements,count_bytes,match,dir
+j-q-e3-b2,13223,2261446,18091568,2099,74497,595976,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-e3-b2
+j-q-e3-E6,13223,2261446,18091568,5819,543830,4350640,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-e3-E6
+j-q-e4-b2,13223,2261446,18091568,2099,74497,595976,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-e4-b2
+j-q-nat3-E6,13223,2261446,18091568,5819,543830,4350640,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/j-q-nat3-E6
+n-q-e3-b2,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/n-q-e3-b2
+n-q-e4-b2,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/n-q-e4-b2
+s-q-e3-b2,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/s-q-e3-b2
+s-q-e3-E6,5819,543830,4350640,5819,543830,4350640,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/e3proj/s-q-e3-E6

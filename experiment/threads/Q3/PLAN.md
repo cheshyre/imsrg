@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 8, hour 15. At fixed three-body space (4,12), dE_N7 in B2 (e_big 14) is flat in e_small up to 10; B0 still moves by 0.033 MeV from e8 to e10 (F-Q3-005 and addendum). The frozen-HF14 control that decides what this means is running. At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and change 4 to 13% less in the three-body truncation at e6 from (4,8) on (F-Q3-007). In B2 at e6, (6,9) -> (6,12) moves dE_N7 by -0.54 MeV (F-Q3-008): three-body convergence is the main obstacle to a verdict. The verdict rests on IMSRG(3)-N7 only (steering). Gate G2 is met (F-Q2-001).
+Cycle 9, hour 16. At fixed three-body space (4,12) and (6,9), dE_N7 in B2 (e_big 14) is flat in e_small up to 10; B0 still moves by 0.033 and 0.017 MeV from e8 to e10 (F-Q3-005 and addendum, F-Q3-009). The frozen-HF14 control that decides what this means is running. At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and change 4 to 13% less in the three-body truncation at e6 from (4,8) on (F-Q3-007). In B2 at e6, (6,9) -> (6,12) moves dE_N7 by -0.54 MeV (F-Q3-008): three-body convergence is the main obstacle to a verdict. The verdict rests on IMSRG(3)-N7 only (steering). Gate G2 is met (F-Q2-001).
 
 ## Hypotheses under test
 
@@ -26,10 +26,11 @@ Cycle 8, hour 15. At fixed three-body space (4,12), dE_N7 in B2 (e_big 14) is fl
 6. Cycle 6+: collect NAT (4,10)/(4,12), tier 3, pilot; e3max/emax_3body curve per basis and e_small; decide whether B4/B5 go to e_big 14 (needs D1 `transform` or a Q1 HF-basis density at e_big 14).
 7. Cycle 6 (done): collected 161 runs; F-Q3-006; e_big-10 pilot q3-l3p3-s/m/l (Q3-6-A).
 8. Cycle 7 (done): collected 185 runs; F-Q3-007; (4,9) runs q3-n7t5-* (Q3-7-A) and e_big-10 truncation runs q3-l3p4-* (Q3-7-B); cost map rows (Q3-7-C).
-9. Cycle 8 (now): collected 209 rows (1 newly finished N7 run and i2 B0x14 e4); F-Q3-005 addendum complete; q3-l3p5-m and q3-n7t6-xl (Q3-8-A); cost map rows (Q3-8-B); F-Q3-008 checked; splitting test q3-spl-* (Q3-8-C).
-10. Cycle 9+: (0) q3-spl-*: compare dE_N7 and the step (4,8) -> (4,12) at omega_norm_max 0.125, 0.25, 50000, always against the partner with the same value; if dE_N7 moves by more than 0.05 MeV, it gets a scheme uncertainty in the verdict table, and if the B2-B5 difference changes by more than 0.01 MeV, F-Q3-007 is narrowed; (a) hf14 control: if B0x14 is flat in e_small like B2, F-Q3-005 is an effect of fixed orbitals, not of natural orbitals; (b) finished (6,12) at e6 in B0/B2: write the finding on (6,9) -> (6,12); (c) l3p3: check "read N entries, skipped 0", then the e_small table at e_big 10; (d) (4,9) -> (6,9) at fixed e3max_imsrg.
-11. If (6,15) differs from (6,12) by more than 0.05 MeV: compare bases by the size of the remaining truncation steps at e6 and state that no truncation is converged; consider D1's NAT_occ_imsrg cut (products/D1/USAGE.md) to reach larger spaces. If not: (6,12) at e8 for the x10 bases is the verdict truncation.
-12. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
+9. Cycle 8 (done): collected 209 rows (1 newly finished N7 run and i2 B0x14 e4); F-Q3-005 addendum complete; q3-l3p5-m and q3-n7t6-xl (Q3-8-A); cost map rows (Q3-8-B); F-Q3-008 checked; splitting test q3-spl-* (Q3-8-C).
+10. Cycle 9 (now): collected q3-n7t4-l and q3-hf14-i2, F-Q3-009, cost map rows (Q3-9-A); nothing new submitted (16 jobs pending).
+11. Cycle 10+: (0) q3-spl-*: compare dE_N7 and the step (4,8) -> (4,12) at omega_norm_max 0.125, 0.25, 50000, always against the partner with the same value; if dE_N7 moves by more than 0.05 MeV, it gets a scheme uncertainty in the verdict table, and if the B2-B5 difference changes by more than 0.01 MeV, F-Q3-007 is narrowed; (a) hf14 control: if B0x14 is flat in e_small like B2, F-Q3-005 is an effect of fixed orbitals, not of natural orbitals; (b) finished (6,12) at e6 in B0/B2: write the finding on (6,9) -> (6,12); (c) l3p3: check "read N entries, skipped 0", then the e_small table at e_big 10; (d) (4,9) -> (6,9) at fixed e3max_imsrg.
+12. If (6,15) differs from (6,12) by more than 0.05 MeV: compare bases by the size of the remaining truncation steps at e6 and state that no truncation is converged; consider D1's NAT_occ_imsrg cut (products/D1/USAGE.md) to reach larger spaces. If not: (6,12) at e8 for the x10 bases is the verdict truncation.
+13. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
 
 ## Run sets
 
@@ -51,11 +52,11 @@ Cycle 8, hour 15. At fixed three-body space (4,12), dE_N7 in B2 (e_big 14) is fl
 | q3-l3p-s | B1/B2/B4/B5 at e_big 8: IMSRG2+triples e4/6, N7 (2,6),(4,8) | 24 | cpu-4x32, 01:30:00 | <= 9 | submitted cycle 4 (63365620-28), density check passed 20/20 signs |
 | q3-l3p-m | same bases: N7 e4 (4,12), e6 (4,10) | 8 | cpu-4x32, 05:00:00 | <= 10 | submitted cycle 4 (63365620-28), density check passed 20/20 signs |
 | q3-n7t4-m | N7 B0/B2 e10 (4,10),(4,12) | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 5 (63382109) |
-| q3-n7t4-l | N7 B0/B2 e10 (6,9) | 2 | cpu-1x128, 14:00:00 | <= 28 | submitted cycle 5 (63382112/13) |
+| q3-n7t4-l | N7 B0/B2 e10 (6,9) | 2 | cpu-1x128, 14:00:00 | <= 28 | done, 2/2 rc 0 (63382112/13) |
 | q3-n7t4-xl | N7 B0/B2 e8 (6,12) | 2 | cpu-1x128, 40:00:00 | <= 80 | submitted cycle 5 (63382114/15) |
 | q3-l3p2-m | pilot B1/B2/B4/B5 e_big 8, e6 (4,12) | 4 | cpu-4x32, 04:00:00 | <= 4 | done, 4/4 rc 0 (63382100) |
 | q3-hf14-n7 | control: B0 orbitals from emax-14 HF, N7 (4,12) e4/6/8 + IMSRG2 e4 | 4 | cpu-4x32, 05:00:00 | <= 5 | submitted cycle 5 (63382261) |
-| q3-hf14-i2 | control: IMSRG2 partners e6/e8 | 2 | cpu-4x32, 01:30:00 | <= 1.5 | submitted cycle 5 (63382262) |
+| q3-hf14-i2 | control: IMSRG2 partners e6/e8 | 2 | cpu-4x32, 01:30:00 | <= 1.5 | done, 2/2 rc 0 (63382262) |
 | q3-l3p2-l | pilot B1/B2/B4/B5 e_big 8, e6 (6,9) | 4 | cpu-4x32, 10:00:00 | <= 10 | done, 4/4 rc 0 (63382105) |
 | q3-l3p3-s | pilot e_big 10: IMSRG(2) partners B1/B2/B4/B5 x10, e4/6/8 | 12 | cpu-8x16, 01:30:00 | <= 3 | submitted cycle 6 (63388888/89) |
 | q3-l3p3-m | pilot e_big 10: N7 (4,12) e4/e6 | 8 | cpu-4x32, 03:00:00 | <= 6 | submitted cycle 6 (63388890/91) |
