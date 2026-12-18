@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 7, hour 14. At fixed three-body space, dE_N7 in B2 (e_big 14) is flat in e_small, B0 still moves by 0.033 MeV from e8 to e10 at (4,12) (F-Q3-005 and addendum); the frozen-HF14 control that decides what this means is pending. At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and change 4 to 13% less in the three-body truncation at e6 (F-Q3-007). No basis is converged in emax_3body_imsrg. Steering: the verdict rests on IMSRG(3)-N7 only.
+Cycle 7, hour 14. At fixed three-body space, dE_N7 in B2 (e_big 14) is flat in e_small, B0 still moves by 0.033 MeV from e8 to e10 at (4,12) (F-Q3-005 and addendum); the frozen-HF14 control that decides what this means is pending. At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and change 4 to 13% less in the three-body truncation at e6 from (4,8) on (F-Q3-007, checked; not yet evidence of faster convergence). No basis is converged in emax_3body_imsrg. Steering: the verdict rests on IMSRG(3)-N7 only.
 
 ## Hypotheses under test
 
@@ -60,9 +60,9 @@ Cycle 7, hour 14. At fixed three-body space, dE_N7 in B2 (e_big 14) is flat in e
 | q3-l3p3-l | pilot e_big 10: N7 (4,12) e8 | 4 | cpu-4x32, 05:00:00 | <= 5 | submitted cycle 6 (63388892) |
 | q3-n7t5-p | pilot e_big 8, e6 (4,9): clean emax_3body step | 4 | cpu-4x32, 01:45:00 | <= 1.75 | submitted cycle 7 (63396278, 63396282) |
 | q3-n7t5-b | B0/B2 e6/e8 (4,9): clean emax_3body step | 4 | cpu-4x32, 03:00:00 | <= 3 | submitted cycle 7 (63396278, 63396282) |
-| q3-l3p4-s | pilot e_big 10: (4,9) e6/e8 | 8 | cpu-4x32, 02:45:00 | <= 5.5 | @B |
-| q3-l3p4-m | pilot e_big 10: (6,9) e6 | 4 | cpu-4x32, 06:15:00 | <= 6.25 | @B |
-| q3-l3p4-l | pilot e_big 10: (6,9) e8 | 4 | cpu-4x32, 10:00:00 | <= 10 | @B |
+| q3-l3p4-s | pilot e_big 10: (4,9) e6/e8 | 8 | cpu-4x32, 02:45:00 | <= 5.5 | submitted cycle 7 (63396273/76/77/81) |
+| q3-l3p4-m | pilot e_big 10: (6,9) e6 | 4 | cpu-4x32, 06:15:00 | <= 6.25 | submitted cycle 7 (63396273/76/77/81) |
+| q3-l3p4-l | pilot e_big 10: (6,9) e8 | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 7 (63396273/76/77/81) |
 
 ## Stop rule
 
