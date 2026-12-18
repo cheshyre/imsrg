@@ -1,0 +1,11 @@
+run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_DN2LOGO394_hw12_B0_ebig8_edens8,0,-69.3924426,-123.899466,-6.299999633085918e-09,-6.89999968273014e-09,True,True,True,0,3.660900695316e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_DN2LOGO394_hw20_B0_ebig8_edens8,0,-69.0345826,-125.861616,-5.100000421975892e-09,-5.100000421975892e-09,True,True,True,0,3.72034666462e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM1820_hw12_B0_ebig8_edens8,0,-90.2921072,-125.240923,-5.499999566893621e-09,-5.499999566893621e-09,True,True,True,0,4.719958718341e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM1820_hw20_B0_ebig8_edens8,0,-90.0620493,-126.971325,-3.6000002978653356e-09,-3.7000003061393727e-09,True,True,True,0,1.341831414506e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2020_hw12_B0_ebig8_edens8,0,-75.146195,-118.140111,-6.099999616537843e-09,-5.999999608263806e-09,True,True,True,0,1.686280854121e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2020_hw20_B0_ebig8_edens8,0,-74.8180786,-122.435777,-4.700000388879744e-09,-4.5000003723316695e-09,True,True,True,0,7.398735855626e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2220_hw12_B0_ebig8_edens8,0,-61.2946519,-111.107862,-6.799999674456103e-09,-6.699999666182066e-09,True,True,True,0,3.986065530732e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2220_hw20_B0_ebig8_edens8,0,-60.8413083,-119.320765,-6.099999616537843e-09,-5.999999608263806e-09,True,True,True,0,2.327302837268e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_NNLOsat_hw12_B0_ebig8_edens8,0,-41.4835736,-111.105415,-7.999999773744548e-09,-8.399999806840697e-09,True,True,True,0,5.070427781489e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_NNLOsat_hw14_B0_ebig8_edens8,0,-41.4423402,-117.381185,-7.499999732374363e-09,-7.5999997406484e-09,True,True,True,0,7.622588414856e-07
