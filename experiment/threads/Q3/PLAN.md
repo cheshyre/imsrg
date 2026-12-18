@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 10, hour 19. At fixed three-body space dE_N7 in B2 (e_big 14) is flat in e_small up to 10; B0 is not (F-Q3-005, F-Q3-009), and HF orbitals frozen at emax 14 are not either (F-Q3-010), so B2's flatness is not only an effect of fixed orbitals. The three-body truncation is not converged: (6,9) -> (6,12) moves dE_N7 at e6 by -0.48 MeV (B0) and -0.54 MeV (B2) (F-Q3-011, F-Q3-008). At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and 4 to 13% less in the three-body truncation (F-Q3-007). The e_big-10 test of B4/B5 was lost to a trace check in the density reader and is resubmitted with a normalised density.
+Cycle 10, hour 19. At fixed three-body space dE_N7 in B2 (e_big 14) is flat in e_small up to 10; B0 is not (F-Q3-005, F-Q3-009), and HF orbitals frozen at emax 14 are not either (F-Q3-010), so freezing alone does not explain B2's flatness; freezing with a nearly complete two-body space may. The three-body truncation is not converged: (6,9) -> (6,12) moves dE_N7 at e6 by -0.48 MeV (B0) and -0.54 MeV (B2) (F-Q3-011, F-Q3-008). At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and 4 to 13% less in the three-body truncation (F-Q3-007). The e_big-10 test of B4/B5 was lost to a trace check in the density reader and is resubmitted with a normalised density.
 
 ## Hypotheses under test
 
@@ -27,7 +27,7 @@ Cycle 10, hour 19. At fixed three-body space dE_N7 in B2 (e_big 14) is flat in e
 7. Cycle 6 (done): collected 161 runs; F-Q3-006; e_big-10 pilot q3-l3p3-s/m/l (Q3-6-A).
 8. Cycle 7 (done): collected 185 runs; F-Q3-007; (4,9) runs q3-n7t5-* (Q3-7-A) and e_big-10 truncation runs q3-l3p4-* (Q3-7-B); cost map rows (Q3-7-C).
 9. Cycle 8 (done): collected 209 rows (1 newly finished N7 run and i2 B0x14 e4); F-Q3-005 addendum complete; q3-l3p5-m and q3-n7t6-xl (Q3-8-A); cost map rows (Q3-8-B); F-Q3-008 checked; splitting test q3-spl-* (Q3-8-C).
-10. Cycle 9 (now): collected q3-n7t4-l and q3-hf14-i2, F-Q3-009, cost map rows (Q3-9-A); nothing new submitted (16 jobs pending).
+10. Cycle 9 (done): collected q3-n7t4-l and q3-hf14-i2, F-Q3-009, cost map rows (Q3-9-A); nothing new submitted (16 jobs pending).
 11. Cycle 10 (now): F-Q3-010 (frozen-HF14 control), F-Q3-011 (B0 (6,12)), e_big-10 runs resubmitted (Q3-10-A), cost map rows (Q3-10-B).
 12. Cycle 11+: first check every B4x10/B5x10 run for a "Core Energy" line, and B4x8norm/B5x8norm e6 against -126.435222 and -126.418059 MeV (equal within 1e-5); then (0) q3-spl-*: compare dE_N7 and the step (4,8) -> (4,12) at omega_norm_max 0.125, 0.25, 50000, always against the partner with the same value; if dE_N7 moves by more than 0.05 MeV, it gets a scheme uncertainty in the verdict table, and if the B2-B5 difference changes by more than 0.01 MeV, F-Q3-007 is narrowed; (a) (6,12) at e8 in B0/B2 against e6; (c) l3p3: check "read N entries, skipped 0", then the e_small table at e_big 10; (d) (4,9) -> (6,9) at fixed e3max_imsrg.
 13. If (6,15) differs from (6,12) by more than 0.05 MeV: compare bases by the size of the remaining truncation steps at e6 and state that no truncation is converged; consider D1's NAT_occ_imsrg cut (products/D1/USAGE.md) to reach larger spaces. If not: (6,12) at e8 for the x10 bases is the verdict truncation.
