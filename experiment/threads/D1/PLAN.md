@@ -15,12 +15,9 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | H1 | read MP2 rho = built-in | T5 | |dE| < 1e-6 | confirmed (F-D1-001) |
 | H2 | new builds leave old behavior unchanged | no new parameters | identical digits | confirmed e8c2cef, e0f6d48, a5f1544 |
 | H3 | occ_nat lost in truncation; NAT_occ_imsrg restores | dset | D0 Omega_3 = 0, D1 = D2 | confirmed (F-D1-003) |
-| H4 | transform carries a density through HO correctly | xform2 | transform retest + IMSRG density reader | 4 | cpu-4x32 | 0.5 | done: 3 ok, 8->10 read 0 entries |
-| xform3 | transform at different emax, 916139d | 4 | 1 node script | 1.25 | queued 63406309 (build done) |
+| H4 | transform carries a density through HO correctly | xform2 (equal emax), xform3 and mset (different emax) | known E0, see Next cycles | equal emax confirmed (F-D1-004); different emax queued |
 | H5 | crash depends on library / threads / size | crashA / crashB / crashC | A passes / B passes / C passes | A and C pass, B crashes: library and size, not threads |
-| H7 | crash is a thread stack overflow | crashD | gdb backtrace, stack size | 4 | 1 node script | 0.33 | done |
-| crashE | stack size scan, emax 12 | 8 | half node, shared | 0.25 | queued 63406296 |
-| crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | queued 63406398 |
+| H7 | crash is a thread stack overflow | crashD, crashE, crashF | runs pass with a larger stack, same digits | likely (F-D1-005); crashE, crashF queued |
 | H8 | 43f9269 without new flags = old digits; recompute changes occ_nat only where orbitals were swapped or orthogonalized | mset | see Next cycles | queued |
 | H6 | bch triples are independent of the Omega split | tri-O16-B0-e6, omega_norm_max 0.25 vs 0.05 vs no-split | agree within 5-10% | parked (steering 2026-12-17) |
 
