@@ -1,4 +1,6 @@
-Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5. For EM1.8/2.0 it converges like B1 and keeps the HF reference energy, and H4 holds for 48Ca. For NNLOsat, B1 and B2 still differ by 1.5-2 MeV at e_small <= 8, and no reference exists. Verdicts (EM1.8/2.0): H1 supported, H3 shift removed, H4 supported, H5 supported. Open: hard interactions at es 10 (crash, D1), H2 and B3 (b3h2 queued). Confidence: likely (7 findings established or partly established).
+Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5 for EM1.8/2.0, and use frozen natural orbitals (B3) for hard interactions: at e_small 6 and 8, B3 is within 28 keV of B2 for EM1.8/2.0, and for 16O NNLOsat at e_small 6 it avoids a 2 MeV offset of B2.
+
+Verdicts for EM1.8/2.0: H1 supported, H2 supported, H3 supported (B2 removes the shift of the reference energy), H4 supported (48Ca), H5 supported. For the hard interactions all of these are open except H2, which is not supported for NNLOsat. Missing there: e_small 10 (crash, D1) and a converged NNLOsat reference.
 
 ## Evidence
 
@@ -11,15 +13,22 @@ Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for n
 | F-Q4-005 | H4 (48Ca, soft): e_big 16, es 10 -> 12: -258 keV, +0.0008 fm R_ch, -0.0009 fm skin; e_big 14 -> 16 <= 21 keV | all within 500 keV / 0.002 / 0.0015 fm; skin e_big uncertainty ~0.001 fm | yes, 2026-12-17 |
 | F-Q4-006 | IMSRG(2) basis dependence: 48Ca B2 12->12 is 330 keV above B0 e12 (same space); 16O NAT es10 is 147/167 keV above converged HF (e14), HF e10 34 keV; the 16O attribution is likely, not shown | +330 keV; +147/+167 vs +34 keV | yes, 2026-12-17 (48Ca part confirmed; 16O attribution kept as likely) |
 | F-Q4-007 | Hard (16O, es 6/8): NNLOsat B2-B1 = +2073/+1506 keV, B1 shift 2643 keV; DN2LOGO394 within 80 keV, shift 277 keV | which basis is better: unknown | yes, 2026-12-17 |
+| F-Q4-008 | B3 is at least as good as B2 at e_big 14, es 6/8 | B3-B2 at es 8: -28/-23/-10 keV (16O/40Ca/48Ca), -22 keV (DN2LOGO394), -119 keV (NNLOsat); NNLOsat es 6: -1965 keV | CHECK008 |
+| F-Q4-009 | H2: Gram-Schmidt removes little norm except for NNLOsat; the code ranks orbitals by abs(occupation) and so keeps some with negative occupation | max removed norm 2.5e-4 to 4.1e-4 (soft), 1.3e-3 (DN2LOGO394), 2.9e-2 (NNLOsat) | CHECK009 |
+| F-Q4-010 | Crash at large spaces: likely a 2 MB thread stack (hypothesis for D1) | default thread stack 2 MB with an unlimited stack limit, 8 MB with an 8 MB limit | no |
 
 ## What is still open
 
-- Hard interactions at es 10 and a converged hard reference: every IMSRG run at emax >= 10 for DN2LOGO394/NNLOsat crashed (rc 139). Since cycle 5 the crash also hits EM1.8/2.0 at es 12/emax 14 in Ca (h1e12, ref14ca). D1 owns this (director). H1/H3 for hard interactions stay inconclusive until it is fixed.
-- H2 (Gram-Schmidt removed norm) and B3 (frozen NAT): run set b3h2 (build e0f6d48, jobs 63382180-63382185) is queued.
-- Whether the 16O NAT-vs-HF gap at es 10 is all basis dependence: 16O B1/B2 12 -> 12 runs after the crash fix.
-- B4/B5 (IMSRG density in place of MP2): waits for D1's density transform.
+- Hard interactions at es 10: every Q4 run at emax >= 9 for DN2LOGO394/NNLOsat crashed, also B3 at es 10 for EM1.8/2.0. D1 owns this.
+- A converged reference for NNLOsat: 16O HF emax 10 exists (runs/Q1/hard10gpu, -123.788 MeV) but is 2.8 MeV below emax 8. At es 8, B1 is 1.2 MeV below it, B2 and B3 are 0.3 and 0.2 MeV above it.
+- Why B1 and B2/B3 differ by 1.4 to 1.5 MeV for NNLOsat at es 8. The negative-occupation orbitals are not the whole reason, since B3 has none. The different reference state is a candidate.
+- H5 for hard interactions (h5hard), the effect of signed ordering (h5sgn), and the hw spread (hwhard): jobs queued or prepared.
+- 16O B1/B2 12 -> 12 for the NAT-HF gap (F-Q4-006): after the crash fix.
+- B4/B5 (IMSRG density in place of MP2): waits for D1's transform; Q2 runs e_big = e_dens.
 
 ## For the new production code
 
+- Offer frozen natural orbitals (B3): they keep the HF reference energy and need no orthogonalization (F-Q4-008).
 - Do not offer energy ordering of natural orbitals as a default (F-Q4-001); mp2 ordering costs about 1.5x the wall time for no gain (F-Q4-003).
+- Make the treatment of negative occupations an explicit choice, and print signed occupations (F-Q4-009).
 - Report the IMSRG(2) basis offset (B2 vs HF in the same space) as its own uncertainty; it is 0.1-0.3 MeV for EM1.8/2.0 (F-Q4-006).

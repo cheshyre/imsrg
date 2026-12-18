@@ -1,3 +1,5 @@
 # Parked items of thread Q4
 
 - H6 (HF orbitals for valence states, 48Ca 2+ in VS-IMSRG; flag `use_HF_valence_in_NAT`): stretch item by charter. Cost: about 4 runs at eb 14 (cpu-4x32, about 4 node-hours) plus a valence-space setup. Not started.
+- Crash after flow step 0 (F-Q4-010): likely a 2 MB OpenMP thread stack, caused by an unlimited stack limit passed from the submitting process to the job. Belongs to D1; D1's queued crashD tests it. Cost for Q4: none.
+- `occ_nat` is stale in B1 (code reading of baseline and a5f1544, seen in the output): GetNaturalOrbitals sets it before the re-sort by |occupation| and not again, so after a swap the printed occupations belong to other orbitals (runs/Q4/intnat/nnlosat_o16_B1_eb14_es8: position 18 prints 0.013727, the re-sorted value is -0.018042). Energies without OccNat3Cut are not affected; OccNat3Cut and NAT_occ_imsrg would use wrong values in B1. For D1 and Q3. Cost: a one-line fix.
