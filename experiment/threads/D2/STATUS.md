@@ -1,3 +1,5 @@
+Cycle 9, 2026-12-18T02:07Z: started.
+
 Check 3 advanced: the m-scheme reference passes for 7 kept lists without repeated orbits (F-D2-010, checked), and the projection reference passes for all 7 N7 commutators, with the nontriviality of 5 of them still to be shown; check 2 waits for jobs.
 
 Cycle 8, 2026-12-18 (closed). Done criteria met: check 1; check 4 (empty list); check 5 for dE/occnat/thesis lists. Partly: check 2 (energy, 2 nontrivial cases), check 3 (no-repeated-orbit lists, not comm330ss).
