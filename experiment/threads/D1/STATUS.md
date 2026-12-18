@@ -1,3 +1,4 @@
+Cycle 11, 2026-12-18T20:07Z, started.
 The transform for e_big > e_dens works for pure natural orbitals (B4) and can be used now (build 916139d, exact at 8 -> 10 and 8 -> 14, checked); the hybrid (B5) is tested at equal emax only. NN+3N runs submitted with OMP_STACKSIZE=1G pass the crash point.
 
 Cycle 10, 2026-12-18T18:07Z, closed. Charter criteria met: 2 of 2.
