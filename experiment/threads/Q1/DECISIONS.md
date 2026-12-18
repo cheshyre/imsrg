@@ -89,3 +89,10 @@
 60. **F-Q1-008 reworded after its second check.** The numbers were reproduced again; the title now limits the effect of the ordering to e_small 6 and 8, and the sentence "growth is not specific to MP2" is withdrawn for NNLOsat and EM2220. It stays 'likely': the new text is unchecked, and the 40Ca partners at emax 10 are still running. No further check until those numbers are added.
 61. **The number of pairs is 19, not 17** (item 58, F-Q1-007): 11 at emax 8 and 8 at emax 10. The second checker compared the HF coefficients of all 19: largest difference 5.0e-7, no sign change.
 62. **NEXT = jobs.** The cycle ends early because all remaining steps need finished runs. Queued work covers more than 48 h (d12, hard12gpu).
+
+## Cycle 10, 2026-12-18T03:10Z
+
+63. **The sign and build question is closed for all 11 emax 8 pairs** (Q1-10-A; the lead repeated the element comparison on the raw files of the six Ca pairs). F-Q1-007 keeps its status; only its same-build paragraph is completed. No checker was used, because no claim changed.
+64. **The cards for the next three job sets are written now** (Q1-11-A, B, C; Q1-10-B from cycle 9), so that the next cycle can dispatch at once.
+65. **No new jobs.** d12 and hard12gpu cover the next 48 h, and the runs the charter still needs are all queued or running.
+66. **The cycle ends early, NEXT = jobs.** Nothing else on the main line can be done without a finished run.

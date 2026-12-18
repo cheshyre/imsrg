@@ -34,5 +34,5 @@ Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities u
 
 
 - MP2 densities come from D1's writer (build e0f6d48), in the HF basis of the full emax space.
-- The subspace numbers pair MP2 (build e0f6d48) with IMSRG(2) densities from other builds. The HF orbits of both members agree in all 19 pairs, signs included (F-Q1-007), and for 16O at emax 8 a same-build repeat gives the same densities to 1e-15.
+- The subspace numbers pair MP2 (build e0f6d48) with IMSRG(2) densities from other builds. The HF orbits of both members agree in all 19 pairs, signs included (F-Q1-007), and a same-build repeat of all 11 densities at emax 8 gives the same matrix elements to 1.0e-14 (`data/b0e8sb_vs_b0e8.csv`).
 - The `_OBDM.dat` file is written in the run's own basis (HF for basis=HF, NAT for basis=NAT) without basis coefficients (task Q1-2-C, `src/imsrg++.cc:1410-1423`); MP2-vs-IMSRG(2) comparisons are therefore made in the HF basis at equal emax.

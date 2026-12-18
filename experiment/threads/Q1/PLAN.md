@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The orbit signs agree in all 19 pairs, so F-Q1-007 is established. The IMSRG(2) occupations in 16O barely depend on hw (F-Q1-009). Open: the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
+Cycle 10: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The same-build repeat of all 11 emax 8 densities agrees with the published ones (Q1-10-A), so the sign and build question is closed. Open: the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
 
 ## Hypotheses under test
 
@@ -19,12 +19,12 @@ Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The
 
 ## Next cycles
 
-1. b0e8sb ends: task card Q1-10-A (written). For the record only: the signs are already settled by the HF coefficients (F-Q1-007).
-2. mp2hw8 ends: task card Q1-10-B (written): MP2 occupations and loss at hw 12, 20 (NNLOsat 12, 14) against hw 16.
-3. hard10gpuCa ends: check and publish as in Q1-7-B, then occupations and loss for 40Ca at e10 with both orderings.
-4. mp2e12 ends: MP2 negative occupations at e12 against e8 and e10 (F-Q1-008).
-5. d12 ends (~hour 50) and hard12gpu ends: products; loss at e_small 4 to 10 for 16O (EM1820, EM2220, NNLOsat) and 40Ca (EM1820, NNLOsat). This completes the charter's e_small list.
-6. Every new pair gets both orderings (`tools/loss_by_order.py`).
+Each task card below is written; dispatch it when its job set has ended.
+
+1. hard10gpuCa: Q1-11-A (check, publish) and Q1-11-B (occupations, loss in both orders). Expected: the 40Ca NNLOsat loss at e_small 6 stays the largest of the 40Ca series, and the ordering matters more than at emax 8, because the lowest MP2 occupation grows from -2.8e-3 to -1.1e-2. Then update F-Q1-008 and have it checked.
+2. mp2hw8: Q1-10-B (loss at hw 12, 20; NNLOsat 12, 14). Then update F-Q1-009.
+3. mp2e12: Q1-11-C (negative MP2 occupations at emax 8, 10, 12).
+4. d12 (limit at about 2026-12-19T13:14Z) and hard12gpu: products; loss at e_small 4 to 10 for 16O (EM1820, EM2220, NNLOsat) and 40Ca (EM1820, NNLOsat). This completes the charter's e_small list.
 
 ## Run sets
 
@@ -39,7 +39,7 @@ Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The
 | hard8 | hardness series 16O and 40Ca e8, B0 (GPU) / B2 (CPU), 4 interactions | 16 | 2x gpu-shared-4x4 + 2x cpu-4x32 | 0.75 gpu + 5.5 cpu | done; 16O published, 40Ca in Q1-6-A |
 | mp2e8 | MP2 density, HF basis emax 8 (D1 build e0f6d48), 3 nuclei EM1820 + 16O/40Ca x 4 interactions | 11 | cpu-16x8 | 1.5 cpu | done, checked (Q1-4-C) |
 | mp2e10 | MP2 density e10 (3 nuclei) + 16O e12, emax_imsrg 6 | 4 | cpu-4x32 | 3 cpu | done (63365516), check Q1-6-C |
-| b0e8sb | B0 e8 again with build e0f6d48 (same as MP2) | 11 | cpu-16x8 | ≤4 cpu | running; 16O done and equal to gpu2 (Q1-9-B) |
+| b0e8sb | B0 e8 again with build e0f6d48 (same as MP2) | 11 | cpu-16x8 | ≤4 cpu | done; all 11 equal to gpu2 (Q1-9-B, Q1-10-A) |
 | hard10gpu | B0 e10, 16O x 5 interactions + 40Ca DN2LOGO394 | 6 | gpu-shared-1x16 | ≤18 gpu | 16O x5 done, published (EM1820 = check only); Ca40 done, published |
 | mp2e10h | MP2 e10, 16O/40Ca x 4 hard interactions | 8 | cpu-8x16 | 1.5 cpu | done, rc 0 (Q1-8-D) |
 | hw8gpu | B0 e8, 16O, 5 interactions at hw 12, 20 (NNLOsat 12, 14) | 10 | gpu-shared-4x4 | 1.1 gpu | done, published (Q1-9-A) |
