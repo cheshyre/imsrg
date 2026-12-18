@@ -1,3 +1,5 @@
+Cycle 8, 2026-12-18T01:07Z, started.
+
 Waiting for jobs: unit-norep (cycle 6) was invalid (wrong unit_test binary) and is rerun as unit-norep2 on 1d0d6f6; check 2 at emax 4 with N7 (n7e4) is queued; no check changed state this cycle.
 
 Cycle 7, 2026-12-18T00:45Z (closed). Done criteria met: check 1; check 4 (empty list, both branches); check 5 for dE/occnat/thesis; check 2 energy in 2 nontrivial cases (F-D2-008); check 3 for no-repeated-orbit lists (F-D2-007).
