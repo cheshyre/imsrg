@@ -6,20 +6,20 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 4 (hour 14). No B1/B2/B4/B5 run has finished. Build a2e0edd passed its check and T4 is submitted (job 63396204, shared queue). GPU- and CPU-written densities agree to 1e-15 with no sign flips (16O), so all sets read Q1's densities directly. D1's density transform is untested, so e_big = e_dens everywhere.
+Cycle 4 (hour 14). No B1/B2/B4/B5 run has finished. T4 passed (F-Q2-001, checked). With T1 to T3 (F-Q1-001) and T5 (F-D1-001) gate G2 is met, so B4/B5 runs are production runs. GPU- and CPU-written densities agree to 1e-15 with no sign flips (16O), so all sets read Q1's densities directly. D1's density transform is untested, so e_big = e_dens everywhere.
 
 ## Hypotheses under test
 
 | ID | Hypothesis | Test | Expected if true | Status |
 |---|---|---|---|---|
-| T4 | IMSRG(2) density -> MP2 density as lambda -> 0 (hh, pp blocks), H = E_HF + F + lambda*Gamma | runsets/t4 (16O, emax 4, lambda 1..1/16), tools/t4_analyze.py | r_hhpp falls ~ linearly with lambda | job 63396204 |
+| T4 | IMSRG(2) density -> MP2 density as lambda -> 0 (hh, pp blocks), H = E_HF + F + lambda*Gamma | runsets/t4 (16O, emax 4, lambda 1..1/16), tools/t4_analyze.py | r_hhpp falls ~ linearly with lambda | confirmed: F-Q2-001, last ratio 2.07 |
 | PH | HF-basis densities from the GPU build are readable by the CPU build (same HF signs) | Q1 b0e8sb vs d8gpu, hard8gpu_O16; d10 vs hard10gpu | identical elements | confirmed: 0 flips, max diff 1e-15 (16O) |
 | G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, later p12 | ratio <= 0.7 | open |
 | G2h | the gain grows with interaction hardness | p8b (e_big 8 -> 6) and p10h (10 -> 6, 8) | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | open |
 
 ## Next cycles
 
-1. When t4 finishes: tools/t4_analyze.py on runs/Q2/t4 and the T4 verdict (finding, checker).
+1. (done) T4 verdict: F-Q2-001.
 2. When p8b, p10o, p10ca, p10h finish: tools/extract.py into data/, tools/table.py against data/b0_refs.csv and Q4's references; first B1/B2/B4/B5 table; findings, checker.
 3. When Q1's d12 runs have rc 0: `tools/gen_p12.py --dens`, then bundle p12im (B4, B5; same build, layout and time as p12mp). With p12mp this gives the e_small 10 column of the done criterion. Reuse Q4's 48Ca B2 12 -> 6, 8, 10 (runs/Q4/h4).
 4. When D1 announces the transform: e_dens 8 against 10 for 16O at e_big 14.
@@ -28,7 +28,7 @@ Cycle 4 (hour 14). No B1/B2/B4/B5 run has finished. Build a2e0edd passed its che
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
-| t4 | T4 perturbative limit | 10 | shared, 32 CPUs, 25 min | 0.05 | job 63396204, build a2e0edd |
+| t4 | T4 perturbative limit | 10 | shared, 32 CPUs, 25 min | 0.05 | done, build a2e0edd |
 | p8b | B1/B2/B4/B5, e_big 8, 16O/40Ca/48Ca, 5 interactions, 16O also at hw 12, 20 (NNLOsat 12, 14) | 96 | cpu-32x4, 1 h | 3 | jobs 63393992, 63393993, 63393996; replaces d8own, p8, d8ca394, p8ca394 (cancelled) |
 | p10o | 16O EM1.8/2.0, e_big 10, es 6/8 | 8 | cpu-8x16, 1.5 h | 1.5 | job 63382354 |
 | p10ca | 40Ca and 48Ca EM1.8/2.0, e_big 10, es 6/8 | 16 | cpu-8x16, 2.5 h | 5 | jobs 63387159, 63387160 |

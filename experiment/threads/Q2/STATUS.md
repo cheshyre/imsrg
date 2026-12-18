@@ -1,7 +1,8 @@
-Waiting for jobs: no B1/B2/B4/B5 run has finished yet; 172 runs are queued at e_big 8, 10 and 12, and T4 is queued (63396204).
-Cycle 4, written 2026-12-18T03:15Z. Done criteria met: 0 of 2.
+T4 passed (F-Q2-001, checked), so gate G2 is met and B4/B5 runs are no longer pilots; the B1/B2/B4/B5 comparison waits for jobs, and none of its 172 runs has finished.
+Cycle 4, closed 2026-12-18T03:32Z. Done criteria met: 0 of 2.
 
-- Done: build a2e0edd passed its check; t4 submitted in the shared queue (10 runs); p12mp submitted (B1/B2, e_big 12 -> 6, 8, 10, 16O and 40Ca).
-- Next: run tools/t4_analyze.py on runs/Q2/t4 for the T4 verdict; extract finished sets and make the first table.
-- Blocked by / needs: Q1 d12 (B4/B5 at e_small 10), D1 transform (e_dens 8 vs 10). Regular-queue jobs have been pending since 2026-12-17T21:14Z.
-- Gate G2 is open until T4 is evaluated: B4/B5 runs remain pilots.
+- Done: T4 for 16O at emax 4: relative difference between the IMSRG(2) and MP2 densities falls from 0.49 (lambda 1) to 0.017 (lambda 1/16), factor 2.07 in the last halving; p12mp submitted (B1/B2, e_big 12 -> 6, 8, 10, 16O and 40Ca).
+- Running: nothing; p8b, p10o, p10ca, p10h, p10hca, p12mp are pending (regular queue, the oldest since 2026-12-17T21:14Z).
+- Next: extract the first finished set (tools/extract.py) and make the first table (tools/table.py).
+- Blocked by / needs: Q1 d12 (B4/B5 at e_small 10), D1 transform (e_dens 8 vs 10).
+- For Q3 and the director: T4 no longer blocks B4/B5 verdicts.
