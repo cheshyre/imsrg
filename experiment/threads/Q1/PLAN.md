@@ -25,7 +25,7 @@ Each task card below is written; dispatch it when its job set has ended.
 2. mp2e12: Q1-11-C (negative MP2 occupations at emax 8, 10, 12).
 3. d12, 40Ca member (limit at about 2026-12-19T13:14Z): needs mp2e12 as partner; loss at e_small 4 to 10. Cards as Q1-12-C and Q1-12-D.
 4. hard12gpu: products; loss at e_small 4 to 10 for 16O EM2220, 16O NNLOsat, 40Ca NNLOsat. Use `loss_abs` (the code's order). Expected: the NNLOsat loss keeps falling, below 1e-3 (16O) and 1e-2 (40Ca) at e_small 10. This completes the charter's e_small list.
-5. Principal angles in the code's order (`tools/subspace_loss.py` uses the signed order) at e_small 6, 8, 10; needs no job.
+5. Principal angles in the code's order (`tools/subspace_loss.py` uses the signed order) for all pairs at e_small 6, 8, 10; the checker's values exist for four cases (F-Q1-007, F-Q1-010). Do it together with the emax 12 pairs.
 6. Then the final ANSWER.md, checked as a whole, and `done`.
 
 ## Run sets
