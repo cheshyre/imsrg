@@ -1,3 +1,5 @@
+Cycle 13, 2026-12-18T09:07Z, started.
+
 On track, waiting for jobs: cut storage and the projection reference agree in energy and radius in every finished pair, now including EM1.8/2.0 and the native truncations (Minnesota); next milestone hour 144.
 
 Cycle 12, 2026-12-18T08:45Z. Done criteria met: checks 1, 3 (projection reference), 4, 5. Partly: check 2.
