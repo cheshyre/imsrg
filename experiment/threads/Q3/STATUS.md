@@ -1,3 +1,5 @@
+Cycle 8, 2026-12-18T04:07Z: started.
+
 Waiting for jobs: in the e_big-8 pilot the three-body truncation steps of the N7 correction are 4 to 13% smaller with IMSRG(2)-density orbitals than with MP2 orbitals (F-Q3-007, checked, narrowed), which does not yet show faster convergence; next milestone is the hour-192 verdict table.
 
 Cycle 7, 2026-12-18T03:15Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-7 rows appended).
