@@ -19,7 +19,7 @@ def read(d):
     return dict(E=g("Core Energy"), EHF=g("EHF"), Nat=g("E_Nat"), Rp2=g("Rp2_IMSRG"))
 
 def b0(i, n, e):
-    for s in ("b0small", "intb0", "ref12", "same12"):
+    for s in ("b0small", "intb0", "ref12", "same12", "ca40hr"):
         r = read(f"{R}Q4/{s}/{i}_{n}_B0_e{e}")
         if r: return r, f"Q4/{s}"
     r = read(f"{R}Q1/b0e8sb/{NUC[n]}_{Q1[i]}_B0_ebig8_edens8_sb") if e == 8 else None
@@ -33,9 +33,10 @@ print("|" + "---|" * 11)
 for i, n, e in [("em1820", "o16", 6), ("em1820", "o16", 8), ("em1820", "ca40", 8), ("em1820", "ca48", 8),
                 ("em2020", "o16", 8), ("em2220", "o16", 8), ("dn2lo394", "o16", 8), ("dn2lo394", "ca40", 8),
                 ("nnlosat", "o16", 6), ("nnlosat", "o16", 8), ("nnlosat", "ca40", 8),
-                ("em1820", "o16", 12), ("em1820", "ca40", 12), ("em1820", "ca48", 12)]:
+                ("em1820", "o16", 12), ("em1820", "ca40", 12), ("em1820", "ca48", 12),
+                ("dn2lo394", "o16", 12), ("nnlosat", "o16", 12), ("nnlosat", "ca40", 12)]:
     z, src = b0(i, n, e)
-    b = [next((r for s in ("same8", "same12", "ref12") for r in [read(f"{R}Q4/{s}/{i}_{n}_{x}_eb{e}_es{e}")] if r), None)
+    b = [next((r for s in ("same8", "same12", "same12h", "ref12") for r in [read(f"{R}Q4/{s}/{i}_{n}_{x}_eb{e}_es{e}")] if r), None)
          for x in ("B1", "B2", "B3")]
     E = [r["E"] if r else None for r in [z] + b]
     sh = kev(b[0]["Nat"], b[0]["EHF"]) if b[0] else "-"
