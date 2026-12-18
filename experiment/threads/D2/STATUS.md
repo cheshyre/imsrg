@@ -1,3 +1,5 @@
+Cycle 12, 2026-12-18T08:07Z: started (cycle 11 was cut off)
+
 Cycle 11, 2026-12-18T05:07Z: started
 
 On track, waiting for jobs: cut storage and projection now agree in energy and radius in 6 partial-list pairs (5 lists); check 2 still lacks the real interaction, partial occupation lists at reduced e3max, emax_3body 4, and the native emax_3body truncation; next milestone hour 144.
