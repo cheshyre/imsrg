@@ -112,7 +112,6 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"write_HF_ops",              "false"},       // Write the HF operators before doing IMSRG transformation ; Added by Antoine Belley
   {"denominator_partitioning",  "Epstein_Nesbet"}, // Denominators used in IMSRG generators. Can be Moller_Plesset or Epstein_Nesbet.
   {"use_HF_reference_in_NAT",   "false"},       // Use HF reference state after constructing NAT, virtual orbitals will still approximately be NAT
-  {"scale_interaction",   "1.0"},         // Scale the bare 2N and 3N interaction by this factor (before adding Trel); test T4
   {"NAT_write_density",   "false"},       // Write the MP2 one-body density (HF basis) and C_HO2HF when constructing NAT
   {"NAT_density_file",   "none"},       // If not "none", read the one-body density from this file instead of computing the MP2 density
   {"NAT_density_basis",   "HF"},       // Basis of the density read from NAT_density_file: HF or HO
@@ -136,6 +135,7 @@ std::map<std::string,double> Parameters::double_par = {
   {"BetaCM",               0},  // Prefactor for Lawson-Glockner term
   {"hwBetaCM",            -1},  // Oscillator frequency used in the Lawson-Glockner term. Negative value means use the frequency of the basis
   {"eta_criterion",     1e-6},  // Threshold on ||eta|| for convergence in the flow
+  {"scale_residual",     1.0},  // Scale the normal-ordered two-body part in the HF basis, for the IMSRG Hamiltonian (basis=HF) and the MP2 density; test T4
   {"hw_trap",             -1},  // Frequency for harmonic lab-frame trap V = 1/2 M omega**2 * r**2
   {"dE3max",		  99},  // cut on energies which limits the 3-body states considered in IMSRG(3) commutators
   {"OccNat3Cut",	  -1},  // cut on natural orbital occupations which limits the 3-body states considered in IMSRG(3) commutators

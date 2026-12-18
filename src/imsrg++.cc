@@ -171,7 +171,7 @@ int main(int argc, char** argv)
 ////  if (e3Max_imsrg==-1 and eMax_imsrg != -1) e3Max_imsrg = std::min(E3max, 3*eMax_imsrg);
 
   double hw = parameters.d("hw");
-  double scale_interaction = parameters.d("scale_interaction");
+  double scale_residual = parameters.d("scale_residual");
   double smax = parameters.d("smax");
   double ode_tolerance = parameters.d("ode_tolerance");
   double dsmax = parameters.d("dsmax");
@@ -547,14 +547,6 @@ if (opff.file2name != "") {
     Hbare /= PhysConst::HARTREE; // Convert to Hartree
   }
 
-  if (scale_interaction != 1.0)
-  {
-    if (Hbare.ZeroBody != 0.0 or arma::norm(Hbare.OneBody, "fro") != 0.0)
-      std::cout << "WARNING: scale_interaction: zero- or one-body part of Hbare is nonzero before scaling (it is scaled too)" << std::endl;
-    Hbare *= scale_interaction; // scales 2N and (if particle_rank>2) the 3N storage; Trel is added afterwards
-    std::cout << "scale_interaction = " << scale_interaction << std::endl;
-  }
-
   if (fmt2 != "nushellx" and physical_system != "atomic" and hw_trap < 0)  // Don't need to add kinetic energy if we read a shell model interaction
   {
     Hbare += imsrg_util::Trel_Op(modelspace);
@@ -610,6 +602,14 @@ if (opff.file2name != "") {
     hf.Solve();
   }
 
+  // Test T4: H(lambda) = E_HF + F + lambda*Gamma in the fixed HF basis, so that lambda->0 is the perturbative limit.
+  // Scaling the bare interaction does not do this: the two-body part of Trel would stay unscaled.
+  if (scale_residual != 1.0)
+  {
+    std::cout << "scale_residual = " << scale_residual << std::endl;
+    hf.SetResidualScale(scale_residual);
+  }
+
   // decide what to keep after normal ordering
   int hno_particle_rank = 2;
   if ((IMSRG3) and (Hbare.ThreeBodyNorm() > 1e-5))  hno_particle_rank = 3;
@@ -620,6 +620,7 @@ if (opff.file2name != "") {
   if (basis == "HF" and method !="HF")
   {
     HNO = hf.GetNormalOrderedH( hno_particle_rank );
+    if (scale_residual != 1.0)  HNO.TwoBody *= scale_residual;
     if ((IMSRG3 or perturbative_triples) and OccNat3Cut>0 )
     {
       hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis);

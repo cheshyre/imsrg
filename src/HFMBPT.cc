@@ -622,6 +622,7 @@ void HFMBPT::GetDensityMatrix()
 {
   Operator Hhf = HartreeFock::GetNormalOrderedH();
   Operator& H(Hhf);
+  if (residual_scale != 1.0)  H.TwoBody *= residual_scale;
   double t_start = omp_get_wtime();
 
   // After the HF step, rho is the density of harmonic oscillator states for a filled HF reference

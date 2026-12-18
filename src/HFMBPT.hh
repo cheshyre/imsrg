@@ -36,6 +36,7 @@ class HFMBPT : public HartreeFock
     bool use_NAT_occupations; // Option to use occupations from (if true) density matrix, or (if false) use naive filling.
     std::string NAT_order; // The default is to order by occupation
     bool write_density=false; // write the MP2 density matrix when constructing NAT
+    double residual_scale = 1.0;
     std::string density_file_out, density_file_in="none", density_basis="HF"; // density file IO
 
     ~HFMBPT();
@@ -43,6 +44,7 @@ class HFMBPT : public HartreeFock
     void GetNaturalOrbitals();
     void GetDensityMatrix();
     void ReadDensityMatrix(std::string path); // read rho from file written by WriteOneBodyDensityMatrix
+    void SetResidualScale(double x) {residual_scale = x;}; // scale the two-body part of H in GetDensityMatrix
     void SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis);
     void DensityMatrixPP(Operator& H);
     void DensityMatrixHH(Operator& H);
