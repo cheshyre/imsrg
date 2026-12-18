@@ -1,3 +1,5 @@
+Cycle 9, 2026-12-18T16:07Z: started.
+
 Waiting for jobs: the density transform for e_big > e_dens passed its first test exactly (emax 8 -> 10); the tests with the full density, also at e_big 14, are queued.
 
 Cycle 8, 2026-12-18T15:07Z to 15:33Z. Charter criteria met: 2 of 2.
