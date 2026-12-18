@@ -1,3 +1,7 @@
 run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/O16_EM1820_B0_ebig10_edens10,0,-90.3088825,-127.166845,-5.000000413701855e-09,-5.499999566893621e-09,True,True,True,0,1.707267367723e-09
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/O16_EM1820_B2_ebig14_edens10,0,-90.3188861,-127.054358,-2.5000002068509275e-09,-2.4000001985768904e-09,True,True,True,0,1.437600628866e-09
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/Ca40_EM1820_B0_ebig10_edens10,0,-247.051286,-344.174309,-4.299998579426756e-09,-4.000000330961484e-09,True,True,True,0,6.233702156073e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/Ca40_EM1820_B2_ebig14_edens10,0,-247.1993044,-344.096312,-3.499998513234459e-09,-3.80000031441341e-09,True,True,True,0,6.858200071163e-07
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/Ca48_EM1820_B0_ebig10_edens10,0,-303.2174747,-415.518443,-5.200000430249929e-09,-4.49999859597483e-09,True,True,True,0,1.416482528604e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/Ca48_EM1820_B2_ebig14_edens10,0,-303.5811995,-415.772568,-3.0999984801383107e-09,-3.499998513234459e-09,True,True,True,0,1.804448384881e-06

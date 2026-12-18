@@ -1,0 +1,6 @@
+run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/O16_EM1820_B0_ebig10_edens10,0,-90.3088825,-127.166845,-5.000000413701855e-09,-5.499999566893621e-09,True,True,True,0,1.707267367723e-09
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/O16_EM2020_B0_ebig10_edens10,0,-75.1702981,-122.670824,-6.399999641359955e-09,-6.699999666182066e-09,True,True,True,0,1.558515891273e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/O16_EM2220_B0_ebig10_edens10,0,-61.3226839,-119.593689,-8.099999782018585e-09,-8.29999979856666e-09,True,True,True,0,6.688215224779e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/O16_NNLOsat_B0_ebig10_edens10,0,-41.5170996,-123.788339,-1.0099999947499327e-08,-1.0499999980595476e-08,True,True,True,0,4.270016497527e-08
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/O16_DN2LOGO394_B0_ebig10_edens10,0,-69.4730993,-126.217077,-6.999999691004177e-09,-7.1999997075522515e-09,True,True,True,0,3.381497002592e-10
