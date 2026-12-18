@@ -6,7 +6,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Where we are
 
-(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 916139d, announced in cycle 10. Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). Open: the merged build 43f9269 (built, CHECK passed in cycle 11) with mset and the gate 63426646, and the control crashG. Triples parked by steering.
+(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 43f9269 since cycle 12 (mset passed, F-D1-011). Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). Open: the gate 63426646 (43f9269 at e_big 14), envcheck, and the control crashG. Triples parked by steering.
 
 ## Hypotheses under test
 
@@ -18,19 +18,14 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | H4 | transform carries a density through HO correctly | xform2, xform3, mset | known E0 | confirmed: equal emax (F-D1-004), 8 -> 10 and 8 -> 14 (F-D1-009) |
 | H5 | crash depends on library / threads / size | crashA / crashB / crashC | A passes / B passes / C passes | A and C pass, B crashes: library and size, not threads |
 | H7 | crash is a thread stack overflow | crashD, crashE, crashF, crashG | runs pass with a larger stack, same digits; 2 MB crashes | NN-only (F-D1-005) and NN+3N (F-D1-010) agree; control crashG queued |
-| H8 | 43f9269 without new flags = old digits; recompute changes occ_nat only where orbitals were swapped or orthogonalized | mset | see Next cycles | queued |
+| H8 | 43f9269 without new flags = old digits; recompute changes occ_nat only where orbitals were swapped or orthogonalized | mset | see F-D1-011 | confirmed (F-D1-011) |
 | H6 | bch triples are independent of the Omega split | tri-O16-B0-e6, omega_norm_max 0.25 vs 0.05 vs no-split | agree within 5-10% | parked (steering 2026-12-17) |
 
 ## Next cycles
 
-0. Read envcheck (63436685): OMP_STACKSIZE must be 1G in the job, else every queued set of Q4 that relies on the export is at risk: tell Q4 and the director at once. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL.
+0. Read envcheck (63436685): OMP_STACKSIZE must be 1G in the job, else every queued set of Q4 that relies on the export is at risk: tell Q4 and the director at once. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL. On FAIL: set BUILD back to 916139d and tell Q2, Q3, and the director.
 
-1. mset (H8), with `python3 tools/check_mset.py` (prints pass/fail, traces, changed occupations; written in cycle 11, parser tested on gset and dset runs):
-   - H_B1_e8_s6 E0 = -126.392345185; D1_e8_s4 E0 = -121.742968581; D1r_e8_s4 = D1 if its out.txt shows no "_old ->" line.
-   - D1hr_e8_s4: no reference energy. Holes must have occ_nat = the HF-basis diagonal of rho; the (2j+1)-weighted sum of the signed values must be 16.
-   - S_nnlosat_B1_e8_s4: the recomputed values must equal the "_new ->" values, and occ_nat_imsrg must print their absolute values.
-   - Y_B1_e10_s6 E0 = -126.417390051. T_B1_e10_s6 and P_B1_e10_s6: no reference energy; they must pass the trace check and end with a Core Energy line.
-2. If mset and the gate pass: BUILD = 43f9269, announce it in USAGE.md for all 33 densities; if not, BUILD stays 916139d.
+1. (done) mset: F-D1-011. 2. (done) BUILD = 43f9269.
 3. When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12. Q4's hard10 (*_stk) is a second test of the setting.
 4. GPU build: done. The offload does not support truncated natural-orbital spaces (F-D1-007); nothing more to do.
 5. Then requests of Q2, Q3, Q4; then item 6 (several truncations per run; ask the director before more than two cycles); triples last (steering).
@@ -54,7 +49,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | crashFs | copy of crashF | 3 | shared | 0 | cancelled, crashF started |
 | crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | 63406398, flows done (F-D1-010) |
 | envcheck | does the exported setting reach the job | 1 | shared, 2 cpus | <0.01 | queued 63436685 |
-| mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | queued 63410817, build done |
+| mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | done, 8 of 8 passed (F-D1-011) |
 | trival | triples bch validation | 8 | cpu-8x16 | 0.34 | parked (steering), not submitted |
 
 ## Stop rule

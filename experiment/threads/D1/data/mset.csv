@@ -1,0 +1,9 @@
+run,rc,steps,E0,compared_with,steps_ref,E0_ref,max_abs_dE0,run_dir
+H_B1_e8_s6,0,133,-126.392345185,ref-b12/B1_e8_s6,133,-126.392345185,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/H_B1_e8_s6
+D1_e8_s4,0,31,-121.742968581,dset/D1_e8_s4,31,-121.742968581,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/D1_e8_s4
+D1r_e8_s4,0,31,-121.742968581,dset/D1_e8_s4,31,-121.742968581,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/D1r_e8_s4
+D1hr_e8_s4,0,31,-121.688575768,,,,,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/D1hr_e8_s4
+Y_B1_e10_s6,0,125,-126.417390051,xform3/Y_B1_e10_s6,125,-126.417390051,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/Y_B1_e10_s6
+P_B1_e10_s6,0,124,-126.435281411,gset/G_P_B1_e10_s6,124,-126.435281411,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/P_B1_e10_s6
+T_B1_e10_s6,0,122,-126.599005814,gset/G_T_B1_e10_s6,122,-126.599005814,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/T_B1_e10_s6
+S_nnlosat_B1_e8_s4,0,82,-104.692341292,gset/G_S_nnlosat_B1_e8_s4,82,-104.692341292,0.0,/pscratch/sd/h/heinzm/nat-study/runs/D1/mset/S_nnlosat_B1_e8_s4
