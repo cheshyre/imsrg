@@ -1,4 +1,4 @@
-Cycle 7, 2026-12-18T09:07Z: started.
+Cycle 7, 2026-12-18T09:07Z: started; cards D1-7-A (merged build, set mset) and D1-7-B (transform pairs for Q1 densities) dispatched 09:20Z, results in tasks/. No finished runs to evaluate yet.
 
 Waiting for jobs: the crash after flow step 0 is likely an OpenMP thread stack overflow and has a workaround (`export OMP_STACKSIZE=1G` before submitting); the density transform works at equal emax, and its fix for e_big > e_dens is queued.
 
