@@ -1,9 +1,10 @@
-Cycle 9, 2026-12-18T02:07Z: started; F-D2-011 (check 3 by projection, all 7 commutators nonzero) with the checker, cards AK (merge with D1, build, prodreg) and AL (check2.py) with workers, fix9s 63393849 queued in shared.
+Waiting for jobs: check 3 now passes for all 7 N7 commutators against the projection reference (F-D2-011, checked), and check 2 is the only check still missing; next milestone hour 144.
 
-Check 3 advanced: the m-scheme reference passes for 7 kept lists without repeated orbits (F-D2-010, checked), and the projection reference passes for all 7 N7 commutators, with the nontriviality of 5 of them still to be shown; check 2 waits for jobs.
+Cycle 9, 2026-12-18T02:14Z (closed). Done criteria met: checks 1, 4 (empty list), 3 (projection reference), 5 (dE, n(1-n), thesis lists). Partly: check 2 (energy only, 2 nontrivial cases), check 5 for E3max.
 
-Cycle 8, 2026-12-18 (closed). Done criteria met: check 1; check 4 (empty list); check 5 for dE/occnat/thesis lists. Partly: check 2 (energy, 2 nontrivial cases), check 3 (no-repeated-orbit lists, not comm330ss).
-- Done: unit-proj and unit-norep2 read; unit_test mode=proj extended with output norms and a negative control (cc3c88b, not compiled yet); sets e3proj and real4 queued.
-- Pending: lowE3f 63386920, chk2b 63386922, fix9 63386924, n7e4 63388844, e3proj 63391318, real4 63391337, build cc3c88b 63391340, unit-proj2 63391350.
-- Next: chk2b, fix9, e3proj, real4 (check 2 incl. Rp2, E3max, EM1.8/2.0); unit-proj2 (check 3); lowE3f (check 5 for E3max).
-- FOR THE DIRECTOR: the size of the F-D2-009 effect on radii is still unknown (fix9 not started).
+- Done this cycle: F-D2-011; D1's product a5f1544 merged with D2's cut (c63d4c3, not built yet); tools/check2.py reproduces the F-D2-008 table.
+- Pending: fix9s 63393849 (radius test), unit-proj3 63393977, build 63393919, prodreg 63393973 (starts after the build); since cycles 6 to 8: lowE3f 63386920, chk2b 63386922, fix9 63386924, n7e4 63388844, e3proj 63391318, real4 63391337.
+- Next: tools/check2.py on each finished set, fix9s first. If fix9s is complete and fix9 has not started: nat.py cancel fix9.
+- Blocked by / needs: nothing. The regular queue has held D2's bundles for 3 h.
+- FOR THE DIRECTOR: the size of the F-D2-009 error on IMSRG(3) radii is still unknown; fix9s measures it. A build for Q3 with both D1's orbitals and D2's cut is queued.
+- Node-hours used: cpu 7 of 100 before this cycle (about 0.7 requested in it), gpu 0 of 100.
