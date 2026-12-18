@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured at e8 (e_small 4, 6; 11 pairs) and e10 (e_small 4, 6, 8; 8 pairs): F-Q1-007, F-Q1-008. Open: the direct sign test (b0e8sb), 40Ca hardness at e10 (hard10gpuCa), hw dependence (hw8gpu, mp2hw8), e_small 10 (needs d12).
+Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The sign test passes for 16O at e8 (F-Q1-007). The IMSRG(2) occupations in 16O barely depend on hw (F-Q1-009). Open: the sign test for Ca (b0e8sb), the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
 
 ## Hypotheses under test
 
@@ -19,11 +19,12 @@ Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured
 
 ## Next cycles
 
-1. b0e8sb ends: task card Q1-8-E (written, not dispatched in cycle 8 unless STATUS says so). Equal elements settle the signs.
-2. hw8gpu + mp2hw8 end: HF energy check for ME_INVENTORY, T1-T3, products, then occupations and loss at hw 12, 20 (NNLOsat 12, 14) against hw 16.
-3. hard10gpuCa ends: products, then the 40Ca hardness series at e10.
-4. d12 ends (~hour 50): 16O and 40Ca products; loss at e_small 4 to 10 for 16O EM1820 (MP2 e12 exists). The 40Ca MP2 partner is in mp2e12.
-5. Every new pair gets both orderings (`tools/loss_by_order.py`). b0e8sb equal to the old densities -> F-Q1-007 and F-Q1-008 become established.
+1. b0e8sb ends: task card Q1-10-A (written). Equal Ca elements settle the signs for Ca at e8.
+2. mp2hw8 ends: task card Q1-10-B (written): MP2 occupations and loss at hw 12, 20 (NNLOsat 12, 14) against hw 16.
+3. hard10gpuCa ends: check and publish as in Q1-7-B, then occupations and loss for 40Ca at e10 with both orderings.
+4. mp2e12 ends: MP2 negative occupations at e12 against e8 and e10 (F-Q1-008).
+5. d12 ends (~hour 50) and hard12gpu ends: products; loss at e_small 4 to 10 for 16O (EM1820, EM2220, NNLOsat) and 40Ca (EM1820, NNLOsat). This completes the charter's e_small list.
+6. Every new pair gets both orderings (`tools/loss_by_order.py`).
 
 ## Run sets
 
@@ -38,13 +39,14 @@ Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured
 | hard8 | hardness series 16O and 40Ca e8, B0 (GPU) / B2 (CPU), 4 interactions | 16 | 2x gpu-shared-4x4 + 2x cpu-4x32 | 0.75 gpu + 5.5 cpu | done; 16O published, 40Ca in Q1-6-A |
 | mp2e8 | MP2 density, HF basis emax 8 (D1 build e0f6d48), 3 nuclei EM1820 + 16O/40Ca x 4 interactions | 11 | cpu-16x8 | 1.5 cpu | done, checked (Q1-4-C) |
 | mp2e10 | MP2 density e10 (3 nuclei) + 16O e12, emax_imsrg 6 | 4 | cpu-4x32 | 3 cpu | done (63365516), check Q1-6-C |
-| b0e8sb | B0 e8 again with build e0f6d48 (same as MP2) | 11 | cpu-16x8 | ≤4 cpu | running (started 2026-12-18T01:02Z) |
+| b0e8sb | B0 e8 again with build e0f6d48 (same as MP2) | 11 | cpu-16x8 | ≤4 cpu | running; 16O done and equal to gpu2 (Q1-9-B) |
 | hard10gpu | B0 e10, 16O x 5 interactions + 40Ca DN2LOGO394 | 6 | gpu-shared-1x16 | ≤18 gpu | 16O x5 done, published (EM1820 = check only); Ca40 done, published |
 | mp2e10h | MP2 e10, 16O/40Ca x 4 hard interactions | 8 | cpu-8x16 | 1.5 cpu | done, rc 0 (Q1-8-D) |
-| hw8gpu | B0 e8, 16O, 5 interactions at hw 12, 20 (NNLOsat 12, 14) | 10 | gpu-shared-4x4 | 1.1 gpu | submitted cycle 8 |
+| hw8gpu | B0 e8, 16O, 5 interactions at hw 12, 20 (NNLOsat 12, 14) | 10 | gpu-shared-4x4 | 1.1 gpu | done, published (Q1-9-A) |
 | mp2hw8 | MP2 partners of hw8gpu | 10 | cpu-16x8 | 1.5 cpu | submitted cycle 8 |
-| hard10gpuCa | B0 e10, 40Ca EM2020, EM2220, NNLOsat | 3 | gpu-shared-1x16 | 3 gpu | submitted cycle 8 |
+| hard10gpuCa | B0 e10, 40Ca EM2020, EM2220, NNLOsat | 3 | gpu-shared-1x16 | 3 gpu | running |
 | mp2e12 | MP2 e12: 40Ca EM1820 (partner of d12), 16O EM2220, 16O and 40Ca NNLOsat (occupations only) | 4 | cpu-4x32 | 1 cpu | submitted cycle 8 (63392030) |
+| hard12gpu | B0 e12: 16O EM2220, 16O NNLOsat, 40Ca NNLOsat | 3 | gpu-shared-1x16 | 27 gpu booked | submitted cycle 9 |
 
 ## Stop rule
 
