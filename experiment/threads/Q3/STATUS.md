@@ -1,3 +1,5 @@
+Cycle 11, 2026-12-18T09:07Z: started.
+
 Waiting for jobs: the e_big-10 test of IMSRG(2)-density orbitals (B4/B5) was lost to a trace check and is back in the queue; the three-body truncation is still not converged; next milestone is the hour-192 verdict table.
 
 Cycle 10, 2026-12-18T08:11Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md).
