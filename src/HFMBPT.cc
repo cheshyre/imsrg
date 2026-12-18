@@ -5,6 +5,7 @@
 #include "imsrg_util.hh"
 #include <fstream>
 #include <sstream>
+#include <memory>
 
 #include <omp.h>
 
@@ -59,7 +60,7 @@ void HFMBPT::ReadDensityMatrix(std::string path)
   ModelSpace* ms_this = HartreeFock::modelspace;
   size_t norb_this = ms_this->GetNumberOrbits();
   ModelSpace* ms_w = ms_this;          // writer's large modelspace
-  ModelSpace ms_w_own;
+  std::unique_ptr<ModelSpace> ms_w_own;
   arma::mat T, gamma_w;
   std::vector<size_t> wmap;            // writer orbit index -> this run's orbit index (NOT_AN_ORBIT if absent)
   if (density_basis == "transform")
@@ -79,8 +80,9 @@ void HFMBPT::ReadDensityMatrix(std::string path)
     }
     else
     {
-      ms_w_own = ( density_reference=="default" ? ModelSpace(density_emax, density_valence) : ModelSpace(density_emax, density_reference, density_valence) );
-      ms_w = &ms_w_own;
+      if (density_reference=="default") ms_w_own.reset(new ModelSpace(density_emax, density_valence));
+      else ms_w_own.reset(new ModelSpace(density_emax, density_reference, density_valence));
+      ms_w = ms_w_own.get();
       if (T.n_rows != ms_w->GetNumberOrbits() or T.n_cols != ms_w->GetNumberOrbits())
       {
         std::cout << "ERROR: transform matrix is " << T.n_rows << "x" << T.n_cols << ", writer modelspace (emax " << density_emax << ") has " << ms_w->GetNumberOrbits() << " orbits" << std::endl;
@@ -147,6 +149,14 @@ void HFMBPT::ReadDensityMatrix(std::string path)
   for (size_t i = 0; i < rho.n_rows; ++i)
     tr += rho(i, i) * (HartreeFock::modelspace->GetOrbit(i).j2 + 1);
   std::cout << "ReadDensityMatrix: trace sum_i rho_ii (2j_i+1) = " << tr << std::endl;
+  if (density_basis == "transform")
+  {
+    if (nread == 0 or nskipped > 0 or std::abs(tr - ms_this->GetTargetMass()) > 1e-6)
+    {
+      std::cout << "ERROR: NAT_density_basis=transform nread=" << nread << " nskipped=" << nskipped << " trace=" << tr << " (target mass " << ms_this->GetTargetMass() << ")" << std::endl;
+      exit(EXIT_FAILURE);
+    }
+  }
 }
 
 void HFMBPT::GetNaturalOrbitals()
