@@ -73,3 +73,6 @@
 - 2026-12-18T18:10Z (cycle 10) xform3 passed, so the transform is announced now with build 916139d, and BUILD moves from a5f1544 to 916139d. Reason: the binary exists, its digits equal the baseline, and Q2 and Q3 must queue before the gap; the merged build 43f9269 still waits in the queue. The trace limit of 916139d (1e-8) is stated with the list of accepted densities; no density file is edited to pass it.
 - 2026-12-18T18:10Z crashFs (63426648, 63426649, 63426652) cancelled: crashF started. The gate 63426646 stays, because it tests the merged build, which has other code than 916139d.
 - 2026-12-18T18:10Z Item 6 (several truncations per run) is still not started. Reason: the sweeps that would gain are already queued, so a new build would come too late for most of them. It is offered to the director in STATUS.md.
+- 2026-12-18T19:12Z F-D1-010 was not confirmed in its first version. The lead had called the B2 flow converged from a stable energy, without checking the generator norm. Corrected; convergence is now read from the norm (criterion 1e-6).
+- 2026-12-18T19:12Z envcheck (63436685, 2 cpus, 2 min) submitted: no run records whether OMP_STACKSIZE exported before the submission arrives, and Q4's gap queue relies on it.
+- 2026-12-18T19:12Z NEXT=jobs: all remaining steps need queued jobs.

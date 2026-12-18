@@ -1,9 +1,8 @@
-On track, waiting for jobs: cut storage and the projection reference agree in energy and radius in every finished pair, all in 16O; next milestone hour 144.
+On track, waiting for jobs: check 2 now agrees in every finished pair, with 48Ca tested only weakly so far; what remains is one reading of two small sets, then `done` (milestone hour 144).
 
-Cycle 15, 2026-12-18T11:08Z, closed. Done criteria met: checks 1, 3 (projection reference), 4, 5. Partly: check 2.
+**Gap queue** (0.47 node-hours, less than 30 h: D2 has no more useful runs): close = 63437597, 63437599, 63437600 (product build c63d4c3: does the cut equal the projection for a strong 48Ca list and for frozen orbitals?); final = 63437601, 63437602 (same cut on the merged build 43f9269; start only if D1's build job 63410782 succeeds). Read first: close, then final (PLAN.md, Next cycles).
 
-- Done this cycle: no new result. The one finished job (n7e4b-j, 63408241) was already evaluated in cycle 14; its raw output was read again and matches (s = j: -141.961455734 MeV). Product unchanged: products/D2/BUILD = c63d4c3.
-- Queued: real4/j-r-dE4, real4n, memomega, ca48 (7 small shared jobs, all pending).
-- Next: tools/check2.py on these sets, one finding with nat-checker, then `done`. Blocked by / needs: nothing.
-- FOR THE DIRECTOR: IMSRG(3) radii from builds without commit 97a9ca8d (incl. products/D1 a5f1544) are unreliable; energies are fine (F-D2-012). The N7 radius also depends on the Omega splitting (0.0030 fm^2, 16O Minnesota emax 3).
-- Node-hours: cpu 3.0 of 100 (nat.py jobs, incl. pending), gpu 0 of 100.
+Cycle 16, 2026-12-18T19:20Z, closed. Done criteria: checks 1, 2, 4, 5 pass; check 3 passes against the projection reference (m-scheme only for lists without repeated orbits).
+- Done: F-D2-017 (checked): 4 further EM1.8/2.0 pairs agree in all flow digits (E to 1e-9 MeV); Rp2 is the same with and without scratch files (6.347391 fm^2). The 48Ca list drops only 1 of 1540 triples.
+- FOR THE DIRECTOR: set close/final was added because the steering asks D2 for final-build checks. The product stays c63d4c3 until final is read.
+- Blocked by / needs: nothing; final waits for D1's build. Node-hours: cpu 3.3 of 100 (incl. pending), gpu 0 of 100.

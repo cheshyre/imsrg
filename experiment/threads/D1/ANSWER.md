@@ -13,14 +13,14 @@ Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to bu
 | F-D1-007 | An IMSRG(2) density from emax 8 (entries up to e = 6) read at emax 10 gives the known energy; the GPU offload does not run in truncated NAT spaces | dE0 = 0 at 9 decimals at all 125 steps (runs/D1/gset/G_Y_B1_e10_s6) | numbers yes; wording corrected after the check |
 | F-D1-008 | Finished NN+3N runs at emax 10 and 12 without the stack setting are reproducible where a repeat exists | 7 Q4 runs: E0 equal at every step, 16O emax 10 also against a GPU run (data/repeat_pairs.csv) | yes (status: likely) |
 | F-D1-009 | A full emax 8 density read at emax 10 and 14 gives the known B1 energy (CPU build 916139d) | dE0 = 0 at 9 decimals at all 133 steps, radii equal (runs/D1/xform3) | yes |
-| F-D1-010 | OMP_STACKSIZE=1G also removes the crash in NN+3N runs and leaves finished numbers unchanged | 16O B0 emax 10: equal to Q4/ref12 at 104 steps (runs/D1/crashF) | draft, two runs still running |
+| F-D1-010 | In a job submitted with OMP_STACKSIZE=1G two NN+3N inputs that had crashed converge, and two finished runs repeat | 16O B0 emax 10 and 12: equal to Q4/ref12 at all 104 steps (runs/D1/crashF) | first version not confirmed, corrected (status: likely) |
 
 Product: `products/D1/BUILD` = builds/916139d since cycle 10 (baseline digits in runs/D1/xform3/H_B1_e8_s6); before that a5f1544 (H2: O_B1_e8_s6 E0 = baseline B1 -126.392345185; T5 tested on e8c2cef), `products/D1/USAGE.md`, `products/D1/TESTS.md`. Later builds: e0f6d48 (NAT_frozen, removed-norm printout), a5f1544 (NAT_occ_imsrg, tested in dset; its transform does not work), 27b2492 (transform at equal emax, tested).
 
 ## What is still open
 
 - Transform: the hybrid (B5) at different emax has no known answer. Build 916139d stops for 21 of Q1's 33 B0 densities (trace limit 1e-8); 43f9269 (limit 1e-6) is queued.
-- Crash: crashF (63406398) has two runs left; the positive control crashG (63428847) is queued.
+- Crash: that the setting is the reason in crashF is inferred; envcheck (63436685) tests whether the export reaches a job, crashG (63428847) is the 2 MB control. Both queued.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
 - occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); the new flag NAT_occ_recompute is in build 43f9269 (63410782, queued).
 - One build for all threads: 43f9269 merges the transform fix, D2's product (storage cut, radius fix), and the 1e-6 trace tolerance for read densities. Test set mset (63410817, queued).
