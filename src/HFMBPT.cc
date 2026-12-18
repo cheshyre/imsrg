@@ -178,6 +178,7 @@ void HFMBPT::GetNaturalOrbitals()
       C.save(density_file_out + "_C_HO2HF.mat");
     }
   }
+  rho_HF = rho;  // keep the HF-basis rho; rho is overwritten later
   DiagonalizeRho();  // Find the 1b transformation that diagonalizes rho, but don't apply it to anything yet.
 
   double AfromTr = 0.0;
@@ -346,6 +347,25 @@ void HFMBPT::GetNaturalOrbitals()
 //*********************************************************************
 // Diagonalize the 1b density matrix
 //*********************************************************************
+// Recompute the occupations from the HF-basis density in the final C_HF2NAT (after re-sort and hybrid orthogonalization).
+void HFMBPT::RecomputeNATOccupations()
+{
+  arma::mat rho_nat = C_HF2NAT.t() * rho_HF * C_HF2NAT;
+  auto saved_flags = std::cout.flags();
+  auto saved_prec = std::cout.precision();
+  for ( auto i : modelspace->all_orbits)
+  {
+    Orbit& oi = modelspace->GetOrbit(i);
+    double new_occ = rho_nat(i,i);
+    std::cout << "occ_nat_recompute " << oi.n << " " << oi.l << " " << oi.j2 << " " << oi.tz2
+              << " " << std::setprecision(10) << oi.occ_nat << " " << new_occ << std::endl;
+    std::cout.flags(saved_flags);
+    std::cout.precision(saved_prec);
+    Occ(i) = new_occ;
+    oi.occ_nat = std::abs(new_occ);
+  }
+}
+
 void HFMBPT::DiagonalizeRho()
 {
   for (auto& it : Hbare.OneBodyChannels)

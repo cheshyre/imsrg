@@ -32,6 +32,7 @@ class HFMBPT : public HartreeFock
     arma::mat C_HO2NAT; // transforamtion coefficients, 1st index ho, 2nd index NAT basis
     arma::mat C_HF2NAT; // transforamtion coefficients, 1st index hf, 2nd index NAT basis
     arma::vec Occ; // Occupation number
+    arma::mat rho_HF; // HF-basis density matrix saved in GetNaturalOrbitals
 
     bool use_NAT_occupations; // Option to use occupations from (if true) density matrix, or (if false) use naive filling.
     std::string NAT_order; // The default is to order by occupation
@@ -51,6 +52,7 @@ class HFMBPT : public HartreeFock
     void DensityMatrixHH(Operator& H);
     void DensityMatrixPH(Operator& H);
     void DiagonalizeRho();
+    void RecomputeNATOccupations();
     void PrintOccupation();
     // Replace hole states with HF and reorthogonalize rest of basis
     void UseHFForHoleStates();

@@ -145,6 +145,7 @@ int main(int argc, char** argv)
   bool write_HF_ops = parameters.s("write_HF_ops") == "true";  // added by Antoine Belley
   bool use_HF_reference_in_NAT = parameters.s("use_HF_reference_in_NAT") == "true";
   bool NAT_occ_imsrg = parameters.s("NAT_occ_imsrg") == "true";
+  bool NAT_occ_recompute = parameters.s("NAT_occ_recompute") == "true";
   bool use_HF_valence_in_NAT = parameters.s("use_HF_valence_in_NAT") == "true";
   bool NAT_write_density = parameters.s("NAT_write_density") == "true";
   std::string NAT_density_file = parameters.s("NAT_density_file");
@@ -650,6 +651,7 @@ if (opff.file2name != "") {
 	      hf.UseHFForHoleStates();
       }
     }
+    if (NAT_occ_recompute) hf.RecomputeNATOccupations();
     HNO = hf.GetNormalOrderedHNAT( hno_particle_rank );
 
 //  SRS: I'm commenting this out because this is not reasonably-expected default behavior
