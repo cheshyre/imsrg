@@ -66,3 +66,5 @@
 3. **Reruns and e_big 12 go to the shared queue as half-node jobs** (tools/gen_shared.py). Reason: shared jobs of 04:26Z started at 07:38Z, while our full-node jobs of 02:11Z are still pending. p8b, p10h and p10hca stay queued, because their B1/B2 runs and part of their B4/B5 runs are needed.
 4. **p12mp (63396226, 63396230) cancelled and replaced by p12s.** Reason: they were submitted without OMP_STACKSIZE=1G, and D1 advises resubmitting pending jobs with an IMSRG space of e 9 or more (products/D1/CRASH.md).
 5. **No worker cards this cycle.** Reason: extraction and submission were a few commands with existing tools. The finding goes to a checker.
+6. **Comparison pairs**: besides the charter's ratios to B1, report B5/B2, which changes only the density (checker of F-Q2-002).
+7. **F-Q2-002 stays "likely"** although the checker confirmed all numbers, because D1 asks to wait for crashF before a verdict rests on e 10 and e 12 runs made without OMP_STACKSIZE=1G.

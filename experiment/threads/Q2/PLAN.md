@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 7 (hour 19). First B4/B5 results: 40Ca and 48Ca EM1.8/2.0, e_big 10, e_small 6 and 8 (F-Q2-002): no energy gain over B1, charge-radius error 10 to 40% smaller. All B4/B5 runs of 16O at e_big 10 (p10o) stopped without a flow, because the IMSRG(2) density misses A by just over the 1e-8 trace limit of build e8c2cef. Build 1e46cfc allows 1e-6 for a density read from file; the reruns wait for it. Q1's 16O density at e 12 is finished. e_big = e_dens everywhere until D1 announces the transform.
+Cycle 7 (hour 19). First B4/B5 results: 40Ca and 48Ca EM1.8/2.0, e_big 10, e_small 6 and 8 (F-Q2-002): no energy gain over B1, charge-radius error 22 to 40% smaller at e_small 6 and 10 to 17% at e_small 8. All B4/B5 runs of 16O at e_big 10 (p10o) stopped without a flow, because the IMSRG(2) density misses A by just over the 1e-8 trace limit of build e8c2cef. Build 1e46cfc allows 1e-6 for a density read from file; the reruns wait for it. Q1's 16O density at e 12 is finished. e_big = e_dens everywhere until D1 announces the transform.
 
 ## Hypotheses under test
 
