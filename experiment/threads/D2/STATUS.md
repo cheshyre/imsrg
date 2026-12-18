@@ -1,3 +1,5 @@
+Cycle 7, 2026-12-18T00:07Z, started.
+
 Waiting for jobs on fixed build 97a9ca8 (lowE3f, chk2b, fix9, unit-norep) and the unit_test mode=proj build + run (1d0d6f6, unit-proj) to finish checks 2, 3, 5.
 
 Cycle 6, 2026-12-17T23:55Z (closed). Done criteria met: check 1; check 4 (empty list, both branches); check 5 for dE/occnat/thesis; check 2 energy in 2 nontrivial cases (F-D2-008); check 3 for no-repeated-orbit lists (F-D2-007).
