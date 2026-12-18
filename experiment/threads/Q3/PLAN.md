@@ -6,15 +6,15 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 5, hour ~8. At the full emax_3body-4 space (4,12), dE_N7 in B2 moves <= 0.016 MeV per +2 in e_small (e4-e8), in B0 0.08-0.18 MeV (F-Q3-005). emax_3body 4 -> 6 still changes dE_N7 by 0.2-0.4 MeV, so no truncation is converged yet; (6,12) at e6 is running (q3-n7t3-xl, ~1170 s/step). Level-3 pilot at e_big 8 (B4/B5 from Q1's B0 density) ran: B4x8 dE_N7 at (4,12) e4 -0.034 vs B2x8 -0.118 MeV; e_small steps not yet available at equal truncation beyond (2,6)/(4,8). Triples wait for D1's fix (directive).
+Cycle 6, hour ~11. e_big-8 pilot e4->e6 at (4,12): B4x8/B5x8 step like B1x8/B2x8 (-0.021..-0.033 MeV, F-Q3-006); e_big-10 pilot queued (q3-l3p3-*). Perturbative triples removed from Q3 by steering (2026-12-17). Cycle 5 state: At the full emax_3body-4 space (4,12), dE_N7 in B2 moves <= 0.016 MeV per +2 in e_small (e4-e8), in B0 0.08-0.18 MeV (F-Q3-005). emax_3body 4 -> 6 still changes dE_N7 by 0.2-0.4 MeV, so no truncation is converged yet; (6,12) at e6 is running (q3-n7t3-xl, ~1170 s/step). Level-3 pilot at e_big 8 (B4/B5 from Q1's B0 density) ran: B4x8 dE_N7 at (4,12) e4 -0.034 vs B2x8 -0.118 MeV; e_small steps not yet available at equal truncation beyond (2,6)/(4,8). Triples wait for D1's fix (directive).
 
 ## Hypotheses under test
 
 | ID | Hypothesis | Test | Expected if true | Status |
 |---|---|---|---|---|
-| H3a | Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-ns-* (no Omega split), 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | no-split steps equal in B0 and B1/B2 (e6->e8 -0.24 vs -0.21), but values doubtful (F-Q3-004); not usable without a code fix (P1) |
+| H3a | (closed by steering 2026-12-17, parked P2) Triples correction changes less between successive e_small in B2 than in B0 | q3-tri-ns-* (no Omega split), 16O and 40Ca, e_small 4-10 | smaller |dE_T(e)-dE_T(e-2)| for B2 | no-split steps equal in B0 and B1/B2 (e6->e8 -0.24 vs -0.21), but values doubtful (F-Q3-004); not usable without a code fix (P1) |
 | H3b | N7 correction E(N7)-E(IMSRG2) converges faster in e_small in NAT bases than HF | q3-n7p-*, q3-n7t2-nat | smaller differences for B2 at converged truncation | at (4,12): B2 steps <= 0.016 MeV, B0 0.08-0.18 (F-Q3-005, established; may reflect B2's fixed three-body orbitals: control q3-hf14-*); emax_3body 6 series queued (q3-n7t3-xl, q3-n7t4-*); open |
-| H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | q3-l3p-s/m (e_big 8, e_small 4/6, equal-binary B1/B2 partners) | smaller differences for B4/B5 | pilot e_big 8 done (density read 190 entries, skipped 0); e6 (4,12)/(6,9) queued (q3-l3p2-*); pilot only until Q2 reports T4 |
+| H3c | Bases from the IMSRG(2) density (B4/B5) beat B1/B2 on H3a/H3b | q3-l3p-s/m (e_big 8, e_small 4/6, equal-binary B1/B2 partners) | smaller differences for B4/B5 | pilot e_big 8 done (density read 190 entries, skipped 0); e6 (4,12) done: steps equal to B1/B2 (F-Q3-006); e6 (6,9) running (q3-l3p2-l); e_big 10 e4/6/8 (4,12) queued (q3-l3p3-*); pilot only until Q2 reports T4 |
 
 ## Next cycles
 
@@ -24,7 +24,9 @@ Cycle 5, hour ~8. At the full emax_3body-4 space (4,12), dE_N7 in B2 moves <= 0.
 4. Cycle 4 (done): collected 99 runs, F-Q3-004; queued tier 3 (q3-n7t3-m/l/xl) and level-3 pilot (q3-l3p-s/m).
 5. Cycle 5 (done): collected 139 runs, F-Q3-005, queued tier 4 (q3-n7t4-m/l/xl), q3-l3p2-m/l and the frozen-HF14 control q3-hf14-n7/i2 (F-Q3-005 check).
 6. Cycle 6+: collect NAT (4,10)/(4,12), tier 3, pilot; e3max/emax_3body curve per basis and e_small; decide whether B4/B5 go to e_big 14 (needs D1 `transform` or a Q1 HF-basis density at e_big 14).
-7. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
+7. Cycle 6 (now): collected 161 runs; F-Q3-006; e_big-10 pilot q3-l3p3-s/m/l (Q3-6-A).
+8. Cycle 7+: collect (6,12) e6, tier 4, hf14 control, l3p2-l, l3p3; e_small table at emax_3body 6 for B0 vs B2; B4/B5 vs B1/B2 steps at e_big 10.
+9. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
 
 ## Run sets
 
@@ -48,11 +50,14 @@ Cycle 5, hour ~8. At the full emax_3body-4 space (4,12), dE_N7 in B2 moves <= 0.
 | q3-n7t4-m | N7 B0/B2 e10 (4,10),(4,12) | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 5 (63382109) |
 | q3-n7t4-l | N7 B0/B2 e10 (6,9) | 2 | cpu-1x128, 14:00:00 | <= 28 | submitted cycle 5 (63382112/13) |
 | q3-n7t4-xl | N7 B0/B2 e8 (6,12) | 2 | cpu-1x128, 40:00:00 | <= 80 | submitted cycle 5 (63382114/15) |
-| q3-l3p2-m | pilot B1/B2/B4/B5 e_big 8, e6 (4,12) | 4 | cpu-4x32, 04:00:00 | <= 4 | submitted cycle 5 (63382100) |
+| q3-l3p2-m | pilot B1/B2/B4/B5 e_big 8, e6 (4,12) | 4 | cpu-4x32, 04:00:00 | <= 4 | done, 4/4 rc 0 (63382100) |
 | q3-hf14-n7 | control: B0 orbitals from emax-14 HF, N7 (4,12) e4/6/8 + IMSRG2 e4 | 4 | cpu-4x32, 05:00:00 | <= 5 | submitted cycle 5 (63382261) |
 | q3-hf14-i2 | control: IMSRG2 partners e6/e8 | 2 | cpu-4x32, 01:30:00 | <= 1.5 | submitted cycle 5 (63382262) |
-| q3-l3p2-l | pilot B1/B2/B4/B5 e_big 8, e6 (6,9) | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 5 (63382105) |
+| q3-l3p2-l | pilot B1/B2/B4/B5 e_big 8, e6 (6,9) | 4 | cpu-4x32, 10:00:00 | <= 10 | running (63382105) |
+| q3-l3p3-s | pilot e_big 10: IMSRG(2) partners B1/B2/B4/B5 x10, e4/6/8 | 12 | cpu-8x16, 01:30:00 | <= 3 | submitted cycle 6 (63388888/89) |
+| q3-l3p3-m | pilot e_big 10: N7 (4,12) e4/e6 | 8 | cpu-4x32, 03:00:00 | <= 6 | submitted cycle 6 (63388890/91) |
+| q3-l3p3-l | pilot e_big 10: N7 (4,12) e8 | 4 | cpu-4x32, 05:00:00 | <= 5 | submitted cycle 6 (63388892) |
 
 ## Stop rule
 
-`done` when (1) `products/Q3/N7_COSTS.md` exists (due hour 48) and (2) by hour 192 a table of the N7 and triples corrections vs e_small for MP2-based (B1, B2) and IMSRG-density-based (B4/B5) bases exists with a verdict on "corrections change less between successive e_small than with B1 or B2".
+`done` when (1) `products/Q3/N7_COSTS.md` exists (due hour 48) and (2) by hour 192 a table of the N7 correction vs e_small (triples dropped by steering 2026-12-17) for MP2-based (B1, B2) and IMSRG-density-based (B4/B5) bases exists with a verdict on "corrections change less between successive e_small than with B1 or B2".

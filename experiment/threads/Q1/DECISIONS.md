@@ -54,3 +54,11 @@
 35. **F-Q1-005 written** from Q1-6-C (16O EM1820 ratio stable e8 -> e10; MP2 negatives appear at e10/e12); sent to a checker this cycle.
 36. **No more jobs this cycle.** Queued work: d12 (48 h job, running), d10 40Ca/48Ca, b0e8sb, hard10gpu (6 GPU jobs), mp2e10h. NEXT = jobs; b0e8sb (~2-3 h) is the next trigger, for same-build subspace angles.
 37. **F-Q1-005 established** after the checker confirmed every number; settings text corrected (emax_imsrg 8 at e8, build of the e8 B0 run gpu2, counts are p+n), noise argument replaced by the checker's evidence.
+
+## Cycle 7, 2026-12-18T00:07Z
+
+38. **d10 finished with rc 0 for all 6 runs** (no crash, directive Q1.6 does not apply); 5 of 6 hard10gpu runs rc 0, Ca40 DN2LOGO394 still running. Three task cards: A publishes 40Ca/48Ca e10 (completes done criterion 1 once B2 passes), B publishes the 16O hardness e10 densities and checks GPU vs CPU at e10, C compares MP2/IMSRG(2) at e10 for 40Ca/48Ca and tabulates the IMSRG(2) hardness at e10.
+39. **The GPU 16O EM1820 e10 run is not published:** the CPU run of the same name is already the product; the GPU run serves as the GPU-vs-CPU check.
+40. **No new jobs this cycle.** Queued: d12 (running, to ~hour 50), b0e8sb (pending, 11 runs), mp2e10h (pending), Ca40 DN2LOGO394 e10 GPU (running). A same-build B0 e10 set for e_small 10 angles is decided after b0e8sb shows whether the build difference matters for the OBDM at all (if b0e8sb and the baseline/gpu B0 e8 densities agree to ~1e-10, existing e10 densities can be used directly).
+41. **F-Q1-006 established** after the checker confirmed every number from raw OBDM files; added: emax_imsrg 6 vs 8 of the MP2 runs, 16O row, e3max 24 caveat, GPU=CPU measured for 16O only, two-point limit. Done criterion 1 is met: B2 densities at e_dens 8 and 10 exist and pass T1-T3 for 16O, 40Ca, 48Ca (products, Q1-6-B, Q1-7-A).
+42. **Q1-7-C's "rc 38" for Ca40 DN2LOGO394 e10 is wrong:** the run has no rc file and job 63382161 is RUNNING (nat.py jobs, 00:4xZ), in the OBDM step. It is collected when it ends.

@@ -18,10 +18,12 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 ## What is still open
 
 - Check 4, other branch: part/c4-e3-empty-nosep (build 1ed0a9e) rc 0, E = -127.811509989 = IMSRG(2), 0 stored 3b elements (measured, data/part.csv; not separately checked by a second agent).
-- Cycle 6 jobs on build 97a9ca8: lowE3f 63386920 (E3max, check 5 and 2), chk2b 63386922 (check 2, nontrivial eps), fix9 63386924 (F-D2-009 effect on Rp2), unit-norep 63386926 (check 3 norep subsets, crash regression).
+- Cycle 6 jobs on build 97a9ca8: lowE3f 63386920 (E3max, check 5 and 2), chk2b 63386922 (check 2, nontrivial eps), fix9 63386924 (F-D2-009 effect on Rp2) still pending at 2026-12-18T00:07Z.
+- unit-norep (job 63386926) is invalid: run with the 97a9ca8 unit_test, which ignores kept lists (data/unit-norep.csv, DECISIONS 2026-12-18T00:20Z). Rerun as unit-norep2 on build 1d0d6f6 (job 63388761). No conclusion drawn from it.
+- n7e4 (cycle 7): check 2 at emax 4, emax_3body 4, e3max 8 with N7, 4 storage/projection pairs (data/n7e4-runs.txt, job 63388844, pending).
 
 - Check 2: Rp2 differs in both nontrivial pairs (card D2-5-Z reads code); more nontrivial pairs incl. e3max < 3*emax_3body in run list chk2b (data/chk2b-runs.txt, on build dba0388). lowE3 (job 63382166, build 654e758) uses only trivial eps; it counts for check 5 E3max and as a crash test.
-- Check 3: comm330ss (and comm132ss at e1E3) is not tested by norep lists with He4; needs the projection reference. Repeated-orbit failures may be a test-harness artifact (RandomOp), PARKED. unit-norep (runs/D2/unit-norep, 10 runs) waits for build dba0388.
+- Check 3: comm330ss (and comm132ss at e1E3) is not tested by norep lists with He4; needs the projection reference. Repeated-orbit failures may be a test-harness artifact (RandomOp), PARKED. unit-norep2 (runs/D2/unit-norep2) waits for build 1d0d6f6.
 - Kept-list crash at e3max < 3*emax_3body: located (gdb, comm331ss_expand_impl -> GetKetIndex_withRecoupling -> GetLocalIndex); fix dba03885 builds in job 63382230 (pending).
 - Check 4 with a nontrivial list; dE3max builder tested only as the 'dE' list (count3b now reproduces it independently, data/count3b-dE.csv).
 - The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2), OccNat3Cut 1e-6 does not.

@@ -17,9 +17,9 @@ Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check
 
 ## Next cycles
 
-1. Cycle 7 (jobs finish): read lowE3f (check 5 E3max via tools/check5.py; check 2 at e3max < 3*emax_3body), chk2b (check 2 energy and Rp2 at nontrivial eps), fix9 (Rp2 old vs new build: F-D2-009 effect size; s/j Rp2 equal?), unit-norep (check 3 norep subsets, k50 no crash). If unit_test build (AD) passed: submit unit-proj (shared 8, ~0.06 node-hours).
-2. Cycle 8: unit-proj read -> check 3 for all 7 incl. comm330ss and repeated-orbit lists; findings + checker. Merge the unittest branch (contains proj) into a product branch; product build = that build.
-3. Then: N7 at emax 4 e3b4 E8 for one cut (storage vs projection, cost ~1 node-hour from mn-e4-n7-e3b4-E8 wall 2820 s); final products by hour 144.
+1. Cycle 8 (jobs finish): read lowE3f (check 5 E3max via tools/check5.py; check 2 at e3max < 3*emax_3body), chk2b (check 2 energy and Rp2 at nontrivial eps), fix9 (Rp2 old vs new build: F-D2-009 effect size; s/j Rp2 equal?), unit-norep2 (check 3 norep subsets, k50 no crash), unit-proj (check 3 mode=proj), parsed by tools/parse_unit.py (card AG).
+2. Cycle 8-9: unit-proj read -> check 3 for all 7 incl. comm330ss and repeated-orbit lists; findings + checker. Merge the unittest branch (contains proj) into a product branch; product build = that build.
+3. n7e4 read (check 2 at production-like size, queued in cycle 7); final products by hour 144.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -36,7 +36,9 @@ Checks 1, 4 (empty list, both branches), 5 (dE/occnat/thesis) established. Check
 | fix9 | F-D2-009 test: chk2 nontrivial pairs + none refs on 97a9ca8 | 8 | cpu-8x16 | 0.5 | job 63386924 |
 | lowE3f | checks 2, 5 at e3max < 3*emax_3body, build 97a9ca8 | 16 | cpu-16x8 | 0.75 | job 63386920 |
 | unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | job 63387211, after build 1d0d6f6 (63386993) |
-| unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.06 | job 63386926 (97a9ca8) |
+| unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.03 | done, INVALID (97a9ca8 unit_test ignores lists) |
+| unit-norep2 | same as unit-norep on 1d0d6f6 | 8 | shared 8 | 0.06 | job 63388761 (after build) |
+| n7e4 | check 2 at emax 4 e3b4 E8, N7, 4 s/j pairs | 8 | cpu-8x16 | 1.5 | job 63388844 |
 | lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
 | chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | done, F-D2-008 |
