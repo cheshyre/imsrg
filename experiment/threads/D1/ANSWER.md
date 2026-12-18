@@ -9,15 +9,17 @@ Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to bu
 | F-D1-003 | In truncated IMSRG spaces OccNat3Cut sees occ 0/1 and cuts all of IMSRG(3); NAT_occ_imsrg=true fixes it | D0 (flag off) ||Omega_3|| = 0 at every step; D1 on: kept 1886 of 2099, E0 -121.742968581; D2 (read file) = D1 to 9 decimals (runs/D1/dset) | yes |
 | F-D1-004 | The transform reproduces B1/B2 at equal emax; the one run at different emax read nothing | dE0 = 0 at 9 decimals for X_B1, X_B2 at 8->6; 0 of 190 entries at 8->10 (runs/D1/xform2) | yes |
 | F-D1-005 | The crash after flow step 0 is likely an OpenMP thread stack overflow in LibSci dgemm; OMP_STACKSIZE=1G avoids it | 2 of 2 crashing inputs run with it, same digits as the OpenBLAS build (runs/D1/crashA-D) | yes (status: likely; NN-only inputs) |
+| F-D1-006 | Q1's 33 B0 densities can be paired with the HO->HF matrices of Q1's MP2 runs | elementwise agreement to 5e-7, radii to 1.6e-9 (data/transform_pairs.csv) | yes |
 
 Product: `products/D1/BUILD` = builds/a5f1544 since cycle 3 (H2: O_B1_e8_s6 E0 = baseline B1 -126.392345185; T5 tested on e8c2cef), `products/D1/USAGE.md`, `products/D1/TESTS.md`. Later builds: e0f6d48 (NAT_frozen, removed-norm printout), a1e4b71 (NAT_density_basis=transform, untested), a5f1544 (NAT_occ_imsrg, untested; contains all of the above).
 
 ## What is still open
 
-- Transform at different emax (B4/B5 with e_big > e_dens, needed by Q2 and Q3): the writer's orbit lookup was empty; fixed in 916139d (build 63406292, queued). Test xform3 (63406309, queued) has known answers: X_B1 at emax 10 and 14 -> 6 must give -126.392345185, Y_B1 at emax 10 must give -126.417390051.
+- Transform at different emax (B4/B5 with e_big > e_dens, needed by Q2 and Q3): the writer's orbit lookup was empty; fixed in 916139d (build 63406292, CHECK passed). Test xform3 (63406309, queued) has known answers: X_B1 at emax 10 and 14 -> 6 must give -126.392345185, Y_B1 at emax 10 must give -126.417390051.
 - Crash: crashE (63406296, queued) finds the smallest sufficient stack size. crashF (63406398, queued) tests the setting on NN+3N runs at emax 10 and 12, and repeats two finished emax 10 and 12 runs to exclude silent corruption in runs made without it.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
-- Hybrid occ_nat keeps pre-orthogonalization eigenvalues (PARKED.md, code reading).
+- occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); the new flag NAT_occ_recompute is in build 43f9269 (63410782, queued).
+- One build for all threads: 43f9269 merges the transform fix, D2's product (storage cut, radius fix), and the 1e-6 trace tolerance for read densities. Test set mset (63410817, queued).
 
 ## For the new production code
 
