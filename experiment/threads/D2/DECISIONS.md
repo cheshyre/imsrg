@@ -96,3 +96,5 @@
 - 2026-12-18T10:33Z (cycle 14). Waited 23 min inside the cycle for n7e4b/j, because its flow was three quarters done; both sides agree (addendum to F-D2-015, checked, restated as proposed).
 - No run for a partial thesis list at emax_3body 4 (about 0.25 node-hours): the code path after the list is built is the same for every metric, and thesis lists agree at emax_3body 3. Stated as untested in ANSWER.md.
 - No task cards: every open item waits for a queued job. No 48-hour queue: the remaining D2 runs are short tests. NEXT = jobs.
+- 2026-12-18T11:08Z (cycle 15). Job 63408241 (n7e4b-j) was reported as finished, but cycle 14 had already read and checked it. Final energies of s and j were read again from the flow files and agree with F-D2-015; no second check needed.
+- No task cards and no new runs: every open item of check 2 waits for the 7 pending jobs, and the case for each untested item (partial thesis list at emax_3body 4) was decided in cycle 14. No 48-hour queue, same reason as before. NEXT = jobs.
