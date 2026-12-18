@@ -1,4 +1,4 @@
-Open: no comparison at a converged three-body truncation exists yet; in 16O at fixed three-body space the IMSRG(3)-N7 correction is flat in e_small with MP2 orbitals at e_big 14 (B2) but not with HF orbitals (B0) (F-Q3-005; the frozen-HF14 control that interprets this is queued), and in the e_big-8 pilot IMSRG(2)-density orbitals (B4/B5) give the same e_small steps as MP2 orbitals (F-Q3-006) and 4 to 13% smaller steps in the three-body truncation from (4,8) on, which does not yet show faster convergence (F-Q3-007). The answer rests on IMSRG(3)-N7 only (steering of 2026-12-17). Confidence: open.
+Open: no comparison at a converged three-body truncation exists yet; in 16O at fixed three-body space (4,12) the IMSRG(3)-N7 correction is flat in e_small up to 10 with MP2 orbitals at e_big 14 (B2) but not with HF orbitals (B0) (F-Q3-005; the frozen-HF14 control that interprets this is running), and in the e_big-8 pilot IMSRG(2)-density orbitals (B4/B5) give the same e_small steps as MP2 orbitals (F-Q3-006) and 4 to 13% smaller steps in the three-body truncation from (4,8) on, which does not yet show faster convergence (F-Q3-007). The answer rests on IMSRG(3)-N7 only (steering of 2026-12-17). Confidence: open.
 
 ## Evidence
 
@@ -12,14 +12,15 @@ Open: no comparison at a converged three-body truncation exists yet; in 16O at f
 | F-Q3-004 (triples, not used: steering) | no-split triples -3.4 to -4.6 MeV in 16O scale with ||Omega||^2 (artifact likely); no consistent B0/NAT difference in e_small steps; no-split E(IMSRG2) shifted 0.29-0.45 MeV | steps e4->6/e6->8: B0 -0.84/-0.24, B2 -1.02/-0.21 MeV | yes (2026-12-17) |
 | F-Q3-003 (triples, not used: steering) | printed perturbative triples use only the last Magnus Omega piece (established) | value = -(0.9-1.5) x ||Omega_last||^2 in all 24 runs | yes (2026-12-17) |
 
-Numbers: measured energies, derived differences; tables data/n7_correction_cycle7.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
+Numbers: measured energies, derived differences; tables data/n7_correction_cycle8.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
 ## What is still open
 
-- emax_3body_imsrg convergence: B0/B2 (6,12) at e6 and e8 and (6,9) at e10 running (q3-n7t3-xl, q3-n7t4-xl, q3-n7t4-l); clean step (4,9) -> (6,9) queued (q3-n7t5-p/b).
-- e_small 10 at (4,12): B0 +0.170 MeV (step +0.033 from e8; F-Q3-005 addendum, not checked); B2 running.
-- Level 3 (pilot, G2/T4 open): e_big-10 series B1/B2/B4/B5 x10 at (4,12) e4/6/8 (q3-l3p3-*) and at (4,9), (6,9) e6/e8 (q3-l3p4-*), all pending. B4/B5 at e_big 14 is blocked on D1's transform.
-- Control for F-Q3-005: B0 orbitals from emax-14 HF, truncated to e_small 4/6/8, N7 at (4,12) (q3-hf14-n7/i2, pending).
+- Convergence at emax_3body_imsrg 6: the unfinished (6,12) flows at e6 (q3-n7t3-xl, steps 38 and 42) give dE_N7 of about +0.08 MeV (B0) and -0.41 MeV (B2), against +0.560 and +0.124 at (6,9). Preliminary, not checked. So (6,9) is not converged in e3max_imsrg; one (6,15) run (q3-n7t6-xl, B2 e6) tests whether (6,12) is.
+- e_small 10 at (4,12): B0 +0.170 MeV (step +0.033 from e8), B2 -0.130 MeV (step +0.001) (F-Q3-005 addendum, CHECKSTATE).
+- Running: (6,9) at e10 and (6,12) at e8 in B0/B2 (q3-n7t4-l, q3-n7t4-xl). Pending: clean step (4,9) -> (6,9) (q3-n7t5-p/b).
+- Level 3 (pilot because e_big < 14; gate G2 is met, F-Q2-001): e_big-10 series B1/B2/B4/B5 x10 at (4,12) e4/6/8 (q3-l3p3-*) and at (4,9), (6,9) e6/e8 (q3-l3p4-*), and at (6,12) e6 (q3-l3p5-m), all pending. B4/B5 at e_big 14 is blocked on D1's transform.
+- Control for F-Q3-005: B0 orbitals from emax-14 HF, truncated to e_small 4/6/8, N7 at (4,12) (q3-hf14-n7 running, its IMSRG(2) partners q3-hf14-i2 pending).
 - Triples: removed from Q3's comparison by steering (2026-12-17); parked (PARKED.md P2).
 
 ## For the new production code

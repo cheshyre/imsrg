@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 7, hour 14. At fixed three-body space, dE_N7 in B2 (e_big 14) is flat in e_small, B0 still moves by 0.033 MeV from e8 to e10 at (4,12) (F-Q3-005 and addendum); the frozen-HF14 control that decides what this means is pending. At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and change 4 to 13% less in the three-body truncation at e6 from (4,8) on (F-Q3-007, checked; not yet evidence of faster convergence). No basis is converged in emax_3body_imsrg. Steering: the verdict rests on IMSRG(3)-N7 only.
+Cycle 8, hour 15. At fixed three-body space (4,12), dE_N7 in B2 (e_big 14) is flat in e_small up to 10; B0 still moves by 0.033 MeV from e8 to e10 (F-Q3-005 and addendum). The frozen-HF14 control that decides what this means is running. At e_big 8, B4/B5 step like B1/B2 in e_small (F-Q3-006) and change 4 to 13% less in the three-body truncation at e6 from (4,8) on (F-Q3-007). The unfinished (6,12) flows move dE_N7 by about -0.5 MeV against (6,9) in B0 and B2: three-body convergence is the main obstacle to a verdict. The verdict rests on IMSRG(3)-N7 only (steering). Gate G2 is met (F-Q2-001).
 
 ## Hypotheses under test
 
@@ -24,10 +24,12 @@ Cycle 7, hour 14. At fixed three-body space, dE_N7 in B2 (e_big 14) is flat in e
 4. Cycle 4 (done): collected 99 runs, F-Q3-004; queued tier 3 (q3-n7t3-m/l/xl) and level-3 pilot (q3-l3p-s/m).
 5. Cycle 5 (done): collected 139 runs, F-Q3-005, queued tier 4 (q3-n7t4-m/l/xl), q3-l3p2-m/l and the frozen-HF14 control q3-hf14-n7/i2 (F-Q3-005 check).
 6. Cycle 6+: collect NAT (4,10)/(4,12), tier 3, pilot; e3max/emax_3body curve per basis and e_small; decide whether B4/B5 go to e_big 14 (needs D1 `transform` or a Q1 HF-basis density at e_big 14).
-7. Cycle 6 (now): collected 161 runs; F-Q3-006; e_big-10 pilot q3-l3p3-s/m/l (Q3-6-A).
-8. Cycle 7 (now): collected 185 runs; F-Q3-007; (4,9) runs q3-n7t5-* (Q3-7-A) and e_big-10 truncation runs q3-l3p4-* (Q3-7-B); cost map rows (Q3-7-C).
-9. Cycle 8+: (a) hf14 control: if B0x14 is flat in e_small like B2, F-Q3-005 is an effect of fixed orbitals, not of natural orbitals; (b) B0/B2 (6,12) at e6: if (6,9) -> (6,12) is still above 0.1 MeV, plan (6,12) for B2/B4/B5 at e_big 10; (c) l3p3: check "read N entries, skipped 0", then the e_small table at e_big 10.
-10. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
+7. Cycle 6 (done): collected 161 runs; F-Q3-006; e_big-10 pilot q3-l3p3-s/m/l (Q3-6-A).
+8. Cycle 7 (done): collected 185 runs; F-Q3-007; (4,9) runs q3-n7t5-* (Q3-7-A) and e_big-10 truncation runs q3-l3p4-* (Q3-7-B); cost map rows (Q3-7-C).
+9. Cycle 8 (now): collected 209 rows (1 newly finished N7 run and i2 B0x14 e4); F-Q3-005 addendum complete; q3-l3p5-m and q3-n7t6-xl (Q3-8-A); cost map rows (Q3-8-B).
+10. Cycle 9+: (a) hf14 control: if B0x14 is flat in e_small like B2, F-Q3-005 is an effect of fixed orbitals, not of natural orbitals; (b) finished (6,12) at e6 in B0/B2: write the finding on (6,9) -> (6,12); (c) l3p3: check "read N entries, skipped 0", then the e_small table at e_big 10; (d) (4,9) -> (6,9) at fixed e3max_imsrg.
+11. If (6,15) differs from (6,12) by more than 0.05 MeV: compare bases by the size of the remaining truncation steps at e6 and state that no truncation is converged; consider D1's NAT_occ_imsrg cut (products/D1/USAGE.md) to reach larger spaces. If not: (6,12) at e8 for the x10 bases is the verdict truncation.
+12. Later: verdict table N7 vs e_small for B0/B2/B4/B5 at the largest converged truncation; 40Ca N7 if 16O shows a difference.
 
 ## Run sets
 
@@ -63,6 +65,8 @@ Cycle 7, hour 14. At fixed three-body space, dE_N7 in B2 (e_big 14) is flat in e
 | q3-l3p4-s | pilot e_big 10: (4,9) e6/e8 | 8 | cpu-4x32, 02:45:00 | <= 5.5 | submitted cycle 7 (63396273/76/77/81) |
 | q3-l3p4-m | pilot e_big 10: (6,9) e6 | 4 | cpu-4x32, 06:15:00 | <= 6.25 | submitted cycle 7 (63396273/76/77/81) |
 | q3-l3p4-l | pilot e_big 10: (6,9) e8 | 4 | cpu-4x32, 10:00:00 | <= 10 | submitted cycle 7 (63396273/76/77/81) |
+| q3-l3p5-m | pilot e_big 10: (6,12) e6 | 4 | cpu-4x32, 36:00:00 | <= 36 | card Q3-8-A |
+| q3-n7t6-xl | B2 e6 (6,15): is (6,12) converged in e3max_imsrg | 1 | cpu-1x128, 48:00:00 | <= 48 | card Q3-8-A |
 
 ## Stop rule
 
