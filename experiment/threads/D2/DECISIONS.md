@@ -98,3 +98,7 @@
 - No task cards: every open item waits for a queued job. No 48-hour queue: the remaining D2 runs are short tests. NEXT = jobs.
 - 2026-12-18T11:08Z (cycle 15). Job 63408241 (n7e4b-j) was reported as finished, but cycle 14 had already read and checked it. Final energies of s and j were read again from the flow files and agree with F-D2-015; no second check needed.
 - No task cards and no new runs: every open item of check 2 waits for the 7 pending jobs, and the case for each untested item (partial thesis list at emax_3body 4) was decided in cycle 14. No 48-hour queue, same reason as before. NEXT = jobs.
+- 2026-12-18T19:20Z (cycle 16). Read real4/j-r-dE4, real4n, memomega and ca48: all agree; F-D2-017, checked, restated as proposed. The ca48 list drops only 1 of 1540 triples, so it is called a weak test.
+- New sets close and final (jobs 63437597, 63437599, 63437600, 63437601, 63437602; 0.47 node-hours requested, shared). The director asked for no further sets, but Matthias's steering of 2026-12-18 asks D2 to queue the final-build checks for the gap and overrides. close uses c63d4c3 so that it does not wait for the stuck build job; final depends on D1's build job 63410782 (afterok).
+- Less than 30 h of gap work is queued: D2 has no more useful runs, and filler would only lengthen the shared queue.
+- No task cards: the work was reading, short scripts and submissions by the lead, plus one nat-checker. NEXT = jobs, not `done`, because the two sets must be read once.
