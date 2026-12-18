@@ -187,10 +187,13 @@ void HFMBPT::GetNaturalOrbitals()
     AfromTr += rho(i,i) * (oi.j2+1);
   }
 
-  if(std::abs(AfromTr - A) > 1e-8)
+  // An IMSRG(2) density read from file misses A by a few 1e-8 (truncated commutators), so it gets a wider tolerance.
+  double trace_tol = (density_file_in != "none") ? 1e-6 : 1e-8;
+  if(std::abs(AfromTr - A) > trace_tol)
   {
-    std::cout << "Warning: Mass != Tr(rho)   " << A << " != " << AfromTr <<  std::endl;
-    exit(0);
+    std::cout << "Warning: Mass != Tr(rho)   " << A << " != " << AfromTr
+              << "  difference " << AfromTr - A << "  tolerance " << trace_tol << std::endl;
+    exit(1);
   }
   C_HO2NAT = C * C_HF2NAT;
 
@@ -1244,10 +1247,13 @@ void HFMBPT::UseHFForHoleStates() {
     AfromTr += rho(i,i) * (oi.j2+1);
   }
 
-  if(std::abs(AfromTr - A) > 1e-8)
+  // An IMSRG(2) density read from file misses A by a few 1e-8 (truncated commutators), so it gets a wider tolerance.
+  double trace_tol = (density_file_in != "none") ? 1e-6 : 1e-8;
+  if(std::abs(AfromTr - A) > trace_tol)
   {
-    std::cout << "Warning: Mass != Tr(rho)   " << A << " != " << AfromTr <<  std::endl;
-    exit(0);
+    std::cout << "Warning: Mass != Tr(rho)   " << A << " != " << AfromTr
+              << "  difference " << AfromTr - A << "  tolerance " << trace_tol << std::endl;
+    exit(1);
   }
   C_HO2NAT = C * C_HF2NAT;
 
@@ -1493,10 +1499,13 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
     AfromTr += rho(i,i) * (oi.j2+1);
   }
 
-  if(std::abs(AfromTr - A) > 1e-8)
+  // An IMSRG(2) density read from file misses A by a few 1e-8 (truncated commutators), so it gets a wider tolerance.
+  double trace_tol = (density_file_in != "none") ? 1e-6 : 1e-8;
+  if(std::abs(AfromTr - A) > trace_tol)
   {
-    std::cout << "Warning: Mass != Tr(rho)   " << A << " != " << AfromTr <<  std::endl;
-    exit(0);
+    std::cout << "Warning: Mass != Tr(rho)   " << A << " != " << AfromTr
+              << "  difference " << AfromTr - A << "  tolerance " << trace_tol << std::endl;
+    exit(1);
   }
   C_HO2NAT = C * C_HF2NAT;
 
