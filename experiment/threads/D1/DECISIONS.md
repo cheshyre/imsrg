@@ -76,3 +76,6 @@
 - 2026-12-18T19:12Z F-D1-010 was not confirmed in its first version. The lead had called the B2 flow converged from a stable energy, without checking the generator norm. Corrected; convergence is now read from the norm (criterion 1e-6).
 - 2026-12-18T19:12Z envcheck (63436685, 2 cpus, 2 min) submitted: no run records whether OMP_STACKSIZE exported before the submission arrives, and Q4's gap queue relies on it.
 - 2026-12-18T19:12Z NEXT=jobs: all remaining steps need queued jobs.
+- 2026-12-18T20:20Z (cycle 11) Build 43f9269 CHECK read: exit 0, EHF -104.7160805, Core Energy -142.649636, as in earlier builds. BUILD stays 916139d until mset and the gate pass. Reason: the CHECK does not touch the new flags, the read density, or truncated natural-orbital spaces.
+- 2026-12-18T20:20Z No copies of mset or the gate in another queue. Reason: the earlier copies filled the shared limit of pending jobs (2026-12-18T15:17Z).
+- 2026-12-18T20:20Z The cycle closes early with NEXT=jobs, no task cards. Reason: directive "all threads" 4; every open step needs one of the four queued jobs. The other jobs in the driver's list were D1's own cancellations (crashFs) or already evaluated in cycle 10 (crashF).

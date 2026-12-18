@@ -19,10 +19,10 @@ Product: `products/D1/BUILD` = builds/916139d since cycle 10 (baseline digits in
 
 ## What is still open
 
-- Transform: the hybrid (B5) at different emax has no known answer. Build 916139d stops for 21 of Q1's 33 B0 densities (trace limit 1e-8); 43f9269 (limit 1e-6) is queued.
+- Transform: the hybrid (B5) at different emax has no known answer. Build 916139d stops for 21 of Q1's 33 B0 densities (trace limit 1e-8); 43f9269 (limit 1e-6) is built and passed its CHECK; its tests are queued.
 - Crash: that the setting is the reason in crashF is inferred; envcheck (63436685) tests whether the export reaches a job, crashG (63428847) is the 2 MB control. Both queued.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
-- occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); the new flag NAT_occ_recompute is in build 43f9269 (63410782, queued).
+- occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); the new flag NAT_occ_recompute is in build 43f9269 (built; hybrid test in mset, queued).
 - One build for all threads: 43f9269 merges the transform fix, D2's product (storage cut, radius fix), and the 1e-6 trace tolerance for read densities. Test set mset (63410817, queued).
 
 ## For the new production code
