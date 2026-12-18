@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Q2 comparison table. Usage: table.py RUNS_CSV REF_CSV [OUT_CSV]
 RUNS_CSV: output of tools/extract.py (B0/B1/B2/B4/B5 runs). REF_CSV: data/q4_reuse.csv (+ B0 rows).
-E = E_imsrg2 (MeV), R = Rch (fm). Group = (interaction, nucleus, e_big, e_small).
+E = E_imsrg2 (MeV), R = Rch (fm). Group = (interaction, nucleus, hw, e_big, e_small). B0 reference key = (INTERACTION upper-case, nucleus, hw, e_big); blank hw in REF_CSV = 16.
 Reference (a): B0 row with rc=0 and the largest e_big for that (interaction, nucleus) in RUNS+REF.
 Reference (b): B0 row at e_big == group e_big (RUNS first, then REF).
 Ratios |d(Bx)|/|d(By)| for x in B4,B5 and y in B1,B2, for dE and dR, vs each reference.
@@ -22,6 +22,14 @@ def num(x):
     except (TypeError, ValueError):
         return None
 
+def hwk(r):
+    """hw key: float-normalised; blank hw (q4_reuse.csv has no hw column; Q4 references are hw 16, assumed) -> 16."""
+    v = num(r.get("hw"))
+    return "16" if v is None else ("%g" % v)
+
+def ikey(r):
+    return r["interaction"].upper()
+
 def verdict(r):
     if r is None: return ""
     if r <= 0.7: return "gain"
@@ -36,15 +44,15 @@ def main(a):
     runs, refs = load(a[0]), load(a[1])
     out_csv = a[2] if len(a) > 2 else "table_out.csv"
     allrows = [r for r in runs + refs if r["rc"] == "0" and num(r["E_imsrg2"]) is not None]
-    b0 = defaultdict(dict)  # (int,nuc) -> e_big -> row ; RUNS take precedence
+    b0 = defaultdict(dict)  # (INT,nuc,hw) -> e_big -> row ; RUNS take precedence
     for r in refs + runs:
         if r["basis"] == "B0" and r in allrows:
-            b0[(r["interaction"], r["nucleus"])][int(r["e_big"])] = r
+            b0[(ikey(r), r["nucleus"], hwk(r))][int(r["e_big"])] = r
     groups = defaultdict(dict)
     for r in runs:
         if r["basis"] in BASES and r["e_small"] != "":
-            groups[(r["interaction"], r["nucleus"], int(r["e_big"]), int(r["e_small"]))][r["basis"]] = r
-    cols = ["interaction", "nucleus", "e_big", "e_small"] + \
+            groups[(r["interaction"], r["nucleus"], hwk(r), int(r["e_big"]), int(r["e_small"]))][r["basis"]] = r
+    cols = ["interaction", "nucleus", "hw", "e_big", "e_small"] + \
            [f"{b}_{q}" for b in BASES for q in ("E", "Rch")]
     for ref in ("a", "b"):
         cols += [f"ref{ref}_e", f"ref{ref}_E", f"ref{ref}_Rch"]
@@ -54,16 +62,16 @@ def main(a):
                 cols += [f"ref{ref}_{q}_{x}/{y}", f"ref{ref}_{q}_{x}/{y}_verdict"]
     rows = []
     for key in sorted(groups):
-        inter, nuc, eb, es = key
+        inter, nuc, hw, eb, es = key
         g = groups[key]
-        row = dict(zip(cols[:4], map(str, key)))
+        row = dict(zip(cols[:5], map(str, key)))
         val = {}
         for b in BASES:
             E = num(g[b]["E_imsrg2"]) if b in g and g[b]["rc"] == "0" else None
             R = num(g[b]["Rch"]) if b in g and g[b]["rc"] == "0" else None
             val[b] = (E, R)
             row[f"{b}_E"], row[f"{b}_Rch"] = fmt(E, 6), fmt(R, 5)
-        cands = b0.get((inter, nuc), {})
+        cands = b0.get((inter.upper(), nuc, hw), {})
         refa = cands[max(cands)] if cands else None
         refb = cands.get(eb)
         for tag, rr in (("a", refa), ("b", refb)):
@@ -92,14 +100,14 @@ def main(a):
     # Markdown
     for tag, name in (("a", "large-space B0 (max e_big)"), ("b", "B0 at e_big of group")):
         print(f"\n### Reference ({tag}): {name}\n")
-        hdr = ["int", "nuc", "eb", "es", "refe"] + [f"dE {b}" for b in BASES] + [f"dR {b}" for b in BASES] + \
+        hdr = ["int", "nuc", "hw", "eb", "es", "refe"] + [f"dE {b}" for b in BASES] + [f"dR {b}" for b in BASES] + \
               [f"dE {x}/{y}" for x, y in PAIRS] + [f"dR {x}/{y}" for x, y in PAIRS]
         print("| " + " | ".join(hdr) + " |")
         print("|" + "---|" * len(hdr))
         for r in rows:
             if not r.get(f"ref{tag}_e"):
                 continue
-            c = [r["interaction"], r["nucleus"], r["e_big"], r["e_small"], r[f"ref{tag}_e"]]
+            c = [r["interaction"], r["nucleus"], r["hw"], r["e_big"], r["e_small"], r[f"ref{tag}_e"]]
             c += [r[f"ref{tag}_dE_{b}"] for b in BASES] + [r[f"ref{tag}_dR_{b}"] for b in BASES]
             for q in ("dE", "dR"):
                 for x, y in PAIRS:

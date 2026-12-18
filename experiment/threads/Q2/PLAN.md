@@ -29,10 +29,10 @@ Cycle 3 (hour 13). No B1/B2/B4/B5 run has finished. Gate G2 still lacks T4: buil
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
 | t4 | T4 perturbative limit | 10 | cpu-16x8, 0.5 h | 0.5 | waits for build a2e0edd |
-| p8b | B1/B2/B4/B5, e_big 8, 16O/40Ca/48Ca, 5 interactions, 16O also at hw 12, 20 (NNLOsat 12, 14) | 96 | cpu-32x4, 1 h | 3 | task Q2-3-A; replaces d8own, p8, d8ca394, p8ca394 (cancelled) |
+| p8b | B1/B2/B4/B5, e_big 8, 16O/40Ca/48Ca, 5 interactions, 16O also at hw 12, 20 (NNLOsat 12, 14) | 96 | cpu-32x4, 1 h | 3 | jobs 63393992, 63393993, 63393996; replaces d8own, p8, d8ca394, p8ca394 (cancelled) |
 | p10o | 16O EM1.8/2.0, e_big 10, es 6/8 | 8 | cpu-8x16, 1.5 h | 1.5 | job 63382354 |
 | p10ca | 40Ca and 48Ca EM1.8/2.0, e_big 10, es 6/8 | 16 | cpu-8x16, 2.5 h | 5 | jobs 63387159, 63387160 |
-| p10h, p10hca | 16O four hard interactions, 40Ca DN2LOGO394, e_big 10, es 6/8 | 32 + 8 | cpu-8x16, 1.5 h and 2.5 h | 8.5 | task Q2-3-B |
+| p10h, p10hca | 16O four hard interactions, 40Ca DN2LOGO394, e_big 10, es 6/8 | 32 + 8 | cpu-8x16, 1.5 h and 2.5 h | 8.5 | jobs 63393994, 63393995, 63394001, 63394002; 63394003 (p10hca) |
 | p12 | 16O, 40Ca EM1.8/2.0, e_big 12, es 6/8/10 | 24 | cpu-6x21 | about 12 (assumed) | waits for Q1 d12 |
 
 ## Stop rule
