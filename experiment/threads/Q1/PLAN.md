@@ -15,7 +15,7 @@ Cycle 12: the hardness series is complete at emax 8 and 10 for 16O and 40Ca (F-Q
 | H1 | MP2 occupations differ from IMSRG(2) occupations mostly in the near-Fermi blocks (holes and first particle shell) | per-block occupation differences, HF basis, e_dens 8 | largest |Δn| in p, sd blocks for 16O | holds at e8 and e10 (F-Q1-004, F-Q1-006) |
 | H2 | The difference grows with interaction hardness | 16O and 40Ca, five interactions, e8 and e10 | subspace loss rises along the series | integrated depletion: opposite (F-Q1-004); subspace loss: rises EM1820 -> EM2020 -> EM2220 -> NNLOsat in 16O and 40Ca at e8 and e10 at e_small 6; in 40Ca at e_small 4 it falls inside the EM family (F-Q1-007, F-Q1-008) |
 | H3 | Negative IMSRG(2) occupations are small and few | count/size per density | none or below 1e-3 | holds at e8 and e10 (none at all); open at e12 |
-| H4 | Subspaces kept by MP2 and IMSRG(2) occupations differ little at large e_small, more at small | occupation loss and principal angles | loss falls as e_small grows | holds for EM1820 in 40Ca and 48Ca; not for NNLOsat at e10 with the signed order (16O 2.0e-2 to 2.5e-2, 40Ca 4.2e-2 to 6.4e-2); with the absolute order it falls at e_small 8 to 1.0e-3 and 9.6e-3 (F-Q1-008) |
+| H4 | Subspaces kept by MP2 and IMSRG(2) occupations differ little at large e_small, more at small | occupation loss and principal angles | loss falls as e_small grows | holds at e10 from e_small 6 to 8 in 9 of 11 cases; NNLOsat 1.0e-2 -> 1.0e-3 (16O), 4.8e-2 -> 9.6e-3 (40Ca) (F-Q1-008) |
 
 ## Next cycles
 
@@ -24,8 +24,9 @@ Each task card below is written; dispatch it when its job set has ended.
 1. mp2hw8: Q1-10-B (loss at hw 12, 20; NNLOsat 12, 14). Then update F-Q1-009.
 2. mp2e12: Q1-11-C (negative MP2 occupations at emax 8, 10, 12).
 3. d12, 40Ca member (limit at about 2026-12-19T13:14Z): needs mp2e12 as partner; loss at e_small 4 to 10. Cards as Q1-12-C and Q1-12-D.
-4. hard12gpu: products; loss at e_small 4 to 10 for 16O EM2220, 16O NNLOsat, 40Ca NNLOsat. Expected: the signed NNLOsat loss stays above 2e-2 at e_small 10, and the absolute order removes most of it. This completes the charter's e_small list.
-5. Then the final ANSWER.md, checked as a whole, and `done`.
+4. hard12gpu: products; loss at e_small 4 to 10 for 16O EM2220, 16O NNLOsat, 40Ca NNLOsat. Use `loss_abs` (the code's order). Expected: the NNLOsat loss keeps falling, below 1e-3 (16O) and 1e-2 (40Ca) at e_small 10. This completes the charter's e_small list.
+5. Principal angles in the code's order (`tools/subspace_loss.py` uses the signed order) at e_small 6, 8, 10; needs no job.
+6. Then the final ANSWER.md, checked as a whole, and `done`.
 
 ## Run sets
 

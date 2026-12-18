@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""loss(MP2) with the kept MP2 orbits ordered by signed occupation (the code's order) and by
+"""loss(MP2) with the kept MP2 orbits ordered by signed occupation and by
 absolute occupation, for every pair in data/mp2_vs_imsrg_loss.csv. Run from experiment/threads/Q1.
-Writes data/mp2_vs_imsrg_loss_order.csv."""
+Writes data/mp2_vs_imsrg_loss_order.csv. The code uses the ABSOLUTE order (src/HFMBPT.cc, GetNaturalOrbitals);
+loss_signed is hypothetical."""
 import csv, glob, sys
 import numpy as np
 sys.path.insert(0, 'tools')
