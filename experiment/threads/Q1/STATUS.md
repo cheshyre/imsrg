@@ -1,3 +1,4 @@
+Cycle 10, 2026-12-18T03:07Z, started.
 The MP2 subspace failure for NNLOsat is established at hw 16 and emax 8 (F-Q1-007): the orbit signs of the MP2 and IMSRG(2) runs agree in all 19 pairs; the rest of the question waits for jobs.
 
 Cycle 9, 2026-12-18T02:14Z, complete. Done criteria met: 1 of 2 (densities); ANSWER has subspace numbers for e_small 4, 6, 8, but not 10.
