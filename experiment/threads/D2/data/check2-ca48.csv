@@ -1,0 +1,2 @@
+set,pair,E_s,E_j,dE,Rp2_s,Rp2_j,dRp2,steps_s,steps_j,conv_s,conv_j,max_eta3,max_omega3,elements_s,elements_j,rss_s,rss_j,same_list,same_args,class,kept_s,kept_j
+ca48,s-c-occ~j,-354.579924745,-354.579924745,0.000000000,10.002012,10.002012,0.000000,28,28,yes,yes,0.017691468,0.013127710,2260764,2261446,8637672,8639868,yes,yes,PASS,3560077,3560077
