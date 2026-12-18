@@ -23,7 +23,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Next cycles
 
-0. First: submit crashG (one command in tasks/D1-8-B/TASK.md, step 4; export OMP_STACKSIZE=1G is not needed, the script sets it). E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. Then: crashFs are shared copies of crashF; when one of the two has started, cancel the other with nat.py cancel. X_B1_e14_s6 in msets (63426646) is the gate for e_big 14, gate.txt says PASS or FAIL.
+0. First: read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. Then: crashFs are shared copies of crashF; when one of the two has started, cancel the other with nat.py cancel. X_B1_e14_s6 in msets (63426646) is the gate for e_big 14, gate.txt says PASS or FAIL.
 
 1. builds/43f9269/CHECK, then mset (H8):
    - H_B1_e8_s6 E0 = -126.392345185; D1_e8_s4 E0 = -121.742968581; D1r_e8_s4 = D1 if its out.txt shows no "_old ->" line.
@@ -31,7 +31,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
    - S_nnlosat_B1_e8_s4: the recomputed values must equal the "_new ->" values, and occ_nat_imsrg must print their absolute values.
    - Y_B1_e10_s6 E0 = -126.417390051. T_B1_e10_s6 and P_B1_e10_s6: no reference energy; they must pass the trace check and end with a Core Energy line.
 2. xform3 (H4): X_B1 at emax 10 and 14 must give -126.392345185, Y_B1 at emax 10 -126.417390051. If both sets hold: finding and check, BUILD = 43f9269, announce e_big > e_dens in USAGE.md for Q2, Q3, and Q4. If X holds and Y does not: look at the embedding of the truncated density.
-3. crashF (H7): F_em1820_o16_B0_e10 and _e12 must equal runs/Q4/ref12 in E0 (else finished runs at emax >= 9 are suspect: tell all threads at once); the two former crashers must pass step 1. Q4's hard10 is a second test.
+3. crashF (H7): F_em1820_o16_B0_e10 and _e12 must equal runs/Q4/ref12 in E0 (else finished runs at emax >= 9 are suspect: tell all threads at once; F-D1-008 already found equal numbers in independent repeats). When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12; the two former crashers must pass step 1. Q4's hard10 is a second test.
 4. GPU build: done. The offload does not support truncated natural-orbital spaces (F-D1-007); nothing more to do.
 5. Then requests of Q2, Q3, Q4; then item 6 (several truncations per run; ask the director before more than two cycles); triples last (steering).
 
@@ -50,7 +50,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | xform3s | copy of xform3 (emax 10) | 2 | shared, 16 cores | 0 | cancelled |
 | msets | X_B1_e14_s6 with 43f9269 | 1 | shared, 32 cores | 0.38 | queued 63426646, behind build 63410782; 8 copies of mset runs cancelled |
 | gset | merged source, transform 8 -> 10, recompute | 5 | gpu-shared-1x16 | 0.6 GPU | done, all passed on CPU code (F-D1-007) |
-| crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | script ready, refused (90 pending) |
+| crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | queued 63428847 |
 | crashFs | copy of crashF without the DN2LOGO394 run | 3 | shared | 1.4 | see D1-8-A/RESULT.md |
 | crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | queued 63406398 |
 | mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | queued 63410817 (after build 63410782) |
