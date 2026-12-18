@@ -53,6 +53,10 @@ q3-l3p4-s,n7-O16-B4x10-e6-t4-E9,,16,NAT,,10,6,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h
 q3-l3p4-s,n7-O16-B4x10-e8-t4-E9,,16,NAT,,10,8,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p4-s/n7-O16-B4x10-e8-t4-E9
 q3-l3p4-s,n7-O16-B5x10-e6-t4-E9,,16,NAT,true,10,6,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p4-s/n7-O16-B5x10-e6-t4-E9
 q3-l3p4-s,n7-O16-B5x10-e8-t4-E9,,16,NAT,true,10,8,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p4-s/n7-O16-B5x10-e8-t4-E9
+q3-l3p5-m,n7-O16-B1x10-e6-t6-E12,,16,NAT,,10,6,6,12,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B1x10-e6-t6-E12
+q3-l3p5-m,n7-O16-B2x10-e6-t6-E12,,16,NAT,true,10,6,6,12,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B2x10-e6-t6-E12
+q3-l3p5-m,n7-O16-B4x10-e6-t6-E12,,16,NAT,,10,6,6,12,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B4x10-e6-t6-E12
+q3-l3p5-m,n7-O16-B5x10-e6-t6-E12,,16,NAT,true,10,6,6,12,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B5x10-e6-t6-E12
 q3-l3p-m,n7-O16-B1x8-e4-t4-E12,0,16,NAT,,8,4,4,12,n7,32,-90.2587934,-122.443284,,34,15.13556,128.53,,4507.0,8.24,Max Used:                                   8436.473,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p-m/n7-O16-B1x8-e4-t4-E12
 q3-l3p-m,n7-O16-B1x8-e6-t4-E10,0,16,NAT,,8,6,4,10,n7,32,-90.2587934,-126.474763,,46,21.00270,88.62,,4209.0,8.24,Max Used:                                   8433.809,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p-m/n7-O16-B1x8-e6-t4-E10
 q3-l3p-m,n7-O16-B2x8-e4-t4-E12,0,16,NAT,true,8,4,4,12,n7,32,-90.2587934,-122.398333,,34,15.14496,128.70,,4508.0,8.29,Max Used:                                   8492.477,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p-m/n7-O16-B2x8-e4-t4-E12
@@ -143,9 +147,9 @@ q3-n7t3-m,n7-O16-B0-e8-t4-E12,0,16,HF,,8,,4,12,n7,32,-90.2587934,-126.749491,,37
 q3-n7t3-m,n7-O16-B2-e6-t4-E12,0,16,NAT,true,14,6,4,12,n7,32,-90.3188861,-126.677118,,43,19.50731,127.51,,7940.0,76.82,Max Used:                                  78663.898,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t3-m/n7-O16-B2-e6-t4-E12
 q3-n7t3-m,n7-O16-B2-e8-t4-E12,0,16,NAT,true,14,8,4,12,n7,32,-90.3188861,-127.130846,,48,21.99665,168.77,,10560.0,76.82,Max Used:                                  78662.879,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t3-m/n7-O16-B2-e8-t4-E12
 q3-n7t3-xl,n7-O16-B0-e6-t6-E12,,16,HF,,6,,6,12,n7,128,-90.0183415,,,38,16.93932,1181.27,,,,38    16.93932  -125.217845625  3159.853247046     0.000000000     0.064636550     0.222680053     0,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t3-xl/n7-O16-B0-e6-t6-E12
-q3-n7t3-xl,n7-O16-B2-e6-t6-E12,,16,NAT,true,14,6,6,12,n7,128,-90.3188861,,,42,19.01315,1033.18,,,,42    19.01315  -126.960062654  4278.406093735     0.000000000     0.018230895     0.058322563     0,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t3-xl/n7-O16-B2-e6-t6-E12
+q3-n7t3-xl,n7-O16-B2-e6-t6-E12,0,16,NAT,true,14,6,6,12,n7,128,-90.3188861,-126.960082,,43,19.51315,1031.90,,45693.0,76.86,Max Used:                                  78701.629,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t3-xl/n7-O16-B2-e6-t6-E12
 q3-n7t4-l,n7-O16-B0-e10-t6-E9,,16,HF,,10,,6,9,n7,128,-90.3088825,,,38,16.90146,441.63,,,,38    16.90146  -126.650808513 16707.118139039     0.000000000     0.047922029     0.175542772     0,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t4-l/n7-O16-B0-e10-t6-E9
-q3-n7t4-l,n7-O16-B2-e10-t6-E9,,16,NAT,true,14,10,6,9,n7,128,-90.3188861,,,38,17.00600,414.07,,,,38    17.00600  -126.929242073 19371.068307598     0.000000000     0.015505526     0.047205285     0,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t4-l/n7-O16-B2-e10-t6-E9
+q3-n7t4-l,n7-O16-B2-e10-t6-E9,,16,NAT,true,14,10,6,9,n7,128,-90.3188861,,,39,17.50600,411.81,,,,39    17.50600  -126.929314591 19371.042763590     0.000000000     0.015790539     0.048069492     0,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t4-l/n7-O16-B2-e10-t6-E9
 q3-n7t4-m,n7-O16-B0-e10-t4-E10,0,16,HF,,10,,4,10,n7,32,-90.3088825,-126.976636,,35,15.36855,293.48,,10672.0,27.86,Max Used:                                  28524.180,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t4-m/n7-O16-B0-e10-t4-E10
 q3-n7t4-m,n7-O16-B0-e10-t4-E12,0,16,HF,,10,,4,12,n7,32,-90.3088825,-126.997270,,35,15.36790,342.75,,12398.0,27.85,Max Used:                                  28521.402,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t4-m/n7-O16-B0-e10-t4-E12
 q3-n7t4-m,n7-O16-B2-e10-t4-E10,0,16,NAT,true,14,10,4,10,n7,32,-90.3188861,-127.139509,,48,21.99635,253.96,,14618.0,76.82,Max Used:                                  78660.594,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t4-m/n7-O16-B2-e10-t4-E10
@@ -160,6 +164,7 @@ q3-n7t5-p,n7-O16-B1x8-e6-t4-E9,,16,NAT,,8,6,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/h
 q3-n7t5-p,n7-O16-B2x8-e6-t4-E9,,16,NAT,true,8,6,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t5-p/n7-O16-B2x8-e6-t4-E9
 q3-n7t5-p,n7-O16-B4x8-e6-t4-E9,,16,NAT,,8,6,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t5-p/n7-O16-B4x8-e6-t4-E9
 q3-n7t5-p,n7-O16-B5x8-e6-t4-E9,,16,NAT,true,8,6,4,9,n7,32,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t5-p/n7-O16-B5x8-e6-t4-E9
+q3-n7t6-xl,n7-O16-B2-e6-t6-E15,,16,NAT,true,14,6,6,15,n7,128,,,,,,,,,,,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-n7t6-xl/n7-O16-B2-e6-t6-E15
 q3-tri-b0,tri-Ca40-B0-e10,0,40,HF,,10,,,,no,16,-247.0512860,-344.174288,-0.00881625,42,15.30096,8.30,,1894.4,27.85,Max Used:                                  28516.906,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-tri-b0/tri-Ca40-B0-e10
 q3-tri-b0,tri-Ca40-B0-e4,0,40,HF,,4,,,,no,16,-243.5320805,-297.842051,-0.00376072,33,12.24738,0.02,,4.3,0.19,Max Used:                                    199.023,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-tri-b0/tri-Ca40-B0-e4
 q3-tri-b0,tri-Ca40-B0-e6,0,40,HF,,6,,,,no,16,-245.8206763,-332.507670,-0.00351624,41,14.99165,0.20,,37.1,1.62,Max Used:                                   1656.508,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-tri-b0/tri-Ca40-B0-e6
