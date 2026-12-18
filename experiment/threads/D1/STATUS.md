@@ -1,3 +1,4 @@
+Cycle 12, 2026-12-18T23:07Z, started.
 The transform for e_big > e_dens works for pure natural orbitals (B4) and can be used now (build 916139d, exact at 8 -> 10 and 8 -> 14, checked); the merged build 43f9269 is built and passed its build check, but its tests have not run.
 
 Cycle 11, 2026-12-18T20:07Z, closed. Charter criteria met: 2 of 2.
