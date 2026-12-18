@@ -19,7 +19,7 @@ How the difference scales:
 - F-Q1-010 (H3, H4, space; likely): 16O EM1.8/2.0 at emax 12, e_small 4 to 10.
 - F-Q1-009 (H2, IMSRG(2) side; likely; numbers checked): occupations of 16O at emax 8 for five interactions at three frequencies each.
 - F-Q1-008 (H4, H2, space; likely): loss at emax 10 for 11 pairs, e_small 4, 6, 8, with signed and absolute ordering; growth of the negative MP2 occupations from emax 8 to 10.
-- F-Q1-007 (H4, H2; established 2026-12-18 at hw 16): loss and angles at emax 8 for 11 pairs and at emax 10 for EM1.8/2.0. Most of the NNLOsat error at emax 8 comes from the particle-hole part of the MP2 density.
+- F-Q1-007 (H4, H2; likely, text corrected in cycle 12): loss and angles at emax 8 for 11 pairs and at emax 10 for EM1.8/2.0. Most of the NNLOsat error at emax 8 comes from the particle-hole part of the MP2 density.
 
 - F-Q1-006 (H1, H2 vs space; established 2026-12-18): EM1820 Npart ratio MP2/IMSRG(2), protons e8 -> e10: 16O 0.723 -> 0.724, 40Ca 0.827 -> 0.827, 48Ca 0.891 -> 0.888; max |dn| stays in the l0 j1/2 proton k1 orbit (40Ca 0.034, 48Ca 0.013); IMSRG(2) 16O hardness series moves <= 0.0034 in Npart e8 -> e10; GPU = CPU at e10 (OBDM 1e-15).
 
