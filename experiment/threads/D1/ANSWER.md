@@ -14,13 +14,13 @@ Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to bu
 | F-D1-008 | Finished NN+3N runs at emax 10 and 12 without the stack setting are reproducible where a repeat exists | 7 Q4 runs: E0 equal at every step, 16O emax 10 also against a GPU run (data/repeat_pairs.csv) | yes (status: likely) |
 | F-D1-009 | A full emax 8 density read at emax 10 and 14 gives the known B1 energy (CPU build 916139d) | dE0 = 0 at 9 decimals at all 133 steps, radii equal (runs/D1/xform3) | yes |
 | F-D1-010 | In a job submitted with OMP_STACKSIZE=1G two NN+3N inputs that had crashed converge, and two finished runs repeat | 16O B0 emax 10 and 12: equal to Q4/ref12 at all 104 steps (runs/D1/crashF) | first version not confirmed, corrected (status: likely) |
-| F-D1-011 | The merged build 43f9269 gives the old digits, reads Q1's densities at limit 1e-6, and NAT_occ_recompute corrects the hybrid's occupations | 4 runs equal an older build at every step; hole occupations = diagonal of rho within 5e-11 (runs/D1/mset) | @CHK@ |
+| F-D1-011 | The merged build 43f9269 gives the old digits, reads two of Q1's densities at limit 1e-6, and NAT_occ_recompute corrects the hybrid's occupations | 4 runs equal an older build at every step; hole occupations = diagonal of rho within 5e-11 (runs/D1/mset) | yes |
 
 Product: `products/D1/BUILD` = builds/43f9269 since cycle 12 (baseline digits in runs/D1/mset/H_B1_e8_s6); 916139d in cycles 10 and 11; before that a5f1544 (H2: O_B1_e8_s6 E0 = baseline B1 -126.392345185; T5 tested on e8c2cef), `products/D1/USAGE.md`, `products/D1/TESTS.md`. Later builds: e0f6d48 (NAT_frozen, removed-norm printout), a5f1544 (NAT_occ_imsrg, tested in dset; its transform does not work), 27b2492 (transform at equal emax, tested).
 
 ## What is still open
 
-- Transform: the hybrid (B5) at different emax has no known answer. 43f9269 takes all 33 of Q1's B0 densities (limit 1e-6; two were run); its test at e_big 14 is queued (63426646).
+- Transform: the hybrid (B5) at different emax has no known answer. 43f9269 takes all 33 of Q1's B0 densities (limit 1e-6; two were run); queued tests: e_big 14 (63426646), and densities above the old limit at e_big > e_dens (tset, 63454394).
 - Crash: that the setting is the reason in crashF is inferred; envcheck (63436685) tests whether the export reaches a job, crashG (63428847) is the 2 MB control. Both queued.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
 - occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); closed by the flag NAT_occ_recompute in build 43f9269 (F-D1-011). It changed no kept triple in the tested case, so its effect on an energy is not shown.

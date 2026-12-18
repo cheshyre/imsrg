@@ -23,7 +23,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Next cycles
 
-0. Read envcheck (63436685): OMP_STACKSIZE must be 1G in the job, else every queued set of Q4 that relies on the export is at risk: tell Q4 and the director at once. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL. On FAIL: set BUILD back to 916139d and tell Q2, Q3, and the director.
+0. Read envcheck (63436685): OMP_STACKSIZE must be 1G in the job, else every queued set of Q4 that relies on the export is at risk: tell Q4 and the director at once. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL. tset (63454394): its Slurm output has one GATE line per run; all five must say PASS, and it also prints OMP_STACKSIZE. On FAIL of either: set BUILD back to 916139d and tell Q2, Q3, and the director.
 
 1. (done) mset: F-D1-011. 2. (done) BUILD = 43f9269.
 3. When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12. Q4's hard10 (*_stk) is a second test of the setting.
@@ -50,6 +50,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | 63406398, flows done (F-D1-010) |
 | envcheck | does the exported setting reach the job | 1 | shared, 2 cpus | <0.01 | queued 63436685 |
 | mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | done, 8 of 8 passed (F-D1-011) |
+| tset | trace error > 1e-8 at e_big > e_dens: 16O EM1.8/2.0 10 -> 12, NNLOsat 16O 8 -> 10, 40Ca 10 -> 12, known answers | 5 | shared, half node | 0.9 | queued 63454394 |
 | trival | triples bch validation | 8 | cpu-8x16 | 0.34 | parked (steering), not submitted |
 
 ## Stop rule
