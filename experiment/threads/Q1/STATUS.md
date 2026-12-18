@@ -1,3 +1,5 @@
+Cycle 11, 2026-12-18T05:07Z: started (2 of 3 hard10gpuCa jobs ended; dispatching their cards).
+
 Waiting for jobs: all 11 emax 8 densities repeated with the MP2 build equal the published ones, so the sign and build question behind F-Q1-007 is closed; the next milestone is the 40Ca hardness series at emax 10.
 
 Cycle 10, 2026-12-18T03:10Z, complete. Done criteria met: 1 of 2 (densities); ANSWER has subspace numbers for e_small 4, 6, 8, but not 10.
