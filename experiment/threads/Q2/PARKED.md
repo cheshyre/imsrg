@@ -1,3 +1,3 @@
 # Parked items of thread Q2
 
-- `NAT_order` by absolute occupation for B1/B2 with NNLOsat (from Q1's STATUS, cycle 8): the code drops MP2 orbitals with negative occupation first. Would tell whether the MP2 failure is the ordering or the orbitals. Cost: small code change, build, about 1 node-hour (16O, e_big 8 and 10). Relevant once p8b/p10h show a gain of B4/B5 over B1 for NNLOsat.
+- Closed in cycle 8: `NAT_order` by absolute occupation for NNLOsat. The premise was wrong: the code already sorts by |occupation| (src/HFMBPT.cc:213, read in cycle 8; Q1 corrected its claim in its cycle 12). No new option is needed.

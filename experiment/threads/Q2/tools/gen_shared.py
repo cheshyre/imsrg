@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run directories and a half-node shared-queue job script (same files per run as nat.py bundle).
 Usage: gen_shared.py SET JOB BUILD PARALLEL THREADS RUNSFILE [REGEX] ; writes runs/Q2/SET/<run>/args.txt and runs/Q2/SET/JOB.sh.
-REGEX filters run names (fullmatch). Runs with rc 0 are skipped at run time. OMP_STACKSIZE=1G: products/D1/CRASH.md."""
+REGEX filters run names (fullmatch). Runs with rc 0 are skipped at run time; a run whose density file is missing or whose density run has no rc 0 is not started. OMP_STACKSIZE=1G: products/D1/CRASH.md."""
 import os, re, sys
 W = '/pscratch/sd/h/heinzm/nat-study'
 name, job, build, par, thr, runs = sys.argv[1:7]
@@ -30,6 +30,8 @@ grep -q "EHF = -104.7160805" {W}/builds/{build}/CHECK && grep -q "Core Energy = 
 one() {{
   cd {base}/$1 || return
   [ "$(cat rc 2>/dev/null)" = 0 ] && return
+  f=$(tr ' ' '\\n' < args.txt | sed -n 's/^NAT_density_file=//p')
+  if [ -n "$f" ] && {{ [ "$(cat $(dirname $f)/rc 2>/dev/null)" != 0 ] || [ ! -s "$f" ]; }}; then echo "$1: density not finished: $f"; return 1; fi
   echo "start $(date -u +%FT%TZ) $(hostname) job $SLURM_JOB_ID" > run.info
   /usr/bin/time -v -o time.txt $B $(cat args.txt) > out.txt 2>&1; echo $? > rc
   echo "end $(date -u +%FT%TZ)" >> run.info
