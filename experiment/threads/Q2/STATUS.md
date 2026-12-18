@@ -1,8 +1,8 @@
-Waiting for jobs: no B1/B2/B4/B5 run has finished yet; 160 runs are queued at e_big 8 and 10, and T4 was redesigned and waits for its rebuild (a2e0edd, job 63393870).
-Cycle 3, closed 2026-12-18T02:13Z. Done criteria met: 0 of 2.
+T4 passed (F-Q2-001, checked), so gate G2 is met and B4/B5 runs are no longer pilots; the B1/B2/B4/B5 comparison waits for jobs, and none of its 172 runs has finished.
+Cycle 4, closed 2026-12-18T03:32Z. Done criteria met: 0 of 2.
 
-- Build 47d593f is rejected: the scale factor was read as 0 and its check flow diverged. Scaling the bare interaction is also no perturbative limit (two-body Trel stays), so T4 now scales the normal-ordered two-body part (`scale_residual`). Gate G2 stays open: B4/B5 runs of Q2 and Q3 remain pilots.
-- GPU- and CPU-written 16O HF-basis densities agree (0 sign flips, 1e-15; data/hf_sign_test.csv). d8own, p8 and two dependents were cancelled while pending and replaced by p8b (96 runs); p10h and p10hca (40 runs) are new. B0 references: data/b0_refs.csv.
-- Next: when CHECK of a2e0edd passes, bundle t4 and run tools/t4_analyze.py; extract finished sets and make the first table.
-- Blocked by / needs: Q1 d12 (e_small 10), D1 transform (e_dens 8 vs 10).
-- Node-hours: cpu 24.3 of 400 including queued jobs, gpu 0 (nat.py, 02:12Z).
+- Done: T4 for 16O at emax 4: relative difference between the IMSRG(2) and MP2 densities falls from 0.49 (lambda 1) to 0.017 (lambda 1/16), factor 2.07 in the last halving; p12mp submitted (B1/B2, e_big 12 -> 6, 8, 10, 16O and 40Ca).
+- Running: nothing; p8b, p10o, p10ca, p10h, p10hca, p12mp are pending (regular queue, the oldest since 2026-12-17T21:14Z).
+- Next: extract the first finished set (tools/extract.py) and make the first table (tools/table.py).
+- Blocked by / needs: Q1 d12 (B4/B5 at e_small 10), D1 transform (e_dens 8 vs 10).
+- For Q3 and the director: T4 no longer blocks B4/B5 verdicts.
