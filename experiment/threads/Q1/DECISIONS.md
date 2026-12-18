@@ -96,3 +96,10 @@
 64. **The cards for the next three job sets are written now** (Q1-11-A, B, C; Q1-10-B from cycle 9), so that the next cycle can dispatch at once.
 65. **No new jobs.** d12 and hard12gpu cover the next 48 h, and the runs the charter still needs are all queued or running.
 66. **The cycle ends early, NEXT = jobs.** Nothing else on the main line can be done without a finished run.
+
+## Cycle 12, 2026-12-18T08:07Z
+
+67. **The cards Q1-11-A and Q1-11-B are completed for 40Ca NNLOsat by two new cards** (Q1-12-A, Q1-12-B). Reason: the old cards have results for the other two runs, and finished work is not repeated.
+68. **F-Q1-008 corrected: ordering by absolute occupation is not always at least as good.** In 40Ca EM2220 at emax 10, e_small 8 it raises the loss from 3.25e-3 to 3.44e-3. The old sentence ("did not raise the total loss in any case") was true for the 46 rows of cycle 8 only. The finding goes to a checker in this cycle.
+69. **The 16O member of d12 is used before its job ends** (Q1-12-C, Q1-12-D). Reason: it has rc 0 since 07:29Z, its MP2 partner exists (mp2e10/O16_EM1820_MP2_e12), and it gives the first value at e_small 10.
+70. **Steering of 2026-12-17 (perturbative triples):** still no Q1 run, finding, or plan item uses them.

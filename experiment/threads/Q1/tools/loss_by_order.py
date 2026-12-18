@@ -19,8 +19,8 @@ out = []
 for r in csv.DictReader(open('data/mp2_vs_imsrg_loss.csv')):
     run, e, E = r['pair'], int(r['emax']), int(r['E'])
     n, i = run.split('_')[:2]
-    m = one([f'mp2e{e}*/{run}/*MP2_OBDM.dat'])
-    dirs = ['d8gpu', 'hard8gpu_O16', 'hard8gpu_Ca40'] if e == 8 else ['d10'] if i == 'EM1820' else ['hard10gpu', 'hard10gpuCa']
+    m = one([f'mp2e{e}*/{run}/*MP2_OBDM.dat'] + ([f'mp2e10/{run}/*MP2_OBDM.dat'] if e == 12 else []))
+    dirs = ['d8gpu', 'hard8gpu_O16', 'hard8gpu_Ca40'] if e == 8 else ['d12', 'hard12gpu'] if e == 12 else ['d10'] if i == 'EM1820' else ['hard10gpu', 'hard10gpuCa']
     g = one([f'{d}/{n}_{i}_B0_ebig{e}_edens{e}/*OBDM.dat' for d in dirs])
     A, B = read_obdm(m), read_obdm(g)
     tot = {'signed': 0., 'abs': 0.}
