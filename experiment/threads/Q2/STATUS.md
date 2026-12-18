@@ -1,9 +1,8 @@
-Cycle 6, 2026-12-18T05:07Z: started.
-Waiting for jobs: no B1/B2/B4/B5 run has finished, so the question is open; gate G2 is met (T4 passed, F-Q2-001, checked).
-Cycle 5, closed 2026-12-18T04:10Z. Done criteria met: 0 of 2.
+For 40Ca and 48Ca (EM1.8/2.0, e_big 10), B4 and B5 change the energy error by less than 10% against B1 and cut the charge-radius error by 10 to 40%, so the 30% criterion is not met (F-Q2-002, likely, numbers checked).
+Cycle 7, closed 2026-12-18T08:12Z. Done criteria met: 0 of 2 (the 40Ca row lacks e_small 10, and 16O has no B4/B5 energy yet).
 
-- Done: 48Ca density at emax 12 submitted (d12ca48, GPU); the B4/B5 list for e_small 10 can now be made per nucleus.
-- Running: nothing; p8b, p10o, p10ca, p10h, p10hca, p12mp and d12ca48 are pending (the oldest since 2026-12-17T21:14Z).
-- Next: extract the first finished set (tools/extract.py), first table (tools/table.py); look at runs/Q1/d12/*/rc for p12im.
-- Blocked by / needs: Q1 d12 (B4/B5 at e_small 10; estimated end 16O about 09Z, 40Ca about 21Z today), D1 transform (e_dens 8 vs 10).
-- For Q1: hard12gpu (63393852-54) will probably run out of memory. A GPU slot has 57472 MB; emax 12 HF runs peak at 58559 MB (runs/Q4/ref12 time.txt). Two slots work around it: `nat.py submit --node gpu --qos shared --gpus 2` (example: runs/Q2/d12ca48/job.sh, not yet run).
+- Done: first B4/B5 table (data/table_p10.csv). The 16O B4/B5 runs of p10o gave no energy: the density trace misses 16 by 1.05e-8, and the code stopped above 1e-8; fixed in build 1e46cfc.
+- Queued: p12s (e_big 12; replaces p12mp, cancelled), p10f and p8f (reruns) in the shared queue; p8b, p10h, p10hca in the regular queue; d12ca48 on GPU. All sets with the new build wait for build job 63402215.
+- Next: extract what finished and compare the controls in p10f and p8f; 40Ca B4/B5 at e_big 12 when runs/Q1/d12/Ca40* has rc 0 (about 21Z). Steps in PLAN.md.
+- Needs: D1 crashF (do e 10 and e 12 runs change with OMP_STACKSIZE=1G?) before F-Q2-002 is established; D1 transform (e_dens 8 against 10).
+- For Q1 and Q3: builds without 1e46cfc stop with rc 0 and no energy when a density read from file misses A by more than 1e-8 (16O e 10 and e 12 densities do). Check for "Core Energy" in out.txt, not only rc.

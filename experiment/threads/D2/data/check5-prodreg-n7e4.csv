@@ -1,0 +1,9 @@
+run,K,E,B,count_kets,count_elements,count_bytes,match,dir
+g-none,2099,74497,595976,2099,74497,595976,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/prodreg/g-none
+g-s-occ,1886,60238,481904,1886,60238,481904,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/prodreg/g-s-occ
+g-s-occ-read,1886,60238,481904,1886,60238,481904,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/prodreg/g-s-occ-read
+g-s-occ-B2,1886,60238,481904,1886,60238,481904,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/prodreg/g-s-occ-B2
+s-n-e4-dE4,16228,3415005,27320040,16228,3415005,27320040,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/n7e4/s-n-e4-dE4
+s-n-e4-dE6,22967,6854245,54833960,22967,6854245,54833960,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/n7e4/s-n-e4-dE6
+s-n-nat4-occnat1e-6,23917,7450004,59600032,23917,7450004,59600032,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/n7e4/s-n-nat4-occnat1e-6
+s-n-nat4-thesis1e-6,23917,7450004,59600032,23917,7450004,59600032,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/n7e4/s-n-nat4-thesis1e-6

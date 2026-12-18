@@ -2,3 +2,4 @@ run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/Ca40_DN2LOGO394_B0_ebig10_edens10,0,-179.7125336,-339.204264,-6.600000546086449e-09,-6.600000546086449e-09,True,True,True,0,3.04232315613e-07
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpuCa/Ca40_EM2020_B0_ebig10_edens10,0,-198.1634257,-324.414322,-5.499998678715201e-09,-5.499998678715201e-09,True,True,True,0,2.822067654079e-06
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpuCa/Ca40_EM2220_B0_ebig10_edens10,0,-155.3114687,-310.184662,-5.400000446798003e-09,-5.400000446798003e-09,True,True,True,0,7.783210379154e-06
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpuCa/Ca40_NNLOsat_B0_ebig10_edens10,0,-94.576892,-322.563353,-7.499998844195943e-09,-7.400000612278745e-09,True,True,True,0,7.675129473256e-06

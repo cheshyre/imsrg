@@ -1,9 +1,14 @@
-Yes for the cases read so far: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts three-body storage itself, memory follows the kept states, and cut storage gives the same energy (1e-9 MeV) and radius (1e-6 fm^2) as the projection reference. Checks 1, 4 and 5 pass; check 3 passes for all 7 N7 commutators against the projection reference, and against the m-scheme reference only for lists without repeated orbits; check 2 passes in 6 pairs with partial lists (5 distinct lists; Minnesota, 16O, emax 3 and 4), while occupation lists inside a smaller e3max, the native emax_3body truncation, a thesis list that differs from the n(1-n) list, emax_3body 4 and the real interaction wait for jobs. Confidence: likely as a whole, established for the parts marked as checked below.
+Yes, for 16O: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 MeV) and radius (1e-6 fm^2) as the full-storage projection reference in every finished pair. Confidence: established for the checked cases below, likely beyond them.
+
+Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes for n(1-n), thesis and dE lists, with Minnesota and with EM1.8/2.0 (NO2B 3N), and for the native emax_3body and E3max truncations with Minnesota. Still running: occupation lists at emax_3body 4, and dE lists and native truncations with EM1.8/2.0. The m-scheme reference of check 3 covers only lists without repeated orbits. A nonzero input three-body H is not tested.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-D2-016 | Product build c63d4c3 reproduces two D1 runs and one uncut D2 run exactly; storage cut = projection with B1 and B2 orbitals | 0 differing flow digits in 6 of 6 comparisons | yes (restated) |
+| F-D2-015 | Check 2 in 9 more partial-list pairs (8 lists): 3 with EM1.8/2.0 NAT 8 -> 4, 5 Minnesota occupation pairs (4 at e3max 6), 1 dE list at emax_3body 4; addendum: a second one (dE 6) | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 104859 of 1854411 elements at n(1-n) 1e-5 | yes (restated) |
+| F-D2-014 | Native emax_3body 2 and E3max 6 = the same truncation as a list, 4 cases, Minnesota | -126.925959663 MeV, 6.333995 fm^2 on all three sides | yes (restated) |
 | F-D2-013 | Check 2 (E and Rp2) in all 8 pairs of chk2b, 4 with partial lists, incl. one dE list at e3max 6 < 3*emax_3body; check 5 inside E3max 6: counts equal in 8 of 8 | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 439707 elements both | yes (restated) |
 | F-D2-012 | With the scratch write fixed, Rp2 agrees too in the 2 pairs of F-D2-008; the write bug lowered the N7 Rp2 by a third of the IMSRG(3) correction | +0.0050 fm^2 (6.342403 -> 6.347391, no cut) | yes (consequence narrowed) |
 | F-D2-011 | Check 3, projection: cut storage = projected full storage for all 7 N7 commutators on 7 partial lists with repeated orbits; addendum: 5 more 16O lists, comm330ss nonzero on 2 of them | max difference 1.2e-13; nonzero output on 7 of 7 lists for five commutators, 6 for comm132ss, 4 for comm330ss | yes (restated) |
@@ -21,14 +26,14 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 ## What is still open
 
-- Check 2, jobs pending (builds as in PLAN.md): rest of e3proj (native emax_3body 2 against the same truncation as a list), real4 (EM1.8/2.0 NN+3N, NAT 8 -> 4, distinct thesis list), occE6 (n(1-n) and thesis lists at eps 1e-5 inside e3max 6, and a distinct thesis list), n7e4 (emax 4, emax_3body 4, e3max 8), lowE3f (more lists inside E3max 6).
-- Is the fixed radius itself right? s = j cannot show it, both sides share the scratch path. Set nosplit (one Omega piece) tests it.
+- Check 2, jobs pending: n7e4b (n(1-n) 1e-5 at emax_3body 4, e3max 8), real4/j-r-dE4 (dE list) and real4n (native truncations as lists), both EM1.8/2.0.
+- Is the fixed radius itself right? s = j cannot show it, both sides share the scratch path. The one-Omega run (nosplit) is a different approximation and cannot decide it (F-D2-012 addendum). Set memomega (split, Omega kept in memory) tests it.
 - Check 3, which reference proves what: the m-scheme reference (independent code) covers 6 of 7 commutators and only lists without repeated orbits (F-D2-007, F-D2-010). The projection reference covers all 7 and lists with repeated orbits (F-D2-011), but it uses the same J-scheme code on both sides, so it shows that the cut is consistent, not that the commutator is correct. comm330ss rests on the projection reference alone (6 lists with nonzero output, 3 of them 16O at e3max 6).
 - The E3max kept-list crash is fixed in unit_test (F-D2-010) and in imsrg++ (F-D2-013).
 - The m-scheme reference fails for lists with repeated orbits (F-D2-007); whether the accessor, the test input, or the J-scheme code causes it is parked.
 - The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2); OccNat3Cut 1e-6 does not.
 
-- Product: build c63d4c3 (D1's natural-orbital features and D2's cut) compiled and passed the build check; its regression set prodreg is queued, so it is not yet tested.
+- Product: products/D2/BUILD = c63d4c3 (F-D2-016), USAGE.md and checks/ written. Not run on it: frozen orbitals, density bases other than HF.
 
 ## For the new production code
 

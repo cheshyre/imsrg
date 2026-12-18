@@ -1,8 +1,10 @@
-Open: no B4/B5 energy or radius has been measured by Q2 yet; sets at e_big 8 and 10 (and B1/B2 at e_big 12) are still queued in cycle 5. The perturbative-limit test T4 passed, so gate G2 is met. Confidence: open.
+Likely not for EM1.8/2.0 in calcium at e_big 10: B4 and B5 change the energy error by less than 10% against B1, and reduce the charge-radius error by 22 to 40% at e_small 6 and 10 to 17% at e_small 8, so the criterion (30% in both) is not met in any case; open for 16O, e_small 10, and harder interactions. Confidence: open overall, likely for calcium.
 
 ## Supporting findings
 
 - F-Q2-001 (established, checked): T4 passes for 16O at emax 4. The relative difference between the IMSRG(2) and MP2 densities (hh and pp blocks) falls from 0.49 at lambda = 1 to 0.017 at lambda = 1/16, by a factor 2.07 in the last halving (runs/Q2/t4).
+
+- F-Q2-002 (likely, checked): 40Ca and 48Ca, EM1.8/2.0, e_big 10, e_small 6 and 8. Error against B0 at e 10, relative to B1: energy 0.91 to 1.005, radius 0.60 to 0.90. At e_small 8, B5 gains only 4% in radius over B2. A cancellation in the radius is not excluded (runs/Q2/p10ca, runs/Q1/d10).
 
 ## Inputs established in earlier cycles (not findings)
 

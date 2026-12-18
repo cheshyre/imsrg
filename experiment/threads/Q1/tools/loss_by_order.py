@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""loss(MP2) with the kept MP2 orbits ordered by signed occupation (the code's order) and by
+"""loss(MP2) with the kept MP2 orbits ordered by signed occupation and by
 absolute occupation, for every pair in data/mp2_vs_imsrg_loss.csv. Run from experiment/threads/Q1.
-Writes data/mp2_vs_imsrg_loss_order.csv."""
+Writes data/mp2_vs_imsrg_loss_order.csv. The code uses the ABSOLUTE order (src/HFMBPT.cc, GetNaturalOrbitals);
+loss_signed is hypothetical."""
 import csv, glob, sys
 import numpy as np
 sys.path.insert(0, 'tools')
@@ -19,8 +20,8 @@ out = []
 for r in csv.DictReader(open('data/mp2_vs_imsrg_loss.csv')):
     run, e, E = r['pair'], int(r['emax']), int(r['E'])
     n, i = run.split('_')[:2]
-    m = one([f'mp2e{e}*/{run}/*MP2_OBDM.dat'])
-    dirs = ['d8gpu', 'hard8gpu_O16', 'hard8gpu_Ca40'] if e == 8 else ['d10'] if i == 'EM1820' else ['hard10gpu', 'hard10gpuCa']
+    m = one([f'mp2e{e}*/{run}/*MP2_OBDM.dat'] + ([f'mp2e10/{run}/*MP2_OBDM.dat'] if e == 12 else []))
+    dirs = ['d8gpu', 'hard8gpu_O16', 'hard8gpu_Ca40'] if e == 8 else ['d12', 'hard12gpu'] if e == 12 else ['d10'] if i == 'EM1820' else ['hard10gpu', 'hard10gpuCa']
     g = one([f'{d}/{n}_{i}_B0_ebig{e}_edens{e}/*OBDM.dat' for d in dirs])
     A, B = read_obdm(m), read_obdm(g)
     tot = {'signed': 0., 'abs': 0.}

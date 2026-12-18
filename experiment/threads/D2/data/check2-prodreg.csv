@@ -1,0 +1,4 @@
+set,pair,E_s,E_j,dE,Rp2_s,Rp2_j,dRp2,steps_s,steps_j,conv_s,conv_j,max_eta3,max_omega3,elements_s,elements_j,rss_s,rss_j,same_list,same_args,class,kept_s,kept_j
+prodreg,g-s-occ~j,-121.742973031,-121.742973031,0.000000000,5.920534,5.920534,0.000000,30,30,yes,yes,0.010559373,0.010215808,60238,74497,8637548,8639996,yes,yes,PASS,3560077,3560077
+prodreg,g-s-occ-B2~j,-121.689193950,-121.689193950,0.000000000,5.944066,5.944066,0.000000,30,30,yes,yes,0.010467110,0.010115979,60238,74497,8633976,8636120,yes,yes,PASS,3560077,3560077
+prodreg,g-s-occ-read~j,,,,,,,,,,,,,,,,,,,MISSING,,

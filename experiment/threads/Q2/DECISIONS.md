@@ -58,3 +58,13 @@
 5. **Two GPU slots for d12ca48.** One slot gives 57472 MB (scontrol, 63391950), and an emax 12 HF run peaks at 59964088 kB = 58559 MB (runs/Q4/ref12 time.txt). The GPU build used about 0.2 GB more than the CPU build at e10.
 6. **No subagents this cycle.** Reason: nothing to extract, and the two generators are a few lines each.
 7. **No shared-queue copy of p8b/p10o.** Reason: they would repeat queued runs; the jobs that other threads submitted next to p10o started at 03:26Z and 03:32Z, so p10o should be close.
+
+## Cycle 7, 2026-12-18T08:07Z
+
+1. **Records of cycle 6 (cut off) reconstructed.** It found that all four 16O B4/B5 runs of p10o ended with rc 0 and no energy: the density trace misses 16 by 1.05e-8, and build e8c2cef exits above 1e-8 (p10o/em1820_o16_B4_eb10_es6/out.txt). It committed the fix (1e46cfc: limit 1e-6 for a density read from file, exit 1) and the rerun lists p8f and p10f. Both are used as they are.
+2. **The fix goes through the new build, not through rescaled density files.** Reason: the inputs stay the raw files of Q1. The reruns are queued behind the build job with --after, and each job script stops if the CHECK digits are wrong.
+3. **Reruns and e_big 12 go to the shared queue as half-node jobs** (tools/gen_shared.py). Reason: shared jobs of 04:26Z started at 07:38Z, while our full-node jobs of 02:11Z are still pending. p8b, p10h and p10hca stay queued, because their B1/B2 runs and part of their B4/B5 runs are needed.
+4. **p12mp (63396226, 63396230) cancelled and replaced by p12s.** Reason: they were submitted without OMP_STACKSIZE=1G, and D1 advises resubmitting pending jobs with an IMSRG space of e 9 or more (products/D1/CRASH.md).
+5. **No worker cards this cycle.** Reason: extraction and submission were a few commands with existing tools. The finding goes to a checker.
+6. **Comparison pairs**: besides the charter's ratios to B1, report B5/B2, which changes only the density (checker of F-Q2-002).
+7. **F-Q2-002 stays "likely"** although the checker confirmed all numbers, because D1 asks to wait for crashF before a verdict rests on e 10 and e 12 runs made without OMP_STACKSIZE=1G.

@@ -96,3 +96,15 @@
 64. **The cards for the next three job sets are written now** (Q1-11-A, B, C; Q1-10-B from cycle 9), so that the next cycle can dispatch at once.
 65. **No new jobs.** d12 and hard12gpu cover the next 48 h, and the runs the charter still needs are all queued or running.
 66. **The cycle ends early, NEXT = jobs.** Nothing else on the main line can be done without a finished run.
+
+## Cycle 12, 2026-12-18T08:07Z
+
+67. **The cards Q1-11-A and Q1-11-B are completed for 40Ca NNLOsat by two new cards** (Q1-12-A, Q1-12-B). Reason: the old cards have results for the other two runs, and finished work is not repeated.
+68. **F-Q1-008 corrected: ordering by absolute occupation is not always at least as good.** In 40Ca EM2220 at emax 10, e_small 8 it raises the loss from 3.25e-3 to 3.44e-3. The old sentence ("did not raise the total loss in any case") was true for the 46 rows of cycle 8 only. The finding goes to a checker in this cycle.
+69. **The 16O member of d12 is used before its job ends** (Q1-12-C, Q1-12-D). Reason: it has rc 0 since 07:29Z, its MP2 partner exists (mp2e10/O16_EM1820_MP2_e12), and it gives the first value at e_small 10.
+70. **Steering of 2026-12-17 (perturbative triples):** still no Q1 run, finding, or plan item uses them.
+71. **The claim that the code drops orbits with negative MP2 occupation first is withdrawn** (made in cycle 8, in F-Q1-007, F-Q1-008, ANSWER, and STATUS; also in decisions 51, 60, 67, 68 and in the RESULT files of Q1-8-D, Q1-11-B, Q1-12-B, Q1-12-D, which stay as they are). Reason: `GetNaturalOrbitals` re-sorts by |occupation|; found by the checker of F-Q1-010, confirmed by the lead in the source and in three run logs. How it was missed: the order was assumed from the analysis script and never compared with the code or the logs, and two earlier checks tested the arithmetic, not the premise.
+72. **F-Q1-007 goes back from established to likely** until its corrected text is checked, because its title number changed (16O 1.45e-2 -> 9.48e-3).
+73. **Q2 is told through STATUS.md and ANSWER.md** that its parked item on `NAT_order` rests on the withdrawn claim.
+74. **F-Q1-007, F-Q1-008, and F-Q1-010 are established** (changes decision 72). Reason: an independent check recomputed all 59 rows from the raw files, confirmed the code's order in all 23 MP2 runs, and confirmed the title claims. Its text corrections are applied; they were not checked a further time.
+75. **NEXT = jobs, no new submissions.** The remaining runs (d12 40Ca, mp2hw8, mp2e12, hard12gpu) are in the queue and cover 48 h. The cycle ends early because the rest of the main line needs them.

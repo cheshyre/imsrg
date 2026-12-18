@@ -7,7 +7,7 @@ import csv, math, re, sys
 
 NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (20, 28)}  # (Z, N)
 ID = re.compile(r"^(?P<pre>[a-z0-9]+?)(?:hw(?P<hw>\d+))?_(?P<nuc>[a-z0-9]+)_(?P<b>B[0123])_"
-                r"(?:e(?P<e>\d+)|eb(?P<eb>\d+)_es(?P<es>\d+)(?:_ord(?P<ord>\w+?))?(?P<gs>_gs)?)$")
+                r"(?:e(?P<e>\d+)|eb(?P<eb>\d+)_es(?P<es>\d+)(?:_ord(?P<ord>\w+?))?(?P<gs>_gs|_stk)?)$")
 
 def f(x):
     try:
@@ -73,7 +73,7 @@ def main():
         b0 = [d for d in runs if (d["int"], d["hw"], d["nuc"], d["b"]) == (i, hw, nuc, "B0") and d["e"]]
         ref = max(b0, key=lambda d: d["e"]) if b0 else None
         cases = [("B0", dict(b="B0", e=e), f"B0 e{e}") for e in (6, 8, 10, 12, 14)]
-        cases += [(b, dict(b=b, eb=14, es=es), f"{b} eb14 es{es}") for b in (("B1", "B2", "B3") if any(d["b"] == "B3" for d in runs) else ("B1", "B2")) for es in (6, 8, 10)]
+        cases += [(b, dict(b=b, eb=14, es=es), f"{b} eb14 es{es}") for b in (("B1", "B2", "B3") if any(d["b"] == "B3" for d in runs) else ("B1", "B2")) for es in (6, 8, 10, 12)]
         for _, k, lab in cases:
             d = get(int=i, hw=hw, nuc=nuc, ord="occupation", **k)
             if d is None:
@@ -147,6 +147,14 @@ def main():
     print("## H2: removed norm (max over HybridRemovedNorm lines)\n")
     rows = [[d["id"], "%.4e" % d["rn"], d["ro"]] for d in runs if d["rn"] is not None]
     print(table(["run id", "max_removed_norm", "max_removed_orbit (n l j2 tz2)"], rows))
+
+    print("## Stack check: repeats with OMP_STACKSIZE=1G (_stk) minus the finished run without it\n")
+    rows = []
+    for d in runs:
+        o = next((x for x in runs if x["id"] + "_stk" == d["id"]), None)
+        if o:
+            rows.append([d["id"], "%.3f" % (1e6 * (d["E"] - o["E"])), "%.2e" % (d["Rp"] - o["Rp"]), "%.2e" % (d["Rn"] - o["Rn"])])
+    print(table(["run id", "dE [eV]", "dR_p [fm]", "dR_n [fm]"], rows))
 
     print("## Excluded rows\n")
     print("Failed (rc != 0): " + (", ".join(f"{a} (rc {b})" for a, b in failed) or "none") + "\n")
