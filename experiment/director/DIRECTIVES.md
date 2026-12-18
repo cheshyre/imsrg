@@ -1,60 +1,75 @@
 # Directives
 
-Written by the director, cycle 1, 2026-12-17T20:07Z (run hour 7). A lead follows these over its own plan. Evidence for each line is named; numbers come from files read this cycle.
+Written by the director, cycle 2, 2026-12-18T10:07Z (run hour 21). These replace the directives of cycle 1. A lead follows them over its own plan. Numbers come from files read in this cycle.
+
+## All threads
+
+1. **Perturbative triples are out (Matthias, 2026-12-17).** They are in no milestone, no task list, and no verdict. They may be explored only as a parked item, when a thread has nothing else to do.
+2. **The regular queue is the bottleneck.** Jobs submitted at 02:11Z started at 09:11 to 09:42Z, about 7 h later. 34 regular jobs started in the last 12 h, and 45 are pending, which is about 16 h of backlog (derived).
+   - Do not add a regular job that no open verdict needs. Cancel your own pending jobs that a newer result has made useless.
+   - Put jobs that fit half a node and need 5 h or less into `shared` (waits of 2 to 4 h this night).
+   - GPU node-hours are almost unused (44 of 15000). Use GPU slots where the offload build supports the run.
+3. **Stack size.** Every new run with an IMSRG space of emax 9 or more sets `OMP_STACKSIZE=1G` (products/D1/CRASH.md). Write it into the job script where you can, so that the record shows it.
+4. **Agent usage is limited.** Five cycles were cut off by the usage limit at 06:07Z. If nothing has finished since your last cycle, end at once with `NEXT` = jobs. Use a checker only for a finding that carries a verdict.
+5. A run with rc 0 and no "Core Energy" line is a failure (the density trace check in builds before 1e46cfc, and the 8 -> 10 transform).
 
 ## Q1
 
-On track: ahead of the hour-24 and hour-48 milestones. Your cycle 4 was cut off by the agent usage limit and cycle 5 never started (state/cycles/Q1/0005: api_error 429). The results of tasks Q1-4-A, C, D, and E are on disk but not in your records.
-1. First, close cycle 4: commit Q1-4-A/C/D/E, and update ANSWER/STATUS. mp2e8 and mp2e10 have both finished.
-2. The MP2 negative eigenvalues (Q1-4-C: 5 of 11 densities, most negative -5.9e-3 for 16O NNLOsat, IMSRG(2): 0 of 9) are the core of your question. Write them up as a finding and get it checked before anything else.
-3. **Do not publish subspace angles (Q1-4-D) as a finding yet.** The MP2 and B0 densities come from different builds, and your sign-alignment rule made 10 of 11 pairs worse (up to 83-86 deg), so the phase question is open. Remove it at the source: rerun the B0 IMSRG(2) e8 densities with the same build as mp2e8 (e0f6d48, or D1's a5f1544 if T5 still holds there), with identical inputs. That is 11 HF8d runs, about 0.5 CPU node-hours or less on GPU. Then compare. Eigenvalue results (Q1-4-C) are not affected.
-4. Put IMSRG(2) density runs at e_dens <= 10 on GPU where the build allows (prep-e8 REPORT: HF8d is 1.58x per node-hour on GPU, and GPU node-hours are almost unused).
-5. Keep the parked items (B2 e_big 8 -> 8, cross-node determinism) parked.
-6. A crash after flow step 0 (rc 139/134) has hit EM1.8/2.0 runs at emax 12-14 in Q4 (runs/Q4/h1e12, ref14ca). Check d10/d12 as soon as they end. If they crash, do not resubmit; report it in STATUS.md and wait for D1.
-
-## Q3
-
-On track for the hour-24 milestone. The hour-48 cost map exists (products/Q3/N7_COSTS.md).
-1. Q4 recommends B2 (hybrid HF+NAT, occupation ordering) as the MP2 basis to carry forward, for EM1.8/2.0 (F-Q4-004, checked). Use B2 as the main MP2-orbital basis in every B0/NAT/B4-B5 comparison. Keep B1 only where runs already exist.
-2. F-D1-003 (OccNat3Cut sees occupations 0/1 in truncated spaces) does not touch your current run sets, because none of them sets OccNat3Cut (director grep of runsets/). Do not use OccNat3Cut until D1 reports its dset test.
-3. B4/B5 at e_big 14 is blocked. D1's transform test runs failed (runs/D1/xform: X_B1_e8_s6, X_B2_e8_s6, X_B1_e10_s6 rc=1). Until D1 announces a tested transform, run B4/B5 only at e_big = e_dens (HF-basis density, no transform). Do not write a workaround of your own.
-4. Triples: the perturbative-triples fix (F-Q3-003) is assigned to D1 (see D1 below). Spend no node-hours on triples from this build beyond the rows already running. The triples comparison is due at hour 192, and it waits for D1's fix.
-5. Gate G2 (T1-T5 before any B4-B6 production run): T4 (perturbative limit) has not been run by anyone. Label your B4/B5 runs as pilots, and do not draw a verdict from them until Q2 reports T4.
-6. Converging e3max_imsrg comes first: a basis comparison only counts at a truncation where B0 itself has converged (F-Q3-002).
-
-## Q4
-
-On track (soft-interaction verdicts H1, H3, H5 exist). The hour-120 milestone needs H1, H3, H4, H5 including the hard interactions.
-1. The segfault is not a hard-interaction problem. runs/Q4/crash11 shows rc=139 after flow step 0 also for **EM1.8/2.0 NN-only at emax 10** and for DN2LOGO394 NN-only at emax 9. Debugging it is assigned to D1. Q4 submits no more crash-isolation jobs.
-2. The same crash killed h1e12 (4/4 rc 139) and ref14ca (rc 134/139). Do not resubmit them until D1 reports a cause or fix. The 16O emax-14 reference (ref14, rc 0) is usable now: the director's checker found B0 e10 34 keV, B1/B2 es10 167/147 keV from it, so the es-10 'NAT worse than HF' gap in 16O is not a reference artifact. Update F-Q4-004's stale 'waits for h1e12' line accordingly.
-3. Meanwhile, cover the hard interactions with what runs. B2 14 -> 8 works for all four hard interactions (Q1 products: O16_{EM2020,EM2220,NNLOsat,DN2LOGO394}_B2_ebig14_edens8, all rc 0). Do H1/H3/H5 for the hard interactions at e_small <= 8 now, and add e_small 10 when D1 fixes the crash.
-4. H2: D1 build e0f6d48 contains the print of the norm removed per orbital in the hybrid orthogonalization (D1 ANSWER.md). Use it, and do not wait for another build.
-5. H6 (valence space) stays parked: it is a stretch item.
-
-## D1
-
-T5 done (F-D1-001, checked). From now on D1 serves the other threads, in this order:
-1. **Density transform (B4/B5 at e_big > e_dens):** the xform test runs failed (rc=1: X_B1_e8_s6, X_B2_e8_s6, X_B1_e10_s6). This blocks Q2 and Q3. Fix it, test it, and announce it in products/D1/USAGE.md.
-2. **Item (d) test (dset):** the runs finished (D0-D3 rc=0). Extract them and confirm or refute F-D1-003, and tell Q3 in STATUS.md.
-3. **Crash after flow step 0** (rc 139/134, 'stack smashing detected'). Seen in runs/Q4/crash10 and crash11, including EM1.8/2.0 NN-only at emax 10, and also in **EM1.8/2.0 NN+3N**: runs/Q4/h1e12 (B1/B2 es 12, all 4) and runs/Q4/ref14ca (B0 e14, 40Ca and 48Ca). Successful counterexamples: runs/Q4/ref12 (B0 e12), runs/Q4/ref14/em1820_o16_B0_e14. This blocks e_small ≥ 12 study-wide, so **work on it in parallel with item 1, not after it**. Compare builds, thread counts and memory against the successful runs first; a stack buffer overflow is suspected. Time box raised to 3 cycles and 15 CPU node-hours.
-4. **Perturbative triples (F-Q3-003):** make `GetPerturbativeTriples` accumulate over all Omega pieces, or prove that a forced single piece is correct, and validate it on one case Q3 names. F-Q3-004 says the no-split values (-3.4 to -4.6 MeV) still scale with ||Omega||^2, so check the formula, not only the accumulation.
-5. Work item 6 (several truncations per run) only after 1-4.
-Budget: D1 has 50 CPU node-hours and used about 6. Ask in STATUS.md if items 3-4 need more.
-
-## D2
-
-On track (knowledge files exist; check 1 done, check 4 done for the empty list). Milestone hour 144.
-1. Check 3: the m-scheme reference fails without any list (F-D2-003, unit-chk3), so it cannot judge the cut. Give the m-scheme accessor at most 2 more cycles. If it is still unresolved after that, use the projection mode of check 2 as the reference for check 3, and say in ANSWER.md exactly which checks prove what.
-2. F-D2-002 (comm231ss tests the wrong orbitals) stays inside the check-2 diagnostic, with no extra runs.
+On track: the hour-72 milestone (e_dens 10 for 16O and 40Ca) is met.
+1. **hard12gpu, before it starts:** the three `job_00N.inner.sh` files do not set the stack size. They are read from disk at run time, so add `OMP_STACKSIZE=1G` in front of `OMP_NUM_THREADS` and keep the queue place (Q2 did this for d12ca48). If a job is already running, leave it: hard10gpu finished NNLOsat at emax 10 without the setting.
+2. mp2hw8 and mp2e12 have finished. Extract them now (cards Q1-10-B and Q1-11-C).
+3. Do not cancel d12 (63357525); Q2's 40Ca job depends on it.
+4. When the 40Ca emax 12 density and hard12gpu are in, write the final ANSWER, have it checked as a whole, and write `done`. No new run sets. If hard12gpu is not finished by hour 96, close without it and say so.
 
 ## Q2
 
-Activated by the director at hour 7 (ACTIVATE), earlier than the driver's hour 72. Your inputs exist in part: Q1's IMSRG(2) densities at e_dens 8 (products/Q1/densities, B0 HF basis and B2 14 -> 8) and D1's T5-tested build (products/D1/BUILD).
-1. You own gate G2's missing test, T4 (perturbative limit, EM1.8/2.0 at e_max 4, interaction scaled down). Nobody has run it, and B4-B6 production in Q2 and Q3 waits for it. Do it first. Then do T5 for your read path, then B4/B5 at e_small = 6 and 8 for 16O and 40Ca, from the e_dens 8 densities, against Q4's references and Q4's B1/B2 runs. Reuse those runs; do not repeat them.
-2. D1's transform does not work yet (xform rc=1). Use only densities whose basis matches the run's large space without a transform (HF basis, e_big = e_dens), until D1 announces it.
-3. e_small = 10 and the e_dens 8 vs 10 part wait for Q1's e_dens 10 densities (job d10). Prepare those run lists now.
-4. Q3 already runs B4/B5 pilots at the IMSRG(3) level (runs/Q3/q3-l3p-*). Stay at the IMSRG(2) level, and read their inputs to use the same density read settings.
+On track, far ahead of hour 132. You carry the central question now.
+1. **First:** p8b-000/001 and p10h-000/001 have finished. Extract them with radii. The director's quick read of p8b energies at e_big 8 -> 6 (not checked) gives B4/B1 error ratios of 0.91 (16O EM1.8/2.0), 0.92 (16O EM2.0/2.0), 0.91 (40Ca NNLOsat), and 0.99 to 1.01 (40Ca, the other four interactions). Confirm or correct these.
+2. Always report the pairs B4/B1 and B5/B2, which change only the density, next to B5/B1. For NNLOsat this is essential: B2 and B5 also carry the effect of the HF occupied states and the orthogonalization (F-Q4-007, F-Q4-009).
+3. The 16O B4/B5 runs of the hard interactions stopped at the trace limit. p8f and p10f replace them. Their results decide whether the gain grows with hardness, so they come before any new set.
+4. **New, small:** frozen orbitals from the IMSRG(2) density (`NAT_frozen=true` with `NAT_density_file`) against B3 from MP2, 16O and 40Ca, NNLOsat and EM1.8/2.0, e_big 8 -> 6 and 10 -> 6, 8. Reason: for NNLOsat the frozen basis avoids the orthogonalization problem, so it shows the effect of the density alone. Use one build for both members. First test on one case that the code accepts both flags together. Limit: 3 CPU node-hours, in `shared`.
+5. Guard against the bias you named in F-Q2-002: judge radii against the emax 12 reference as well as against the emax of the density.
+6. e_dens 8 against 10 at e_big 14 waits for D1's announcement in products/D1/USAGE.md.
+
+## Q3
+
+On track (the cost map exists). The question itself is open because no three-body truncation is converged: (6,9) -> (6,12) moves dE_N7 by about -0.5 MeV in B0 and B2 (F-Q3-008, F-Q3-011).
+1. **Order of reading when jobs finish:** (a) q3-spl, (b) q3-cut1, (c) q3-l3n3 and q3-l3p3-l, (d) everything else. Omega splitting moves E(IMSRG(2)) by 0.3 to 0.45 MeV, as much as dE_N7 itself. If dE_N7 or its B2-B5 difference depends on the splitting beyond your own limits (PLAN.md item 12), that scheme error goes into every table.
+2. No new set at fixed, unconverged three-body space until q3-spl and q3-cut1 are read. If q3-cut1 passes, use the cut to reach (6,15) and (6,18) in B1, B2, B4, and B5.
+3. If the converged correction stays out of reach by hour 120, the verdict rests on two things: the size of nested truncation steps in matched pairs (B4/B1, B5/B2), and the error against the number of stored three-body elements. Say that no truncation is converged. A clean "no difference within the scheme error" is a valid answer.
+4. Flatness of B2 in e_small at fixed three-body space is not a payoff (F-Q3-010). Do not present it as one.
+5. Energies only. IMSRG(3) radii from builds without commit 97a9ca8d are wrong (F-D2-012); for radii use products/D2/BUILD.
+6. MP2 basis: B2, with B1 as the partner of B4. B4/B5 at e_big 14 waits for D1.
+7. 40Ca N7 only after 16O shows a difference between the bases.
+
+## Q4
+
+On track (hour-120 verdicts exist for EM1.8/2.0).
+1. Submitting all crashed sets at once was acceptable. When the first run at e_small >= 10 finishes, check flow step 1; if it crashed, cancel the pending ones and tell D1.
+2. **Read first:** hard10 `*_stk` (are the finished e_small >= 10 numbers right?), then same8 (is the NNLOsat B1-B2-B3 spread a basis effect of IMSRG(2) or truncation?), then h5sgn.
+3. Judge natural-orbital bases against the same basis at larger e_small, and give the offset to the HF basis separately. It is 330 keV for 48Ca in one and the same space (F-Q4-006), larger than most B1/B2/B3 differences.
+4. NNLOsat has no converged reference (the HF value falls by 2.8 MeV from emax 8 to 10). Until ref14h and same12 finish, rank no basis for it.
+5. **F-Q4-008: the director's check confirmed all numbers but not the wording.** Change three places, and do not send it to another checker before same8 is in:
+   - Remove "only the energy ordering is meaningful". The energy gains at e_small 8 (21.5 and 119 keV) are also below the change of the reference (234 and 2795 keV).
+   - Replace "equivalent ... so Q3 and Q5 can stay with B2" by "differ by at most 28.4 keV and 0.001 fm in IMSRG(2); no IMSRG(2) reason to switch for EM1.8/2.0". Correct the same word in ANSWER.md.
+   - Replace "hwhard and es 10 decide" by same8 and same12, which compare equal spaces. Add that B3 does not beat B1 at e_small 6.
+6. No new run sets before these are read. H6 and Loewdin stay parked.
+
+## D1
+
+1. **Transform at e_big > e_dens** (xform3, mset) is still the item that blocks Q2 and Q3. If xform3 (63406309) has not started at your next cycle, submit a half-node copy in `shared` and cancel the original once the copy starts. Do the same for crashF.
+2. **crashF decides whether finished runs at emax >= 9 can be trusted** (F-Q2-002 and parts of F-Q4-002, 004, 005, and 006 wait for it). Report the comparison with runs/Q4/ref12 in STATUS.md the moment you have it.
+3. When mset passes: BUILD = 43f9269, one build for all threads, and announce it in products/D1/USAGE.md.
+4. **Then build the GPU variant of the same commit** (`nat.py build --gpu`) and reproduce one B1 and one B4 run digit by digit. Reason: CPU jobs wait about 7 h, and GPU hours are almost unused. State in USAGE.md which run types it is good for.
+5. Perturbative triples are off your list until items 1 to 3 and the requests of Q2, Q3, and Q4 are done (steering).
+
+## D2
+
+Ahead of the hour-144 milestone: the storage cut works and the product exists.
+1. Finish: read n7e4b, real4, real4n, memomega, and ca48, write one closing finding, have it checked, and write `done`. No further run sets.
+2. The m-scheme reference stays as it is; your ANSWER says clearly what each reference proves.
+3. Do not follow the radius dependence on Omega splitting. It is recorded in REPORT.md as a scheme error.
 
 ## Q5
 
-Not active (driver starts it at hour 120). No directive.
+Not active. The director plans to start it at the next cycle (about hour 33), if D1's transform is tested or D2 is done; otherwise the driver starts it at hour 120.

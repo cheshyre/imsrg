@@ -1,13 +1,13 @@
 Yes, for 16O: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 MeV) and radius (1e-6 fm^2) as the full-storage projection reference in every finished pair. Confidence: established for the checked cases below, likely beyond them.
 
-Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes for n(1-n), thesis and dE lists, with Minnesota and with EM1.8/2.0 (NO2B 3N), and for the native emax_3body and E3max truncations with Minnesota. Not finished: occupation lists at emax_3body 4, and dE lists and native truncations with EM1.8/2.0. The m-scheme reference of check 3 covers only lists without repeated orbits. A nonzero input three-body H is not tested.
+Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes for n(1-n), thesis and dE lists, with Minnesota and with EM1.8/2.0 (NO2B 3N), and for the native emax_3body and E3max truncations with Minnesota. At emax_3body 4 a partial n(1-n) list and two dE lists agree. Not finished: dE lists and native truncations with EM1.8/2.0. The m-scheme reference of check 3 covers only lists without repeated orbits. A nonzero input three-body H is not tested.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
 | F-D2-016 | Product build c63d4c3 reproduces two D1 runs and one uncut D2 run exactly; storage cut = projection with B1 and B2 orbitals | 0 differing flow digits in 6 of 6 comparisons | yes (restated) |
-| F-D2-015 | Check 2 in 9 more partial-list pairs (8 lists): 3 with EM1.8/2.0 NAT 8 -> 4, 5 Minnesota occupation pairs (4 at e3max 6), 1 dE list at emax_3body 4; addendum: a second one (dE 6) | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 104859 of 1854411 elements at n(1-n) 1e-5 | yes (restated) |
+| F-D2-015 | Check 2 in 9 more partial-list pairs (8 lists): 3 with EM1.8/2.0 NAT 8 -> 4, 5 Minnesota occupation pairs (4 at e3max 6), 1 dE list at emax_3body 4; addenda: a second one (dE 6) and n(1-n) 1e-5, both at emax_3body 4 | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 104859 of 1854411 elements at n(1-n) 1e-5 | yes (restated) |
 | F-D2-014 | Native emax_3body 2 and E3max 6 = the same truncation as a list, 4 cases, Minnesota | -126.925959663 MeV, 6.333995 fm^2 on all three sides | yes (restated) |
 | F-D2-013 | Check 2 (E and Rp2) in all 8 pairs of chk2b, 4 with partial lists, incl. one dE list at e3max 6 < 3*emax_3body; check 5 inside E3max 6: counts equal in 8 of 8 | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 439707 elements both | yes (restated) |
 | F-D2-012 | With the scratch write fixed, Rp2 agrees too in the 2 pairs of F-D2-008; the write bug lowered the N7 Rp2 by a third of the IMSRG(3) correction | +0.0050 fm^2 (6.342403 -> 6.347391, no cut) | yes (consequence narrowed) |
@@ -26,7 +26,8 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 ## What is still open
 
-- Check 2, jobs pending: n7e4b (n(1-n) 1e-5 at emax_3body 4, e3max 8), real4/j-r-dE4 (dE list) and real4n (native truncations as lists), both EM1.8/2.0.
+- A partial thesis list at emax_3body 4 is not tested (thesis 1e-6 keeps everything there); it is at emax_3body 3 (F-D2-015).
+- Check 2, jobs pending: real4/j-r-dE4 (dE list) and real4n (native truncations as lists), both EM1.8/2.0.
 - Nuclei with N != Z: queued, set ca48 (48Ca, EM1.8/2.0, NAT 8 -> 4, n(1-n) 1e-5, product build c63d4c3). Every pair so far is 16O.
 - Is the fixed radius itself right? s = j cannot show it, both sides share the scratch path. The one-Omega run (nosplit) is a different approximation and cannot decide it (F-D2-012 addendum). Set memomega (split, Omega kept in memory) tests it.
 - Check 3, which reference proves what: the m-scheme reference (independent code) covers 6 of 7 commutators and only lists without repeated orbits (F-D2-007, F-D2-010). The projection reference covers all 7 and lists with repeated orbits (F-D2-011), but it uses the same J-scheme code on both sides, so it shows that the cut is consistent, not that the commutator is correct. comm330ss rests on the projection reference alone (6 lists with nonzero output, 3 of them 16O at e3max 6).
