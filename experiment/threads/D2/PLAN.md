@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Checks 1, 3 (projection reference), 4 and 5 pass, check 5 also inside E3max. Check 2 passes for E and Rp2 in 6 partial-list pairs (5 lists) (F-D2-012, F-D2-013). Missing: native emax_3body (e3proj), distinct thesis list and real interaction (real4), emax_3body 4 (n7e4), product regression (prodreg).
+Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished pairs (F-D2-012 to 015). Missing: occupation list at emax_3body 4 (n7e4b), dE list and native truncations with EM1.8/2.0 (real4/j-r-dE4, real4n), scratch-free radius (memomega), product regression (prodreg).
 
 ## Hypotheses under test
 
@@ -17,10 +17,10 @@ Checks 1, 3 (projection reference), 4 and 5 pass, check 5 also inside E3max. Che
 
 ## Next cycles
 
-1. tools/check2.py on occE6, e3proj, real4, n7e4, lowE3f as they finish; tools/check5.py on their run directories (needs run directories, not the set). s-q-e3-E6 and j-q-e3-E6 pass (read in cycle 10, not yet in a finding; native partner l-e3-none is in lowE3f, native partner of e3-b2 is n-q-e3-b2).
-2. nosplit: Rp2 of ns-fixed and ns-old against 6.347391 (fixed, split) and 6.342403 (old, split); add to F-D2-012.
-3. prodreg: g-D1 = -121.742968581 and g-none = -121.898702845 (runs/D1/dset D1, D3); g-s-occ = g-j-occ; g-s-occ-read = g-s-occ; g-s-occ-B2 = g-j-occ-B2. If all hold, this build becomes products/D2/BUILD.
-4. Findings: check 2 incl. Rp2, E3max/emax_3body and the real interaction; each to a nat-checker. Then the five check outputs and the final USAGE.md. Milestone hour 144.
+1. tools/check2.py on real4, real4n, n7e4b and n7e4; tools/check5.py on their s and n run directories. Expected: s = j, n = j.
+2. memomega/m-e3-none: Rp2 expected 6.347391 (fix9s/f-e3-none). If not equal, the scratch path still has an error and no radius of this build is usable.
+3. prodreg: g-s-occ = g-j-occ, g-s-occ-B2 = g-j-occ-B2, g-mn-e3-none = fix9s/f-e3-none. If all hold, build c63d4c3 becomes products/D2/BUILD.
+4. The five check outputs and the final USAGE.md in products/D2, then `done`. Milestone hour 144.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass, check 5 also inside E3max. Che
 | build 97a9ca8 | KetMap + WriteBinary fix | - | build | 0.125 | done, CHECK ok |
 | chk2b | check 2, nontrivial eps incl. E3max | 16 | cpu-16x8 | 0.75 | done, F-D2-013 |
 | fix9 | F-D2-009 test: chk2 nontrivial pairs + none refs on 97a9ca8 | 8 | cpu-8x16 | 0.5 | cancelled, replaced by fix9s |
-| lowE3f | checks 2, 5 at e3max < 3*emax_3body, build 97a9ca8 | 16 | cpu-16x8 | 0.75 | shared jobs 63396250 to 63396255 |
+| lowE3f | checks 2, 5 at e3max < 3*emax_3body, build 97a9ca8 | 16 | cpu-16x8 | 0.75 | done, F-D2-014, F-D2-015 |
 | unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | done: 7/7 PASS in 6 runs, output norms not printed |
 | unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.03 | done, INVALID (97a9ca8 unit_test ignores lists) |
 | unit-norep2 | same as unit-norep on 1d0d6f6 | 8 | shared 8 | 0.06 | done, F-D2-010 |
@@ -45,10 +45,13 @@ Checks 1, 3 (projection reference), 4 and 5 pass, check 5 also inside E3max. Che
 | fix9s | fix9 without the thesis pair, shared QOS | 6 | shared 96 | 0.19 | done, F-D2-012 |
 | build c63d4c3 | D2.unittest + D1 product a5f1544 | - | build | 0.125 | done, CHECK ok |
 | prodreg | regression of the merged build | 8 | cpu-8x16 | 0.35 | shared jobs 63396246 to 63396249 |
-| e3proj | check 2 for native emax_3body/E3max | 8 | cpu-8x16 | 0.75 | shared jobs 63396242 to 63396245, partly done |
-| real4 | check 2, EM1.8/2.0, NAT 8 -> 4 | 8 | cpu-8x16 | 1.5 | shared jobs 63396256 to 63396263 |
-| occE6 | check 2, partial occupation lists (eps 1e-5) inside e3max 6, distinct thesis list | 8 | shared 16 | 0.2 | submitted, ids in DECISIONS |
-| nosplit | radius with one Omega piece, fixed and old build | 2 | shared 16 | 0.06 | jobs 63398805, 63398808 |
+| e3proj | check 2 for native emax_3body/E3max | 8 | cpu-8x16 | 0.75 | done, F-D2-014 |
+| real4 | check 2, EM1.8/2.0, NAT 8 -> 4 | 8 | cpu-8x16 | 1.5 | done, F-D2-015; j-r-dE4 added (63408468) |
+| occE6 | check 2, partial occupation lists (eps 1e-5) inside e3max 6, distinct thesis list | 8 | shared 16 | 0.2 | done, F-D2-015 |
+| nosplit | radius with one Omega piece, fixed and old build | 2 | shared 16 | 0.06 | done, F-D2-012 addendum |
+| n7e4b | check 2, n(1-n) 1e-5 at emax_3body 4, build c63d4c3 | 2 | shared 16 | 0.25 | 63408238, 63408241 |
+| real4n | check 2, native truncations against lists, EM1.8/2.0 | 4 | shared 16 | 0.19 | 63408469, 63408470 |
+| memomega | split run with Omega in memory (radius) | 1 | shared 16 | 0.05 | 63408471 |
 | lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
 | chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | done, F-D2-008 |
