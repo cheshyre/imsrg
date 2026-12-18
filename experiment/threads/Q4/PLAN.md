@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 8: no new results. Build 68e15ec passed its CHECK, and D1 found a workaround for the crash (OMP_STACKSIZE=1G, products/D1/CRASH.md). All crashed runs the charter needs are queued again with it, together with h5sgn.
+Cycle 9: h5hard is in (F-Q4-011). Eight sets (90 runs, 21 jobs) were added to fill the agent gap from 2026-12-19 08:00 to 12-20 10:00 UTC. Nothing at e_small >= 10 with the stack setting has started yet.
 
 ## Hypotheses under test
 
@@ -16,7 +16,7 @@ Cycle 8: no new results. Build 68e15ec passed its CHECK, and D1 found a workarou
 | H2 | Gram-Schmidt changes NAT little | removed norm per orbital | small norms | soft: supported (<= 4.1e-4); DN2LOGO394 1.3e-3; NNLOsat: not supported, 2.9e-2 (F-Q4-009) |
 | H3 | HF reference avoids NAT-reference shifts | E(B2)-E(B0) vs E(B1)-E(B0) at es 10, incl. hard interaction | B2 shift smaller | soft: F-Q4-002; hard at es 10: hard10 queued; at es 8 vs B0 e10: F-Q4-008 |
 | H4 | eb 16, E3max 24 -> es 10 converged | 48Ca B2 eb 12/14/16 x es 6/8/10/12 | < 500 keV, 0.002 fm, 0.0015 fm | supported (F-Q4-005) |
-| H5 | occupation ordering is right | NAT_order occupation/energy/mp2, and signed occupation | occupation as good or better | soft: supported (F-Q4-001, F-Q4-003); hard: h5hard, h5sgn |
+| H5 | occupation ordering is right | NAT_order occupation/energy/mp2, and signed occupation | occupation as good or better | soft: supported (F-Q4-001, F-Q4-003); hard: energy ordering worse, mp2 without a consistent advantage (F-Q4-011); h5sgn queued |
 | B3 | frozen NAT is at least as good as B2 | B3 in the H1 table | B3 errors <= B2 | es 8: yes in energy; es 6: not in Ca, by up to 15 keV (F-Q4-008); es 10: hard10 queued |
 
 ## Next cycles
@@ -25,12 +25,13 @@ Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished jo
 
 1. First finished job of hard10, same12, nat12, ref14h, ref14c: did the flow pass step 1? If one crashes, report it to D1 and cancel the pending ones with the same or a larger IMSRG space.
 2. hard10 *_stk against the es 10 runs without the setting (section "Stack check" in tables.md). Expected: 0. If not, every es >= 10 number of Q4 must be repeated. D1's crashF tests B0 e10/e12 (our ref12) and 16O B2 14 -> 12.
-3. h5hard and h5sgn: H5 for the hard interactions. If the kept negative-occupation orbitals cause the B2 offset, B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64).
+3. h5sgn: H5 for the hard interactions (h5hard is done, F-Q4-011; h5sgn also moves the p1/2 orbitals, so it does not isolate the mp2 gain at es 6). If the kept negative-occupation orbitals cause the B2 offset, B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64).
 4. hwhard: hw spread of B1/B2/B3 for both hard interactions.
 5. same8: B2-B1 for 16O NNLOsat near +1.5 MeV at 8 -> 8 means a reference effect of IMSRG(2) (F-Q4-007); near zero means truncation. The same for B3-B2 (F-Q4-008) and NAT-HF (F-Q4-006, with same12).
 6. hard10 with B0 e12/e14 (same12, ref14h): H1 and H3 verdicts for the hard interactions, and B3 at es 10.
 7. ref14c and nat12: H1 errors in Ca against emax 14, and whether B1/B2 converge at es 12.
 8. Level 2: B4/B5 once D1's transform works for e_big > e_dens (xform3 queued); read Q2's p8b and p10h first.
+9. After same8, hard10, same12, ref14h: hwhard + hwhard10 + hwhardr (hw spread with HF reference, 16O); hard12 and eb16h (each basis against itself at larger e_small and e_big); ca40h with ca40hr and ca40hr14 (second nucleus); ca48b3 (B3 in the H4 grid against h4, h4e12).
 
 ## Run sets
 
@@ -53,7 +54,7 @@ Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished jo
 | h1e12 | B1/B2 eb14 es12, 16O 40Ca | 4 | cpu-4x32 | 4.5 | all rc 139, replaced by nat12 |
 | ref14ca | HF emax 14, 40Ca 48Ca | 2 | cpu-1x128 | 24 | both crashed (rc 134/139), replaced by ref14c |
 | b3h2 | B3 eb14 + B2 _gs (H2 print), build e0f6d48 | 20 | cpu-4x32 | 12.5 | done; 3 es10 runs rc 139 |
-| h5hard | H5 hard: B2 energy/mp2, es 6/8, baseline | 8 | cpu-4x32 | 5 | pending (63398944, 63398947) |
+| h5hard | H5 hard: B2 energy/mp2, es 6/8, baseline | 8 | cpu-4x32 | 5 | done (F-Q4-011) |
 | h5sgn | B1/B2 NAT_order=occupation_signed, build 68e15ec | 8 | cpu-4x32 | 5 | pending (63408246, 63408248) |
 | hwhard | B1/B2/B3 hard, hw 12/14 (NNLOsat), 12/20 (DN2LOGO394), es 6/8, build e0f6d48 | 24 | cpu-4x32 | 15 | pending (63399659-63399664) |
 | same8 | B1/B2/B3 8 -> 8: EM1.8/2.0 (16O, 40Ca, 48Ca), DN2LOGO394 and NNLOsat (16O, 40Ca), EM2.0/2.0 and EM2.2/2.0 (16O); 6 -> 6: 16O NNLOsat B1/B2/B3, EM1.8/2.0 B1/B2; build e0f6d48 | 32 | cpu-32x4 | 1.5 | pending (63402212) |
@@ -62,6 +63,16 @@ Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished jo
 | nat12 | eb14 es12: 16O B1, 40Ca B1/B2, 48Ca B1; as hard10 | 4 | cpu-4x32 | 5 | pending (63408271) |
 | ref14h | 16O HF e14, NNLOsat and DN2LOGO394; as hard10 | 2 | cpu-1x128 | 16 | pending (63408272, 63408273) |
 | ref14c | 40Ca and 48Ca HF e14; as hard10 | 2 | cpu-1x128 | 24 | pending (63408275, 63408276) |
+| hwhardr | 16O HF e6/8/10/12, NNLOsat hw 12/14, DN2LOGO394 hw 12/20 | 16 | cpu-8x16 | 8 | pending (63423937, 63423938) |
+| hwhard10 | B1/B2/B3 es10 at the same frequencies | 12 | cpu-4x32 | 9 | pending (63423946, 63423947, 63423949) |
+| ca40hr | 40Ca HF e6/8/10/12, hard | 8 | cpu-8x16 | 4 | pending (63423951) |
+| hard12 | eb14 es12: B1/B2/B3 hard (16O, 40Ca), B3 EM1.8/2.0 (16O, 40Ca); 48Ca B1/B3 12 -> 12 | 16 | cpu-4x32 | 20 | pending (63423954, 63423956, 63423957, 63423959) |
+| ca40h | 40Ca B1/B2/B3 eb14 es6/8/10, hard; B2 mp2 ordering NNLOsat es6/8 | 20 | cpu-4x32 | 15 | pending (63423963, 63423965, 63423967, 63423968, 63423970) |
+| eb16h | 16O B1/B2/B3 eb16 es8/10, hard | 12 | cpu-4x32 | 13.5 | pending (63423972, 63423974, 63423976) |
+| ca48b3 | 48Ca B3 eb16 es8/10/12, eb14 es12 | 4 | cpu-4x32 | 6 | pending (63423979) |
+| ca40hr14 | 40Ca HF e14, hard | 2 | cpu-1x128 | 24 | pending (63423981, 63423983) |
+
+(The cycle 9 sets use build e0f6d48 and OMP_STACKSIZE=1G.)
 
 ## Stop rule
 

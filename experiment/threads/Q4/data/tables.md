@@ -108,6 +108,40 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 20 | O16 | B3 eb14 es8 | -127.016 | 2.575 | 168.9 | e12 | em1820hw20_o16_B3_eb14_es8 |
 | em1820 | 20 | O16 | B3 eb14 es10 | - | - | - | - | - |
 | em1820 | 20 | O16 | B3 eb14 es12 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B0 e6 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B0 e8 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B0 e10 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B0 e12 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B0 e14 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B1 eb14 es6 | -120.396 | 2.670 | - | - | nnlosathw12_o16_B1_eb14_es6 |
+| nnlosat | 12 | O16 | B1 eb14 es8 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B1 eb14 es10 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B1 eb14 es12 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B2 eb14 es6 | -118.409 | 2.697 | - | - | nnlosathw12_o16_B2_eb14_es6 |
+| nnlosat | 12 | O16 | B2 eb14 es8 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B2 eb14 es10 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B2 eb14 es12 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B3 eb14 es6 | -120.360 | 2.687 | - | - | nnlosathw12_o16_B3_eb14_es6 |
+| nnlosat | 12 | O16 | B3 eb14 es8 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B3 eb14 es10 | - | - | - | - | - |
+| nnlosat | 12 | O16 | B3 eb14 es12 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B0 e6 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B0 e8 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B0 e10 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B0 e12 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B0 e14 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B1 eb14 es6 | -120.694 | 2.666 | - | - | nnlosathw14_o16_B1_eb14_es6 |
+| nnlosat | 14 | O16 | B1 eb14 es8 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B1 eb14 es10 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B1 eb14 es12 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B2 eb14 es6 | -118.631 | 2.694 | - | - | nnlosathw14_o16_B2_eb14_es6 |
+| nnlosat | 14 | O16 | B2 eb14 es8 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B2 eb14 es10 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B2 eb14 es12 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B3 eb14 es6 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B3 eb14 es8 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B3 eb14 es10 | - | - | - | - | - |
+| nnlosat | 14 | O16 | B3 eb14 es12 | - | - | - | - | - |
 | nnlosat | 16 | O16 | B0 e6 | -111.813 | 2.722 | 9180.4 | e8 | nnlosat_o16_B0_e6 |
 | nnlosat | 16 | O16 | B0 e8 | -120.994 | 2.692 | 0.0 | e8 | nnlosat_o16_B0_e8 |
 | nnlosat | 16 | O16 | B0 e10 | - | - | - | - | - |
@@ -140,7 +174,11 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 |---|---|---|---|---|---|---|---|---|
 | dn2lo394 | 16 | O16 | B1 | 14 | 6 | occupation | 276.7 | dn2lo394_o16_B1_eb14_es6 |
 | dn2lo394 | 16 | O16 | B1 | 14 | 8 | occupation | 276.7 | dn2lo394_o16_B1_eb14_es8 |
+| dn2lo394 | 16 | O16 | B2 | 14 | 6 | energy | 0.0 | dn2lo394_o16_B2_eb14_es6_ordenergy |
+| dn2lo394 | 16 | O16 | B2 | 14 | 6 | mp2 | 0.0 | dn2lo394_o16_B2_eb14_es6_ordmp2 |
 | dn2lo394 | 16 | O16 | B2 | 14 | 6 | occupation | 0.0 | dn2lo394_o16_B2_eb14_es6 |
+| dn2lo394 | 16 | O16 | B2 | 14 | 8 | energy | 0.0 | dn2lo394_o16_B2_eb14_es8_ordenergy |
+| dn2lo394 | 16 | O16 | B2 | 14 | 8 | mp2 | 0.0 | dn2lo394_o16_B2_eb14_es8_ordmp2 |
 | dn2lo394 | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | dn2lo394_o16_B2_eb14_es8_gs |
 | dn2lo394 | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | dn2lo394_o16_B2_eb14_es8 |
 | em1820 | 12 | O16 | B1 | 14 | 6 | occupation | 85.8 | em1820hw12_o16_B1_eb14_es6 |
@@ -193,9 +231,17 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 20 | O16 | B2 | 14 | 6 | occupation | 0.0 | em1820hw20_o16_B2_eb14_es6 |
 | em1820 | 20 | O16 | B2 | 14 | 8 | occupation | 0.0 | em1820hw20_o16_B2_eb14_es8 |
 | em1820 | 20 | O16 | B2 | 14 | 10 | occupation | 0.0 | em1820hw20_o16_B2_eb14_es10 |
+| nnlosat | 12 | O16 | B1 | 14 | 6 | occupation | 2610.3 | nnlosathw12_o16_B1_eb14_es6 |
+| nnlosat | 12 | O16 | B2 | 14 | 6 | occupation | 0.0 | nnlosathw12_o16_B2_eb14_es6 |
+| nnlosat | 14 | O16 | B1 | 14 | 6 | occupation | 2671.0 | nnlosathw14_o16_B1_eb14_es6 |
+| nnlosat | 14 | O16 | B2 | 14 | 6 | occupation | 0.0 | nnlosathw14_o16_B2_eb14_es6 |
 | nnlosat | 16 | O16 | B1 | 14 | 6 | occupation | 2642.6 | nnlosat_o16_B1_eb14_es6 |
 | nnlosat | 16 | O16 | B1 | 14 | 8 | occupation | 2642.6 | nnlosat_o16_B1_eb14_es8 |
+| nnlosat | 16 | O16 | B2 | 14 | 6 | energy | 0.0 | nnlosat_o16_B2_eb14_es6_ordenergy |
+| nnlosat | 16 | O16 | B2 | 14 | 6 | mp2 | 0.0 | nnlosat_o16_B2_eb14_es6_ordmp2 |
 | nnlosat | 16 | O16 | B2 | 14 | 6 | occupation | 0.0 | nnlosat_o16_B2_eb14_es6 |
+| nnlosat | 16 | O16 | B2 | 14 | 8 | energy | 0.0 | nnlosat_o16_B2_eb14_es8_ordenergy |
+| nnlosat | 16 | O16 | B2 | 14 | 8 | mp2 | 0.0 | nnlosat_o16_B2_eb14_es8_ordmp2 |
 | nnlosat | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | nnlosat_o16_B2_eb14_es8_gs |
 | nnlosat | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | nnlosat_o16_B2_eb14_es8 |
 
@@ -234,6 +280,10 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | O16 | B2 | 8 | -127.000 | 2.5759 | 432.8 | -0.0024 | -2.2 | 0.0016 | - | - | em1820_o16_B2_eb14_es8, em1820_o16_B2_eb14_es8_ordenergy, em1820_o16_B2_eb14_es8_ordmp2 |
 | em1820 | Ca40 | B2 | 6 | -334.355 | 3.2965 | 4374.0 | 0.0052 | 0.0 | 0.0000 | - | - | em1820_ca40_B2_eb14_es6, em1820_ca40_B2_eb14_es6_ordenergy, em1820_ca40_B2_eb14_es6_ordmp2 |
 | em1820 | Ca40 | B2 | 8 | -342.830 | 3.3066 | 2707.7 | -0.0025 | 0.0 | 0.0000 | - | - | em1820_ca40_B2_eb14_es8, em1820_ca40_B2_eb14_es8_ordenergy, em1820_ca40_B2_eb14_es8_ordmp2 |
+| dn2lo394 | O16 | B2 | 6 | -125.101 | 2.6554 | 3955.1 | -0.0062 | 0.0 | 0.0000 | - | - | dn2lo394_o16_B2_eb14_es6, dn2lo394_o16_B2_eb14_es6_ordenergy, dn2lo394_o16_B2_eb14_es6_ordmp2 |
+| dn2lo394 | O16 | B2 | 8 | -125.822 | 2.6500 | 346.4 | -0.0005 | -10.8 | -0.0003 | - | - | dn2lo394_o16_B2_eb14_es8, dn2lo394_o16_B2_eb14_es8_ordenergy, dn2lo394_o16_B2_eb14_es8_ordmp2 |
+| nnlosat | O16 | B2 | 6 | -118.672 | 2.6935 | 14458.1 | 0.0034 | -526.7 | 0.0069 | - | - | nnlosat_o16_B2_eb14_es6, nnlosat_o16_B2_eb14_es6_ordenergy, nnlosat_o16_B2_eb14_es6_ordmp2 |
+| nnlosat | O16 | B2 | 8 | -123.470 | 2.6670 | 4314.8 | 0.0249 | 228.3 | 0.0030 | - | - | nnlosat_o16_B2_eb14_es8, nnlosat_o16_B2_eb14_es8_ordenergy, nnlosat_o16_B2_eb14_es8_ordmp2 |
 
 ## H2: removed norm (max over HybridRemovedNorm lines)
 
@@ -244,6 +294,8 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820_ca48_B2_eb14_es8_gs | 4.0760e-04 | 1 1 3 -1 |
 | em1820_o16_B2_eb14_es8_gs | 2.5716e-04 | 1 0 1 1 |
 | nnlosat_o16_B2_eb14_es8_gs | 2.8601e-02 | 1 1 1 -1 |
+| nnlosathw12_o16_B2_eb14_es6 | 3.2119e-02 | 1 1 1 -1 |
+| nnlosathw14_o16_B2_eb14_es6 | 3.0888e-02 | 1 1 1 -1 |
 
 ## Stack check: repeats with OMP_STACKSIZE=1G (_stk) minus the finished run without it
 
@@ -254,7 +306,7 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 
 Failed (rc != 0): em1820_ca40_B3_eb14_es10 (rc 139), em1820_ca48_B3_eb14_es10 (rc 139), em1820_o16_B3_eb14_es10 (rc 139), dn2lo394_o16_B0_e10_ds025 (rc 139), dn2lo394_o16_B0_e10_ds025s001 (rc 139), dn2lo394_o16_B0_e10_nnonly (rc 139), dn2lo394_o16_B0_e10_nsmag (rc 139), nnlosat_o16_B0_e10_ds025 (rc 139), nnlosat_o16_B0_e10_ds025s001 (rc 139), nnlosat_o16_B0_e10_nnonly (rc 139), nnlosat_o16_B0_e10_nsmag (rc 139), dn2lo394_o16_B0_e10_nn_atan (rc 139), dn2lo394_o16_B0_e10_nn_flow (rc 139), dn2lo394_o16_B0_e10_nn_imtime (rc 139), dn2lo394_o16_B0_e10_nn_noops (rc 139), dn2lo394_o16_B0_e9_nn (rc 139), em1820_o16_B0_e10_nnonly (rc 139), nnlosat_o16_B0_e10_nn_flow (rc 139), nnlosat_o16_B0_e10_nn_imtime (rc 139), em1820_ca40_B1_eb14_es12 (rc 139), em1820_ca40_B2_eb14_es12 (rc 139), em1820_o16_B1_eb14_es12 (rc 139), em1820_o16_B2_eb14_es12 (rc 139), dn2lo394_o16_B0_e10 (rc 139), dn2lo394_o16_B0_e12 (rc 139), nnlosat_o16_B0_e10 (rc 139), nnlosat_o16_B0_e12 (rc 139), dn2lo394_o16_B1_eb14_es10 (rc 139), dn2lo394_o16_B2_eb14_es10 (rc 139), nnlosat_o16_B1_eb14_es10 (rc 139), nnlosat_o16_B2_eb14_es10 (rc 139), dn2lo394_o16_B0_e14 (rc 139), nnlosat_o16_B0_e14 (rc 139), em1820_ca40_B0_e14 (rc 134), em1820_ca48_B0_e14 (rc 139)
 
-In progress (rc empty, skipped): none
+In progress (rc empty, skipped): dn2lo394hw12_o16_B1_eb14_es6, dn2lo394hw12_o16_B1_eb14_es8, dn2lo394hw12_o16_B2_eb14_es6, dn2lo394hw12_o16_B3_eb14_es6, nnlosathw12_o16_B1_eb14_es8, nnlosathw12_o16_B2_eb14_es8, nnlosathw12_o16_B3_eb14_es8, nnlosathw14_o16_B1_eb14_es8, nnlosathw14_o16_B2_eb14_es8, nnlosathw14_o16_B3_eb14_es6, nnlosathw14_o16_B3_eb14_es8
 
 Unparsable (rc 0): none
 

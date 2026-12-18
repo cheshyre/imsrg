@@ -51,3 +51,11 @@
 - cycle 8: B3 is run at es 10 and 12 -> 12 with build e0f6d48, and so are the B1/B2 partners. Reason: one build inside each comparison.
 - cycle 8: The lead wrote the run sets and scripts itself; only the recheck of F-Q4-008 went to a subagent. Reason: no finished runs to extract, and each step was a few commands.
 - cycle 8: F-Q4-008 corrected after its second check and kept at "likely"; no third check now. Reason: the corrected sentences are the checker's own wording, and same8, same12, and hard10 will change the finding, so the next check belongs after them.
+- 2026-12-18 cycle 9: Submitted 90 runs in 21 jobs (hwhardr, hwhard10, ca40hr, hard12, ca40h, eb16h, ca48b3, ca40hr14; 99.5 node-hours limit) before the results of same8 and hard10 are read. Reason: Matthias's steering of 2026-12-18 (30 h of work for the agent gap) overrides directive Q4.6 (no new sets). All of them bear on the open H1 and H3 verdicts for the hard interactions or on B3 against B2, and no pending result would remove the need for them.
+- cycle 9: 40Ca is added as second nucleus for the hard interactions, at hw 16 only. Reason: the steering asks for the second nucleus, and one nucleus is too little to choose a basis; other frequencies stay with 16O (INPUTS.md).
+- cycle 9: No Slurm dependencies and no pilot before these sets. Reason: no set needs the output of another; a crashed run ends after 0.3 to 0.9 h. Risk: if OMP_STACKSIZE does not work through the submitting shell, the sets with es >= 10 are lost; hard10 and crashF, earlier in the queue, show this first.
+- cycle 9: OMP_STACKSIZE=1G is exported in the submitting shell, and the generated job scripts do not show it (nat.py has no option for it). This line and PLAN.md are the record.
+- cycle 9: B4/B5 runs are not queued. Reason: D1 has not announced the transform for e_big > e_dens.
+- cycle 9: The lead collected h5hard and wrote the run sets itself; only the check of F-Q4-011 went to a subagent. Reason: each step was a few commands.
+- cycle 9: hwhard is half finished; its numbers go into no finding until the set is complete.
+- cycle 9: F-Q4-011 checked: numbers confirmed; the mp2 verdict for DN2LOGO394 is lowered from "supported" to "no measurable difference", as the checker asked. No second check. Reason: the new sentences follow its report, and h5sgn and ca40h will extend the finding.
