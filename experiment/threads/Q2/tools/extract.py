@@ -9,15 +9,21 @@ import csv, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import q4_extract_base as q4
 
-COLS = ["run_dir", "interaction", "nucleus", "basis", "e_big", "e_small", "rc", "E_HF",
+COLS = ["run_dir", "interaction", "nucleus", "basis", "hw", "e_big", "e_small", "rc", "E_HF",
         "E_imsrg2", "Rp2", "Rn2", "Rch", "wall_s", "maxrss_gb"]
 NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (28, 20)}
 
 def row(d):
     r = q4.parse_run(d, "")
-    inter = re.split(r"_", os.path.basename(d))[0]
+    toks = os.path.basename(d).split("_")
+    # Q1 names put the nucleus first (O16_EM1820_...); Q2 names the interaction first (em1820_o16_...)
+    inter = toks[1] if re.fullmatch(r"(O|Ca|Ni|He)\d+", toks[0]) and len(toks) > 1 else toks[0]
+    try:
+        hw = re.search(r"(?:^|\s)hw=(\S+)", open(os.path.join(d, "args.txt")).read()).group(1)
+    except (OSError, AttributeError):
+        hw = ""
     ok = r["rc"] == "0"
-    out = {"run_dir": d, "interaction": inter, "nucleus": r["nucleus"], "basis": r["basis"],
+    out = {"run_dir": d, "interaction": inter, "hw": hw, "nucleus": r["nucleus"], "basis": r["basis"],
            "e_big": r["emax"], "e_small": r["emax_imsrg"], "rc": r["rc"],
            "wall_s": r["wall_s"], "maxrss_gb": r["max_rss_gb"],
            "E_HF": "", "E_imsrg2": "", "Rp2": "", "Rn2": "", "Rch": ""}

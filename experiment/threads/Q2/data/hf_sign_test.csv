@@ -1,0 +1,7 @@
+pair,common,onlyA,onlyB,maxdiff,maxdiag,signflips,dirA_cpu,dirB_gpu
+O16_EM1820_e8,190,0,0,4.000e-16,9.995e-20,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/b0e8sb/O16_EM1820_B0_ebig8_edens8_sb,/pscratch/sd/h/heinzm/nat-study/runs/Q1/d8gpu/O16_EM1820_B0_ebig8_edens8
+O16_DN2LOGO394_e8,190,0,0,1.000e-15,0.000e+00,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/b0e8sb/O16_DN2LOGO394_B0_ebig8_edens8_sb,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_DN2LOGO394_B0_ebig8_edens8
+O16_EM2020_e8,190,0,0,1.000e-15,0.000e+00,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/b0e8sb/O16_EM2020_B0_ebig8_edens8_sb,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_EM2020_B0_ebig8_edens8
+O16_EM2220_e8,190,0,0,1.000e-15,0.000e+00,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/b0e8sb/O16_EM2220_B0_ebig8_edens8_sb,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_EM2220_B0_ebig8_edens8
+O16_NNLOsat_e8,190,0,0,1.001e-15,0.000e+00,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/b0e8sb/O16_NNLOsat_B0_ebig8_edens8_sb,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_NNLOsat_B0_ebig8_edens8
+O16_EM1820_e10,322,0,0,1.000e-15,1.000e-15,0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/d10/O16_EM1820_B0_ebig10_edens10,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/O16_EM1820_B0_ebig10_edens10

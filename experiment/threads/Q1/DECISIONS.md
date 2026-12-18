@@ -75,3 +75,17 @@
 50. **MP2 densities at emax 12 submitted** (mp2e12, 63392030, 1 cpu node-hour): 40Ca EM1820 as the partner of d12, and 16O EM2220, 16O NNLOsat, 40Ca NNLOsat to see whether the negative MP2 occupations keep growing with emax. Reason: the node has 4 slots, and the growth from emax 8 to 10 (F-Q1-008) is a two-point statement.
 51. **F-Q1-007 and F-Q1-008 corrected after the second check.** The first wording of F-Q1-008 missed that its NNLOsat result depends on the code's signed ordering; `tools/loss_by_order.py` reproduces the checker's numbers. Both stay 'likely' until b0e8sb is compared.
 52. **Q1-8-E is not dispatched in this cycle,** because no b0e8sb run has finished. NEXT = jobs, so the end of b0e8sb, hw8gpu, or mp2e12 starts the next cycle; its first task is Q1-8-E.
+
+## Cycle 9, 2026-12-18T02:10Z
+
+53. **Q1-8-E is reissued as Q1-9-B for the five 16O runs of b0e8sb that have finished;** the six Ca runs are still in the density step. Reason: the 16O half of the sign test needs no further waiting. Q1-9-A checks and publishes the ten hw8gpu densities.
+54. **Three IMSRG(2) densities at emax 12 submitted on GPU** (hard12gpu: 16O EM2220, 16O NNLOsat, 40Ca NNLOsat; jobs 63393852 to 63393854; 36 h limit; 27 gpu node-hours booked). Reason: the charter asks for e_small 10, which needs a density at emax 12, and F-Q1-008 rests on two emax points. The MP2 partners are in mp2e12. Nuclei stay within the charter (16O and one heavier nucleus).
+    Risks: the wall time is an estimate (about 12 h for 16O, derived from 1.7 h at emax 10; not measured), and the memory is close to the slot (57 GiB measured for the MP2 run at emax 12, 64 GB in the slot). If a run is killed for memory, it is not resubmitted on this layout.
+55. **Steering of 2026-12-17 (perturbative triples):** no Q1 run, finding, or plan item uses them. Nothing to change.
+56. **F-Q1-009 reworded after the check did not confirm the first wording.** All table numbers were reproduced; the bound (1.3%, not 1.1%) and the range for NNLOsat were wrong, and the stability holds for the summed occupation only. It stays 'likely'.
+57. **The particle occupations in Q1-9-A.RESULT.md are wrong** and are replaced by `tools/particle_occ.py`, which reproduces F-Q1-003 at hw 16. The published densities are not affected.
+58. **F-Q1-007 is established without waiting for the Ca runs of b0e8sb** (changes decision 46). Reason: its checker compared the HF coefficients of both members in all 17 pairs (16O and Ca, emax 8 and 10) and found no sign change. This tests the pairs themselves, while b0e8sb compares IMSRG(2) with IMSRG(2). Q1-10-A stays as a cheap record.
+59. **F-Q1-008 sent to a checker for its wording.** Its open point was the same sign question.
+60. **F-Q1-008 reworded after its second check.** The numbers were reproduced again; the title now limits the effect of the ordering to e_small 6 and 8, and the sentence "growth is not specific to MP2" is withdrawn for NNLOsat and EM2220. It stays 'likely': the new text is unchecked, and the 40Ca partners at emax 10 are still running. No further check until those numbers are added.
+61. **The number of pairs is 19, not 17** (item 58, F-Q1-007): 11 at emax 8 and 8 at emax 10. The second checker compared the HF coefficients of all 19: largest difference 5.0e-7, no sign change.
+62. **NEXT = jobs.** The cycle ends early because all remaining steps need finished runs. Queued work covers more than 48 h (d12, hard12gpu).
