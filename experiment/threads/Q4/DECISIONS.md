@@ -58,3 +58,4 @@
 - cycle 9: B4/B5 runs are not queued. Reason: D1 has not announced the transform for e_big > e_dens.
 - cycle 9: The lead collected h5hard and wrote the run sets itself; only the check of F-Q4-011 went to a subagent. Reason: each step was a few commands.
 - cycle 9: hwhard is half finished; its numbers go into no finding until the set is complete.
+- cycle 9: F-Q4-011 checked: numbers confirmed; the mp2 verdict for DN2LOGO394 is lowered from "supported" to "no measurable difference", as the checker asked. No second check. Reason: the new sentences follow its report, and h5sgn and ca40h will extend the finding.

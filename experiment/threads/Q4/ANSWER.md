@@ -1,6 +1,6 @@
 Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5 for EM1.8/2.0, where frozen natural orbitals (B3) differ by at most 28 keV and 0.001 fm at e_small 6 and 8; for hard interactions the choice is open, with B3 as the candidate, because B2 lies 2 MeV above both B1 and B3 for 16O NNLOsat at e_small 6.
 
-Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most 4.1e-4 of the norm, and B2 and B3 agree within 28 keV; Loewdin not tested), H3 supported (B2 removes the shift of the reference energy), H4 supported (48Ca), H5 supported. For the hard interactions: H2 is not supported for NNLOsat; H5 is supported against energy ordering (0.35 to 14.5 MeV worse), and against mp2 ordering for DN2LOGO394 only, inconclusive for NNLOsat (-527 keV at e_small 6, +228 keV at e_small 8); H1 and H3 are open. Missing there: e_small 10 and 12 (queued) and a converged NNLOsat reference (queued).
+Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most 4.1e-4 of the norm, and B2 and B3 agree within 28 keV; Loewdin not tested), H3 supported (B2 removes the shift of the reference energy), H4 supported (48Ca), H5 supported. For the hard interactions: H2 is not supported for NNLOsat; H5 is supported against energy ordering (0.35 to 14.5 MeV worse), while mp2 ordering gives nearly the same space for DN2LOGO394 and is inconclusive for NNLOsat (-527 keV at e_small 6, +228 keV at e_small 8, one orbital swapped each time); H1 and H3 are open. Missing there: e_small 10 and 12 (queued) and a converged NNLOsat reference (queued).
 
 ## Evidence
 
@@ -16,7 +16,7 @@ Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most
 | F-Q4-008 | B3 against B2 at e_big 14: at most 28.4 keV and 0.001 fm apart for EM1.8/2.0 (es 8 slightly lower, es 6 no consistent sign), lower for hard interactions in 16O | B3-B2 at es 8: -28/-23/-10 keV (16O/40Ca/48Ca), -22 keV (DN2LOGO394), -119 keV (NNLOsat); NNLOsat es 6: -1965 keV | numbers yes, twice, 2026-12-18; wording corrected after the second check, not rechecked |
 | F-Q4-009 | H2: Gram-Schmidt removes little norm except for NNLOsat; the code ranks orbitals by abs(occupation) and so keeps some with negative occupation | max removed norm 2.5e-4 to 4.1e-4 (soft), 1.3e-3 (DN2LOGO394), 2.9e-2 (NNLOsat) | yes, 2026-12-18 |
 | F-Q4-010 | Crash at large spaces: likely a 2 MB thread stack; D1 confirmed it on two NN-only inputs (F-D1-005), OMP_STACKSIZE=1G avoids it | default thread stack 2 MB with an unlimited stack limit, 8 MB with an 8 MB limit | F-D1-005 yes, F-Q4-010 no |
-| F-Q4-011 | H5 for hard interactions (16O, es 6/8): energy ordering much worse; mp2 ordering without a consistent advantage | energy +0.35 to +14.5 MeV; mp2 0/-11 keV (DN2LOGO394), -527/+228 keV (NNLOsat) | check running, 2026-12-18 |
+| F-Q4-011 | H5 for hard interactions (16O, es 6/8): energy ordering much worse; mp2 ordering without a consistent advantage | energy +0.35 to +14.5 MeV; mp2 0/-11 keV (DN2LOGO394), -527/+228 keV (NNLOsat) | numbers yes, 2026-12-18; wording corrected after the check, not rechecked |
 
 ## What is still open
 

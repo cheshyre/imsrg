@@ -25,7 +25,7 @@ Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished jo
 
 1. First finished job of hard10, same12, nat12, ref14h, ref14c: did the flow pass step 1? If one crashes, report it to D1 and cancel the pending ones with the same or a larger IMSRG space.
 2. hard10 *_stk against the es 10 runs without the setting (section "Stack check" in tables.md). Expected: 0. If not, every es >= 10 number of Q4 must be repeated. D1's crashF tests B0 e10/e12 (our ref12) and 16O B2 14 -> 12.
-3. h5sgn: H5 for the hard interactions (h5hard is done, F-Q4-011). If the kept negative-occupation orbitals cause the B2 offset, B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64).
+3. h5sgn: H5 for the hard interactions (h5hard is done, F-Q4-011; h5sgn also moves the p1/2 orbitals, so it does not isolate the mp2 gain at es 6). If the kept negative-occupation orbitals cause the B2 offset, B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64).
 4. hwhard: hw spread of B1/B2/B3 for both hard interactions.
 5. same8: B2-B1 for 16O NNLOsat near +1.5 MeV at 8 -> 8 means a reference effect of IMSRG(2) (F-Q4-007); near zero means truncation. The same for B3-B2 (F-Q4-008) and NAT-HF (F-Q4-006, with same12).
 6. hard10 with B0 e12/e14 (same12, ref14h): H1 and H3 verdicts for the hard interactions, and B3 at es 10.
