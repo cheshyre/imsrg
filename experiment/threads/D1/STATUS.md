@@ -1,3 +1,5 @@
+Cycle 7, 2026-12-18T09:07Z: started.
+
 Waiting for jobs: the crash after flow step 0 is likely an OpenMP thread stack overflow and has a workaround (`export OMP_STACKSIZE=1G` before submitting); the density transform works at equal emax, and its fix for e_big > e_dens is queued.
 
 Cycle 6, 2026-12-18T07:07Z to 07:17Z. Done criteria met: 2 of 2 (charter); director items 1 and 3 wait for their last tests.
