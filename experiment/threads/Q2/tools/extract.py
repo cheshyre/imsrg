@@ -22,6 +22,12 @@ def row(d):
         hw = re.search(r"(?:^|\s)hw=(\S+)", open(os.path.join(d, "args.txt")).read()).group(1)
     except (OSError, AttributeError):
         hw = ""
+    # The Q4 parser knows no density files: B1/B2 with NAT_density_file are B4/B5 (IMSRG(2) density read in).
+    if re.search(r"NAT_density_file=(?!none)\S", open(os.path.join(d, "args.txt")).read()):
+        r["basis"] = {"B1": "B4", "B2": "B5"}.get(r["basis"], r["basis"])
+    # rc 0 without a final energy is a failed run (early exit(0) in the code): report rc "0-noE".
+    if r["rc"] == "0" and not r["E_IMSRG"]:
+        r["rc"] = "0-noE"
     ok = r["rc"] == "0"
     out = {"run_dir": d, "interaction": inter, "hw": hw, "nucleus": r["nucleus"], "basis": r["basis"],
            "e_big": r["emax"], "e_small": r["emax_imsrg"], "rc": r["rc"],
