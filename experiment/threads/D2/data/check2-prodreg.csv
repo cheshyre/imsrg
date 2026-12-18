@@ -1,0 +1,4 @@
+set,pair,E_s,E_j,dE,Rp2_s,Rp2_j,dRp2,steps_s,steps_j,conv_s,conv_j,max_eta3,max_omega3,elements_s,elements_j,rss_s,rss_j,same_list,same_args,class,kept_s,kept_j
+prodreg,g-s-occ~j,-121.742973031,,,5.920534,,,30,,yes,,0.010559373,0.010215808,60238,,8637548,,,yes,MISSING,3560077,
+prodreg,g-s-occ-B2~j,,,,,,,,,,,,,,,,,,yes,MISSING,,
+prodreg,g-s-occ-read~j,,,,,,,,,,,,,,,,,,,MISSING,,

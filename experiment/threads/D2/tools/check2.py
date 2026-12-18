@@ -8,7 +8,7 @@ Flow lines: i s E0 ||H|| err Om1 Om2 Om3 Eta1 Eta2 Eta3 Ncomm ...
 import os, re, sys, hashlib
 
 IGN = {"threebody_projection", "scratch", "intfile", "flowfile"}
-NAME = re.compile(r"^(?:(\w+)-)?(s|j|n)-(.+)$")
+NAME = re.compile(r"^(?:([fg])-)?(s|j|n)-(.+)$")
 
 def rd(d, f):
     p = os.path.join(d, f)
