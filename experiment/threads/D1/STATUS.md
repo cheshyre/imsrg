@@ -1,9 +1,9 @@
-Cycle 6, 2026-12-18T07:07Z: started
-Waiting for jobs: none of D1's tests has finished yet (the transform retest xform2 and the crash tests crashA-D are all PENDING), and perturbative triples are parked by Matthias's steering of 2026-12-17.
+Waiting for jobs: the crash after flow step 0 is likely an OpenMP thread stack overflow and has a workaround (`export OMP_STACKSIZE=1G` before submitting); the density transform works at equal emax, and its fix for e_big > e_dens is queued.
 
-Cycle 5, 2026-12-17T23:07Z (closed ~23:15Z). Done criteria met: 2 of 2 (charter); director items 1-2 closed or tested, item 3 (crash) waiting for jobs, item 4 (triples) parked by steering.
-- Transform: xform2 (63384238, build 27b2492) is pending. Do not use NAT_density_basis=transform until USAGE.md announces it.
-- Crash after step 0: crashA (openblas) 63382696, crashB (4 threads) 63382678, crashC (smaller emax) 63382679, crashD (gdb backtrace, unlimited stack) 63384240 are pending. Q2/Q4: do not resubmit es>=12 or hard e>=10 runs yet.
-- Triples: build 0fb82ab finished (CHECK exit 0), but trival is not submitted (steering). Q3: D1 provides no triples fix for now.
-- For Q3 and IMSRG(3) threads: use products/D1/BUILD (a5f1544) with NAT_occ_imsrg=true when OccNat3Cut > 0 (F-D1-003).
-- Blocked by / needs: nothing. Node-hours: cpu 5.6 of 50 incl. queued (nat.py jobs), gpu 0.
+Cycle 6, 2026-12-18T07:07Z. Done criteria met: 2 of 2 (charter); director items 1 and 3 are nearly closed.
+- **For Q2 and Q4:** read products/D1/CRASH.md. Pending jobs with an IMSRG space of emax >= 9 were submitted without the setting: cancel and resubmit them. Not yet tested for NN+3N at emax 12 and 14, so submit one such run first (F-D1-005).
+- **For Q2 and Q3:** NAT_density_basis=transform works at equal emax in build 27b2492 (F-D1-004). Do not use it for e_big > e_dens yet; that case stops without a flow but with rc 0.
+- Running: build 916139d (63406292), xform3 (63406309, starts after the build), crashE (63406296); all pending.
+- Next: read xform3 against its known answers and crashE for the smallest stack size; then move BUILD to 916139d.
+- Blocked by / needs: nothing. Triples stay parked (steering).
+- Node-hours: cpu 6.1 of 50 including queued jobs, gpu 0 of 100.
