@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The sign test passes for 16O at e8 (F-Q1-007). The IMSRG(2) occupations in 16O barely depend on hw (F-Q1-009). Open: the sign test for Ca (b0e8sb), the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
+Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The orbit signs agree in all 17 pairs, so F-Q1-007 is established. The IMSRG(2) occupations in 16O barely depend on hw (F-Q1-009). Open: the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
 
 ## Hypotheses under test
 
@@ -19,7 +19,7 @@ Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The
 
 ## Next cycles
 
-1. b0e8sb ends: task card Q1-10-A (written). Equal Ca elements settle the signs for Ca at e8.
+1. b0e8sb ends: task card Q1-10-A (written). For the record only: the signs are already settled by the HF coefficients (F-Q1-007).
 2. mp2hw8 ends: task card Q1-10-B (written): MP2 occupations and loss at hw 12, 20 (NNLOsat 12, 14) against hw 16.
 3. hard10gpuCa ends: check and publish as in Q1-7-B, then occupations and loss for 40Ca at e10 with both orderings.
 4. mp2e12 ends: MP2 negative occupations at e12 against e8 and e10 (F-Q1-008).

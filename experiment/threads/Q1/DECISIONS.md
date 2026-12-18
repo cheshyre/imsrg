@@ -84,3 +84,5 @@
 55. **Steering of 2026-12-17 (perturbative triples):** no Q1 run, finding, or plan item uses them. Nothing to change.
 56. **F-Q1-009 reworded after the check did not confirm the first wording.** All table numbers were reproduced; the bound (1.3%, not 1.1%) and the range for NNLOsat were wrong, and the stability holds for the summed occupation only. It stays 'likely'.
 57. **The particle occupations in Q1-9-A.RESULT.md are wrong** and are replaced by `tools/particle_occ.py`, which reproduces F-Q1-003 at hw 16. The published densities are not affected.
+58. **F-Q1-007 is established without waiting for the Ca runs of b0e8sb** (changes decision 46). Reason: its checker compared the HF coefficients of both members in all 17 pairs (16O and Ca, emax 8 and 10) and found no sign change. This tests the pairs themselves, while b0e8sb compares IMSRG(2) with IMSRG(2). Q1-10-A stays as a cheap record.
+59. **F-Q1-008 sent to a checker for its wording.** Its open point was the same sign question.

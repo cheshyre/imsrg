@@ -1,4 +1,4 @@
-MP2 natural orbitals select nearly the same subspace as IMSRG(2) ones for EM1.8/2.0 and fail for NNLOsat: at e_small 6 the MP2 subspace misses 1.1e-4 (16O) and 2.0e-3 (40Ca) particles of IMSRG(2) occupation for EM1.8/2.0, but 1.4e-2 and 2.6e-2 for NNLOsat at emax 8, and in 16O at emax 10 the NNLOsat loss stays at 2.5e-2 even at e_small 8, because the code drops orbits with negative MP2 occupation first (ordering by absolute occupation gives 1.0e-3). Confidence: likely for the subspaces (F-Q1-007, F-Q1-008), established for the EM1.8/2.0 occupations at emax 8 and 10 (F-Q1-004 to F-Q1-006).
+MP2 natural orbitals select nearly the same subspace as IMSRG(2) ones for EM1.8/2.0 and fail for NNLOsat: at e_small 6 the MP2 subspace misses 1.1e-4 (16O) and 2.0e-3 (40Ca) particles of IMSRG(2) occupation for EM1.8/2.0, but 1.4e-2 and 2.6e-2 for NNLOsat at emax 8, and in 16O at emax 10 the NNLOsat loss stays at 2.5e-2 even at e_small 8, because the code drops orbits with negative MP2 occupation first (ordering by absolute occupation gives 1.0e-3). Confidence: established at hw 16 for the subspaces at e_small 6 and emax 8 (F-Q1-007) and for the EM1.8/2.0 occupations at emax 8 and 10 (F-Q1-004 to F-Q1-006), likely for the hard interactions at emax 10 (F-Q1-008).
 
 Scope: HF basis, emax 8 and 10, hw 16 (the IMSRG(2) side also at hw 12 to 20 for 16O at emax 8). The loss is the IMSRG(2) occupation that the MP2-selected orbits miss, compared with the best subspace of the same size. e_small 10 is not measured.
 
@@ -16,7 +16,7 @@ How the difference scales:
 
 - F-Q1-009 (H2, IMSRG(2) side; likely; numbers checked): occupations of 16O at emax 8 for five interactions at three frequencies each.
 - F-Q1-008 (H4, H2, space; likely): loss at emax 10 for 8 pairs, e_small 4, 6, 8, with signed and absolute ordering; growth of the negative MP2 occupations from emax 8 to 10.
-- F-Q1-007 (H4, H2; likely): loss and angles at emax 8 for 11 pairs and at emax 10 for EM1.8/2.0. Most of the NNLOsat error at emax 8 comes from the particle-hole part of the MP2 density.
+- F-Q1-007 (H4, H2; established 2026-12-18 at hw 16): loss and angles at emax 8 for 11 pairs and at emax 10 for EM1.8/2.0. Most of the NNLOsat error at emax 8 comes from the particle-hole part of the MP2 density.
 
 - F-Q1-006 (H1, H2 vs space; established 2026-12-18): EM1820 Npart ratio MP2/IMSRG(2), protons e8 -> e10: 16O 0.723 -> 0.724, 40Ca 0.827 -> 0.827, 48Ca 0.891 -> 0.888; max |dn| stays in the l0 j1/2 proton k1 orbit (40Ca 0.034, 48Ca 0.013); IMSRG(2) 16O hardness series moves <= 0.0034 in Npart e8 -> e10; GPU = CPU at e10 (OBDM 1e-15).
 
@@ -34,5 +34,5 @@ Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities u
 
 
 - MP2 densities come from D1's writer (build e0f6d48), in the HF basis of the full emax space.
-- The subspace numbers pair MP2 (build e0f6d48) with IMSRG(2) densities from other builds. For 16O at emax 8 the same-build runs (b0e8sb) equal the published densities to 1e-15, with no sign change (F-Q1-007). The Ca runs of that set are not finished.
+- The subspace numbers pair MP2 (build e0f6d48) with IMSRG(2) densities from other builds. The HF orbits of both members agree in all 17 pairs, signs included (F-Q1-007), and for 16O at emax 8 a same-build repeat gives the same densities to 1e-15.
 - The `_OBDM.dat` file is written in the run's own basis (HF for basis=HF, NAT for basis=NAT) without basis coefficients (task Q1-2-C, `src/imsrg++.cc:1410-1423`); MP2-vs-IMSRG(2) comparisons are therefore made in the HF basis at equal emax.
