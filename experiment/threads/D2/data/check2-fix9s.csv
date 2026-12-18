@@ -1,0 +1,3 @@
+set,pair,E_s,E_j,dE,Rp2_s,Rp2_j,dRp2,steps_s,steps_j,conv_s,conv_j,max_eta3,max_omega3,elements_s,elements_j,rss_s,rss_j,same_list,same_args,class,kept_s,kept_j
+fix9s,f-s-e3-dE4~j,-127.717250236,-127.717250236,0.000000000,6.342348,6.342348,0.000000,32,32,yes,yes,0.034830677,0.028427796,1671136,2261446,205888,269080,yes,yes,PASS,13223,13223
+fix9s,f-s-nat3-occnat1e-6~j,-127.687251887,-127.687251887,0.000000000,6.346840,6.346840,0.000000,32,32,yes,yes,0.037949053,0.030805258,2131638,2261446,257024,266856,yes,yes,PASS,13223,13223

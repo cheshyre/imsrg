@@ -79,3 +79,4 @@
 - 2026-12-18T03:09Z. fix9 (63386924) is not resubmitted: fix9s holds its runs except the thesis pair, whose kept list equals occnat 1e-6.
 - 2026-12-18T03:09Z. Build c63d4c3 passed CHECK (exit 0, R2_p1 IMSRG 53.786476645077, same as 97a9ca8); it is a product candidate only after prodreg.
 - 2026-12-18T03:09Z. unit-proj3 read (data/unit-proj3.csv) and added to F-D2-011 as an addendum, sent to a checker.
+- 2026-12-18T04:00Z. fix9s read: both nontrivial pairs PASS in E and Rp2 (data/check2-fix9s.csv); F-D2-012 drafted, sent to a checker. Q3's N7 run sets on disk request no operators (grep of runs/Q*/*/*/args.txt), so no radius of another thread is affected yet; the warning goes into STATUS.md and USAGE.md.
