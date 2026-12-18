@@ -1,3 +1,4 @@
+Cycle 16, 2026-12-18T19:07Z: started.
 On track, waiting for jobs: cut storage and the projection reference agree in energy and radius in every finished pair, all in 16O; next milestone hour 144.
 
 Cycle 15, 2026-12-18T11:08Z, closed. Done criteria met: checks 1, 3 (projection reference), 4, 5. Partly: check 2.
