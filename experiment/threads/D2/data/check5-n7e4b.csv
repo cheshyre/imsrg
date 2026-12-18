@@ -1,0 +1,3 @@
+run,K,E,B,count_kets,count_elements,count_bytes,match,dir
+j-n-nat4-occnat1e-5,23917,7450004,59600032,12583,2265200,18121600,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/n7e4b/j-n-nat4-occnat1e-5
+s-n-nat4-occnat1e-5,12583,2265200,18121600,12583,2265200,18121600,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/n7e4b/s-n-nat4-occnat1e-5
