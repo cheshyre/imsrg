@@ -50,3 +50,7 @@
 - cycle 9. B0x14 at e10 not added to the frozen-HF14 control. Reason: e4, e6, and e8 are enough to see whether dE_N7 is flat with fixed HF orbitals.
 - cycle 9. The frozen-HF14 control is not written up yet. Reason: its e6 and e8 N7 flows are unfinished; the finding waits for their final energies.
 - cycle 9. B4/B5 at e_big 14 stays blocked: products/D1/USAGE.md still says the density transform does not work (retest xform2 pending in D1).
+- cycle 10. Jobs 63388891, 63388892, 63396273, 63396276, 63396277, 63396281, 63398871 cancelled while pending. Reason: all contain B4x10/B5x10 runs, which stop with rc 0 and no flow. HFMBPT::GetNaturalOrbitals exits when |sum rho_ii (2j_i+1) - A| > 1e-8, and Q1's e_big-10 density has -1.054e-8 (e_big 8: -8.6e-9, just inside). Seen in the six B4x10/B5x10 runs of q3-l3p3-s, and in 4 runs of Q2's p10o.
+- cycle 10. Fix: a copy of the density multiplied by one common factor 16/trace (products/Q3/densities, card Q3-10-A), not a looser check in the code. Reason: a common factor leaves the eigenvectors and their order unchanged, the binary stays the one of the B1x10/B2x10 partners, and no rebuild is needed. Control: B4x8/B5x8 IMSRG(2) at e6 with the normalised e_big-8 density against the finished runs.
+- cycle 10. From now on rc 0 does not count as finished without a "Core Energy" line. tools/n7table.py already requires it.
+- cycle 10. Card Q3-9-A did not run (cycle 9 was cut off); replaced by Q3-10-B. The check of F-Q3-009 has no recorded result and is repeated.
