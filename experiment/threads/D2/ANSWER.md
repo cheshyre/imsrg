@@ -1,4 +1,4 @@
-Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check 4 passes for the empty list, check 5 matches exactly for 9 dE/occnat/thesis lists (F-D2-006), check 2 gives equal energies (1e-9 MeV) in the 2 nontrivial cases so far but the evolved Rp2 differs by 1.77e-4 fm^2 there (F-D2-008, cause open), and check 3 passes with the m-scheme reference for lists without repeated orbits (6/7 commutators nontrivially at emax 2 e3max 4, comm330ss untested; F-D2-007); E3max lists and the kept-list crash fix (build dba0388) are not yet tested. Confidence: open (checks 1, 4-trivial, 5 for dE/occnat/thesis established; 2 energy and 3 norep established in narrow scope).
+Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at the storage level and memory follows the kept states; check 1 is complete, check 4 passes for the empty list (with and without an explicit separate IMSRG model space), check 5 matches exactly for 9 dE/occnat/thesis lists (F-D2-006), check 2 gives equal energies (1e-9 MeV) in the 2 nontrivial cases so far but the evolved Rp2 differs by 1.77e-4 fm^2 there (F-D2-008; likely the present code's WriteBinary bug F-D2-009, rerun fix9 pending), and check 3 passes with the m-scheme reference for lists without repeated orbits (6/7 commutators nontrivially at emax 2 e3max 4, comm330ss untested; F-D2-007); E3max lists, the crash fix, and a projection-reference unit test (mode=proj, for comm330ss and repeated-orbit lists) are on build 97a9ca8 / in preparation. Confidence: open (checks 1, 4, 5 for dE/occnat/thesis established; 2 energy and 3 norep established in narrow scope).
 
 ## Evidence
 
@@ -16,6 +16,9 @@ Partly: a kept-orbit-triple list filtered in `ModelSpace::Setup3bKets` works at 
 Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `knowledge/cut-design.md`; `tools/count3b.py` (reproduces the code's no-cut counts 2099, 13223, 58246; not yet the cut counts).
 
 ## What is still open
+
+- Check 4, other branch: part/c4-e3-empty-nosep (build 1ed0a9e) rc 0, E = -127.811509989 = IMSRG(2), 0 stored 3b elements (measured, data/part.csv; not separately checked by a second agent).
+- Cycle 6 jobs on build 97a9ca8: lowE3f 63386920 (E3max, check 5 and 2), chk2b 63386922 (check 2, nontrivial eps), fix9 63386924 (F-D2-009 effect on Rp2), unit-norep 63386926 (check 3 norep subsets, crash regression).
 
 - Check 2: Rp2 differs in both nontrivial pairs (card D2-5-Z reads code); more nontrivial pairs incl. e3max < 3*emax_3body in run list chk2b (data/chk2b-runs.txt, on build dba0388). lowE3 (job 63382166, build 654e758) uses only trivial eps; it counts for check 5 E3max and as a crash test.
 - Check 3: comm330ss (and comm132ss at e1E3) is not tested by norep lists with He4; needs the projection reference. Repeated-orbit failures may be a test-harness artifact (RandomOp), PARKED. unit-norep (runs/D2/unit-norep, 10 runs) waits for build dba0388.
