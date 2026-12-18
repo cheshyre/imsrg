@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished pairs (F-D2-012 to 015). Missing: occupation list at emax_3body 4 (n7e4b), dE list and native truncations with EM1.8/2.0 (real4/j-r-dE4, real4n), scratch-free radius (memomega), product regression (prodreg).
+Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished pairs (F-D2-012 to 015). Missing: occupation list at emax_3body 4 (n7e4b), dE list and native truncations with EM1.8/2.0 (real4/j-r-dE4, real4n), scratch-free radius (memomega). Product regression passed (F-D2-016).
 
 ## Hypotheses under test
 
@@ -19,8 +19,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 
 1. tools/check2.py on real4, real4n, n7e4b and n7e4; tools/check5.py on their s and n run directories. Expected: s = j, n = j.
 2. memomega/m-e3-none: Rp2 expected 6.347391 (fix9s/f-e3-none). If not equal, the scratch path still has an error and no radius of this build is usable.
-3. prodreg: g-s-occ = g-j-occ, g-s-occ-B2 = g-j-occ-B2, g-mn-e3-none = fix9s/f-e3-none. If all hold, build c63d4c3 becomes products/D2/BUILD.
-4. The five check outputs and the final USAGE.md in products/D2, then `done`. Milestone hour 144.
+3. If 1 and 2 hold: finding plus nat-checker, final lines in products/D2/USAGE.md and checks/, then `done`. Milestone hour 144.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -39,12 +38,12 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 | unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | done: 7/7 PASS in 6 runs, output norms not printed |
 | unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.03 | done, INVALID (97a9ca8 unit_test ignores lists) |
 | unit-norep2 | same as unit-norep on 1d0d6f6 | 8 | shared 8 | 0.06 | done, F-D2-010 |
-| n7e4 | check 2 at emax 4 e3b4 E8, N7, 4 s/j pairs | 8 | cpu-8x16 | 1.5 | shared jobs 63396264 to 63396272 |
+| n7e4 | check 2 at emax 4 e3b4 E8, N7, 4 s/j pairs | 8 | cpu-8x16 | 1.5 | done except j thesis 1e-6 (keeps everything), F-D2-015 |
 | unit-proj2 | check 3 by projection with output norms, negative control, O16 | 10 | shared 8 | 0.03 | done, F-D2-011 |
 | unit-proj3 | the same in 16O: 5 lists, 2 negative controls (comm330ss) | 7 | shared 8 | 0.02 | done, F-D2-011 addendum |
 | fix9s | fix9 without the thesis pair, shared QOS | 6 | shared 96 | 0.19 | done, F-D2-012 |
 | build c63d4c3 | D2.unittest + D1 product a5f1544 | - | build | 0.125 | done, CHECK ok |
-| prodreg | regression of the merged build | 8 | cpu-8x16 | 0.35 | shared jobs 63396246 to 63396249 |
+| prodreg | regression of the merged build | 8 | cpu-8x16 | 0.35 | done, F-D2-016 |
 | e3proj | check 2 for native emax_3body/E3max | 8 | cpu-8x16 | 0.75 | done, F-D2-014 |
 | real4 | check 2, EM1.8/2.0, NAT 8 -> 4 | 8 | cpu-8x16 | 1.5 | done, F-D2-015; j-r-dE4 added (63408468) |
 | occE6 | check 2, partial occupation lists (eps 1e-5) inside e3max 6, distinct thesis list | 8 | shared 16 | 0.2 | done, F-D2-015 |

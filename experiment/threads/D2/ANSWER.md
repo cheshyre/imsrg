@@ -6,7 +6,8 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes for n(1-n), the
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
-| F-D2-015 | Check 2 in 9 more partial-list pairs (8 lists): 3 with EM1.8/2.0 NAT 8 -> 4, 5 Minnesota occupation pairs (4 at e3max 6), 1 dE list at emax_3body 4 | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 104859 of 1854411 elements at n(1-n) 1e-5 | yes (restated) |
+| F-D2-016 | Product build c63d4c3 reproduces two D1 runs and one uncut D2 run exactly; storage cut = projection with B1 and B2 orbitals | 0 differing flow digits in 6 of 6 comparisons | yes (restated) |
+| F-D2-015 | Check 2 in 9 more partial-list pairs (8 lists): 3 with EM1.8/2.0 NAT 8 -> 4, 5 Minnesota occupation pairs (4 at e3max 6), 1 dE list at emax_3body 4; addendum: a second one (dE 6) | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 104859 of 1854411 elements at n(1-n) 1e-5 | yes (restated) |
 | F-D2-014 | Native emax_3body 2 and E3max 6 = the same truncation as a list, 4 cases, Minnesota | -126.925959663 MeV, 6.333995 fm^2 on all three sides | yes (restated) |
 | F-D2-013 | Check 2 (E and Rp2) in all 8 pairs of chk2b, 4 with partial lists, incl. one dE list at e3max 6 < 3*emax_3body; check 5 inside E3max 6: counts equal in 8 of 8 | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; 439707 elements both | yes (restated) |
 | F-D2-012 | With the scratch write fixed, Rp2 agrees too in the 2 pairs of F-D2-008; the write bug lowered the N7 Rp2 by a third of the IMSRG(3) correction | +0.0050 fm^2 (6.342403 -> 6.347391, no cut) | yes (consequence narrowed) |
@@ -32,7 +33,7 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 - The m-scheme reference fails for lists with repeated orbits (F-D2-007); whether the accessor, the test input, or the J-scheme code causes it is parked.
 - The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2); OccNat3Cut 1e-6 does not.
 
-- Product: build c63d4c3 (D1's natural-orbital features and D2's cut) compiled and passed the build check; its regression set prodreg is queued, so it is not yet tested.
+- Product: products/D2/BUILD = c63d4c3 (F-D2-016), USAGE.md and checks/ written. Not run on it: frozen orbitals, density bases other than HF.
 
 ## For the new production code
 
