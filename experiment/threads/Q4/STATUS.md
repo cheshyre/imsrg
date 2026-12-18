@@ -1,3 +1,4 @@
+Cycle 6, 2026-12-18T04:07Z: started (reading b3h2; 4 of 5 jobs finished).
 Waiting for jobs: H4 is supported for 48Ca (F-Q4-005, checked); b3h2 (B3 + H2 norm print, 5 jobs) is queued; hard-interaction es 10 is blocked by the crash D1 owns.
 
 Cycle 5, 2026-12-17T21:07Z (closed about 21:50Z). Done criteria met: H4 (soft), plus soft verdicts for H1, H3, H5. Hard-interaction parts, H2 and B3 are still open.
