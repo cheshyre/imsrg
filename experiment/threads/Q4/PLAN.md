@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 6: b3h2 is back (17 of 20 runs; the 3 at es 10 crashed). B3 is as good as B2 for EM1.8/2.0 and DN2LOGO394, and 2 MeV below it for NNLOsat at es 6 (F-Q4-008). The code ranks orbitals by |occupation|, so NNLOsat keeps orbitals with negative occupation, and Gram-Schmidt removes up to 2.9 % of their norm in B2 (F-Q4-009). h5hard, hwhard, and the build for h5sgn are submitted. es >= 10 still waits for D1 (crash; hypothesis in F-Q4-010).
+Cycle 6: b3h2 is back (17 of 20 runs; the 3 at es 10 crashed). B3 and B2 agree within 28 keV for EM1.8/2.0, and B3 is 2 MeV below B2 for NNLOsat at es 6 (F-Q4-008). The code ranks orbitals by |occupation|, so NNLOsat keeps orbitals with negative occupation, and Gram-Schmidt removes up to 2.9 % of their norm in B2 (F-Q4-009). h5hard, hwhard, and the build for h5sgn are submitted. es >= 10 still waits for D1 (crash; hypothesis in F-Q4-010).
 
 ## Hypotheses under test
 
@@ -17,11 +17,11 @@ Cycle 6: b3h2 is back (17 of 20 runs; the 3 at es 10 crashed). B3 is as good as 
 | H3 | HF reference avoids NAT-reference shifts | E(B2)-E(B0) vs E(B1)-E(B0) at es 10, incl. hard interaction | B2 shift smaller | soft: F-Q4-002; hard at es 10: blocked by the crash; at es 8 vs B0 e10: F-Q4-008 |
 | H4 | eb 16, E3max 24 -> es 10 converged | 48Ca B2 eb 12/14/16 x es 6/8/10/12 | < 500 keV, 0.002 fm, 0.0015 fm | supported (F-Q4-005) |
 | H5 | occupation ordering is right | NAT_order occupation/energy/mp2, and signed occupation | occupation as good or better | soft: supported (F-Q4-001, F-Q4-003); hard: h5hard, h5sgn |
-| B3 | frozen NAT is at least as good as B2 | B3 in the H1 table | B3 errors <= B2 | es 6/8: yes (F-Q4-008); es 10 blocked |
+| B3 | frozen NAT is at least as good as B2 | B3 in the H1 table | B3 errors <= B2 | es 8: yes in energy; es 6: not in Ca, by up to 15 keV (F-Q4-008); es 10 blocked |
 
 ## Next cycles
 
-1. When the build 68e15ec has passed its CHECK: submit runsets/h5sgn.txt (8 runs, cpu-4x32, 02:30:00, set name h5sgn). Expected if F-Q4-009 is right: B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64); EM1.8/2.0 changes by a few keV at most.
+1. When the build 68e15ec has passed its CHECK: submit runsets/h5sgn.txt (8 runs, cpu-4x32, 02:30:00, set name h5sgn). Expected if the kept negative-occupation orbitals cause the B2 offset: B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64); EM1.8/2.0 changes by a few keV at most.
 2. Read h5hard: H5 verdict for the hard interactions (tables.py already has the rows).
 3. Read hwhard: hw spread of B1/B2/B3 for both hard interactions; H1 verdict at es <= 8.
 4. When D1 reports the crash fix: hard es 10 (intnat, intb0 e10/e12, intref14), B3 es 10, h1e12, ref14ca, 16O/40Ca B1/B2 12->12.

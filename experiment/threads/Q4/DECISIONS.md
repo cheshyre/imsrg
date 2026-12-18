@@ -38,3 +38,5 @@
 - cycle 6: For the hard interactions, Q1's 16O HF emax-10 runs (runs/Q1/hard10gpu, gpu2 build, rc 0) serve as reference. Reason: they have the same input as our crashed intb0 e10 runs apart from compute_obdm; for EM1.8/2.0 the gpu2 run gives the same energy as our ref12 run (-127.166845). NNLOsat is not converged at e10.
 - cycle 6: Steering of 2026-12-17 (perturbative triples): no Q4 run, finding, or plan item uses them. Nothing to change.
 - cycle 6: The carry-forward advice for Q3 and Q5 stays B2 for EM1.8/2.0, because B3 changes the energy there by at most 28 keV and their runs exist; B3 is recommended for hard interactions.
+- cycle 6: F-Q4-008 reworded after its check: "at least as good as B2" is withdrawn (40Ca and 48Ca at es 6, and the soft radii, contradict it), so B3 is the candidate for hard interactions and no longer recommended for them; this replaces the B3 part of the decision above. F-Q4-009 is confirmed; its advice on ordering is withdrawn until h5sgn has run.
+- cycle 6: The build 68e15ec was still pending at 04:37Z, so h5sgn is left for the next cycle. NEXT = jobs.
