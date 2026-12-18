@@ -9,7 +9,7 @@ def rd(d):
         if m and core is None: f.append((m.group(1), m.group(2), m.group(3)))
         if l.startswith("EHF ="): ehf = l.split("=")[1].strip()
         if l.startswith("Core Energy"): core = l.split("=")[1].strip()
-        elif core and re.search(r"R2|Rp2|Rn2", l) and not re.search(r"intfile|flowfile|writ", l, re.I): ops.append(l.strip())
+        elif re.match(r"(Rp2|Rn2|R2_p1|R2_n1)_(HF|IMSRG):", l): ops.append(l.strip())
     try: rc = open(R + d + "/rc").read().strip()
     except OSError: rc = "running"
     a = dict(x.split("=", 1) for x in open(R + d + "/args.txt").read().split() if "=" in x)
