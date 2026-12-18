@@ -1,8 +1,8 @@
-Waiting for jobs: in the e_big-8 pilot the three-body truncation steps of the N7 correction are 4 to 13% smaller with IMSRG(2)-density orbitals than with MP2 orbitals (F-Q3-007, checked, narrowed), which does not yet show faster convergence; next milestone is the hour-192 verdict table.
+Waiting for jobs: in B2 at e_small 6 the 16O IMSRG(3)-N7 correction still moves by -0.54 MeV from (6,9) to (6,12) (F-Q3-008, checked), so no basis comparison is converged in the three-body space yet; next milestone is the hour-192 verdict table.
 
-Cycle 7, 2026-12-18T03:15Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-7 rows appended).
-- Done this cycle: collected 185 runs (q3-l3p2-l 4/4 rc 0); F-Q3-007 checked; 24 runs submitted in 6 jobs (q3-n7t5-p/b, q3-l3p4-s/m/l, at most 26.5 node-hours).
-- Running: q3-n7t3-xl, q3-n7t4-m (1 run left), q3-n7t4-l, q3-n7t4-xl (40 h limit); pending: q3-hf14-n7/i2, q3-l3p3-*, q3-l3p4-*, q3-n7t5-*.
-- Next: hf14 control (decides what F-Q3-005 means), clean step (4,9) -> (6,9), e_small table at e_big 10.
-- Blocked by / needs: B4/B5 at e_big 14 needs D1's transform; a verdict on B4/B5 needs Q2's T4 (gate G2).
-- Node-hours used: cpu 267.7 of 1300 (nat.py, after this cycle's submissions), gpu 0 of 500.
+Cycle 8, 2026-12-18T04:13Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-8 rows appended).
+- Done this cycle: B2 (4,12) is flat up to e_small 10 (step 0.001 MeV; B0 0.033; F-Q3-005 addendum, checked); F-Q3-008; 21 runs submitted in 5 jobs (q3-l3p5-m, q3-n7t6-xl, q3-spl-n7/i2).
+- Running: B0 e6 (6,12), q3-n7t4-l, q3-n7t4-xl (40 h limit), q3-hf14-n7; pending: q3-hf14-i2, q3-l3p3-*, q3-l3p4-*, q3-l3p5-m, q3-n7t5-*, q3-n7t6-xl, q3-spl-*.
+- Next: the hf14 control, and the test whether dE_N7 is stable against Omega splitting (the split moves E(IMSRG(2)) by up to 0.45 MeV, as much as dE_N7).
+- Blocked by / needs: B4/B5 at e_big 14 needs D1's transform. Gate G2 is met (F-Q2-001).
+- Node-hours: cpu 355.2 of 1300 (nat.py, including requests of queued jobs), gpu 0 of 500.

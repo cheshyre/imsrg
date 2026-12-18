@@ -1,4 +1,4 @@
-Open: no B4/B5 energy or radius has been measured by Q2 yet; sets at e_big 8 and 10 (and B1/B2 at e_big 12) are queued. The perturbative-limit test T4 passed, so gate G2 is met. Confidence: open.
+Open: no B4/B5 energy or radius has been measured by Q2 yet; sets at e_big 8 and 10 (and B1/B2 at e_big 12) are still queued in cycle 5. The perturbative-limit test T4 passed, so gate G2 is met. Confidence: open.
 
 ## Supporting findings
 

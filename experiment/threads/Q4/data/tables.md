@@ -17,6 +17,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | dn2lo394 | 16 | O16 | B2 eb14 es6 | -125.101 | 2.655 | 882.3 | e8 | dn2lo394_o16_B2_eb14_es6 |
 | dn2lo394 | 16 | O16 | B2 eb14 es8 | -125.822 | 2.650 | 161.6 | e8 | dn2lo394_o16_B2_eb14_es8 |
 | dn2lo394 | 16 | O16 | B2 eb14 es10 | - | - | - | - | - |
+| dn2lo394 | 16 | O16 | B3 eb14 es6 | -125.183 | 2.653 | 799.9 | e8 | dn2lo394_o16_B3_eb14_es6 |
+| dn2lo394 | 16 | O16 | B3 eb14 es8 | -125.843 | 2.650 | 140.1 | e8 | dn2lo394_o16_B3_eb14_es8 |
+| dn2lo394 | 16 | O16 | B3 eb14 es10 | - | - | - | - | - |
 | em1820 | 12 | O16 | B0 e6 | -121.332 | 2.609 | 5728.5 | e12 | em1820hw12_o16_B0_e6 |
 | em1820 | 12 | O16 | B0 e8 | -125.241 | 2.592 | 1819.8 | e12 | em1820hw12_o16_B0_e8 |
 | em1820 | 12 | O16 | B0 e10 | -126.638 | 2.583 | 423.1 | e12 | em1820hw12_o16_B0_e10 |
@@ -28,6 +31,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 12 | O16 | B2 eb14 es6 | -126.536 | 2.576 | 524.8 | e12 | em1820hw12_o16_B2_eb14_es6 |
 | em1820 | 12 | O16 | B2 eb14 es8 | -126.958 | 2.576 | 102.2 | e12 | em1820hw12_o16_B2_eb14_es8 |
 | em1820 | 12 | O16 | B2 eb14 es10 | -127.028 | 2.576 | 33.0 | e12 | em1820hw12_o16_B2_eb14_es10 |
+| em1820 | 12 | O16 | B3 eb14 es6 | - | - | - | - | - |
+| em1820 | 12 | O16 | B3 eb14 es8 | -126.986 | 2.576 | 74.9 | e12 | em1820hw12_o16_B3_eb14_es8 |
+| em1820 | 12 | O16 | B3 eb14 es10 | - | - | - | - | - |
 | em1820 | 16 | Ca40 | B0 e6 | -332.508 | 3.290 | 12031.6 | e12 | em1820_ca40_B0_e6 |
 | em1820 | 16 | Ca40 | B0 e8 | -342.030 | 3.303 | 2509.0 | e12 | em1820_ca40_B0_e8 |
 | em1820 | 16 | Ca40 | B0 e10 | -344.174 | 3.308 | 365.0 | e12 | em1820_ca40_B0_e10 |
@@ -39,6 +45,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 16 | Ca40 | B2 eb14 es6 | -334.355 | 3.296 | 10184.5 | e12 | em1820_ca40_B2_eb14_es6 |
 | em1820 | 16 | Ca40 | B2 eb14 es8 | -342.830 | 3.307 | 1709.0 | e12 | em1820_ca40_B2_eb14_es8 |
 | em1820 | 16 | Ca40 | B2 eb14 es10 | -344.096 | 3.309 | 443.0 | e12 | em1820_ca40_B2_eb14_es10 |
+| em1820 | 16 | Ca40 | B3 eb14 es6 | -334.352 | 3.296 | 10187.2 | e12 | em1820_ca40_B3_eb14_es6 |
+| em1820 | 16 | Ca40 | B3 eb14 es8 | -342.853 | 3.306 | 1685.9 | e12 | em1820_ca40_B3_eb14_es8 |
+| em1820 | 16 | Ca40 | B3 eb14 es10 | - | - | - | - | - |
 | em1820 | 16 | Ca48 | B0 e6 | -397.560 | 3.277 | 18726.3 | e12 | em1820_ca48_B0_e6 |
 | em1820 | 16 | Ca48 | B0 e8 | -411.850 | 3.289 | 4435.9 | e12 | em1820_ca48_B0_e8 |
 | em1820 | 16 | Ca48 | B0 e10 | -415.518 | 3.291 | 767.7 | e12 | em1820_ca48_B0_e10 |
@@ -50,6 +59,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 16 | Ca48 | B2 eb14 es6 | -400.794 | 3.272 | 15492.2 | e12 | em1820_ca48_B2_eb14_es6 |
 | em1820 | 16 | Ca48 | B2 eb14 es8 | -413.518 | 3.285 | 2768.6 | e12 | em1820_ca48_B2_eb14_es8 |
 | em1820 | 16 | Ca48 | B2 eb14 es10 | -415.773 | 3.290 | 513.6 | e12 | em1820_ca48_B2_eb14_es10 |
+| em1820 | 16 | Ca48 | B3 eb14 es6 | -400.779 | 3.272 | 15507.4 | e12 | em1820_ca48_B3_eb14_es6 |
+| em1820 | 16 | Ca48 | B3 eb14 es8 | -413.527 | 3.285 | 2758.9 | e12 | em1820_ca48_B3_eb14_es8 |
+| em1820 | 16 | Ca48 | B3 eb14 es10 | - | - | - | - | - |
 | em1820 | 16 | O16 | B0 e6 | -125.299 | 2.580 | 1902.4 | e14 | em1820_o16_B0_e6 |
 | em1820 | 16 | O16 | B0 e8 | -126.886 | 2.577 | 314.5 | e14 | em1820_o16_B0_e8 |
 | em1820 | 16 | O16 | B0 e10 | -127.167 | 2.577 | 34.2 | e14 | em1820_o16_B0_e10 |
@@ -61,6 +73,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 16 | O16 | B2 eb14 es6 | -126.547 | 2.576 | 654.4 | e14 | em1820_o16_B2_eb14_es6 |
 | em1820 | 16 | O16 | B2 eb14 es8 | -127.000 | 2.576 | 201.4 | e14 | em1820_o16_B2_eb14_es8 |
 | em1820 | 16 | O16 | B2 eb14 es10 | -127.054 | 2.575 | 146.7 | e14 | em1820_o16_B2_eb14_es10 |
+| em1820 | 16 | O16 | B3 eb14 es6 | -126.554 | 2.575 | 647.5 | e14 | em1820_o16_B3_eb14_es6 |
+| em1820 | 16 | O16 | B3 eb14 es8 | -127.028 | 2.576 | 173.0 | e14 | em1820_o16_B3_eb14_es8 |
+| em1820 | 16 | O16 | B3 eb14 es10 | - | - | - | - | - |
 | em1820 | 20 | O16 | B0 e6 | -126.167 | 2.559 | 1018.3 | e12 | em1820hw20_o16_B0_e6 |
 | em1820 | 20 | O16 | B0 e8 | -126.971 | 2.568 | 213.9 | e12 | em1820hw20_o16_B0_e8 |
 | em1820 | 20 | O16 | B0 e10 | -127.151 | 2.574 | 34.2 | e12 | em1820hw20_o16_B0_e10 |
@@ -72,6 +87,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 20 | O16 | B2 eb14 es6 | -126.548 | 2.575 | 637.3 | e12 | em1820hw20_o16_B2_eb14_es6 |
 | em1820 | 20 | O16 | B2 eb14 es8 | -126.991 | 2.575 | 193.8 | e12 | em1820hw20_o16_B2_eb14_es8 |
 | em1820 | 20 | O16 | B2 eb14 es10 | -127.051 | 2.575 | 134.7 | e12 | em1820hw20_o16_B2_eb14_es10 |
+| em1820 | 20 | O16 | B3 eb14 es6 | - | - | - | - | - |
+| em1820 | 20 | O16 | B3 eb14 es8 | -127.016 | 2.575 | 168.9 | e12 | em1820hw20_o16_B3_eb14_es8 |
+| em1820 | 20 | O16 | B3 eb14 es10 | - | - | - | - | - |
 | nnlosat | 16 | O16 | B0 e6 | -111.813 | 2.722 | 9180.4 | e8 | nnlosat_o16_B0_e6 |
 | nnlosat | 16 | O16 | B0 e8 | -120.994 | 2.692 | 0.0 | e8 | nnlosat_o16_B0_e8 |
 | nnlosat | 16 | O16 | B0 e10 | - | - | - | - | - |
@@ -83,6 +101,9 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | nnlosat | 16 | O16 | B2 eb14 es6 | -118.672 | 2.694 | 2321.7 | e8 | nnlosat_o16_B2_eb14_es6 |
 | nnlosat | 16 | O16 | B2 eb14 es8 | -123.470 | 2.667 | -2476.0 | e8 | nnlosat_o16_B2_eb14_es8 |
 | nnlosat | 16 | O16 | B2 eb14 es10 | - | - | - | - | - |
+| nnlosat | 16 | O16 | B3 eb14 es6 | -120.636 | 2.682 | 357.1 | e8 | nnlosat_o16_B3_eb14_es6 |
+| nnlosat | 16 | O16 | B3 eb14 es8 | -123.588 | 2.668 | -2594.8 | e8 | nnlosat_o16_B3_eb14_es8 |
+| nnlosat | 16 | O16 | B3 eb14 es10 | - | - | - | - | - |
 
 ## H3: basis differences at es10 and E_ref - EHF (keV)
 
@@ -99,6 +120,7 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | dn2lo394 | 16 | O16 | B1 | 14 | 6 | occupation | 276.7 | dn2lo394_o16_B1_eb14_es6 |
 | dn2lo394 | 16 | O16 | B1 | 14 | 8 | occupation | 276.7 | dn2lo394_o16_B1_eb14_es8 |
 | dn2lo394 | 16 | O16 | B2 | 14 | 6 | occupation | 0.0 | dn2lo394_o16_B2_eb14_es6 |
+| dn2lo394 | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | dn2lo394_o16_B2_eb14_es8_gs |
 | dn2lo394 | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | dn2lo394_o16_B2_eb14_es8 |
 | em1820 | 12 | O16 | B1 | 14 | 6 | occupation | 85.8 | em1820hw12_o16_B1_eb14_es6 |
 | em1820 | 12 | O16 | B1 | 14 | 8 | occupation | 85.8 | em1820hw12_o16_B1_eb14_es8 |
@@ -114,6 +136,7 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 16 | Ca40 | B2 | 14 | 6 | occupation | 0.0 | em1820_ca40_B2_eb14_es6 |
 | em1820 | 16 | Ca40 | B2 | 14 | 8 | energy | 0.0 | em1820_ca40_B2_eb14_es8_ordenergy |
 | em1820 | 16 | Ca40 | B2 | 14 | 8 | mp2 | 0.0 | em1820_ca40_B2_eb14_es8_ordmp2 |
+| em1820 | 16 | Ca40 | B2 | 14 | 8 | occupation | 0.0 | em1820_ca40_B2_eb14_es8_gs |
 | em1820 | 16 | Ca40 | B2 | 14 | 8 | occupation | 0.0 | em1820_ca40_B2_eb14_es8 |
 | em1820 | 16 | Ca40 | B2 | 14 | 10 | occupation | 0.0 | em1820_ca40_B2_eb14_es10 |
 | em1820 | 16 | Ca48 | B1 | 14 | 6 | occupation | 312.2 | em1820_ca48_B1_eb14_es6 |
@@ -124,6 +147,7 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 16 | Ca48 | B2 | 12 | 10 | occupation | 0.0 | em1820_ca48_B2_eb12_es10 |
 | em1820 | 16 | Ca48 | B2 | 12 | 12 | occupation | 0.0 | em1820_ca48_B2_eb12_es12 |
 | em1820 | 16 | Ca48 | B2 | 14 | 6 | occupation | 0.0 | em1820_ca48_B2_eb14_es6 |
+| em1820 | 16 | Ca48 | B2 | 14 | 8 | occupation | 0.0 | em1820_ca48_B2_eb14_es8_gs |
 | em1820 | 16 | Ca48 | B2 | 14 | 8 | occupation | 0.0 | em1820_ca48_B2_eb14_es8 |
 | em1820 | 16 | Ca48 | B2 | 14 | 10 | occupation | 0.0 | em1820_ca48_B2_eb14_es10 |
 | em1820 | 16 | Ca48 | B2 | 14 | 12 | occupation | 0.0 | em1820_ca48_B2_eb14_es12 |
@@ -139,6 +163,7 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | em1820 | 16 | O16 | B2 | 14 | 6 | occupation | 0.0 | em1820_o16_B2_eb14_es6 |
 | em1820 | 16 | O16 | B2 | 14 | 8 | energy | 0.0 | em1820_o16_B2_eb14_es8_ordenergy |
 | em1820 | 16 | O16 | B2 | 14 | 8 | mp2 | 0.0 | em1820_o16_B2_eb14_es8_ordmp2 |
+| em1820 | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | em1820_o16_B2_eb14_es8_gs |
 | em1820 | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | em1820_o16_B2_eb14_es8 |
 | em1820 | 16 | O16 | B2 | 14 | 10 | occupation | 0.0 | em1820_o16_B2_eb14_es10 |
 | em1820 | 20 | O16 | B1 | 14 | 6 | occupation | 84.8 | em1820hw20_o16_B1_eb14_es6 |
@@ -150,6 +175,7 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | nnlosat | 16 | O16 | B1 | 14 | 6 | occupation | 2642.6 | nnlosat_o16_B1_eb14_es6 |
 | nnlosat | 16 | O16 | B1 | 14 | 8 | occupation | 2642.6 | nnlosat_o16_B1_eb14_es8 |
 | nnlosat | 16 | O16 | B2 | 14 | 6 | occupation | 0.0 | nnlosat_o16_B2_eb14_es6 |
+| nnlosat | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | nnlosat_o16_B2_eb14_es8_gs |
 | nnlosat | 16 | O16 | B2 | 14 | 8 | occupation | 0.0 | nnlosat_o16_B2_eb14_es8 |
 
 ## H4: 48Ca B2 grid (E MeV, R_ch fm, R_skin fm) with e_big 14 -> 16 and e_small 10 -> 12 changes
@@ -179,26 +205,28 @@ E = E_IMSRG (MeV, measured); R_ch = sqrt(Rp2 + 0.7071 + (N/Z)(-0.1155) + 0.033) 
 | e_small 10->12 at eb14 | -246.8 | 0.0008 | -0.0004 | yes | yes | yes | em1820_ca48_B2_eb14_es10, em1820_ca48_B2_eb14_es12 |
 | e_small 10->12 at eb16 | -257.8 | 0.0008 | -0.0009 | yes | yes | yes | em1820_ca48_B2_eb16_es10, em1820_ca48_B2_eb16_es12 |
 
-## H5: NAT orderings (B2 eb14), differences to occupation
+## H5: NAT orderings (eb14), differences to occupation
 
-| nucleus | es | E occ | R_ch occ | E energy | R_ch energy | dE energy [keV] | dR_ch energy [fm] | E mp2 | R_ch mp2 | dE mp2 [keV] | dR_ch mp2 [fm] | run ids |
+| interaction | nucleus | basis | es | E occ | R_ch occ | dE energy [keV] | dR_ch energy [fm] | dE mp2 [keV] | dR_ch mp2 [fm] | dE signed occ [keV] | dR_ch signed occ [fm] | run ids |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| O16 | 6 | -126.547 | 2.5758 | -122.343 | 2.5677 | 4203.8 | -0.0081 | -126.547 | 2.5758 | 0.0 | 0.0000 | em1820_o16_B2_eb14_es6, em1820_o16_B2_eb14_es6_ordenergy, em1820_o16_B2_eb14_es6_ordmp2 |
-| O16 | 8 | -127.000 | 2.5759 | -126.567 | 2.5735 | 432.8 | -0.0024 | -127.002 | 2.5775 | -2.2 | 0.0016 | em1820_o16_B2_eb14_es8, em1820_o16_B2_eb14_es8_ordenergy, em1820_o16_B2_eb14_es8_ordmp2 |
-| O16 | 10 | -127.054 | 2.5755 | - | - | - | - | - | - | - | - | em1820_o16_B2_eb14_es10 |
-| O16 | 12 | - | - | - | - | - | - | - | - | - | - | - |
-| Ca40 | 6 | -334.355 | 3.2965 | -329.981 | 3.3016 | 4374.0 | 0.0052 | -334.355 | 3.2965 | 0.0 | 0.0000 | em1820_ca40_B2_eb14_es6, em1820_ca40_B2_eb14_es6_ordenergy, em1820_ca40_B2_eb14_es6_ordmp2 |
-| Ca40 | 8 | -342.830 | 3.3066 | -340.123 | 3.3041 | 2707.7 | -0.0025 | -342.830 | 3.3066 | 0.0 | 0.0000 | em1820_ca40_B2_eb14_es8, em1820_ca40_B2_eb14_es8_ordenergy, em1820_ca40_B2_eb14_es8_ordmp2 |
-| Ca40 | 10 | -344.096 | 3.3088 | - | - | - | - | - | - | - | - | em1820_ca40_B2_eb14_es10 |
-| Ca40 | 12 | - | - | - | - | - | - | - | - | - | - | - |
-| Ca48 | 6 | -400.794 | 3.2723 | - | - | - | - | - | - | - | - | em1820_ca48_B2_eb14_es6 |
-| Ca48 | 8 | -413.518 | 3.2851 | - | - | - | - | - | - | - | - | em1820_ca48_B2_eb14_es8 |
-| Ca48 | 10 | -415.773 | 3.2899 | - | - | - | - | - | - | - | - | em1820_ca48_B2_eb14_es10 |
-| Ca48 | 12 | -416.019 | 3.2907 | - | - | - | - | - | - | - | - | em1820_ca48_B2_eb14_es12 |
+| em1820 | O16 | B2 | 6 | -126.547 | 2.5758 | 4203.8 | -0.0081 | 0.0 | 0.0000 | - | - | em1820_o16_B2_eb14_es6, em1820_o16_B2_eb14_es6_ordenergy, em1820_o16_B2_eb14_es6_ordmp2 |
+| em1820 | O16 | B2 | 8 | -127.000 | 2.5759 | 432.8 | -0.0024 | -2.2 | 0.0016 | - | - | em1820_o16_B2_eb14_es8, em1820_o16_B2_eb14_es8_ordenergy, em1820_o16_B2_eb14_es8_ordmp2 |
+| em1820 | Ca40 | B2 | 6 | -334.355 | 3.2965 | 4374.0 | 0.0052 | 0.0 | 0.0000 | - | - | em1820_ca40_B2_eb14_es6, em1820_ca40_B2_eb14_es6_ordenergy, em1820_ca40_B2_eb14_es6_ordmp2 |
+| em1820 | Ca40 | B2 | 8 | -342.830 | 3.3066 | 2707.7 | -0.0025 | 0.0 | 0.0000 | - | - | em1820_ca40_B2_eb14_es8, em1820_ca40_B2_eb14_es8_ordenergy, em1820_ca40_B2_eb14_es8_ordmp2 |
+
+## H2: removed norm (max over HybridRemovedNorm lines)
+
+| run id | max_removed_norm | max_removed_orbit (n l j2 tz2) |
+|---|---|---|
+| dn2lo394_o16_B2_eb14_es8_gs | 1.2576e-03 | 3 1 1 -1 |
+| em1820_ca40_B2_eb14_es8_gs | 2.4646e-04 | 3 0 1 -1 |
+| em1820_ca48_B2_eb14_es8_gs | 4.0760e-04 | 1 1 3 -1 |
+| em1820_o16_B2_eb14_es8_gs | 2.5716e-04 | 1 0 1 1 |
+| nnlosat_o16_B2_eb14_es8_gs | 2.8601e-02 | 1 1 1 -1 |
 
 ## Excluded rows
 
-Failed (rc != 0): dn2lo394_o16_B0_e10 (rc 139), dn2lo394_o16_B0_e12 (rc 139), nnlosat_o16_B0_e10 (rc 139), nnlosat_o16_B0_e12 (rc 139), dn2lo394_o16_B1_eb14_es10 (rc 139), dn2lo394_o16_B2_eb14_es10 (rc 139), nnlosat_o16_B1_eb14_es10 (rc 139), nnlosat_o16_B2_eb14_es10 (rc 139), dn2lo394_o16_B0_e14 (rc 139), nnlosat_o16_B0_e14 (rc 139), dn2lo394_o16_B0_e10_ds025 (rc 139), dn2lo394_o16_B0_e10_ds025s001 (rc 139), dn2lo394_o16_B0_e10_nnonly (rc 139), dn2lo394_o16_B0_e10_nsmag (rc 139), nnlosat_o16_B0_e10_ds025 (rc 139), nnlosat_o16_B0_e10_ds025s001 (rc 139), nnlosat_o16_B0_e10_nnonly (rc 139), nnlosat_o16_B0_e10_nsmag (rc 139), dn2lo394_o16_B0_e10_nn_atan (rc 139), dn2lo394_o16_B0_e10_nn_flow (rc 139), dn2lo394_o16_B0_e10_nn_imtime (rc 139), dn2lo394_o16_B0_e10_nn_noops (rc 139), dn2lo394_o16_B0_e9_nn (rc 139), em1820_o16_B0_e10_nnonly (rc 139), nnlosat_o16_B0_e10_nn_flow (rc 139), nnlosat_o16_B0_e10_nn_imtime (rc 139), em1820_ca40_B1_eb14_es12 (rc 139), em1820_ca40_B2_eb14_es12 (rc 139), em1820_o16_B1_eb14_es12 (rc 139), em1820_o16_B2_eb14_es12 (rc 139), em1820_ca40_B0_e14 (rc 134), em1820_ca48_B0_e14 (rc 139)
+Failed (rc != 0): em1820_ca40_B3_eb14_es10 (rc 139), em1820_ca48_B3_eb14_es10 (rc 139), em1820_o16_B3_eb14_es10 (rc 139), dn2lo394_o16_B0_e10_ds025 (rc 139), dn2lo394_o16_B0_e10_ds025s001 (rc 139), dn2lo394_o16_B0_e10_nnonly (rc 139), dn2lo394_o16_B0_e10_nsmag (rc 139), nnlosat_o16_B0_e10_ds025 (rc 139), nnlosat_o16_B0_e10_ds025s001 (rc 139), nnlosat_o16_B0_e10_nnonly (rc 139), nnlosat_o16_B0_e10_nsmag (rc 139), dn2lo394_o16_B0_e10_nn_atan (rc 139), dn2lo394_o16_B0_e10_nn_flow (rc 139), dn2lo394_o16_B0_e10_nn_imtime (rc 139), dn2lo394_o16_B0_e10_nn_noops (rc 139), dn2lo394_o16_B0_e9_nn (rc 139), em1820_o16_B0_e10_nnonly (rc 139), nnlosat_o16_B0_e10_nn_flow (rc 139), nnlosat_o16_B0_e10_nn_imtime (rc 139), em1820_ca40_B1_eb14_es12 (rc 139), em1820_ca40_B2_eb14_es12 (rc 139), em1820_o16_B1_eb14_es12 (rc 139), em1820_o16_B2_eb14_es12 (rc 139), dn2lo394_o16_B0_e10 (rc 139), dn2lo394_o16_B0_e12 (rc 139), nnlosat_o16_B0_e10 (rc 139), nnlosat_o16_B0_e12 (rc 139), dn2lo394_o16_B1_eb14_es10 (rc 139), dn2lo394_o16_B2_eb14_es10 (rc 139), nnlosat_o16_B1_eb14_es10 (rc 139), nnlosat_o16_B2_eb14_es10 (rc 139), dn2lo394_o16_B0_e14 (rc 139), nnlosat_o16_B0_e14 (rc 139), em1820_ca40_B0_e14 (rc 134), em1820_ca48_B0_e14 (rc 139)
 
 In progress (rc empty, skipped): none
 

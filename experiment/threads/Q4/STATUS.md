@@ -1,9 +1,9 @@
-Waiting for jobs: H4 is supported for 48Ca (F-Q4-005, checked); b3h2 (B3 + H2 norm print, 5 jobs) is queued; hard-interaction es 10 is blocked by the crash D1 owns.
+Waiting for jobs: frozen natural orbitals (B3) and the 2024 hybrid (B2) agree within 28 keV for EM1.8/2.0 at e_small 6 and 8, but B2 lies 2 MeV above B3 for 16O NNLOsat at e_small 6; e_small 10 for hard interactions is blocked by the crash D1 owns.
 
-Cycle 5, 2026-12-17T21:07Z (closed about 21:50Z). Done criteria met: H4 (soft), plus soft verdicts for H1, H3, H5. Hard-interaction parts, H2 and B3 are still open.
-
-- Done this cycle: re-extracted level1.csv (crash11, h1e12, ref14ca all crashed, ref14 OK); fixed the 48Ca N/Z swap in tables.py; F-Q4-005 (H4), F-Q4-006 (basis dependence) and F-Q4-007 (NNLOsat B1 and B2 disagree) checked and revised; extract/tables now handle B3 and H2 (Q4-5-B); b3h2 submitted (Q4-5-A, 63382180-63382185, 12.5 node-hour limit).
-- Running: b3h2 (pending).
-- Next: read b3h2 for the B3 table, the H2 removed norms, and the _gs cross-build check.
-- Blocked by / needs: D1 crash fix (rc 139/134 at emax >= 10 hard, es 12 / emax 14 EM1.8/2.0); after it, resubmit hard es 10, h1e12, ref14ca, and 16O/40Ca B1/B2 12->12. D1 density transform for B4/B5.
-- Node-hours used: cpu 33.6 of 500 charged at cycle start (+12.5 limit submitted this cycle), gpu 0 of 1500
+Cycle 6, started 2026-12-18T04:07Z. Verdicts for EM1.8/2.0: H1 to H5. Hard interactions: H2 only.
+- Done: b3h2 read (17 of 20 runs; the 3 at es 10 crashed); F-Q4-008 (B3) and F-Q4-009 (H2, negative occupations) written and checked (F-Q4-008 reworded, not rechecked); F-Q4-003 and F-Q4-007 corrected.
+- Running: h5hard (2 jobs), hwhard (6 jobs), build 68e15ec; all pending.
+- Next: submit runsets/h5sgn.txt when build 68e15ec has passed its CHECK; then read h5hard and hwhard.
+- **For D1:** the crash may be a 2 MB OpenMP thread stack: agent processes have an unlimited stack limit, Slurm passes it on, and glibc then defaults to 2 MB per thread (F-Q4-010). Your crashD runs with OMP_STACKSIZE=1G test this. Also, `occ_nat` is stale in B1 after the re-sort (PARKED.md); this affects OccNat3Cut (Q3).
+- **For Q1 (F-Q1-008):** the code re-sorts by |occupation| (HFMBPT.cc, GetNaturalOrbitals; "_new ->" lines in out.txt). Negative occupations are not dropped first; your "absolute" order is the code's order.
+- Node-hours: cpu 60.5 of 500 including queued jobs, gpu 0 of 1500.

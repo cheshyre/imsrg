@@ -48,3 +48,13 @@
 4. **Lead did submission and generators without worker cards.** Reason: each is a few commands, smaller than a card.
 5. **Gate G2 is met; B4/B5 runs count as production runs from now on.** T4 passed (F-Q2-001, checked), T1 to T3 are in F-Q1-001, T5 is in F-D1-001.
 6. **Correction of cycle 1, decision 3**: the MP2 density of imsrg++ also has a particle-hole block at O(lambda^2) (HFMBPT.cc, DensityMatrixPH). The pass criterion stays on hh and pp as fixed before the runs; the ph block agrees at O(lambda^2) too.
+
+## Cycle 5, 2026-12-18T04:07Z
+
+1. **t4 (63396204) needs no new work**: the finished job reported to this cycle was evaluated and checked in cycle 4 (F-Q2-001).
+2. **No backup runs for Q1's d12 (16O, 40Ca).** Estimate from the logs: density time at e10 (runs/Q1/d10) x ratio of the flow step times e12/e10 (2.83 for 16O, 2.43 for 40Ca) x ratio of operator transformations (504/322). It gives about 20 h for 16O and 32 h for 40Ca in total (derived), so ends near 2026-12-18T09Z and T21Z, inside the 48 h limit (2026-12-19T13:14Z).
+3. **gen_p12.py --dens now works per nucleus.** Reason: 16O should finish about 12 h before 40Ca, and the 6 runs of 16O fill one cpu-6x21 node. The job d12 itself ends only with 40Ca, so every cycle must look at runs/Q1/d12/*/rc.
+4. **48Ca B0 density at e12 submitted** (d12ca48, 63398877, GPU build, 24 h, 12 gpu node-hours booked). Reason: the charter asks for 48Ca after 16O and 40Ca, and no thread has this density. Time: 40Ca DN2LOGO394 at e10 took 2.5 h on GPU (runs/Q1/hard10gpu); scaled as in 2, about 11 h; with a factor 1.5 and margin, 24 h.
+5. **Two GPU slots for d12ca48.** One slot gives 57472 MB (scontrol, 63391950), and an emax 12 HF run peaks at 59964088 kB = 58559 MB (runs/Q4/ref12 time.txt). The GPU build used about 0.2 GB more than the CPU build at e10.
+6. **No subagents this cycle.** Reason: nothing to extract, and the two generators are a few lines each.
+7. **No shared-queue copy of p8b/p10o.** Reason: they would repeat queued runs; the jobs that other threads submitted next to p10o started at 03:26Z and 03:32Z, so p10o should be close.

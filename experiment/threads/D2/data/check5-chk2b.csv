@@ -1,0 +1,13 @@
+run,K,E,B,count_kets,count_elements,count_bytes,match,dir
+s-b-e3-dE3,5832,497236,3977888,5832,497236,3977888,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-e3-dE3
+s-b-e3-dE6,13223,2261446,18091568,13223,2261446,18091568,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-e3-dE6
+s-b-l-e3-dE4,5250,439707,3517656,5250,439707,3517656,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-l-e3-dE4
+s-b-l-e4-dE4,5250,439707,3517656,5250,439707,3517656,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-l-e4-dE4
+s-b-l-nat3-occnat1e-6,5819,543830,4350640,5819,543830,4350640,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-l-nat3-occnat1e-6
+s-b-l-nat4-occnat1e-6,5819,543830,4350640,5819,543830,4350640,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-l-nat4-occnat1e-6
+s-b-nat3-occnat1e-5,6209,603404,4827232,6209,603404,4827232,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-nat3-occnat1e-5
+s-b-nat3-occnat1e-7,13223,2261446,18091568,13223,2261446,18091568,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/s-b-nat3-occnat1e-7
+j-b-l-e3-dE4,5819,543830,4350640,5250,439707,3517656,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/j-b-l-e3-dE4
+j-b-l-e4-dE4,5819,543830,4350640,5250,439707,3517656,no,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/j-b-l-e4-dE4
+j-b-l-nat3-occnat1e-6,5819,543830,4350640,5819,543830,4350640,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/j-b-l-nat3-occnat1e-6
+j-b-l-nat4-occnat1e-6,5819,543830,4350640,5819,543830,4350640,yes,/pscratch/sd/h/heinzm/nat-study/runs/D2/chk2b/j-b-l-nat4-occnat1e-6

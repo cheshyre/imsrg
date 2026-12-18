@@ -26,8 +26,17 @@ Columns and the source of each:
                           |E0(last)-E0(previous)| < 1e-6 MeV, 0 if not, empty if no flow
  wall_s, max_rss_gb       time.txt "Elapsed (wall clock) time", "Maximum resident
                           set size (kbytes)"/1e6
- n_neg_occ                number of NAT orbitals with occNAT < 0 in the "NAT Single
-                          particle energies" table (empty if no such table)
+ n_neg_occ                number of NAT orbitals with occupation <= -1e-6 (printed
+                          digits), from the "<i>_new -> (orbit, occ) ..." lines that
+                          the code prints when it re-sorts a channel by |occupation|.
+                          (Until cycle 6 this read the "NAT Single particle energies"
+                          table, which prints |occ|, so it was always 0.) A channel
+                          without such a line has no negative occupation that is larger
+                          in size than a positive one, but may have smaller ones.
+ min_occ, min_occ_orbit   most negative of them, and "n l j2 tz2" of its position in
+                          the code's final order (occupation ordering only)
+ n_neg_kept               those with 2n+l <= emax_imsrg, i.e. kept in the IMSRG space
+                          (occupation ordering only)
  max_removed_norm         max over out lines "HybridRemovedNorm: n l j2 tz2 removed=<x>"
                           of x (empty if no such line)
  max_removed_orbit        "n l j2 tz2" of that line
@@ -40,7 +49,7 @@ import sys
 COLS = ["set", "run_id", "run_dir", "nucleus", "basis", "emax", "emax_imsrg",
         "NAT_order", "rc", "EHF", "E_ref", "E_MP2", "E_IMSRG", "Rp2", "Rn2",
         "R2_p1", "R2_n1", "converged", "n_steps", "wall_s", "max_rss_gb",
-        "n_neg_occ", "max_removed_norm", "max_removed_orbit"]
+        "n_neg_occ", "min_occ", "min_occ_orbit", "n_neg_kept", "max_removed_norm", "max_removed_orbit"]
 NUM = r"(-?\d+\.?\d*(?:[eE][-+]?\d+)?)"
 # optional timestamp prefix (prep logs: "1797501314.18 EHF = ..."); production out.txt has none
 TS = r"(?:\d{9,}\.\d+ )?"
@@ -113,16 +122,28 @@ def parse_run(d, setname):
             r["converged"] = "0"
     i = out.find("NAT Single particle energies")
     if i >= 0:
-        n = 0
-        seen = 0
+        # orbit index -> (n, l, j2, tz2) from the table
+        orb = {}
         for line in out[i:].splitlines()[2:]:
-            m = re.match(r"^(?:\d{9,}\.\d+)?\s+\d+:\s+\d+\s+\d+\s+\d+\s+-?\d+\s+" + NUM + r"\s+" + NUM + r"\s+" + NUM + r"\s+\|", line)
+            m = re.match(r"^(?:\d{9,}\.\d+)?\s*(\d+):\s+(\d+)\s+(\d+)\s+(\d+)\s+(-?\d+)\s", line)
             if m:
-                seen += 1
-                n += float(m.group(3)) < 0
-            elif seen:
+                orb[int(m.group(1))] = tuple(int(x) for x in m.groups()[1:])
+            elif orb:
                 break
-        r["n_neg_occ"] = str(n)
+        neg = []
+        for first_i, rest in re.findall(r"^" + TS + r"\s*(\d+)_new -> (.*)$", out, re.M):
+            n0, l, j2, tz2 = orb[int(first_i)]
+            for pos, (_, x) in enumerate(re.findall(r"\(\s*(\d+),\s*" + NUM + r"\)", rest)):
+                if float(x) <= -1e-6:
+                    neg.append((float(x), pos, l, j2, tz2))
+        r["n_neg_occ"] = str(len(neg))
+        if (r["NAT_order"] or "occupation") == "occupation":
+            es = int(r["emax_imsrg"] or r["emax"])
+            r["n_neg_kept"] = str(sum(2 * x[1] + x[2] <= es for x in neg))
+            if neg:
+                x = min(neg)
+                r["min_occ"] = "%g" % x[0]
+                r["min_occ_orbit"] = "%d %d %d %d" % x[1:]
     hr = re.findall(r"^" + TS + r"HybridRemovedNorm:\s+(-?\d+)\s+(-?\d+)\s+(-?\d+)\s+(-?\d+)\s+removed=" + NUM, out, re.M)
     if hr:
         best = max(hr, key=lambda x: float(x[4]))

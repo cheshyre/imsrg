@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 4 (hour 14). No B1/B2/B4/B5 run has finished. T4 passed (F-Q2-001, checked). With T1 to T3 (F-Q1-001) and T5 (F-D1-001) gate G2 is met, so B4/B5 runs are production runs. GPU- and CPU-written densities agree to 1e-15 with no sign flips (16O), so all sets read Q1's densities directly. D1's density transform is untested, so e_big = e_dens everywhere.
+Cycle 5 (hour 15). No B1/B2/B4/B5 run has finished. T4 passed (F-Q2-001, checked). With T1 to T3 (F-Q1-001) and T5 (F-D1-001) gate G2 is met, so B4/B5 runs are production runs. GPU- and CPU-written densities agree to 1e-15 with no sign flips (16O), so all sets read Q1's densities directly. D1's density transform is untested, so e_big = e_dens everywhere.
 
 ## Hypotheses under test
 
@@ -21,7 +21,8 @@ Cycle 4 (hour 14). No B1/B2/B4/B5 run has finished. T4 passed (F-Q2-001, checked
 
 1. (done) T4 verdict: F-Q2-001.
 2. When p8b, p10o, p10ca, p10h finish: tools/extract.py into data/, tools/table.py against data/b0_refs.csv and Q4's references; first B1/B2/B4/B5 table; findings, checker.
-3. When Q1's d12 runs have rc 0: `tools/gen_p12.py --dens`, then bundle p12im (B4, B5; same build, layout and time as p12mp). With p12mp this gives the e_small 10 column of the done criterion. Reuse Q4's 48Ca B2 12 -> 6, 8, 10 (runs/Q4/h4).
+3. Every cycle: look at runs/Q1/d12/*/rc (the job ends only with 40Ca; estimates: 16O about 2026-12-18T09Z, 40Ca about T21Z). For each nucleus with rc 0: `tools/gen_p12.py --dens`, then bundle p12im (B4, B5; same build, layout and time as p12mp; finished runs are skipped, but do not bundle a nucleus twice while its job is queued). With p12mp this gives the e_small 10 column of the done criterion.
+   48Ca: when d12ca48 has rc 0, add B1, B4, B5 at 12 -> 6, 8, 10. Reuse Q4's 48Ca B2 12 -> 6, 8, 10 (runs/Q4/h4).
 4. When D1 announces the transform: e_dens 8 against 10 for 16O at e_big 14.
 
 ## Run sets
@@ -34,7 +35,8 @@ Cycle 4 (hour 14). No B1/B2/B4/B5 run has finished. T4 passed (F-Q2-001, checked
 | p10ca | 40Ca and 48Ca EM1.8/2.0, e_big 10, es 6/8 | 16 | cpu-8x16, 2.5 h | 5 | jobs 63387159, 63387160 |
 | p10h, p10hca | 16O four hard interactions, 40Ca DN2LOGO394, e_big 10, es 6/8 | 32 + 8 | cpu-8x16, 1.5 h and 2.5 h | 8.5 | jobs 63393994, 63393995, 63394001, 63394002; 63394003 (p10hca) |
 | p12mp | B1/B2, 16O and 40Ca EM1.8/2.0, e_big 12, es 6/8/10 | 12 | cpu-6x21, 2.5 h | 5 | jobs 63396226, 63396230 |
-| p12im | B4/B5, same cases | 12 | cpu-6x21, 2.5 h | 5 | waits for Q1 d12 |
+| p12im | B4/B5, same cases | 12 | cpu-6x21, 2.5 h | 5 | waits for Q1 d12, submitted per nucleus |
+| d12ca48 | 48Ca EM1.8/2.0 B0 density, emax 12 | 1 | 2 GPU slots, 24 h | 12 gpu | job 63398877 |
 
 ## Stop rule
 
