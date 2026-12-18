@@ -103,6 +103,7 @@ add_library(
     ModelSpace.hh ModelSpace.cc
     TwoBodyChannel.cc
     ThreeBodyChannel.cc
+    ThreeBodyCut.hh ThreeBodyCut.cc
 )
 target_link_libraries(
     ModelSpace

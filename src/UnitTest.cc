@@ -737,6 +737,7 @@ double UnitTest::GetMschemeMatrixElement_3b( const Operator& Op, int a, int ma, 
 //  if (d==e and d==f and od.j2<2) return 0;
 
   if ( Jop != 0)  return 0;// Haven't even thought about tensor 3N stuff yet...
+  if ( !Op.ThreeBody.IsKetInEMaxTruncations(a,b,c) or !Op.ThreeBody.IsKetInEMaxTruncations(d,e,f) ) return 0; // D2: absent kets read as zero
 
   if ( (ma+mb+mc) != (md+me+mf) ) return 0;
 
@@ -2786,6 +2787,8 @@ bool UnitTest::Mscheme_Test_comm223ss( const Operator& X, const Operator& Y )
               Orbit& on = X.modelspace->GetOrbit(n);
               if ( (oi.l+oj.l+ok.l+ol.l+om.l+on.l)%2 !=0 ) continue;
               if ( (oi.tz2+oj.tz2+ok.tz2) != (ol.tz2+om.tz2+on.tz2) ) continue;
+              // D2: compare only where the 3-body output has kets (e3max, emax_3body, kept list)
+              if ( !Z_J.ThreeBody.IsKetInEMaxTruncations(i,j,k) or !Z_J.ThreeBody.IsKetInEMaxTruncations(l,m,n) ) continue;
 
               // loop over projections
               for (int m_i=-oi.j2; m_i<=oi.j2; m_i+=2)
@@ -2963,6 +2966,8 @@ bool UnitTest::Mscheme_Test_comm133ss( const Operator& X, const Operator& Y )
               Orbit& on = X.modelspace->GetOrbit(n);
               if ( (oi.l+oj.l+ok.l+ol.l+om.l+on.l)%2 !=0 ) continue;
               if ( (oi.tz2+oj.tz2+ok.tz2) != (ol.tz2+om.tz2+on.tz2) ) continue;
+              // D2: compare only where the 3-body output has kets (e3max, emax_3body, kept list)
+              if ( !Z_J.ThreeBody.IsKetInEMaxTruncations(i,j,k) or !Z_J.ThreeBody.IsKetInEMaxTruncations(l,m,n) ) continue;
 
 //              if ( not (i==1 and j==0 and k==0 and l==1 and m==0 and n==0) ) continue;
 

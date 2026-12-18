@@ -70,7 +70,7 @@ ModelSpace::ModelSpace(const ModelSpace& ms)
  :
    Emax(ms.Emax), E2max(ms.E2max), E3max(ms.E3max), Lmax(ms.Lmax), Lmax2(ms.Lmax2), Lmax3(ms.Lmax3),
    OneBodyJmax(ms.OneBodyJmax), TwoBodyJmax(ms.TwoBodyJmax), ThreeBodyJmax(ms.ThreeBodyJmax), EmaxUnocc(ms.EmaxUnocc), emax_3body_(ms.emax_3body_),
-   dE3max(ms.dE3max), occnat3cut(ms.occnat3cut), e_fermi(ms.e_fermi), norbits(ms.norbits), norbits_3body_(ms.norbits_3body_), hbar_omega(ms.hbar_omega),
+   dE3max(ms.dE3max), threebody_kept_triples_(ms.threebody_kept_triples_), use_threebody_kept_list_(ms.use_threebody_kept_list_), threebody_projection_triples_(ms.threebody_projection_triples_), use_threebody_projection_(ms.use_threebody_projection_), occnat3cut(ms.occnat3cut), e_fermi(ms.e_fermi), norbits(ms.norbits), norbits_3body_(ms.norbits_3body_), hbar_omega(ms.hbar_omega),
    target_mass(ms.target_mass), target_Z(ms.target_Z), Aref(ms.Aref), Zref(ms.Zref),
    com_beta_(ms.com_beta_),
    Orbits(ms.Orbits), Kets(ms.Kets), Kets3(ms.Kets3),
@@ -108,7 +108,7 @@ ModelSpace::ModelSpace(ModelSpace&& ms)
  :
    Emax(ms.Emax), E2max(ms.E2max), E3max(ms.E3max), Lmax(ms.Lmax), Lmax2(ms.Lmax2), Lmax3(ms.Lmax3),
    OneBodyJmax(ms.OneBodyJmax), TwoBodyJmax(ms.TwoBodyJmax), ThreeBodyJmax(ms.ThreeBodyJmax), EmaxUnocc(ms.EmaxUnocc), emax_3body_(ms.emax_3body_),
-   dE3max(ms.dE3max), occnat3cut(ms.occnat3cut), e_fermi(ms.e_fermi), norbits(ms.norbits), norbits_3body_(ms.norbits_3body_), hbar_omega(ms.hbar_omega),
+   dE3max(ms.dE3max), threebody_kept_triples_(std::move(ms.threebody_kept_triples_)), use_threebody_kept_list_(ms.use_threebody_kept_list_), threebody_projection_triples_(ms.threebody_projection_triples_), use_threebody_projection_(ms.use_threebody_projection_), occnat3cut(ms.occnat3cut), e_fermi(ms.e_fermi), norbits(ms.norbits), norbits_3body_(ms.norbits_3body_), hbar_omega(ms.hbar_omega),
    target_mass(ms.target_mass), target_Z(ms.target_Z), Aref(ms.Aref), Zref(ms.Zref),
    com_beta_(ms.com_beta_),
    Orbits(std::move(ms.Orbits)), Kets(std::move(ms.Kets)),
@@ -1053,6 +1053,10 @@ ModelSpace ModelSpace::operator=(const ModelSpace& ms)
    Emax = ms.Emax;
    E2max = ms.E2max;
    E3max = ms.E3max;
+  threebody_kept_triples_ = ms.threebody_kept_triples_;
+  use_threebody_kept_list_ = ms.use_threebody_kept_list_;
+  threebody_projection_triples_ = ms.threebody_projection_triples_;
+  use_threebody_projection_ = ms.use_threebody_projection_;
    Lmax2 = ms.Lmax2;
    Lmax3 = ms.Lmax3;
    emax_3body_ = ms.emax_3body_;
@@ -1107,6 +1111,10 @@ ModelSpace ModelSpace::operator=(ModelSpace&& ms)
    Emax = std::move(ms.Emax);
    E2max = std::move(ms.E2max);
    E3max = std::move(ms.E3max);
+  threebody_kept_triples_ = std::move(ms.threebody_kept_triples_);
+  use_threebody_kept_list_ = ms.use_threebody_kept_list_;
+  threebody_projection_triples_ = ms.threebody_projection_triples_;
+  use_threebody_projection_ = ms.use_threebody_projection_;
    Lmax2 = std::move(ms.Lmax2);
    Lmax3 = std::move(ms.Lmax3);
    emax_3body_ = std::move(ms.emax_3body_);
@@ -1426,6 +1434,52 @@ void ModelSpace::SetupKets()
 }
 
 
+void ModelSpace::SetThreeBodyKeptTriples(const std::set<std::array<int,3>>& triples)
+{
+  threebody_kept_triples_.clear();
+  for (auto t : triples)
+  {
+    std::sort(t.begin(), t.end());
+    threebody_kept_triples_.insert(t);
+  }
+  use_threebody_kept_list_ = true;
+  Setup3bKets();
+}
+
+void ModelSpace::SetThreeBodyProjectionTriples(const std::set<std::array<int,3>>& triples)
+{
+  threebody_projection_triples_.clear();
+  for (auto t : triples)
+  {
+    std::sort(t.begin(), t.end());
+    threebody_projection_triples_.insert(t);
+  }
+  use_threebody_projection_ = true;
+}
+
+bool ModelSpace::IsTripleProjected(int p, int q, int r) const
+{
+  if (!use_threebody_projection_) return true;
+  std::array<int,3> t = {p,q,r};
+  std::sort(t.begin(), t.end());
+  return threebody_projection_triples_.count(t) > 0;
+}
+
+void ModelSpace::ClearThreeBodyKeptTriples()
+{
+  threebody_kept_triples_.clear();
+  use_threebody_kept_list_ = false;
+  Setup3bKets();
+}
+
+bool ModelSpace::IsThreeBodyTripleKept(int p, int q, int r) const
+{
+  if (!use_threebody_kept_list_) return true;
+  std::array<int,3> t = {p,q,r};
+  std::sort(t.begin(), t.end());
+  return threebody_kept_triples_.count(t) > 0;
+}
+
 void ModelSpace::SetE3max(int e3)
 {
   E3max = e3;
@@ -1463,6 +1517,7 @@ void ModelSpace::Setup3bKets()
         if (r<q) continue;
         Orbit& oR = GetOrbit(r);
         if ( ( 2*(op.n+oq.n+oR.n)+op.l+oq.l+oR.l) > E3max ) continue;
+        if ( !IsThreeBodyTripleKept(p,q,r) ) continue; // D2 kept-triple cut
 //        int parity = (op.l+oq.l+oR.l)%2;
 //        int twoTz = op.tz2+oq.tz2+oR.tz2;
         for (int Jpq=Jpq_min; Jpq<=Jpq_max; Jpq++)

@@ -234,7 +234,7 @@ void IMSRGSolver::Solve()
 
 void IMSRGSolver::UpdateEta()
 {
-   generator.Update(FlowingOps[0],Eta);
+   generator.Update(FlowingOps[0],Eta); Eta.ProjectThreeBody(); // D2 projection mode
 }
 
 
@@ -244,7 +244,7 @@ void IMSRGSolver::Solve_magnus_euler()
 {
    istep = 0;
 
-   generator.Update(FlowingOps[0],Eta);
+   generator.Update(FlowingOps[0],Eta); Eta.ProjectThreeBody(); // D2 projection mode
 
 
    Elast = H_0->ZeroBody;
@@ -284,6 +284,7 @@ void IMSRGSolver::Solve_magnus_euler()
 
       // accumulated generator (aka Magnus operator) exp(Omega) = exp(dOmega) * exp(Omega_last)
       Omega.back() = Commutator::BCH_Product( Eta, Omega.back() );
+      Omega.back().ProjectThreeBody(); // D2 projection mode
  
       // transformed Hamiltonian H_s = exp(Omega) H_0 exp(-Omega)
       if ((Omega.size()+n_omega_written)<2)
@@ -300,7 +301,7 @@ void IMSRGSolver::Solve_magnus_euler()
         generator.SetDenominatorCutoff(1e-6);
       }
 
-      generator.Update(FlowingOps[0],Eta);
+      generator.Update(FlowingOps[0],Eta); Eta.ProjectThreeBody(); // D2 projection mode
 
       // Write details of the flow
       WriteFlowStatus(flowfile);
@@ -321,7 +322,7 @@ void IMSRGSolver::Solve_magnus_backoff()
    istep = 0;
 
 
-   generator.Update(FlowingOps[0],Eta);
+   generator.Update(FlowingOps[0],Eta); Eta.ProjectThreeBody(); // D2 projection mode
 
 
    Elast = H_0->ZeroBody;
@@ -373,6 +374,7 @@ void IMSRGSolver::Solve_magnus_backoff()
      // accumulated generator (aka Magnus operator) exp(Omega) = exp(dOmega) *
      // exp(Omega_last)
      Omega.back() = Commutator::BCH_Product(Eta, Omega.back());
+     Omega.back().ProjectThreeBody(); // D2 projection mode
 
      // transformed Hamiltonian H_s = exp(Omega) H_0 exp(-Omega)
      if ((Omega.size() + n_omega_written) < 2) {
@@ -435,7 +437,7 @@ void IMSRGSolver::Solve_magnus_modified_euler()
 {
    istep = 0;
 //   generator.Update(&FlowingOps[0],&Eta);
-   generator.Update(FlowingOps[0],Eta);
+   generator.Update(FlowingOps[0],Eta); Eta.ProjectThreeBody(); // D2 projection mode
 
    Operator H_temp;
     // Write details of the flow
@@ -465,6 +467,7 @@ void IMSRGSolver::Solve_magnus_modified_euler()
       // accumulated generator (aka Magnus operator) exp(Omega) = exp(dOmega) * exp(Omega_last)
 //      Omega.back() = Eta.BCH_Product( Omega.back() );
       Omega.back() = Commutator::BCH_Product( Eta, Omega.back() );
+      Omega.back().ProjectThreeBody(); // D2 projection mode
 
       if ((Omega.size()+n_omega_written)<2)
       {
@@ -478,7 +481,7 @@ void IMSRGSolver::Solve_magnus_modified_euler()
       }
 
 //      generator.Update(&FlowingOps[0],&Eta);
-      generator.Update(FlowingOps[0],Eta);
+      generator.Update(FlowingOps[0],Eta); Eta.ProjectThreeBody(); // D2 projection mode
 
       // Write details of the flow
       WriteFlowStatus(flowfile);

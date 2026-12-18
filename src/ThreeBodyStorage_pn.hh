@@ -47,6 +47,7 @@ class ThreeBodyStorage_pn : public ThreeBodyStorage
 
   double Norm() const override;
   void Erase() override; // Set all elements to zero
+  void ProjectOntoKept() override; // D2
   void Deallocate() override;
   size_t size() const override;
   size_t Dimension() const override { return MatEl.size(); }

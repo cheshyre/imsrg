@@ -63,6 +63,7 @@
 #include "PhysicalConstants.hh"
 #include "imsrg_util.hh"
 #include "version.hh"
+#include "ThreeBodyCut.hh"
 
 struct OpFromFile {
    std::string file2name,file3name,opname;
@@ -621,7 +622,7 @@ if (opff.file2name != "") {
   if (basis == "HF" and method !="HF")
   {
     HNO = hf.GetNormalOrderedH( hno_particle_rank );
-    if ((IMSRG3 or perturbative_triples) and OccNat3Cut>0 )
+    if (((IMSRG3 or perturbative_triples) and OccNat3Cut>0) or parameters.s("threebody_cut")=="occnat" or parameters.s("threebody_cut")=="thesis")
     {
       hf.SetFrozenNAT(NAT_frozen);
       hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis, NAT_density_transform, NAT_density_emax, reference, valence_space);
@@ -933,7 +934,85 @@ if (opff.file2name != "") {
   // This is most effective when using natural orbitals or when including 3-body operators.
 //  ModelSpace modelspace_imsrg = ( reference=="default" ? ModelSpace(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,valence_space) : ModelSpace(eMax_imsrg,e2Max_imsrg,e3Max_imsrg,reference,valence_space) );
   ModelSpace modelspace_imsrg = modelspace;
-  if ( (eMax_imsrg != -1) or (e2Max_imsrg != -1) or (e3Max_imsrg != -1) or (eMax_3body_imsrg != -1))
+  // D2: file-driven kept-triple cut on the three-body kets of the IMSRG model space (default: none).
+  // D2: threebody_projection=true builds the same list but only stores it as a projection set (storage stays full).
+  const bool tb_projection = (parameters.s("threebody_projection") == "true" or parameters.s("threebody_projection") == "1");
+  auto print_projection = [&](const std::set<std::array<int,3>>& trip)
+  {
+    size_t total = 0;
+    const int e3m = modelspace_imsrg.GetE3max();
+    for (auto p : modelspace_imsrg.orbits_3body_space_)
+      for (auto q : modelspace_imsrg.orbits_3body_space_)
+      {
+        if (q < p) continue;
+        for (auto r : modelspace_imsrg.orbits_3body_space_)
+        {
+          if (r < q) continue;
+          Orbit& op = modelspace_imsrg.GetOrbit(p); Orbit& oq = modelspace_imsrg.GetOrbit(q); Orbit& orr = modelspace_imsrg.GetOrbit(r);
+          if ((2*(op.n+oq.n+orr.n)+op.l+oq.l+orr.l) > e3m) continue;
+          total++;
+        }
+      }
+    std::cout << "THREEBODY_PROJECTION triples=" << trip.size() << " of " << total << std::endl;
+  };
+  auto apply_threebody_cut = [&]()
+  {
+    std::string tb_cut = parameters.s("threebody_cut");
+    if (tb_cut == "none")
+    {
+      if (tb_projection) { std::cout << "ERROR: threebody_projection=true needs threebody_cut != none" << std::endl; std::exit(EXIT_FAILURE); }
+      return;
+    }
+    std::set<std::array<int,3>> tb_triples;
+    if (tb_cut == "occnat" or tb_cut == "thesis" or tb_cut == "dE")
+    {
+      if (tb_cut != "dE")
+      {
+        // SetReference/Init on modelspace_imsrg reset occ_nat to occ: copy occ_nat from the full model space.
+        for (auto& i_new : modelspace_imsrg.all_orbits)
+        {
+          Orbit& oi_new = modelspace_imsrg.GetOrbit(i_new);
+          index_t i_old = modelspace.GetOrbitIndex( oi_new.n, oi_new.l, oi_new.j2, oi_new.tz2 );
+          oi_new.occ_nat = modelspace.GetOrbit(i_old).occ_nat;
+        }
+      }
+      double tb_eps = parameters.d("threebody_cut_eps");
+      tb_triples = BuildKeptTriples(modelspace_imsrg, tb_cut, tb_eps);
+      std::string tb_write = parameters.s("threebody_cut_write");
+      if (tb_write != "") WriteKeptTriples(tb_triples, tb_write);
+      if (tb_projection) modelspace_imsrg.SetThreeBodyProjectionTriples(tb_triples); else modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+      if (tb_projection) print_projection(tb_triples);
+      std::cout << "THREEBODY_CUT metric=" << tb_cut << " eps=" << std::scientific << tb_eps << std::fixed << " triples=" << tb_triples.size()
+                << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
+      return;
+    }
+    if (tb_cut != "file")
+    {
+      std::cout << "ERROR: threebody_cut must be none, file, occnat, thesis or dE, got " << tb_cut << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+    std::string tb_cut_file = parameters.s("threebody_cut_file");
+    std::ifstream tb_in(tb_cut_file);
+    if (not tb_in.good())
+    {
+      std::cout << "ERROR: cannot open threebody_cut_file " << tb_cut_file << std::endl;
+      std::exit(EXIT_FAILURE);
+    }
+    std::string tb_line;
+    while (std::getline(tb_in, tb_line))
+    {
+      size_t hash = tb_line.find('#');
+      if (hash != std::string::npos) tb_line = tb_line.substr(0, hash);
+      std::istringstream tb_ss(tb_line);
+      int tp, tq, tr;
+      if (tb_ss >> tp >> tq >> tr) tb_triples.insert({tp,tq,tr});
+    }
+    if (tb_projection) modelspace_imsrg.SetThreeBodyProjectionTriples(tb_triples); else modelspace_imsrg.SetThreeBodyKeptTriples(tb_triples);
+    if (tb_projection) print_projection(tb_triples);
+    std::cout << "THREEBODY_CUT file=" << tb_cut_file << " triples=" << modelspace_imsrg.threebody_kept_triples_.size()
+              << " kets3=" << modelspace_imsrg.Kets3.size() << std::endl;
+  };
+  if ( (eMax_imsrg != -1) or (e2Max_imsrg != -1) or (e3Max_imsrg != -1) or (eMax_3body_imsrg != -1) or (parameters.s("threebody_cut") != "none"))
   {
     
      if ( eMax_imsrg==-1 ) eMax_imsrg = eMax;
@@ -989,6 +1068,7 @@ if (opff.file2name != "") {
        }
      }
 
+     apply_threebody_cut();
 
      HNO = HNO.Truncate(modelspace_imsrg);
      if (IMSRG3) {
@@ -1004,6 +1084,14 @@ if (opff.file2name != "") {
     if (IMSRG3) {
       HNO.ThreeBody.SwitchToPN_and_discard();
     }
+  }
+  if (IMSRG3)
+  {
+    size_t tb_nch = modelspace_imsrg.GetNumberThreeBodyChannels();
+    size_t tb_nkets = 0;
+    for (size_t ich=0; ich<tb_nch; ich++) tb_nkets += modelspace_imsrg.GetThreeBodyChannel(ich).GetNumber3bKets();
+    size_t tb_elems = HNO.ThreeBody.Dimension();
+    std::cout << "THREEBODY_STORAGE channels=" << tb_nch << " kets=" << tb_nkets << " elements=" << tb_elems << " bytes=" << tb_elems*sizeof(double) << std::endl;
   }
 
   const int emax_reference = std::max(modelspace_imsrg.e_fermi.at(-1), modelspace_imsrg.e_fermi.at(1));
@@ -1035,6 +1123,7 @@ if (opff.file2name != "") {
 
   // std::cout << " " << __FILE__ << " line " << __LINE__ << "noperators = " << HNO.profiler.counter["N_Operators"] << std::endl;
 
+  if (IMSRG3 and modelspace_imsrg.use_threebody_projection_) HNO.ThreeBody.ProjectOntoKept(); // D2: project H once before the flow (call 1: H at start)
   IMSRGSolver imsrgsolver(HNO);
   Operator H_unevolved = HNO;
   // std::cout << " " << __FILE__ << " line " << __LINE__ << "noperators = " << HNO.profiler.counter["N_Operators"] << std::endl;

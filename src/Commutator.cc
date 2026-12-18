@@ -446,6 +446,8 @@ Operator CommutatorScalarScalar( const Operator& X, const Operator& Y)
 	//    << Z.ThreeBodyDimension() 
 	//    << "\n";
 
+   Z.ProjectThreeBody(); // D2: threebody_projection reference mode (no-op otherwise)
+
    X.profiler.timer["CommutatorScalarScalar"] += omp_get_wtime() - t_css;
    X.profiler.counter["N_ScalarCommutators"] += 1;
    return Z;
@@ -2654,7 +2656,8 @@ void comm231ss( const Operator& X, const Operator& Y, Operator& Z )
               if ( ( std::max(ea+eb+ej,ec+ed+ei) <= Z.modelspace->E3max )
                and ( std::max(d_ea+d_eb+d_ej,d_ec+d_ed+d_ei) <= Z.modelspace->dE3max )
                and (  (occnat_c*(1-occnat_c) * occnat_d*(1-occnat_d) * occnat_i*(1-occnat_i) ) > Z.modelspace->GetOccNat3Cut() )
-               and (  (occnat_a*(1-occnat_a) * occnat_b*(1-occnat_b) * occnat_j*(1-occnat_j) ) > Z.modelspace->GetOccNat3Cut() )   )
+               and (  (occnat_a*(1-occnat_a) * occnat_b*(1-occnat_b) * occnat_j*(1-occnat_j) ) > Z.modelspace->GetOccNat3Cut() )
+               and Z.modelspace->IsThreeBodyTripleKept(c,d,i) and Z.modelspace->IsThreeBodyTripleKept(a,b,j) ) // D2 kept-triple guard
               {
 //                xcdiabj = X3.GetME_pn(J,J,twoJ,c,d,i,a,b,j);
                 xcdiabj = x_particle_rank>2 ? X3.GetME_pn(J,J,twoJ,c,d,i,a,b,j) :  0;
@@ -2663,7 +2666,8 @@ void comm231ss( const Operator& X, const Operator& Y, Operator& Z )
               if ( (std::max(ea+eb+ei,ec+ed+ej) <= Z.modelspace->E3max )
                and ( std::max(d_ea+d_eb+d_ei,d_ec+d_ed+d_ej) <= Z.modelspace->dE3max ) 
                and (  (occnat_c*(1-occnat_c) * occnat_d*(1-occnat_d) * occnat_j*(1-occnat_j) ) > Z.modelspace->GetOccNat3Cut() )
-               and (  (occnat_a*(1-occnat_a) * occnat_b*(1-occnat_b) * occnat_i*(1-occnat_i) ) > Z.modelspace->GetOccNat3Cut() )   )
+               and (  (occnat_a*(1-occnat_a) * occnat_b*(1-occnat_b) * occnat_i*(1-occnat_i) ) > Z.modelspace->GetOccNat3Cut() )
+               and Z.modelspace->IsThreeBodyTripleKept(a,b,i) and Z.modelspace->IsThreeBodyTripleKept(c,d,j) ) // D2 kept-triple guard
               {
 //                xabicdj = X3.GetME_pn(J,J,twoJ,a,b,i,c,d,j);
                 xabicdj = x_particle_rank>2 ? X3.GetME_pn(J,J,twoJ,a,b,i,c,d,j) : 0 ;
@@ -2988,6 +2992,7 @@ void comm132ss( const Operator& X, const Operator& Y, Operator& Z )
           if ( (ek+el+ea)>Z.modelspace->E3max) continue;
           if ( (d_ek+d_el+d_ea)>Z.modelspace->dE3max) continue;
           if ( (occnat_k*(1-occnat_k) * occnat_l*(1-occnat_l) * occnat_a*(1-occnat_a)) < Z.modelspace->GetOccNat3Cut() ) continue;
+          if ( !Z.modelspace->IsThreeBodyTripleKept(k,l,a) ) continue; // D2 kept-triple guard
 
            int twoJ_min = std::abs( oa.j2 - 2*J );
            int twoJ_max = oa.j2 + 2*J;
@@ -3011,6 +3016,7 @@ void comm132ss( const Operator& X, const Operator& Y, Operator& Z )
             if ( (ei+ej+eb)>Z.modelspace->E3max) continue;
             if ( (d_ei+d_ej+d_eb)>Z.modelspace->dE3max) continue;
             if ( (occnat_i*(1-occnat_i) * occnat_j*(1-occnat_j) * occnat_b*(1-occnat_b) ) < Z.modelspace->GetOccNat3Cut() ) continue;
+            if ( !Z.modelspace->IsThreeBodyTripleKept(i,j,b) ) continue; // D2 kept-triple guard
             double occfactor = oa.occ - ob.occ;
             if (std::abs(occfactor)<1e-6) continue;
             for (int twoJ=twoJ_min; twoJ<=twoJ_max; twoJ+=2)
@@ -6294,6 +6300,7 @@ void comm133ss( const Operator& X, const Operator& Y, Operator& Z )
 
          if ( (d_eI + d_eJ + d_eK ) > Z.modelspace->GetdE3max() ) continue;
          if ( (nnbar_I * nnbar_J * nnbar_K ) < Z.modelspace->GetOccNat3Cut() ) continue;
+         if (!Z.modelspace->IsThreeBodyTripleKept(I,J,K)) continue; // D2 kept-triple guard
          if (!Z3.IsKetValid(Jij, twoJ, I, J, K)) continue; // this checks triangle conditions and emax cuts.
 
          /// If IJK is not in the ordering that we use to store the matrix elements, we need to do some recoupling.

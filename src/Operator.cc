@@ -961,6 +961,13 @@ void Operator::EraseTwoBody()
  TwoBody.Erase();
 }
 
+void Operator::ProjectThreeBody()
+{
+  if (particle_rank < 3) return;
+  if (modelspace == nullptr or not modelspace->use_threebody_projection_) return;
+  ThreeBody.ProjectOntoKept();
+}
+
 void Operator::EraseThreeBody()
 {
   ThreeBody.Erase();
