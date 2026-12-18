@@ -59,3 +59,7 @@
 - cycle 9: The lead collected h5hard and wrote the run sets itself; only the check of F-Q4-011 went to a subagent. Reason: each step was a few commands.
 - cycle 9: hwhard is half finished; its numbers go into no finding until the set is complete.
 - cycle 9: F-Q4-011 checked: numbers confirmed; the mp2 verdict for DN2LOGO394 is lowered from "supported" to "no measurable difference", as the checker asked. No second check. Reason: the new sentences follow its report, and h5sgn and ca40h will extend the finding.
+- 2026-12-18 cycle 10: No new jobs. Reason: the gap queue stands (35 jobs, 170 node-hours by their limits, none started), all of it bears on open verdicts, and the queue is the bottleneck (director's point 2).
+- cycle 10: The NNLOsat half of hwhard goes into F-Q4-012 now, against the cycle 9 rule to wait for the whole set. Reason: its 12 runs are complete and form a closed comparison; DN2LOGO394 is left out.
+- cycle 10: F-Q4-012 checked: numbers confirmed, wording corrected (gap at es 8, run count, "converge like B1" withdrawn, orbitals nearly equal at e_big 14). No second check. Reason: the corrections follow its report, and same8 and the DN2LOGO394 runs will change the finding.
+- cycle 10: The lead did the extraction itself; no task cards. Reason: one script on finished runs.
