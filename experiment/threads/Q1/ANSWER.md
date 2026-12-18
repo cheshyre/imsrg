@@ -1,4 +1,4 @@
-MP2 natural orbitals select nearly the same subspace as IMSRG(2) ones for EM1.8/2.0 and fail for NNLOsat: at e_small 6 the MP2 subspace misses 1.1e-4 (16O) and 2.0e-3 (40Ca) particles of IMSRG(2) occupation for EM1.8/2.0, but 1.4e-2 and 2.6e-2 for NNLOsat at emax 8, and in 16O the NNLOsat loss grows to 2.4e-2 at emax 10 and does not fall when e_small goes to 8. Confidence: likely for the subspaces (F-Q1-007, F-Q1-008), established for the EM1.8/2.0 occupations at emax 8 and 10 (F-Q1-004 to F-Q1-006).
+MP2 natural orbitals select nearly the same subspace as IMSRG(2) ones for EM1.8/2.0 and fail for NNLOsat: at e_small 6 the MP2 subspace misses 1.1e-4 (16O) and 2.0e-3 (40Ca) particles of IMSRG(2) occupation for EM1.8/2.0, but 1.4e-2 and 2.6e-2 for NNLOsat at emax 8, and in 16O at emax 10 the NNLOsat loss stays at 2.5e-2 even at e_small 8, because the code drops orbits with negative MP2 occupation first (ordering by absolute occupation gives 1.0e-3). Confidence: likely for the subspaces (F-Q1-007, F-Q1-008), established for the EM1.8/2.0 occupations at emax 8 and 10 (F-Q1-004 to F-Q1-006).
 
 Scope: HF basis, hw 16, emax 8 and 10. The loss is the IMSRG(2) occupation that the MP2-selected orbits miss, compared with the best subspace of the same size. e_small 10 is not measured.
 
@@ -6,14 +6,16 @@ How the difference scales:
 
 - **Nucleus:** for EM1.8/2.0 MP2 gives too few particles above the Fermi level; the proton ratio MP2/IMSRG(2) is 0.72 in 16O, 0.83 in 40Ca, and 0.89 in 48Ca, and changes by at most 0.003 from emax 8 to 10.
 - **Hardness:** in 16O the ratio rises from 0.72 (EM1.8/2.0) to 1.00 (NNLOsat) at emax 8, so the total depletion looks best where the subspace is worst.
-- **Space:** in 16O the loss at e_small 6 grows from emax 8 to 10 for all five interactions, by 1.2 to 1.9 times.
-- **Negative occupations:** MP2 has them in 5 of 11 cases at emax 8, and in all 8 hard-interaction cases at emax 10 (down to -1.1e-2, 16O NNLOsat). No IMSRG(2) density checked has any.
+- **Space:** in 16O the loss at e_small 6 grows from emax 8 to 10 for all five interactions, by 1.2 to 1.9 times. The loss of plain HF orbitals grows by a similar factor (1.5 to 1.8), so this is not specific to MP2.
+- **Negative occupations:** MP2 has them in 5 of 11 cases at emax 8, and in all 8 hard-interaction cases and 16O EM1.8/2.0 at emax 10 (down to -1.1e-2, 16O NNLOsat). No IMSRG(2) density checked has any.
+- **Ordering:** at e_small 8 and emax 10 in 16O, ordering by absolute instead of signed occupation lowers the loss for all five interactions, 25 times for NNLOsat but only 3% for EM1.8/2.0. At emax 8 it matters much less: there most of the NNLOsat loss is in the orbitals themselves.
 - **Against plain HF orbitals:** MP2 orbitals lose less in every case measured.
 
 ## Supporting findings
 
-- F-Q1-008 (H4, H2, space; likely): 16O loss at e_small 6, emax 8 -> 10; NNLOsat loss flat in e_small at emax 10; 40Ca and 48Ca EM1.8/2.0 stable.
-- F-Q1-007 (H4, H2; likely): occupation loss and angles in 31 pairs. An earlier claim that the negative occupations cause the failure is withdrawn: most of the loss is in the MP2 orbitals, not in their order.
+- F-Q1-008 (H4, H2, space; likely): loss at emax 10 for 8 pairs, e_small 4, 6, 8, with signed and absolute ordering; growth of the negative MP2 occupations from emax 8 to 10.
+- F-Q1-007 (H4, H2; likely): loss and angles at emax 8 for 11 pairs and at emax 10 for EM1.8/2.0. Most of the NNLOsat error at emax 8 comes from the particle-hole part of the MP2 density.
+
 - F-Q1-006 (H1, H2 vs space; established 2026-12-18): EM1820 Npart ratio MP2/IMSRG(2), protons e8 -> e10: 16O 0.723 -> 0.724, 40Ca 0.827 -> 0.827, 48Ca 0.891 -> 0.888; max |dn| stays in the l0 j1/2 proton k1 orbit (40Ca 0.034, 48Ca 0.013); IMSRG(2) 16O hardness series moves <= 0.0034 in Npart e8 -> e10; GPU = CPU at e10 (OBDM 1e-15).
 
 - F-Q1-005 (H3, space; established 2026-12-17): 16O EM1820 MP2/IMSRG(2) depletion ratio 0.723 (e8) -> 0.724 (e10); MP2 negatives (p1/2, p+n) 0 / 4 / 18 at e8 / e10 / e12, most negative -4.2e-5; IMSRG(2) e10 none.

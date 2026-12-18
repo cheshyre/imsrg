@@ -1,10 +1,9 @@
-Cycle 8, 2026-12-18T01:07Z, started.
-On track, waiting for jobs: done criterion 1 is met (B2 e_dens 8 and 10 for 16O, 40Ca, 48Ca published); F-Q1-006 established (MP2/IMSRG(2) occupation ratio stable e8 -> e10 in 3 nuclei); subspace angles wait for b0e8sb.
+On track, waiting for jobs: the subspace comparison at emax 8 and 10 is done and likely; the same-build set b0e8sb, still running, decides whether it becomes established.
 
-Cycle 7, 2026-12-18T00:50Z. Done criteria met: 1 of 2 (densities); ANSWER still lacks subspace angles and e10 hardness.
+Cycle 8, 2026-12-18T01:32Z. Done criteria met: 1 of 2 (densities); ANSWER now has subspace numbers for e_small 4, 6, 8, but not 10.
 
-- Done this cycle: new products: products/Q1/densities/Ca40_EM1820_{B0_ebig10,B2_ebig14}_edens10, Ca48_EM1820_{B0_ebig10,B2_ebig14}_edens10, O16_{EM2020,EM2220,NNLOsat,DN2LOGO394}_B0_ebig10_edens10 (8, all pass T1-T3); GPU = CPU at e10 (OBDM 1e-15); F-Q1-006 established
-- Running: d12 63357525 (~hour 50), hard10gpu Ca40 DN2LOGO394 63382161; pending: b0e8sb 63382148, mp2e10h 63382163
-- Next: same-build subspace angles at e_small 4, 6 from b0e8sb (H4); MP2/IMSRG(2) hardness ratio at e10 from mp2e10h + hard10gpu
-- Blocked by / needs: nothing
-- Node-hours used: cpu 70.3 of 600, gpu 5.3 of 4000 (nat.py, 00:10Z)
+- Done this cycle: new product `products/Q1/densities/Ca40_DN2LOGO394_B0_ebig10_edens10`; F-Q1-007 and F-Q1-008 (likely): MP2 orbitals miss 2.5e-2 particles for 16O NNLOsat at emax 10, e_small 8, and 1.0e-3 if ordered by absolute occupation
+- For D1 and Q2: the code drops negative-occupation MP2 orbitals first; an option `NAT_order` by absolute occupation is worth testing for NNLOsat (effect on energies not measured)
+- Running: d12 (~hour 50), b0e8sb; pending: hw8gpu and mp2hw8 (16O at hw 12, 20; NNLOsat 12, 14), hard10gpuCa, mp2e12
+- Next: run task card Q1-8-E when b0e8sb ends, then the hw dependence
+- Blocked by / needs: nothing. Node-hours booked: cpu 72.8 of 600, gpu 7.1 of 4000 (nat.py, 01:29Z)

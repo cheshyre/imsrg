@@ -15,7 +15,7 @@ Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured
 | H1 | MP2 occupations differ from IMSRG(2) occupations mostly in the near-Fermi blocks (holes and first particle shell) | per-block occupation differences, HF basis, e_dens 8 | largest |Δn| in p, sd blocks for 16O | holds at e8 and e10 (F-Q1-004, F-Q1-006) |
 | H2 | The difference grows with interaction hardness | 16O and 40Ca, five interactions, e8 and e10 | subspace loss rises along the series | integrated depletion: opposite (F-Q1-004); subspace loss: rises EM1820 -> EM2020 -> EM2220 -> NNLOsat in 16O at e8 and e10 at e_small 6 (F-Q1-007, F-Q1-008) |
 | H3 | Negative IMSRG(2) occupations are small and few | count/size per density | none or below 1e-3 | holds at e8 and e10 (none at all); open at e12 |
-| H4 | Subspaces kept by MP2 and IMSRG(2) occupations differ little at large e_small, more at small | occupation loss and principal angles | loss falls as e_small grows | holds for EM1820 in 40Ca and 48Ca; not for 16O NNLOsat at e10, where the loss stays at 2.0e-2 to 2.5e-2 (F-Q1-008) |
+| H4 | Subspaces kept by MP2 and IMSRG(2) occupations differ little at large e_small, more at small | occupation loss and principal angles | loss falls as e_small grows | holds for EM1820 in 40Ca and 48Ca; not for 16O NNLOsat at e10 with the signed order, where the loss stays at 2.0e-2 to 2.5e-2; with the absolute order it falls to 1.0e-3 (F-Q1-008) |
 
 ## Next cycles
 
@@ -23,7 +23,7 @@ Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured
 2. hw8gpu + mp2hw8 end: HF energy check for ME_INVENTORY, T1-T3, products, then occupations and loss at hw 12, 20 (NNLOsat 12, 14) against hw 16.
 3. hard10gpuCa ends: products, then the 40Ca hardness series at e10.
 4. d12 ends (~hour 50): 16O and 40Ca products; loss at e_small 4 to 10 for 16O EM1820 (MP2 e12 exists). The 40Ca MP2 partner is in mp2e12.
-5. Optional cause test for NNLOsat: the particle-hole part of the MP2 density (F-Q1-007, "Possible cause").
+5. Every new pair gets both orderings (`tools/loss_by_order.py`). b0e8sb equal to the old densities -> F-Q1-007 and F-Q1-008 become established.
 
 ## Run sets
 
