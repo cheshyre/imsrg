@@ -112,6 +112,13 @@ std::map<std::string,std::string> Parameters::string_par = {
   {"write_HF_ops",              "false"},       // Write the HF operators before doing IMSRG transformation ; Added by Antoine Belley
   {"denominator_partitioning",  "Epstein_Nesbet"}, // Denominators used in IMSRG generators. Can be Moller_Plesset or Epstein_Nesbet.
   {"use_HF_reference_in_NAT",   "false"},       // Use HF reference state after constructing NAT, virtual orbitals will still approximately be NAT
+  {"NAT_occ_imsrg",   "false"},       // Carry occ_nat into the truncated IMSRG modelspace (and apply OccNat3Cut there)
+  {"NAT_write_density",   "false"},       // Write the MP2 one-body density (HF basis) and C_HO2HF when constructing NAT
+  {"NAT_density_file",   "none"},       // If not "none", read the one-body density from this file instead of computing the MP2 density
+  {"NAT_frozen",   "false"},       // frozen natural orbitals: keep HF hole orbitals, diagonalize only the particle-particle block of the MP2 density
+  {"NAT_density_basis",   "HF"},       // Basis of the density read from NAT_density_file: HF, HO, or transform
+  {"NAT_density_transform",   "none"},       // For NAT_density_basis=transform: path of the writing run's C.mat (HO -> its basis, large modelspace)
+  {"NAT_density_emax",   "-1"},       // For NAT_density_basis=transform: emax of the writing run's large modelspace (-1 = same as this run)
   {"use_HF_valence_in_NAT",   "false"},       // Use HF valence states after constructing NAT, virtual orbitals will still approximately be NAT (does nothing if no use_HF_reference_in_NAT)
   {"spb_file", "none"},                         // SP basis file for use with the ORNL format
   {"name_prefix", "default"},                   // prefix for output files (default = NO2B_3BME_{system}_hw_{hw}_e_{emax}_E3_{e3max})

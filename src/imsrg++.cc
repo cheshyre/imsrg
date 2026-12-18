@@ -138,7 +138,14 @@ int main(int argc, char** argv)
   bool write_HO_ops = parameters.s("write_HO_ops") == "true";  // added by Antoine Belley
   bool write_HF_ops = parameters.s("write_HF_ops") == "true";  // added by Antoine Belley
   bool use_HF_reference_in_NAT = parameters.s("use_HF_reference_in_NAT") == "true";
+  bool NAT_occ_imsrg = parameters.s("NAT_occ_imsrg") == "true";
   bool use_HF_valence_in_NAT = parameters.s("use_HF_valence_in_NAT") == "true";
+  bool NAT_write_density = parameters.s("NAT_write_density") == "true";
+  std::string NAT_density_file = parameters.s("NAT_density_file");
+  std::string NAT_density_basis = parameters.s("NAT_density_basis");
+  std::string NAT_density_transform = parameters.s("NAT_density_transform");
+  int NAT_density_emax = parameters.i("NAT_density_emax");
+  bool NAT_frozen = parameters.s("NAT_frozen") == "true";
 
   int eMax = parameters.i("emax");
   int lmax = parameters.i("lmax"); // so far I only use this with atomic systems.
@@ -609,7 +616,12 @@ if (opff.file2name != "") {
   if (basis == "HF" and method !="HF")
   {
     HNO = hf.GetNormalOrderedH( hno_particle_rank );
-    if (((IMSRG3 or perturbative_triples) and OccNat3Cut>0) or parameters.s("threebody_cut")=="occnat" or parameters.s("threebody_cut")=="thesis") hf.GetNaturalOrbitals();
+    if (((IMSRG3 or perturbative_triples) and OccNat3Cut>0) or parameters.s("threebody_cut")=="occnat" or parameters.s("threebody_cut")=="thesis")
+    {
+      hf.SetFrozenNAT(NAT_frozen);
+      hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis, NAT_density_transform, NAT_density_emax, reference, valence_space);
+      hf.GetNaturalOrbitals();
+    }
   }
   else if (basis == "NAT") // we want to use the natural orbital basis
   {
@@ -622,6 +634,8 @@ if (opff.file2name != "") {
 //  GetNaturalOrbitals() calls GetDensityMatrix(), which computes the 1b density matrix up to MBPT2
 //  using the NO2B Hamiltonian in the HF basis, obtained with GetNormalOrderedH().
 //  Then it calls DiagonalizeRho() which diagonalizes the density matrix, yielding the natural orbital basis.
+    hf.SetFrozenNAT(NAT_frozen);
+      hf.SetDensityIO(NAT_write_density, intfile, NAT_density_file, NAT_density_basis, NAT_density_transform, NAT_density_emax, reference, valence_space);
     hf.GetNaturalOrbitals();
     if (use_HF_reference_in_NAT) {
       if (use_HF_valence_in_NAT) {
@@ -1024,6 +1038,30 @@ if (opff.file2name != "") {
         hole_map[i_new] = oi_old.occ;
      }
      modelspace_imsrg.SetReference( hole_map );
+     if (NAT_occ_imsrg)
+     {
+       auto saved_flags = std::cout.flags();
+       auto saved_prec = std::cout.precision();
+       for ( auto& i_new : modelspace_imsrg.all_orbits )
+       {
+          Orbit& oi_new = modelspace_imsrg.GetOrbit(i_new);
+          index_t i_old = modelspace.GetOrbitIndex( oi_new.n, oi_new.l, oi_new.j2, oi_new.tz2 );
+          oi_new.occ_nat = modelspace.GetOrbit(i_old).occ_nat;
+          std::cout << "occ_nat_imsrg " << oi_new.n << " " << oi_new.l << " " << oi_new.j2 << " " << oi_new.tz2
+                    << " " << oi_new.occ << " " << std::setprecision(10) << oi_new.occ_nat << std::endl;
+          std::cout.flags(saved_flags);
+          std::cout.precision(saved_prec);
+       }
+       if (OccNat3Cut > 0)
+       {
+         modelspace_imsrg.SetOccNat3Cut(OccNat3Cut);
+         auto ns = modelspace_imsrg.CountThreeBodyStatesInsideCut();
+         std::cout << "OccNat3Cut_imsrg kept " << ns[0] << " of " << ns[1] << std::endl;
+         std::cout.flags(saved_flags);
+         std::cout.precision(saved_prec);
+       }
+     }
+
      apply_threebody_cut();
 
      HNO = HNO.Truncate(modelspace_imsrg);

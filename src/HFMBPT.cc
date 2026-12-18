@@ -2,6 +2,9 @@
 #include "HFMBPT.hh"
 #include "HartreeFock.hh"
 #include "PhysicalConstants.hh"
+#include "imsrg_util.hh"
+#include <fstream>
+#include <sstream>
 
 #include <omp.h>
 
@@ -27,13 +30,144 @@ HFMBPT::HFMBPT(Operator& hbare)
 // (which will be most of them) are set to zero and labeled as "particle". To maintain the right particle number,
 // we "back-fill" the hole states using a somewhat arbitrary but not totally outlandish procedure.
 //*********************************************************************
+void HFMBPT::SetDensityIO(bool write, std::string outfile, std::string infile, std::string basis, std::string transform, int writer_emax, std::string reference, std::string valence)
+{
+  density_transform = transform;
+  density_emax = writer_emax;
+  density_reference = reference;
+  density_valence = valence;
+  write_density = write;
+  density_file_out = outfile;
+  density_file_in = infile;
+  density_basis = basis;
+}
+
+void HFMBPT::ReadDensityMatrix(std::string path)
+{
+  if (density_basis != "HF" and density_basis != "HO" and density_basis != "transform")
+  {
+    std::cout << "ERROR: NAT_density_basis must be HF, HO or transform, got " << density_basis << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  std::ifstream infile(path);
+  if (not infile.good())
+  {
+    std::cout << "ERROR: cannot open density file " << path << std::endl;
+    exit(EXIT_FAILURE);
+  }
+  rho.zeros();
+  ModelSpace* ms_this = HartreeFock::modelspace;
+  size_t norb_this = ms_this->GetNumberOrbits();
+  ModelSpace* ms_w = ms_this;          // writer's large modelspace
+  ModelSpace ms_w_own;
+  arma::mat T, gamma_w;
+  std::vector<size_t> wmap;            // writer orbit index -> this run's orbit index (NOT_AN_ORBIT if absent)
+  if (density_basis == "transform")
+  {
+    if (density_transform == "none" or not T.load(density_transform))
+    {
+      std::cout << "ERROR: cannot load NAT_density_transform " << density_transform << std::endl;
+      exit(EXIT_FAILURE);
+    }
+    if (density_emax < 0 or density_emax == ms_this->GetEmax())
+    {
+      if (T.n_rows != norb_this or T.n_cols != norb_this)
+      {
+        std::cout << "ERROR: transform matrix is " << T.n_rows << "x" << T.n_cols << ", this modelspace has " << norb_this << " orbits" << std::endl;
+        exit(EXIT_FAILURE);
+      }
+    }
+    else
+    {
+      ms_w_own = ( density_reference=="default" ? ModelSpace(density_emax, density_valence) : ModelSpace(density_emax, density_reference, density_valence) );
+      ms_w = &ms_w_own;
+      if (T.n_rows != ms_w->GetNumberOrbits() or T.n_cols != ms_w->GetNumberOrbits())
+      {
+        std::cout << "ERROR: transform matrix is " << T.n_rows << "x" << T.n_cols << ", writer modelspace (emax " << density_emax << ") has " << ms_w->GetNumberOrbits() << " orbits" << std::endl;
+        exit(EXIT_FAILURE);
+      }
+    }
+    gamma_w.zeros(T.n_rows, T.n_cols);
+    wmap.assign(T.n_rows, ModelSpace::NOT_AN_ORBIT);
+    for (size_t i = 0; i < T.n_rows; ++i)
+    {
+      Orbit& o = ms_w->GetOrbit(i);
+      wmap[i] = ms_this->GetOrbitIndex(o.n, o.l, o.j2, o.tz2);
+    }
+  }
+  std::string line;
+  int nread = 0, nskipped = 0;
+  while (std::getline(infile, line))
+  {
+    if (line.empty() or line[0] == '#') continue;
+    std::istringstream iss(line);
+    int i_file, j_file, l, j2, tz2, ni, nj;
+    double gamma;
+    if (not (iss >> i_file >> j_file >> l >> j2 >> tz2 >> ni >> nj >> gamma)) continue;
+    size_t a = ms_w->GetOrbitIndex(ni, l, j2, tz2);
+    size_t b = ms_w->GetOrbitIndex(nj, l, j2, tz2);
+    if (a == ModelSpace::NOT_AN_ORBIT or b == ModelSpace::NOT_AN_ORBIT)
+    {
+      ++nskipped;
+      continue;
+    }
+    if (density_basis == "transform")
+    {
+      gamma_w(a, b) = gamma;
+      gamma_w(b, a) = gamma;
+    }
+    else
+    {
+      rho(a, b) = gamma;
+      rho(b, a) = gamma;
+    }
+    ++nread;
+  }
+  std::cout << "ReadDensityMatrix: read " << nread << " entries from " << path << ", skipped " << nskipped << " not in modelspace" << std::endl;
+  if (density_basis == "HO") rho = C.t() * rho * C;
+  if (density_basis == "transform")
+  {
+    arma::mat rho_w = T * gamma_w * T.t();   // writer's HO basis
+    int nmissing = 0;
+    arma::mat rho_ho(norb_this, norb_this, arma::fill::zeros);
+    for (size_t i = 0; i < wmap.size(); ++i)
+    {
+      if (wmap[i] == ModelSpace::NOT_AN_ORBIT) { ++nmissing; continue; }
+      for (size_t j = 0; j < wmap.size(); ++j)
+      {
+        if (wmap[j] == ModelSpace::NOT_AN_ORBIT) continue;
+        rho_ho(wmap[i], wmap[j]) = rho_w(i, j);
+      }
+    }
+    if (nmissing > 0)
+      std::cout << "ReadDensityMatrix: " << nmissing << " writer orbits not in this modelspace, skipped" << std::endl;
+    rho = C.t() * rho_ho * C;
+  }
+  double tr = 0.0;
+  for (size_t i = 0; i < rho.n_rows; ++i)
+    tr += rho(i, i) * (HartreeFock::modelspace->GetOrbit(i).j2 + 1);
+  std::cout << "ReadDensityMatrix: trace sum_i rho_ii (2j_i+1) = " << tr << std::endl;
+}
+
 void HFMBPT::GetNaturalOrbitals()
 {
 
   int norbits = HartreeFock::modelspace->GetNumberOrbits();
   int A = HartreeFock::modelspace->GetTargetMass();
   Occ      = arma::vec(norbits,arma::fill::zeros);  // Occupations are the eigenvalues of the density matrix
-  GetDensityMatrix();  // Include 2nd order MBPT corrections to rho
+  if (density_file_in != "none")
+  {
+    ReadDensityMatrix(density_file_in);
+  }
+  else
+  {
+    GetDensityMatrix();  // Include 2nd order MBPT corrections to rho
+    if (write_density)
+    {
+      imsrg_util::WriteOneBodyDensityMatrix(*HartreeFock::modelspace, rho, density_file_out + "_MP2_OBDM.dat");
+      C.save(density_file_out + "_C_HO2HF.mat");
+    }
+  }
   DiagonalizeRho();  // Find the 1b transformation that diagonalizes rho, but don't apply it to anything yet.
 
   double AfromTr = 0.0;
@@ -207,6 +341,42 @@ void HFMBPT::DiagonalizeRho()
     arma::uvec orbvec(std::vector<index_t>(it.second.begin(),it.second.end()));
 //    arma::uvec orbvec_d = arma::sort(orbvec, "descend");
 //    arma::uvec orbvec_d = sort(orbvec, "descend");
+    if (frozen_NAT)
+    {
+      // Frozen NAT: HF hole orbitals kept, only the particle block of rho is diagonalized.
+      size_t nh = 0;
+      while (nh < orbvec.n_elem and modelspace->GetOrbit(orbvec(nh)).occ > 0) nh++;
+      for (size_t k = nh; k < orbvec.n_elem; k++)
+      {
+        if (modelspace->GetOrbit(orbvec(k)).occ > 0)
+        {
+          std::cout << "FrozenNAT: error, hole orbits are not the first entries of the one-body channel." << std::endl;
+          exit(0);
+        }
+      }
+      for (size_t k = 0; k < nh; k++)
+      {
+        C_HF2NAT.submat(orbvec, arma::uvec({orbvec(k)})).zeros();
+        C_HF2NAT.submat(arma::uvec({orbvec(k)}), orbvec).zeros();
+        C_HF2NAT(orbvec(k), orbvec(k)) = 1.0;
+        Occ(orbvec(k)) = rho(orbvec(k), orbvec(k));
+      }
+      if (nh < orbvec.n_elem)
+      {
+        arma::uvec pvec = orbvec.subvec(nh, orbvec.n_elem - 1);
+        arma::mat rho_pp = rho.submat(pvec, pvec);
+        arma::mat vecp;
+        arma::vec eigp;
+        if (not arma::eig_sym(eigp, vecp, rho_pp))
+        {
+          std::cout << "Error in diagonalization of particle block of density matrix" << std::endl;
+          exit(0);
+        }
+        Occ(pvec) = arma::reverse(eigp);
+        C_HF2NAT.submat(pvec, pvec) = arma::reverse(vecp, 1);
+      }
+      continue;
+    }
     arma::mat rho_ch = rho.submat(orbvec, orbvec);
     arma::mat vec;
     arma::vec eig;
@@ -228,6 +398,15 @@ void HFMBPT::DiagonalizeRho()
 //    for ( auto x : it.first ) std::cout << x << " ";
 //    std::cout << "  : " << std::endl << Occ(orbvec) << std::endl;
 //    std::cout << " C submat: " << std::endl << C_HF2NAT.submat(orbvec, orbvec ) << std::endl;
+  }
+  if (frozen_NAT)
+  {
+    double maxdev = 0.0;
+    for (auto h : modelspace->holes)
+      maxdev = std::max(maxdev, std::abs(C_HF2NAT(h, h) - 1.0));
+    std::ios_base::fmtflags f_old = std::cout.flags(); std::streamsize p_old = std::cout.precision();
+    std::cout << "FrozenNAT: max |C_HF2NAT(h,h)-1| over holes = " << std::scientific << std::setprecision(10) << maxdev << std::endl;
+    std::cout.flags(f_old); std::cout.precision(p_old);
   }
  // Choose ordering and phases so that C_HF2NAT looks as close to the identity as possible
  // NB: Rather than C_HF2NAT being close to the identity, we really want the orbits for a given (l,j,tz) ordered
@@ -1001,6 +1180,8 @@ void HFMBPT::UseHFForHoleStates() {
   // }
 
   std::cout << "Re-normalizing orbitals\n";
+  std::ios_base::fmtflags f_old = std::cout.flags(); std::streamsize p_old = std::cout.precision();
+  double removed_max = 0.0;
   // Gram Schmidt for all orbitals
   for (auto i : modelspace->all_orbits) {
     Orbit &oi = modelspace->GetOrbit(i);
@@ -1010,12 +1191,20 @@ void HFMBPT::UseHFForHoleStates() {
     {
       ii_overlap += C_HF2NAT(j, i) * C_HF2NAT(j, i);
     }
+    if (oi.occ <= 1e-8) {
+      double removed = 1.0 - ii_overlap;
+      removed_max = std::max(removed, removed_max);
+      std::cout << "HybridRemovedNorm: " << oi.n << " " << oi.l << " " << oi.j2 << " " << oi.tz2
+                << " removed=" << std::scientific << std::setprecision(10) << removed << std::endl;
+    }
     for (int j : Hbare.OneBodyChannels.at(
              {oi.l, oi.j2, oi.tz2})) // j runs over HO states
     {
       C_HF2NAT(j, i) *= 1 / std::sqrt(ii_overlap);
     }
   }
+  std::cout << "HybridRemovedNorm: max=" << std::scientific << std::setprecision(10) << removed_max << std::endl;
+  std::cout.flags(f_old); std::cout.precision(p_old);
 
   // std::cout << "Final overlaps\n";
   // for (auto i : modelspace->all_orbits) {
@@ -1240,6 +1429,8 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
   // }
 
   std::cout << "Re-normalizing orbitals\n";
+  std::ios_base::fmtflags f_old = std::cout.flags(); std::streamsize p_old = std::cout.precision();
+  double removed_max = 0.0;
   // Gram Schmidt for all orbitals
   for (auto i : modelspace->all_orbits) {
     Orbit &oi = modelspace->GetOrbit(i);
@@ -1249,12 +1440,20 @@ void HFMBPT::UseHFForHoleAndValenceStates() {
     {
       ii_overlap += C_HF2NAT(j, i) * C_HF2NAT(j, i);
     }
+    if (oi.cvq >= 2) {
+      double removed = 1.0 - ii_overlap;
+      removed_max = std::max(removed, removed_max);
+      std::cout << "HybridRemovedNorm: " << oi.n << " " << oi.l << " " << oi.j2 << " " << oi.tz2
+                << " removed=" << std::scientific << std::setprecision(10) << removed << std::endl;
+    }
     for (int j : Hbare.OneBodyChannels.at(
              {oi.l, oi.j2, oi.tz2})) // j runs over HO states
     {
       C_HF2NAT(j, i) *= 1 / std::sqrt(ii_overlap);
     }
   }
+  std::cout << "HybridRemovedNorm: max=" << std::scientific << std::setprecision(10) << removed_max << std::endl;
+  std::cout.flags(f_old); std::cout.precision(p_old);
 
   // std::cout << "Final overlaps\n";
   // for (auto i : modelspace->all_orbits) {
