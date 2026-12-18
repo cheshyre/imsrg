@@ -1,3 +1,4 @@
+Cycle 8, 2026-12-18T01:07Z, started.
 On track, waiting for jobs: done criterion 1 is met (B2 e_dens 8 and 10 for 16O, 40Ca, 48Ca published); F-Q1-006 established (MP2/IMSRG(2) occupation ratio stable e8 -> e10 in 3 nuclei); subspace angles wait for b0e8sb.
 
 Cycle 7, 2026-12-18T00:50Z. Done criteria met: 1 of 2 (densities); ANSWER still lacks subspace angles and e10 hardness.
