@@ -1,3 +1,4 @@
+Cycle 9, 2026-12-18T05:07Z: started.
 Waiting for jobs: in B2 at e_small 6 the 16O IMSRG(3)-N7 correction still moves by -0.54 MeV from (6,9) to (6,12) (F-Q3-008, checked), so no basis comparison is converged in the three-body space yet; next milestone is the hour-192 verdict table.
 
 Cycle 8, 2026-12-18T04:13Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-8 rows appended).
