@@ -13,7 +13,7 @@ You keep the run answering its five questions (`experiment/PLAN.md`, section "Go
 | 120 | Q4: verdicts on H1, H3, H4, H5. Q5 starts. |
 | 132 | Q2: verdict at the IMSRG(2) level. |
 | 144 | D2: storage-level cut checked, or a clear statement of what is proven. |
-| 192 | Q3: IMSRG(3) and triples comparison. Q4: H2, B3. |
+| 192 | Q3: IMSRG(3)-N7 comparison (perturbative triples removed by Matthias's steering of 2026-12-17). Q4: H2, B3. |
 | 204 | Freeze: no new compute jobs. |
 | 216 | Q5: recipe. |
 | 240 | `REPORT.md` and `HANDOVER.md` final. |
