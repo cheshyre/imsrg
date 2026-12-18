@@ -7,14 +7,14 @@ How the difference scales:
 - **Nucleus:** for EM1.8/2.0 MP2 gives too few particles above the Fermi level; the proton ratio MP2/IMSRG(2) is 0.72 in 16O, 0.83 in 40Ca, and 0.89 in 48Ca, and changes by at most 0.003 from emax 8 to 10.
 - **Hardness:** in 16O the ratio rises from 0.72 (EM1.8/2.0) to 1.00 (NNLOsat) at emax 8, so the total depletion looks best where the subspace is worst.
 - **Space:** in 16O the loss at e_small 6 grows from emax 8 to 10 for all five interactions, by 1.2 to 1.9 times. The loss of plain HF orbitals grows by a similar factor (1.5 to 1.8), so this is not specific to MP2.
-- **Frequency:** in 16O at emax 8 the IMSRG(2) particle occupation changes by at most 1.1% between hw 12, 16, and 20, for all five interactions (F-Q1-009). The MP2 side at other hw is not measured yet.
+- **Frequency:** in 16O at emax 8 the summed IMSRG(2) particle occupation changes by at most 1.3% between hw 12 and 20 (NNLOsat: 0.2% between hw 12 and 16); single orbits change more, up to 6% (F-Q1-009). The MP2 side at other hw is not measured yet.
 - **Negative occupations:** MP2 has them in 5 of 11 cases at emax 8, and in all 8 hard-interaction cases and 16O EM1.8/2.0 at emax 10 (down to -1.1e-2, 16O NNLOsat). No IMSRG(2) density checked has any.
 - **Ordering:** at e_small 8 and emax 10 in 16O, ordering by absolute instead of signed occupation lowers the loss for all five interactions, 25 times for NNLOsat but only 3% for EM1.8/2.0. At emax 8 it matters much less: there most of the NNLOsat loss is in the orbitals themselves.
 - **Against plain HF orbitals:** MP2 orbitals lose less in every case measured.
 
 ## Supporting findings
 
-- F-Q1-009 (H2, IMSRG(2) side; likely, being checked): occupations of 16O at emax 8 for five interactions at three frequencies each.
+- F-Q1-009 (H2, IMSRG(2) side; likely; numbers checked): occupations of 16O at emax 8 for five interactions at three frequencies each.
 - F-Q1-008 (H4, H2, space; likely): loss at emax 10 for 8 pairs, e_small 4, 6, 8, with signed and absolute ordering; growth of the negative MP2 occupations from emax 8 to 10.
 - F-Q1-007 (H4, H2; likely): loss and angles at emax 8 for 11 pairs and at emax 10 for EM1.8/2.0. Most of the NNLOsat error at emax 8 comes from the particle-hole part of the MP2 density.
 
