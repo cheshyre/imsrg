@@ -1,3 +1,4 @@
+Cycle 4, 2026-12-18T03:07Z, started.
 Waiting for jobs: no B1/B2/B4/B5 run has finished yet; 160 runs are queued at e_big 8 and 10, and T4 was redesigned and waits for its rebuild (a2e0edd, job 63393870).
 Cycle 3, closed 2026-12-18T02:13Z. Done criteria met: 0 of 2.
 
