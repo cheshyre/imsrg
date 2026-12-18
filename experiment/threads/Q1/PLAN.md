@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The orbit signs agree in all 17 pairs, so F-Q1-007 is established. The IMSRG(2) occupations in 16O barely depend on hw (F-Q1-009). Open: the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
+Cycle 9: 44 IMSRG(2) products (33 e8, of which ten 16O at other hw; 11 e10). The orbit signs agree in all 19 pairs, so F-Q1-007 is established. The IMSRG(2) occupations in 16O barely depend on hw (F-Q1-009). Open: the MP2 side at other hw (mp2hw8), the 40Ca hardness series at e10 (hard10gpuCa), e_small 10 (d12, hard12gpu, mp2e12).
 
 ## Hypotheses under test
 

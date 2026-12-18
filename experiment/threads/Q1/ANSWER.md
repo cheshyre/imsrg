@@ -6,7 +6,7 @@ How the difference scales:
 
 - **Nucleus:** for EM1.8/2.0 MP2 gives too few particles above the Fermi level; the proton ratio MP2/IMSRG(2) is 0.72 in 16O, 0.83 in 40Ca, and 0.89 in 48Ca, and changes by at most 0.003 from emax 8 to 10.
 - **Hardness:** in 16O the ratio rises from 0.72 (EM1.8/2.0) to 1.00 (NNLOsat) at emax 8, so the total depletion looks best where the subspace is worst.
-- **Space:** in 16O the loss at e_small 6 grows from emax 8 to 10 for all five interactions, by 1.2 to 1.9 times. The loss of plain HF orbitals grows by a similar factor (1.5 to 1.8), so this is not specific to MP2.
+- **Space:** in 16O the loss at e_small 6 grows from emax 8 to 10 for all five interactions, by 1.2 to 1.9 times; the loss of plain HF orbitals grows by 1.5 to 1.8 times. For NNLOsat the growth comes from the ordering (1.67 times signed, 1.06 times absolute).
 - **Frequency:** in 16O at emax 8 the summed IMSRG(2) particle occupation changes by at most 1.3% between hw 12 and 20 (NNLOsat: 0.2% between hw 12 and 16); single orbits change more, up to 6% (F-Q1-009). The MP2 side at other hw is not measured yet.
 - **Negative occupations:** MP2 has them in 5 of 11 cases at emax 8, and in all 8 hard-interaction cases and 16O EM1.8/2.0 at emax 10 (down to -1.1e-2, 16O NNLOsat). No IMSRG(2) density checked has any.
 - **Ordering:** at e_small 8 and emax 10 in 16O, ordering by absolute instead of signed occupation lowers the loss for all five interactions, 25 times for NNLOsat but only 3% for EM1.8/2.0. At emax 8 it matters much less: there most of the NNLOsat loss is in the orbitals themselves.
@@ -34,5 +34,5 @@ Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities u
 
 
 - MP2 densities come from D1's writer (build e0f6d48), in the HF basis of the full emax space.
-- The subspace numbers pair MP2 (build e0f6d48) with IMSRG(2) densities from other builds. The HF orbits of both members agree in all 17 pairs, signs included (F-Q1-007), and for 16O at emax 8 a same-build repeat gives the same densities to 1e-15.
+- The subspace numbers pair MP2 (build e0f6d48) with IMSRG(2) densities from other builds. The HF orbits of both members agree in all 19 pairs, signs included (F-Q1-007), and for 16O at emax 8 a same-build repeat gives the same densities to 1e-15.
 - The `_OBDM.dat` file is written in the run's own basis (HF for basis=HF, NAT for basis=NAT) without basis coefficients (task Q1-2-C, `src/imsrg++.cc:1410-1423`); MP2-vs-IMSRG(2) comparisons are therefore made in the HF basis at equal emax.

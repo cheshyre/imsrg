@@ -86,3 +86,6 @@
 57. **The particle occupations in Q1-9-A.RESULT.md are wrong** and are replaced by `tools/particle_occ.py`, which reproduces F-Q1-003 at hw 16. The published densities are not affected.
 58. **F-Q1-007 is established without waiting for the Ca runs of b0e8sb** (changes decision 46). Reason: its checker compared the HF coefficients of both members in all 17 pairs (16O and Ca, emax 8 and 10) and found no sign change. This tests the pairs themselves, while b0e8sb compares IMSRG(2) with IMSRG(2). Q1-10-A stays as a cheap record.
 59. **F-Q1-008 sent to a checker for its wording.** Its open point was the same sign question.
+60. **F-Q1-008 reworded after its second check.** The numbers were reproduced again; the title now limits the effect of the ordering to e_small 6 and 8, and the sentence "growth is not specific to MP2" is withdrawn for NNLOsat and EM2220. It stays 'likely': the new text is unchecked, and the 40Ca partners at emax 10 are still running. No further check until those numbers are added.
+61. **The number of pairs is 19, not 17** (item 58, F-Q1-007): 11 at emax 8 and 8 at emax 10. The second checker compared the HF coefficients of all 19: largest difference 5.0e-7, no sign change.
+62. **NEXT = jobs.** The cycle ends early because all remaining steps need finished runs. Queued work covers more than 48 h (d12, hard12gpu).
