@@ -1,3 +1,5 @@
+Cycle 7, 2026-12-18T05:07Z, started
+
 Waiting for jobs: frozen natural orbitals (B3) and the 2024 hybrid (B2) agree within 28 keV for EM1.8/2.0 at e_small 6 and 8, but B2 lies 2 MeV above B3 for 16O NNLOsat at e_small 6; e_small 10 for hard interactions is blocked by the crash D1 owns.
 
 Cycle 6, started 2026-12-18T04:07Z. Verdicts for EM1.8/2.0: H1 to H5. Hard interactions: H2 only.
