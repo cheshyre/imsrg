@@ -39,3 +39,10 @@
 10. **e_small 10 waits for Q1's d12.** nat.py only offers `afterok` dependencies that kill the job if d12 fails as a whole, so p12 (e_big 12, e_small 6, 8, 10) is submitted when the e12 density files exist.
 11. **The "22 groups" in Q2-3-D.RESULT.md is a fault of its test file (hw left out), not of table.py.** Lead check with the real hw values: all 34 groups of p8b, p10h and p10hca get both references. The 40Ca DN2LOGO394 e10 row of b0_refs.csv, not hand-checked by the worker, agrees with its out.txt (lead check).
 12. **Cycle closed without waiting for build a2e0edd** (pending). Reason: NEXT=jobs wakes Q2 when it finishes, and everything else that can run is submitted.
+
+## Cycle 4, 2026-12-18T03:07Z
+
+1. **Build a2e0edd accepted for T4**: CHECK shows EHF = -104.7160805 and Core Energy = -142.649636 (builds/a2e0edd/CHECK).
+2. **t4 runs in the shared queue through `nat.py submit`** (job 63396204, 32 logical CPUs, 25 min), not as a full-node bundle. Reason: an emax 4 run of 16O takes about 4 s (runs/Q3/q3-tri-b0/tri-O16-B0-e4/time.txt), and our regular-queue jobs have been pending since 2026-12-17T21:14Z. Run directories have the same files as a bundle (tools/gen_t4_shared.py).
+3. **p12 is split; B1 and B2 (p12mp, 12 runs) are submitted now**, B4 and B5 (p12im) when Q1's d12 densities have rc 0 (`tools/gen_p12.py --dens`). Supersedes cycle 3, decision 10 in this part. Reason: B1 and B2 read no density file. Build e8c2cef as in p10o and p10ca. Time limit 2:30: the 48Ca B2 12 -> 10 run took 59 min with 32 threads (runs/Q4/h4), about 90 min with 21 threads (derived), times 1.5.
+4. **Lead did submission and generators without worker cards.** Reason: each is a few commands, smaller than a card.
