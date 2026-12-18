@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished pairs (F-D2-012 to 015). Missing: occupation list at emax_3body 4 (n7e4b), dE list and native truncations with EM1.8/2.0 (real4/j-r-dE4, real4n), scratch-free radius (memomega). Product regression passed (F-D2-016).
+Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished pairs (F-D2-012 to 015, now with n(1-n) 1e-5 at emax_3body 4). Missing: dE list and native truncations with EM1.8/2.0 (real4/j-r-dE4, real4n), scratch-free radius (memomega). Product regression passed (F-D2-016).
 
 ## Hypotheses under test
 
@@ -17,7 +17,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 
 ## Next cycles
 
-1. tools/check2.py on real4, real4n, n7e4b and n7e4; tools/check5.py on their s and n run directories. Expected: s = j, n = j.
+1. tools/check2.py on real4 and real4n; tools/check5.py on the s and n run directories. Expected: s = j, n = j.
 2. memomega/m-e3-none: Rp2 expected 6.347391 (fix9s/f-e3-none). If not equal, the scratch path still has an error and no radius of this build is usable.
 3. ca48: s-c-occ = j-c-occ in E and Rp2, with fewer elements in s and an energy different from c-none (otherwise the list is trivial and the pair does not count). Not part of the charter's done criteria; `done` does not depend on it unless it fails.
 4. If 1 and 2 hold: finding plus nat-checker, final lines in products/D2/USAGE.md and checks/, then `done`. Milestone hour 144.
@@ -49,7 +49,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 | real4 | check 2, EM1.8/2.0, NAT 8 -> 4 | 8 | cpu-8x16 | 1.5 | done, F-D2-015; j-r-dE4 added (63408468) |
 | occE6 | check 2, partial occupation lists (eps 1e-5) inside e3max 6, distinct thesis list | 8 | shared 16 | 0.2 | done, F-D2-015 |
 | nosplit | radius with one Omega piece, fixed and old build | 2 | shared 16 | 0.06 | done, F-D2-012 addendum |
-| n7e4b | check 2, n(1-n) 1e-5 at emax_3body 4, build c63d4c3 | 2 | shared 16 | 0.25 | 63408238, 63408241 |
+| n7e4b | check 2, n(1-n) 1e-5 at emax_3body 4, build c63d4c3 | 2 | shared 16 | 0.25 | done, PASS, F-D2-015 addendum |
 | real4n | check 2, native truncations against lists, EM1.8/2.0 | 4 | shared 16 | 0.19 | 63408469, 63408470 |
 | memomega | split run with Omega in memory (radius) | 1 | shared 16 | 0.05 | 63408471 |
 | ca48 | check 2 in 48Ca (N != Z), EM1.8/2.0, NAT 8 -> 4, e3max 9, build c63d4c3: s, j, no cut | 3 | shared 16 | 0.28 | 63410715, 63410717, 63410721 |
