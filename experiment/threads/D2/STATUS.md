@@ -1,3 +1,4 @@
+Cycle 15, 2026-12-18T11:07Z, started.
 On track, waiting for jobs: cut storage and the projection reference agree in energy and radius in every finished pair, all in 16O, now also with a partial n(1-n) list at emax_3body 4; next milestone hour 144.
 
 Cycle 14, 2026-12-18T10:33Z, closed. Done criteria met: checks 1, 3 (projection reference), 4, 5. Partly: check 2.
