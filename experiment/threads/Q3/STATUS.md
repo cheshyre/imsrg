@@ -1,3 +1,4 @@
+Cycle 6, 2026-12-18T00:07Z, started.
 Waiting for jobs: at (4,12) B2's N7 correction is stable in e_small and B0's is not (F-Q3-005, established but not yet evidence for H3b), and a frozen-HF14-orbital control (q3-hf14-*) plus emax_3body 6 points (q3-n7t3-xl running, q3-n7t4-* and q3-l3p2-* queued) decide whether this holds at a converged truncation.
 
 Cycle 5, 2026-12-17T21:30Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-5 rows appended).
