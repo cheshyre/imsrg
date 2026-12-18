@@ -1,3 +1,5 @@
+Cycle 10, 2026-12-18T18:07Z: started.
+
 Waiting for jobs: seven finished runs at emax 10 and 12 without the stack setting are confirmed by repeats (F-D1-008); the transform for e_big > e_dens passed its first test (8 -> 10), the full tests are queued.
 
 Cycle 9, 2026-12-18T16:07Z to 16:20Z. Charter criteria met: 2 of 2.
