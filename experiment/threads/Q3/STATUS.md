@@ -1,3 +1,4 @@
+Cycle 7, 2026-12-18T03:07Z: started.
 Waiting for jobs: B2's (4,12) N7 correction is stable in e_small and B0's is not (F-Q3-005), the e_big-8 pilot shows B4/B5 stepping like B1/B2 (F-Q3-006, checked, established at fixed three-body space), and the e_big-10 pilot, the frozen-HF14 control and the emax_3body-6 series decide the next step.
 
 Cycle 6, 2026-12-18T00:07Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md, cycle-6 rows appended).
