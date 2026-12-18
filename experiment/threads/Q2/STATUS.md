@@ -1,5 +1,5 @@
 Waiting for jobs: no B1/B2/B4/B5 run has finished, so the question is open; gate G2 is met (T4 passed, F-Q2-001, checked).
-Cycle 5, closed 2026-12-18T04:15Z. Done criteria met: 0 of 2.
+Cycle 5, closed 2026-12-18T04:10Z. Done criteria met: 0 of 2.
 
 - Done: 48Ca density at emax 12 submitted (d12ca48, GPU); the B4/B5 list for e_small 10 can now be made per nucleus.
 - Running: nothing; p8b, p10o, p10ca, p10h, p10hca, p12mp and d12ca48 are pending (the oldest since 2026-12-17T21:14Z).
