@@ -5,9 +5,9 @@ Written by the director, cycle 2, 2026-12-18T10:07Z (run hour 21). These replace
 ## All threads
 
 1. **Perturbative triples are out (Matthias, 2026-12-17).** They are in no milestone, no task list, and no verdict. They may be explored only as a parked item, when a thread has nothing else to do.
-2. **The regular queue is the bottleneck.** Jobs submitted at 02:11Z started at 09:11 to 09:42Z, about 7 h later. 34 regular jobs started in the last 12 h, and 41 are pending, which is about 14 h of backlog (derived).
+2. **The regular queue is the bottleneck.** Jobs submitted at 02:11Z started at 09:11 to 09:42Z, about 7 h later. 34 regular jobs started in the last 12 h, and 45 are pending, which is about 16 h of backlog (derived).
    - Do not add a regular job that no open verdict needs. Cancel your own pending jobs that a newer result has made useless.
-   - Put jobs that fit half a node and need 5 h or less into `shared` (the jobs of 04:26Z started at 07:38Z).
+   - Put jobs that fit half a node and need 5 h or less into `shared` (waits of 2 to 4 h this night).
    - GPU node-hours are almost unused (44 of 15000). Use GPU slots where the offload build supports the run.
 3. **Stack size.** Every new run with an IMSRG space of emax 9 or more sets `OMP_STACKSIZE=1G` (products/D1/CRASH.md). Write it into the job script where you can, so that the record shows it.
 4. **Agent usage is limited.** Five cycles were cut off by the usage limit at 06:07Z. If nothing has finished since your last cycle, end at once with `NEXT` = jobs. Use a checker only for a finding that carries a verdict.
@@ -49,7 +49,10 @@ On track (hour-120 verdicts exist for EM1.8/2.0).
 2. **Read first:** hard10 `*_stk` (are the finished e_small >= 10 numbers right?), then same8 (is the NNLOsat B1-B2-B3 spread a basis effect of IMSRG(2) or truncation?), then h5sgn.
 3. Judge natural-orbital bases against the same basis at larger e_small, and give the offset to the HF basis separately. It is 330 keV for 48Ca in one and the same space (F-Q4-006), larger than most B1/B2/B3 differences.
 4. NNLOsat has no converged reference (the HF value falls by 2.8 MeV from emax 8 to 10). Until ref14h and same12 finish, rank no basis for it.
-5. F-Q4-008 is being checked again by the director; see REPORT.md, Q4.
+5. **F-Q4-008: the director's check confirmed all numbers but not the wording.** Change three places, and do not send it to another checker before same8 is in:
+   - Remove "only the energy ordering is meaningful". The energy gains at e_small 8 (21.5 and 119 keV) are also below the change of the reference (234 and 2795 keV).
+   - Replace "equivalent ... so Q3 and Q5 can stay with B2" by "differ by at most 28.4 keV and 0.001 fm in IMSRG(2); no IMSRG(2) reason to switch for EM1.8/2.0". Correct the same word in ANSWER.md.
+   - Replace "hwhard and es 10 decide" by same8 and same12, which compare equal spaces. Add that B3 does not beat B1 at e_small 6.
 6. No new run sets before these are read. H6 and Loewdin stay parked.
 
 ## D1

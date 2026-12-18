@@ -1,1 +1,1 @@
-Open: no cycle has run yet.
+So far orbitals from the IMSRG(2) density do not improve truncated energies by more than 10% over MP2 natural orbitals in the checked cases (40Ca and 48Ca, EM1.8/2.0); 16O, hard interactions, and IMSRG(3) are open. Confidence: open overall. Details: REPORT.md.

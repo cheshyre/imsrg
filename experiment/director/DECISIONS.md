@@ -18,7 +18,7 @@
 ## Cycle 2, 2026-12-18T10:07Z (run hour 21)
 
 1. **Perturbative triples removed** from the charter's hour-192 milestone, from D1's ordered tasks, and from Q3's comparison (Matthias's steering of 2026-12-17). Decision 5 of cycle 1 is withdrawn. REPORT.md keeps F-Q3-003/004 only as a note for the new code, not as support for a verdict.
-2. **The regular queue is named as the bottleneck.** Measured with sacct and squeue: submit-to-start about 7 h for the jobs of 02:11Z, 34 regular starts in about 12 h, 41 pending. Answer: short jobs to `shared`, no filler runs, and a GPU variant of the merged build. No CONFIG_OVERRIDES: the allocation is not short, and more allowed queues would not help.
+2. **The regular queue is named as the bottleneck.** Measured with sacct and squeue: submit-to-start about 7 h for the jobs of 02:11Z, 34 regular starts in about 12 h, 45 pending. Answer: short jobs to `shared`, no filler runs, and a GPU variant of the merged build. No CONFIG_OVERRIDES: the allocation is not short, and more allowed queues would not help.
 3. **No budget move.** CPU 548 of 3200 booked at hour 21, including queued jobs. Largest shares: Q3 322 of 1300, Q4 124 of 500.
 4. **Q5 not activated yet**, although Q2 has first results. Reason: its first real work (e_dens 8 against 10 at e_big 14) needs D1's transform, and the agent usage limit cut five cycles at 06:07Z. It should start when D2 closes or the transform is tested.
 5. **Q2 gets one small extra set: frozen orbitals from the IMSRG(2) density.** Reason: for NNLOsat, B2 differs from B3 by up to 2 MeV at e_small 6, so B5 against B2 mixes the density with the orthogonalization. The frozen pair isolates the density. Limit 3 CPU node-hours. This is inside Q2's question, not a side inquiry.
@@ -26,3 +26,4 @@
 7. **D2 is told to close.** Its done criteria are nearly met at hour 21, and its cycles use the shared usage limit.
 8. **Q1 is told to add the stack setting to hard12gpu** by editing the inner scripts. Reason: these are emax 12 runs; they hold the top queue priority, so resubmission would cost hours. I did not edit them, because the directory belongs to Q1.
 9. **Q4's departure from CRASH.md accepted** (all crashed sets submitted at once). A crash ends a node early, and the queue wait is the larger cost.
+10. **F-Q4-008 stays "likely" and its wording goes back to Q4.** The director's nat-checker confirmed all numbers and rejected three sentences. B2 stays the basis for Q3 (EM1.8/2.0 only). No basis is recommended for hard interactions until same8, same12, and ref14h are read.
