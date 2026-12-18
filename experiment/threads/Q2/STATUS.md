@@ -1,3 +1,4 @@
+Cycle 3, 2026-12-18T02:07Z: started.
 Waiting for jobs: the T4 build was fixed and resubmitted (47d593f), and all pilot sets incl. new p10ca (40Ca/48Ca e_big 10) are queued; no result yet.
 
 Cycle 2, 2026-12-17T23:50Z. Done criteria met: 0 of 2.
