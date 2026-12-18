@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 7 (hour 19). First B4/B5 results: 40Ca and 48Ca EM1.8/2.0, e_big 10, e_small 6 and 8 (F-Q2-002): no energy gain over B1, charge-radius error 22 to 40% smaller at e_small 6 and 10 to 17% at e_small 8. All B4/B5 runs of 16O at e_big 10 (p10o) stopped without a flow, because the IMSRG(2) density misses A by just over the 1e-8 trace limit of build e8c2cef. Build 1e46cfc allows 1e-6 for a density read from file; the reruns wait for it. Q1's 16O density at e 12 is finished. e_big = e_dens everywhere until D1 announces the transform.
+Cycle 8 (hour 20). No new results: only build 1e46cfc finished, and it passed its check. The results so far are 40Ca and 48Ca EM1.8/2.0, e_big 10, e_small 6 and 8 (F-Q2-002): energy error within 10% of B1, charge-radius error 22 to 40% smaller at e_small 6 and 10 to 17% at e_small 8. The e_small 10 rows come from e_big 12; all of these runs are now queued for 16O, 40Ca and 48Ca, the last two behind their density jobs. e_big = e_dens everywhere until D1 announces the transform.
 
 ## Hypotheses under test
 
@@ -20,10 +20,10 @@ Cycle 7 (hour 19). First B4/B5 results: 40Ca and 48Ca EM1.8/2.0, e_big 10, e_sma
 ## Next cycles
 
 1. (done) T4 verdict: F-Q2-001.
-2. When build 1e46cfc has finished, check its CHECK file. The sets p12s-im, p10f and p8f start only if the build job succeeds (afterok); if it failed, they are cancelled by SLURM and must be submitted again.
+2. (done) Build 1e46cfc passed its check.
 3. Extract p12s, p10f, p8f, p8b, p10h, p10hca (tools/extract.py; rows "0-noE" in p8b, p10h, p10hca are expected and replaced by p8f and p10f). First compare the controls: p10f/em1820_ca40_B4_eb10_es6 with p10ca, p8f/em1820_o16_{B4,B5}_eb8_es6 with p8b.
-4. Every cycle: look at runs/Q1/d12/Ca40*/rc (estimate 2026-12-18T21Z). When 0: `tools/gen_p12.py --dens`, then tools/gen_shared.py (set p12s, job im_ca40, build 1e46cfc, 3 x 21 threads, filter `.*_ca40_.*`) and `nat.py submit --qos shared --cpus 128`.
-   48Ca: when d12ca48 has rc 0, add B1, B4, B5 at 12 -> 6, 8, 10. Reuse Q4's 48Ca B2 12 -> 6, 8, 10 (runs/Q4/h4).
+4. If 63410727 (40Ca B4/B5) or 63410728 (48Ca) was cancelled because its density job failed, or if runs in p12s have no rc ("density not finished" in slurm-*.out), submit runs/Q2/p12s/im_ca40.sh or ca48.sh again once the density has rc 0.
+   Reference for e_big 12: B0 at e 12 (runs/Q1/d12, runs/Q4/ref12). 48Ca B2 at 12 -> 6, 8, 10: runs/Q4/h4.
 5. When D1 announces the transform (xform3, build 916139d): e_dens 8 against 10 for 16O at e_big 14.
 
 ## Run sets
@@ -35,10 +35,10 @@ Cycle 7 (hour 19). First B4/B5 results: 40Ca and 48Ca EM1.8/2.0, e_big 10, e_sma
 | p10o | 16O EM1.8/2.0, e_big 10, es 6/8 | 8 | cpu-8x16, 1.5 h | 1.5 | done; B1/B2 valid, B4/B5 stopped (trace limit) |
 | p10ca | 40Ca and 48Ca EM1.8/2.0, e_big 10, es 6/8 | 16 | cpu-8x16, 2.5 h | 5 | done, 16 of 16 valid (F-Q2-002) |
 | p10h, p10hca | 16O four hard interactions, 40Ca DN2LOGO394, e_big 10, es 6/8 | 32 + 8 | cpu-8x16, 1.5 h and 2.5 h | 8.5 | jobs 63393994, 63393995, 63394001, 63394002; 63394003 (p10hca) |
-| p12s | B1/B2 (build e8c2cef) and B4/B5 (1e46cfc), EM1.8/2.0, e_big 12, es 6/8/10 | 12 + 6 (16O); 40Ca B4/B5: 6 later | shared, half node, 3 x 21 threads, OMP_STACKSIZE=1G | 4 | jobs 63408285 (16O B1/B2), 63408287 (40Ca B1/B2), 63408288 (16O B4/B5, after build); replaces p12mp (cancelled) |
-| p10f | reruns of the B4/B5 runs at e_big 10 that stop at the 1e-8 trace limit, 1 control | 25 | shared, 4 x 16 | 2.9 | jobs 63408289 to 63408291, after build 63402215 |
-| p8f | same at e_big 8, 2 controls | 24 | shared, 16 x 4 | 0.75 | job 63408292, after build |
-| d12ca48 | 48Ca EM1.8/2.0 B0 density, emax 12 | 1 | 2 GPU slots, 24 h | 12 gpu | job 63398877 |
+| p12s | EM1.8/2.0, e_big 12, es 6/8/10: 16O and 40Ca B1/B2 (build e8c2cef) and B4/B5 (1e46cfc); 48Ca B1/B4/B5 (1e46cfc) | 12 + 12 + 9 | shared, half node, 3 x 21 threads, OMP_STACKSIZE=1G | 8.4 | jobs 63408285 (16O B1/B2), 63408287 (40Ca B1/B2), 63408288 (16O B4/B5), 63410727 (40Ca B4/B5, after 63357525), 63410728 (48Ca, after 63398877) |
+| p10f | reruns of the B4/B5 runs at e_big 10 that stop at the 1e-8 trace limit, 1 control | 25 | shared, 4 x 16 | 2.9 | jobs 63408289 to 63408291 |
+| p8f | same at e_big 8, 2 controls | 24 | shared, 16 x 4 | 0.75 | job 63408292 |
+| d12ca48 | 48Ca EM1.8/2.0 B0 density, emax 12 | 1 | 2 GPU slots, 24 h | 12 gpu | job 63398877, OMP_STACKSIZE=1G added before the start |
 
 ## Stop rule
 

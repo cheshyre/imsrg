@@ -16,10 +16,12 @@ Open: whether IMSRG(2)-density orbitals (B4/B5) make the IMSRG(3)-N7 correction 
 | F-Q3-004 (triples, not used: steering) | no-split triples -3.4 to -4.6 MeV in 16O scale with ||Omega||^2 (artifact likely); no consistent B0/NAT difference in e_small steps; no-split E(IMSRG2) shifted 0.29-0.45 MeV | steps e4->6/e6->8: B0 -0.84/-0.24, B2 -1.02/-0.21 MeV | yes (2026-12-17) |
 | F-Q3-003 (triples, not used: steering) | printed perturbative triples use only the last Magnus Omega piece (established) | value = -(0.9-1.5) x ||Omega_last||^2 in all 24 runs | yes (2026-12-17) |
 
-Numbers: measured energies, derived differences; tables data/n7_correction_cycle10.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
+Numbers: measured energies, derived differences; tables data/n7_correction_cycle11.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
 ## What is still open
 
+- e_big dependence with MP2 orbitals (cycle 11; measured energies, derived differences; not checked by a second agent): dE_N7 at e4 (4,12) is -0.099/-0.099/-0.099 MeV in B1 and -0.118/-0.115/-0.115 MeV in B2 at e_big 8/10/14 (q3-l3p-m, q3-l3p3-m, q3-n7t2-nat; data/n7_correction_cycle11.csv). Whether B4/B5 are as insensitive waits for q3-l3n3-m.
+- Three-body cut by natural occupations, prod n(1-n) >= eps (D2 build c63d4c3): the predicted kept share at e6 (6,12) is 3.7% (B2x8) and 6.7% (B5x8) at eps 1e-7, 21% and 31% at 1e-8 (derived with D2's count3b.py, data/cut_counts_cycle11.csv). Its error in dE_N7 is not known yet; q3-cut1 measures it in B1x8/B2x8/B4x8/B5x8 against uncut runs. If it is small, (6,15) and (6,18) become affordable.
 - Convergence at emax_3body_imsrg 6: one (6,15) run (q3-n7t6-xl, B2 e6) tests whether (6,12) is enough.
 - Omega splitting: dropping the split moves E(IMSRG(2)) by -0.29 to -0.45 MeV in 16O (F-Q3-004), as large as dE_N7. Whether dE_N7 and its steps are stable against it is untested; q3-spl-n7/i2 tests it at e_big 8 (B2x8, B5x8) with omega_norm_max 0.125 and without splitting (default 0.25).
 - e_small 10 at (4,12): B0 +0.170 MeV (step +0.033 from e8), B2 -0.130 MeV (step +0.001) (F-Q3-005 addendum, checked).

@@ -68,3 +68,13 @@
 5. **No worker cards this cycle.** Reason: extraction and submission were a few commands with existing tools. The finding goes to a checker.
 6. **Comparison pairs**: besides the charter's ratios to B1, report B5/B2, which changes only the density (checker of F-Q2-002).
 7. **F-Q2-002 stays "likely"** although the checker confirmed all numbers, because D1 asks to wait for crashF before a verdict rests on e 10 and e 12 runs made without OMP_STACKSIZE=1G.
+
+## Cycle 8, 2026-12-18T09:07Z
+
+1. **Build 1e46cfc accepted**: CHECK shows EHF = -104.7160805 and Core Energy = -142.649636 (builds/1e46cfc/CHECK).
+2. **40Ca B4/B5 and 48Ca B1/B4/B5 at e_big 12 are queued now, behind their density jobs** (63410727 after Q1's 63357525; 63410728 after 63398877). Supersedes cycle 3, decision 10, and the manual step in the plan. Reason: compute continues while agents are paused. Both density jobs end with exit code 0 even if a run inside fails, so gen_shared.py now makes each run check at run time that the density run has rc 0 and its file exists. If a density job hits its SLURM limit or is cancelled, the waiting job is cancelled and must be submitted again.
+3. **48Ca B2 at e_big 12 is taken from Q4** (runs/Q4/h4). The argument lists agree with mine except for the basis and the names (diff at e_small 8). Its e_small 10 run was made without OMP_STACKSIZE=1G and stays provisional until D1's crashF.
+4. **OMP_STACKSIZE=1G added to the pending d12ca48 job without resubmission.** Reason: its IMSRG space is emax 12, in the class of the known crash; the job calls job.inner.sh from disk at run time, so editing that file before the start is enough and keeps the place in the queue. Build and arguments are unchanged.
+5. **p8b, p10h and p10hca are not resubmitted**: their IMSRG spaces are e_small <= 8, below the class of products/D1/CRASH.md.
+6. **Time limits**: 48Ca 5:15 for three rounds (59 min with 32 threads at e_small 10 in runs/Q4/h4, about 90 min with 21 threads, derived); 40Ca 3:30 for two rounds.
+7. **No worker cards and no finding this cycle.** Reason: the only newly completed job is the build; there is no new physics output to extract.

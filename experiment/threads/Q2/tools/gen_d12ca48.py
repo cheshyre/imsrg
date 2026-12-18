@@ -15,7 +15,7 @@ os.makedirs(d); open(d + '/args.txt', 'w').write(args + '\n')
 open(base + '/job.inner.sh', 'w').write(f'''#!/bin/bash
 cd {d} || exit 1
 echo "start $(date -u +%FT%TZ) $(hostname) job $SLURM_JOB_ID" > run.info
-OMP_NUM_THREADS=32 OPENBLAS_NUM_THREADS=1 OMP_PROC_BIND=false timeout 86280 /usr/bin/time -v -o time.txt {B} {args} > out.txt 2>&1
+OMP_STACKSIZE=1G OMP_NUM_THREADS=32 OPENBLAS_NUM_THREADS=1 OMP_PROC_BIND=false timeout 86280 /usr/bin/time -v -o time.txt {B} {args} > out.txt 2>&1
 echo $? > rc
 echo "end $(date -u +%FT%TZ)" >> run.info
 ''')

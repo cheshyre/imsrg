@@ -19,7 +19,8 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 
 1. tools/check2.py on real4, real4n, n7e4b and n7e4; tools/check5.py on their s and n run directories. Expected: s = j, n = j.
 2. memomega/m-e3-none: Rp2 expected 6.347391 (fix9s/f-e3-none). If not equal, the scratch path still has an error and no radius of this build is usable.
-3. If 1 and 2 hold: finding plus nat-checker, final lines in products/D2/USAGE.md and checks/, then `done`. Milestone hour 144.
+3. ca48: s-c-occ = j-c-occ in E and Rp2, with fewer elements in s and an energy different from c-none (otherwise the list is trivial and the pair does not count). Not part of the charter's done criteria; `done` does not depend on it unless it fails.
+4. If 1 and 2 hold: finding plus nat-checker, final lines in products/D2/USAGE.md and checks/, then `done`. Milestone hour 144.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -38,7 +39,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 | unit-proj | check 3 via projection, all 7 commutators | 6 | shared 8 | 0.03 | done: 7/7 PASS in 6 runs, output norms not printed |
 | unit-norep | check 3 on norep subsets, crash regression | 8 | shared 8 | 0.03 | done, INVALID (97a9ca8 unit_test ignores lists) |
 | unit-norep2 | same as unit-norep on 1d0d6f6 | 8 | shared 8 | 0.06 | done, F-D2-010 |
-| n7e4 | check 2 at emax 4 e3b4 E8, N7, 4 s/j pairs | 8 | cpu-8x16 | 1.5 | done except j thesis 1e-6 (keeps everything), F-D2-015 |
+| n7e4 | check 2 at emax 4 e3b4 E8, N7, 4 s/j pairs | 8 | cpu-8x16 | 1.5 | done, 4 of 4 pairs agree; the two 1e-6 lists keep everything, F-D2-015 |
 | unit-proj2 | check 3 by projection with output norms, negative control, O16 | 10 | shared 8 | 0.03 | done, F-D2-011 |
 | unit-proj3 | the same in 16O: 5 lists, 2 negative controls (comm330ss) | 7 | shared 8 | 0.02 | done, F-D2-011 addendum |
 | fix9s | fix9 without the thesis pair, shared QOS | 6 | shared 96 | 0.19 | done, F-D2-012 |
@@ -51,6 +52,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 | n7e4b | check 2, n(1-n) 1e-5 at emax_3body 4, build c63d4c3 | 2 | shared 16 | 0.25 | 63408238, 63408241 |
 | real4n | check 2, native truncations against lists, EM1.8/2.0 | 4 | shared 16 | 0.19 | 63408469, 63408470 |
 | memomega | split run with Omega in memory (radius) | 1 | shared 16 | 0.05 | 63408471 |
+| ca48 | check 2 in 48Ca (N != Z), EM1.8/2.0, NAT 8 -> 4, e3max 9, build c63d4c3: s, j, no cut | 3 | shared 16 | 0.28 | 63410715, 63410717, 63410721 |
 | lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
 | chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | done, F-D2-008 |
