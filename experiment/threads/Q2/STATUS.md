@@ -1,3 +1,4 @@
+Cycle 8, 2026-12-18T09:07Z: started.
 For 40Ca and 48Ca (EM1.8/2.0, e_big 10), B4 and B5 change the energy error by less than 10% against B1 and cut the charge-radius error by 10 to 40%, so the 30% criterion is not met (F-Q2-002, likely, numbers checked).
 Cycle 7, closed 2026-12-18T08:12Z. Done criteria met: 0 of 2 (the 40Ca row lacks e_small 10, and 16O has no B4/B5 energy yet).
 
