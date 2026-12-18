@@ -1,3 +1,4 @@
+Cycle 8, 2026-12-18T08:07Z: started.
 Waiting for jobs: no new result this cycle; the answer is unchanged (B2 for EM1.8/2.0, where B3 is equivalent at e_small 6 and 8; open for hard interactions, where e_small 10 is blocked by the crash D1 owns).
 
 Cycle 7, 2026-12-18T05:07Z. Verdicts for EM1.8/2.0: H1 to H5. Hard interactions: H2 only.
