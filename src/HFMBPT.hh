@@ -59,7 +59,7 @@ class HFMBPT : public HartreeFock
     void PrintSPEandWF(); // Function override, since we want to express the SPWF in terms of HO states
     void ReorderHFMBPTCoefficients();
     void UseNATOccupations( bool tf=true ){ use_NAT_occupations=tf;}; // Choose whether to use occupations from rho.
-    void OrderNATBy( std::string order ){ NAT_order = order;}; // Choose how to label orbits ("occupation", "energy", "mp2")
+    void OrderNATBy( std::string order ){ NAT_order = order;}; // Choose how to label orbits ("occupation" = by |occupation|, "occupation_signed", "energy", "mp2")
 
     arma::vec GetMP2_Impacts(Operator& OpIn) const;
 

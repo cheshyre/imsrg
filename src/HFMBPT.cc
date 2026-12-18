@@ -153,6 +153,12 @@ void HFMBPT::GetNaturalOrbitals()
           (occs_inds_new[ind_j].second != occs_inds_orig[ind_j].second);
     }
 
+    // "occupation_signed" keeps the order of DiagonalizeRho (descending signed occupation, so
+    // orbits with negative MP2 occupation come last) instead of sorting by |occupation|.
+    if (NAT_order == "occupation_signed") {
+      resorting_necessary = false;
+    }
+
     if (resorting_necessary) {
       std::cout << std::setw(3) << i << "_old -> ";
       for (const auto &occ_ind : occs_inds_orig) {
