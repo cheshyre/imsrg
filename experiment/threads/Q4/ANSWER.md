@@ -1,6 +1,6 @@
 Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5 for EM1.8/2.0, where frozen natural orbitals (B3) are equivalent at e_small 6 and 8 (within 28 keV); for hard interactions the choice is open, with B3 as the candidate, because B2 lies 2 MeV above both B1 and B3 for 16O NNLOsat at e_small 6.
 
-Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most 4.1e-4 of the norm, and B2 and B3 agree within 28 keV; Loewdin not tested), H3 supported (B2 removes the shift of the reference energy), H4 supported (48Ca), H5 supported. For the hard interactions all of these are open except H2, which is not supported for NNLOsat. Missing there: e_small 10 (crash, D1) and a converged NNLOsat reference.
+Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most 4.1e-4 of the norm, and B2 and B3 agree within 28 keV; Loewdin not tested), H3 supported (B2 removes the shift of the reference energy), H4 supported (48Ca), H5 supported. For the hard interactions all of these are open except H2, which is not supported for NNLOsat. Missing there: e_small 10 (queued) and a converged NNLOsat reference.
 
 ## Evidence
 
@@ -15,15 +15,16 @@ Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most
 | F-Q4-007 | Hard (16O, es 6/8): NNLOsat B2-B1 = +2073/+1506 keV, B1 shift 2643 keV; DN2LOGO394 within 80 keV, shift 277 keV | which basis is better: unknown | yes, 2026-12-17 |
 | F-Q4-008 | B3 against B2 at e_big 14: equivalent for EM1.8/2.0 (es 8 slightly lower, es 6 no consistent sign), lower for hard interactions in 16O | B3-B2 at es 8: -28/-23/-10 keV (16O/40Ca/48Ca), -22 keV (DN2LOGO394), -119 keV (NNLOsat); NNLOsat es 6: -1965 keV | numbers yes, 2026-12-18; reworded after the check, new wording not rechecked |
 | F-Q4-009 | H2: Gram-Schmidt removes little norm except for NNLOsat; the code ranks orbitals by abs(occupation) and so keeps some with negative occupation | max removed norm 2.5e-4 to 4.1e-4 (soft), 1.3e-3 (DN2LOGO394), 2.9e-2 (NNLOsat) | yes, 2026-12-18 |
-| F-Q4-010 | Crash at large spaces: likely a 2 MB thread stack (hypothesis for D1) | default thread stack 2 MB with an unlimited stack limit, 8 MB with an 8 MB limit | no |
+| F-Q4-010 | Crash at large spaces: likely a 2 MB thread stack; D1 confirmed it on two NN-only inputs (F-D1-005), OMP_STACKSIZE=1G avoids it | default thread stack 2 MB with an unlimited stack limit, 8 MB with an 8 MB limit | F-D1-005 yes, F-Q4-010 no |
 
 ## What is still open
 
-- Hard interactions at es 10: every Q4 run at emax >= 9 for DN2LOGO394/NNLOsat crashed, also B3 at es 10 for EM1.8/2.0. D1 owns this.
-- A converged reference for NNLOsat: 16O HF emax 10 exists (runs/Q1/hard10gpu, -123.788 MeV) but is 2.8 MeV below emax 8. At es 8, B1 is 1.2 MeV below it, B2 and B3 are 0.3 and 0.2 MeV above it.
+- Hard interactions at es 10, and B3 at es 10 for EM1.8/2.0: the crashed runs are resubmitted with D1's workaround (hard10, queued).
+- The finished runs at es >= 10 (F-Q4-002, 004, 005, 006) were made without the workaround. D1 sees no sign of wrong numbers but has not excluded it. Three repeats of B2 es 10 (hard10, *_stk) and D1's crashF test this; until then the parts of H1, H3, and H4 that use es >= 10 are provisional.
+- A converged reference for NNLOsat: emax 12 and 14 are queued (same12, ref14h); 16O HF emax 10 exists (runs/Q1/hard10gpu, -123.788 MeV) but is 2.8 MeV below emax 8. At es 8, B1 is 1.2 MeV below it, B2 and B3 are 0.3 and 0.2 MeV above it.
 - Why B1 and B2/B3 differ by 1.4 to 1.5 MeV for NNLOsat at es 8. The negative-occupation orbitals are not the whole reason, since B3 has none. The different reference state is a candidate.
-- H5 for hard interactions (h5hard), the effect of signed ordering (h5sgn), and the hw spread (hwhard): jobs queued or prepared.
-- 16O B1/B2 12 -> 12 for the NAT-HF gap (F-Q4-006): after the crash fix.
+- H5 for hard interactions (h5hard), the effect of signed ordering (h5sgn), and the hw spread (hwhard): jobs queued.
+- 16O and 40Ca B1/B2/B3 12 -> 12 for the NAT-HF gap (F-Q4-006): queued (same12).
 - B4/B5 (IMSRG density in place of MP2): waits for D1's transform; Q2 runs e_big = e_dens.
 
 ## For the new production code
