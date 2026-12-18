@@ -1,3 +1,5 @@
+Cycle 9, 2026-12-18T02:07Z: started.
+
 On track, waiting for jobs: the subspace comparison at emax 8 and 10 is done and likely; the same-build set b0e8sb, still running, decides whether it becomes established.
 
 Cycle 8, 2026-12-18T01:32Z. Done criteria met: 1 of 2 (densities); ANSWER now has subspace numbers for e_small 4, 6, 8, but not 10.
