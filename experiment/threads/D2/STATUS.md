@@ -1,4 +1,6 @@
-Cycle 16, 2026-12-18T19:07Z: started.
+Cycle 16, 2026-12-18T19:10Z, running: real4, real4n, memomega read, all agree (drafting F-D2-017); waiting for ca48.
+
+Gap queue: close (63437597, 63437599, 63437600; c63d4c3: stronger 48Ca list, frozen orbitals) and final (63437601, 63437602; after D1 build 63410782: repeats on 43f9269).
 On track, waiting for jobs: cut storage and the projection reference agree in energy and radius in every finished pair, all in 16O; next milestone hour 144.
 
 Cycle 15, 2026-12-18T11:08Z, closed. Done criteria met: checks 1, 3 (projection reference), 4, 5. Partly: check 2.
