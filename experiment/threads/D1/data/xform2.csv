@@ -1,0 +1,5 @@
+run,dir,rc,read,skipped,trace,EHF,E_Nat,flow_last_step,s_final,E0_final,Rp2_IMSRG
+X_B1_e10_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/xform2/X_B1_e10_s6,0,0,190,0.0000000,-90.3088625,,,,,
+X_B1_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/xform2/X_B1_e8_s6,0,190,0,16.0000000,-90.2587733,-90.1768324,132,63.95612,-126.392345185,5.992704
+X_B2_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/xform2/X_B2_e8_s6,0,190,0,16.0000000,-90.2587733,-90.2587733,130,62.96211,-126.382450918,6.002795
+Y_B1_e8_s6,/pscratch/sd/h/heinzm/nat-study/runs/D1/xform2/Y_B1_e8_s6,0,100,0,16.0000000,-90.2587733,-90.0757403,124,59.89234,-126.417390051,5.996213
