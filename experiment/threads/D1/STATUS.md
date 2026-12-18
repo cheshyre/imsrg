@@ -1,3 +1,5 @@
+Cycle 8, 2026-12-18T15:07Z: started.
+
 Waiting for jobs: the transform for e_big > e_dens, the stack-size scan, and the NN+3N crash test are still queued; one merged build for all threads and its test set are now queued as well.
 
 Cycle 7, 2026-12-18T09:07Z to 09:16Z. Done criteria met: 2 of 2 (charter); director items 1 and 3 wait for their last tests.
