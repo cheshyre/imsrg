@@ -20,12 +20,13 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | H5 | crash depends on library / threads / size | crashA / crashB / crashC | A passes / B passes / C passes | A and C pass, B crashes: library and size, not threads |
 | H7 | crash is a thread stack overflow | crashD | gdb backtrace, stack size | 4 | 1 node script | 0.33 | done |
 | crashE | stack size scan, emax 12 | 8 | half node, shared | 0.25 | queued 63406296 |
+| crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | queued 63406398 |
 | H6 | bch triples are independent of the Omega split | tri-O16-B0-e6, omega_norm_max 0.25 vs 0.05 vs no-split | agree within 5-10% | parked (steering 2026-12-17) |
 
 ## Next cycles
 
 1. Cycle 7: read CHECK of 916139d, then xform3 (H4). If all three known answers hold: finding, BUILD = 916139d, announce e_big > e_dens in USAGE.md. If X holds and Y does not: look at the embedding of the truncated density.
-2. Cycle 7: read crashE (H7): put the smallest safe size into CRASH.md and the control (E0 must crash).
+2. Cycle 7: read crashE (H7): E0 must crash; put the smallest safe size into CRASH.md. Read crashF: F_em1820_o16_B0_e10 and _e12 must equal runs/Q4/ref12 in E0 (else finished runs at emax >= 9 are suspect: tell all threads at once); the two former crashers must pass step 1.
 3. Then requests of Q2, Q3, Q4; then item 6 (several truncations per run) and the stale occ_nat (PARKED.md); triples last (steering).
 
 ## Run sets
@@ -40,6 +41,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | xform3 | transform at different emax, 916139d | 4 | 1 node script | 1.25 | queued 63406309 (after build 63406292) |
 | crashD | gdb backtrace, stack size | 4 | 1 node script | 0.33 | done |
 | crashE | stack size scan, emax 12 | 8 | half node, shared | 0.25 | queued 63406296 |
+| crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | queued 63406398 |
 | trival | triples bch validation | 8 | cpu-8x16 | 0.34 | parked (steering), not submitted |
 
 ## Stop rule
