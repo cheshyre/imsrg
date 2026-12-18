@@ -6,7 +6,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Where we are
 
-(a)-(d) and T5 established (F-D1-001..003); BUILD = a5f1544. Transform: exact at equal emax (F-D1-004); different emax fixed in 916139d (CHECK passed), xform3 and its shared copy xform3s queued. The matrices for Q1's B0 densities exist (F-D1-006). Merged build 43f9269 and its test set mset queued; it is the next BUILD. Crash: likely a thread stack overflow, workaround announced (F-D1-005), crashE read in cycle 8 (stack size alone decides), crashF and its copy crashFs queued. Triples parked by steering.
+(a)-(d) and T5 established (F-D1-001..003); BUILD = a5f1544. Transform: exact at equal emax (F-D1-004); different emax fixed in 916139d (CHECK passed), first test passed in the source 43f9269 (F-D1-007), xform3 and X_B1_e14 queued. The matrices for Q1's B0 densities exist (F-D1-006). Merged build 43f9269 and its test set mset queued; it is the next BUILD. Crash: likely a thread stack overflow, workaround announced (F-D1-005), crashE read in cycle 8 (stack size alone decides), crashF and its copy crashFs queued. Triples parked by steering.
 
 ## Hypotheses under test
 
@@ -15,7 +15,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | H1 | read MP2 rho = built-in | T5 | |dE| < 1e-6 | confirmed (F-D1-001) |
 | H2 | new builds leave old behavior unchanged | no new parameters | identical digits | confirmed e8c2cef, e0f6d48, a5f1544 |
 | H3 | occ_nat lost in truncation; NAT_occ_imsrg restores | dset | D0 Omega_3 = 0, D1 = D2 | confirmed (F-D1-003) |
-| H4 | transform carries a density through HO correctly | xform2 (equal emax), xform3 and mset (different emax) | known E0, see Next cycles | equal emax confirmed (F-D1-004); different emax queued |
+| H4 | transform carries a density through HO correctly | xform2 (equal emax), xform3 and mset (different emax) | known E0, see Next cycles | equal emax confirmed (F-D1-004); 8 -> 10 confirmed for a density up to e = 6 (F-D1-007); full density queued |
 | H5 | crash depends on library / threads / size | crashA / crashB / crashC | A passes / B passes / C passes | A and C pass, B crashes: library and size, not threads |
 | H7 | crash is a thread stack overflow | crashD, crashE, crashF | runs pass with a larger stack, same digits | NN-only: crashE agrees (F-D1-005); NN+3N: crashF, crashFs queued |
 | H8 | 43f9269 without new flags = old digits; recompute changes occ_nat only where orbitals were swapped or orthogonalized | mset | see Next cycles | queued |
@@ -23,7 +23,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Next cycles
 
-0. The sets xform3s, msets, and crashFs are shared copies of xform3, mset, and crashF, one job per run (ids in tasks/D1-8-A/RESULT.md). As soon as the copies of a set have started, cancel the original with nat.py cancel. Each run directory has gate.txt (PASS or FAIL against the known answer). The expectations below hold for both.
+0. First: submit crashG (one command in tasks/D1-8-B/TASK.md, step 4; export OMP_STACKSIZE=1G is not needed, the script sets it). E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. Then: crashFs are shared copies of crashF; when one of the two has started, cancel the other with nat.py cancel. X_B1_e14_s6 in msets (63426646) is the gate for e_big 14, gate.txt says PASS or FAIL.
 
 1. builds/43f9269/CHECK, then mset (H8):
    - H_B1_e8_s6 E0 = -126.392345185; D1_e8_s4 E0 = -121.742968581; D1r_e8_s4 = D1 if its out.txt shows no "_old ->" line.
@@ -32,7 +32,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
    - Y_B1_e10_s6 E0 = -126.417390051. T_B1_e10_s6 and P_B1_e10_s6: no reference energy; they must pass the trace check and end with a Core Energy line.
 2. xform3 (H4): X_B1 at emax 10 and 14 must give -126.392345185, Y_B1 at emax 10 -126.417390051. If both sets hold: finding and check, BUILD = 43f9269, announce e_big > e_dens in USAGE.md for Q2, Q3, and Q4. If X holds and Y does not: look at the embedding of the truncated density.
 3. crashF (H7): F_em1820_o16_B0_e10 and _e12 must equal runs/Q4/ref12 in E0 (else finished runs at emax >= 9 are suspect: tell all threads at once); the two former crashers must pass step 1. Q4's hard10 is a second test.
-4. GPU build 43f9269-gpu (63426591): read its CHECK, then `nat.py bundle` with layout gpu-shared-1x16: H_B1_e8_s6 and Y_B1_e10_s6 (arguments in runs/D1/msets) must give the same digits as on the CPU. Then name it in USAGE.md (directive D1.4).
+4. GPU build: done. The offload does not support truncated natural-orbital spaces (F-D1-007); nothing more to do.
 5. Then requests of Q2, Q3, Q4; then item 6 (several truncations per run; ask the director before more than two cycles); triples last (steering).
 
 ## Run sets
@@ -47,8 +47,10 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | xform3 | transform at different emax, 916139d | 4 | 1 node script | 1.25 | queued 63406309 (build done) |
 | crashD | gdb backtrace, stack size | 4 | 1 node script | 0.33 | done |
 | crashE | stack size scan, emax 12 | 8 | half node, shared | 0.25 | done: only E0 (2 MB stacks) crashed |
-| xform3s | copy of xform3 (emax 10) | 2 | shared, 16 cores | 0.13 | see D1-8-A/RESULT.md |
-| msets | copy of mset, plus X_B1_e14 | 9 | shared, 16 or 32 cores | 0.9 | see D1-8-A/RESULT.md, behind build 63410782 |
+| xform3s | copy of xform3 (emax 10) | 2 | shared, 16 cores | 0 | cancelled |
+| msets | X_B1_e14_s6 with 43f9269 | 1 | shared, 32 cores | 0.38 | queued 63426646, behind build 63410782; 8 copies of mset runs cancelled |
+| gset | merged source, transform 8 -> 10, recompute | 5 | gpu-shared-1x16 | 0.6 GPU | done, all passed on CPU code (F-D1-007) |
+| crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | script ready, refused (90 pending) |
 | crashFs | copy of crashF without the DN2LOGO394 run | 3 | shared | 1.4 | see D1-8-A/RESULT.md |
 | crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | queued 63406398 |
 | mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | queued 63410817 (after build 63410782) |

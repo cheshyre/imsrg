@@ -1,4 +1,4 @@
-Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to build pure (B1) and hybrid (B2) natural orbitals (T5 passed exactly at 16O 8->6 and 14->8), builds frozen NAT (B3), and with NAT_occ_imsrg=true sets the OccNat3Cut occupations from the density in truncated IMSRG(3) spaces (without it the cut removes all of IMSRG(3)); densities from another basis (transform) reproduce B1 and B2 exactly at equal emax, but fail at different emax (fix queued). Confidence: established for (a)-(d) and T5, and for the transform at equal emax (16O, emax 8), open at different emax.
+Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to build pure (B1) and hybrid (B2) natural orbitals (T5 passed exactly at 16O 8->6 and 14->8), builds frozen NAT (B3), and with NAT_occ_imsrg=true sets the OccNat3Cut occupations from the density in truncated IMSRG(3) spaces (without it the cut removes all of IMSRG(3)); densities from another basis (transform) reproduce B1 and B2 exactly at equal emax, and the fix for different emax passed its first test (8 -> 10, exact). Confidence: established for (a)-(d) and T5, and for the transform at equal emax (16O, emax 8), likely at different emax.
 
 ## Evidence
 
@@ -10,13 +10,14 @@ Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to bu
 | F-D1-004 | The transform reproduces B1/B2 at equal emax; the one run at different emax read nothing | dE0 = 0 at 9 decimals for X_B1, X_B2 at 8->6; 0 of 190 entries at 8->10 (runs/D1/xform2) | yes |
 | F-D1-005 | The crash after flow step 0 is likely an OpenMP thread stack overflow in LibSci dgemm; OMP_STACKSIZE=1G avoids it | 2 of 2 crashing inputs run with it, same digits as the OpenBLAS build (runs/D1/crashA-D) | yes (status: likely; NN-only inputs) |
 | F-D1-006 | Q1's 33 B0 densities can be paired with the HO->HF matrices of Q1's MP2 runs | elementwise agreement to 5e-7, radii to 1.6e-9 (data/transform_pairs.csv) | yes |
+| F-D1-007 | An IMSRG(2) density from emax 8 (entries up to e = 6) read at emax 10 gives the known energy; the GPU offload does not run in truncated NAT spaces | dE0 = 0 at 9 decimals at all 125 steps (runs/D1/gset/G_Y_B1_e10_s6) | numbers yes; wording corrected after the check |
 
 Product: `products/D1/BUILD` = builds/a5f1544 since cycle 3 (H2: O_B1_e8_s6 E0 = baseline B1 -126.392345185; T5 tested on e8c2cef), `products/D1/USAGE.md`, `products/D1/TESTS.md`. Later builds: e0f6d48 (NAT_frozen, removed-norm printout), a5f1544 (NAT_occ_imsrg, tested in dset; its transform does not work), 27b2492 (transform at equal emax, tested).
 
 ## What is still open
 
-- Transform at different emax (B4/B5 with e_big > e_dens, needed by Q2 and Q3): the writer's orbit lookup was empty; fixed in 916139d (build 63406292, CHECK passed). Test xform3 (63406309, queued) has known answers: X_B1 at emax 10 and 14 -> 6 must give -126.392345185, Y_B1 at emax 10 must give -126.417390051.
-- Crash: crashE (63406296, queued) finds the smallest sufficient stack size. crashF (63406398, queued) tests the setting on NN+3N runs at emax 10 and 12, and repeats two finished emax 10 and 12 runs to exclude silent corruption in runs made without it.
+- Transform at different emax: 8 -> 10 exact for a density with entries up to e = 6 (F-D1-007). Still queued: the full emax 8 density at emax 10 and 14 (xform3 63406309; 63426646), both with known answers. The hybrid at different emax has no known answer.
+- Crash: crashE showed that the stack size alone decides (NN-only; 4M is enough at emax 9, 8M passed at emax 12). Open: NN+3N at emax 10 and 12, and the repeat of two finished runs (crashF 63406398 and its copies crashFs); the positive control crashG.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
 - occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); the new flag NAT_occ_recompute is in build 43f9269 (63410782, queued).
 - One build for all threads: 43f9269 merges the transform fix, D2's product (storage cut, radius fix), and the 1e-6 trace tolerance for read densities. Test set mset (63410817, queued).
