@@ -1,3 +1,4 @@
+Cycle 6, 2026-12-18T07:07Z: started
 Waiting for jobs: none of D1's tests has finished yet (the transform retest xform2 and the crash tests crashA-D are all PENDING), and perturbative triples are parked by Matthias's steering of 2026-12-17.
 
 Cycle 5, 2026-12-17T23:07Z (closed ~23:15Z). Done criteria met: 2 of 2 (charter); director items 1-2 closed or tested, item 3 (crash) waiting for jobs, item 4 (triples) parked by steering.
