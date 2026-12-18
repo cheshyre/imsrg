@@ -36,7 +36,8 @@ int main(int argc, char** argv) {
 
   ModelSpace ms(emax, emax, ref, ref);
   if (opt.count("e3max")) ms.SetE3max(std::stoi(opt["e3max"]));
-  std::cout << "SETUP emax=" << emax << " e3max=" << ms.GetE3max() << " emax_3body=" << ms.GetEMax3Body() << " mode=" << opt["mode"] << "\n";
+  std::cout << "SETUP emax=" << emax << " e3max=" << ms.GetE3max() << " emax_3body=" << ms.GetEMax3Body() << " mode=" << opt["mode"]
+            << ((opt["mode"] == "proj" && opt["neg"] == "1") ? " NEGATIVE CONTROL" : "") << "\n";
   bool ref_mode = (opt["mode"] == "ref");
   bool proj_mode = (opt["mode"] == "proj");
   if (!ref_mode && !proj_mode && opt["mode"] != "mscheme") { std::cerr << "bad mode\n"; return 2; }
@@ -109,6 +110,8 @@ int main(int argc, char** argv) {
               O.ThreeBody.SetME_pn_ch(ch, ch, ib, ik, 0.0);
       }
     };
+    bool neg = (opt["neg"] == "1");
+    Operator Xu(X), Yu(Y);  // unprojected copies, used only when neg=1
     project(X); project(Y);
     auto to_cut = [&](const Operator& A) {
       Operator C(ms_cut, 0, 0, 0, 3);
@@ -145,9 +148,14 @@ int main(int argc, char** argv) {
       if (!table.count(nm)) { std::cout << "PROJ " << nm << " FAIL unknown-test\n"; allp = false; continue; }
       Operator Zf(Y); Zf.Erase();
       Operator Zc(Yc); Zc.Erase();
-      table[nm](X, Y, Zf);
+      if (neg) table[nm](Xu, Yu, Zf); else table[nm](X, Y, Zf);
       table[nm](Xc, Yc, Zc);
       project(Zf);
+      double norm0 = std::abs(Zf.ZeroBody);
+      double norm1 = arma::norm(Zf.OneBody, "fro");
+      double s2 = 0.0;
+      for (auto& it : Zf.TwoBody.MatEl) s2 += arma::accu(it.second % it.second);
+      double norm2 = std::sqrt(s2);
       double d0 = std::abs(Zf.ZeroBody - Zc.ZeroBody);
       double d1 = arma::abs(Zf.OneBody - Zc.OneBody).max();
       double d2 = 0.0;
@@ -172,10 +180,12 @@ int main(int argc, char** argv) {
           }
       }
       double norm3 = std::sqrt(s3);
-      double tol = 1e-10 * (1.0 + norm3);
-      bool ok = d0 < tol && d1 < tol && d2 < tol && d3 < tol;
+      bool ok = d0 < 1e-10 * (1.0 + norm0) && d1 < 1e-10 * (1.0 + norm1) && d2 < 1e-10 * (1.0 + norm2) &&
+                d3 < 1e-10 * (1.0 + norm3);
+      bool trivial = (norm0 == 0.0 && norm1 == 0.0 && norm2 == 0.0 && norm3 == 0.0);
       std::cout << "PROJ " << nm << " d0=" << d0 << " d1=" << d1 << " d2=" << d2 << " d3=" << d3
-                << " norm3=" << norm3 << " n3kept=" << n3 << (ok ? " PASS" : " FAIL") << "\n";
+                << " norm0=" << norm0 << " norm1=" << norm1 << " norm2=" << norm2
+                << " norm3=" << norm3 << " n3kept=" << n3 << (ok ? " PASS" : " FAIL") << (trivial ? " TRIVIAL" : "") << "\n";
       allp &= ok;
     }
     return allp ? 0 : 1;
