@@ -6,7 +6,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Where we are
 
-(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 916139d, announced in cycle 10. Crash: cause likely a thread stack overflow (F-D1-005), the setting works for NN+3N too (F-D1-010). Open: the merged build 43f9269 (63410782) with mset and the gate 63426646, and the control crashG. Triples parked by steering.
+(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 916139d, announced in cycle 10. Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). Open: the merged build 43f9269 (63410782) with mset and the gate 63426646, and the control crashG. Triples parked by steering.
 
 ## Hypotheses under test
 
@@ -23,7 +23,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Next cycles
 
-0. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL.
+0. Read envcheck (63436685): OMP_STACKSIZE must be 1G in the job, else every queued set of Q4 that relies on the export is at risk: tell Q4 and the director at once. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL.
 
 1. builds/43f9269/CHECK, then mset (H8):
    - H_B1_e8_s6 E0 = -126.392345185; D1_e8_s4 E0 = -121.742968581; D1r_e8_s4 = D1 if its out.txt shows no "_old ->" line.
@@ -52,7 +52,8 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | gset | merged source, transform 8 -> 10, recompute | 5 | gpu-shared-1x16 | 0.6 GPU | done, all passed on CPU code (F-D1-007) |
 | crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | queued 63428847 |
 | crashFs | copy of crashF | 3 | shared | 0 | cancelled, crashF started |
-| crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | 63406398, 2 done, 2 running |
+| crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | 63406398, flows done (F-D1-010) |
+| envcheck | does the exported setting reach the job | 1 | shared, 2 cpus | <0.01 | queued 63436685 |
 | mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | queued 63410817 (after build 63410782) |
 | trival | triples bch validation | 8 | cpu-8x16 | 0.34 | parked (steering), not submitted |
 
