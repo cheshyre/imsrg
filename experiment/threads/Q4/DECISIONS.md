@@ -50,3 +50,4 @@
 - cycle 8: h5hard, hwhard, and same8 stay queued as submitted, without the setting. Reason: es <= 8, where no run has crashed.
 - cycle 8: B3 is run at es 10 and 12 -> 12 with build e0f6d48, and so are the B1/B2 partners. Reason: one build inside each comparison.
 - cycle 8: The lead wrote the run sets and scripts itself; only the recheck of F-Q4-008 went to a subagent. Reason: no finished runs to extract, and each step was a few commands.
+- cycle 8: F-Q4-008 corrected after its second check and kept at "likely"; no third check now. Reason: the corrected sentences are the checker's own wording, and same8, same12, and hard10 will change the finding, so the next check belongs after them.
