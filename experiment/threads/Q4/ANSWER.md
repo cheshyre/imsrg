@@ -17,6 +17,7 @@ Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most
 | F-Q4-009 | H2: Gram-Schmidt removes little norm except for NNLOsat; the code ranks orbitals by abs(occupation) and so keeps some with negative occupation | max removed norm 2.5e-4 to 4.1e-4 (soft), 1.3e-3 (DN2LOGO394), 2.9e-2 (NNLOsat) | yes, 2026-12-18 |
 | F-Q4-010 | Crash at large spaces: likely a 2 MB thread stack; D1 confirmed it on two NN-only inputs (F-D1-005), OMP_STACKSIZE=1G avoids it | default thread stack 2 MB with an unlimited stack limit, 8 MB with an 8 MB limit | F-D1-005 yes, F-Q4-010 no |
 | F-Q4-011 | H5 for hard interactions (16O, es 6/8): energy ordering much worse; mp2 ordering without a consistent advantage | energy +0.35 to +14.5 MeV; mp2 0/-11 keV (DN2LOGO394), -527/+228 keV (NNLOsat) | numbers yes, 2026-12-18; wording corrected after the check, not rechecked |
+| F-Q4-012 | 16O NNLOsat: the B1/B2/B3 differences change by less than 90 keV from hw 12 to 16, and the hw spreads are similar, so frequency does not separate the bases | B2-B1 +1987 to +2073 keV (es 6), +1423 to +1506 keV (es 8); spread at es 8 586 / 502 / 513 keV (B1/B2/B3) | numbers yes, 2026-12-18; wording corrected after the check, not rechecked |
 
 ## What is still open
 
@@ -24,7 +25,7 @@ Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most
 - The finished runs at es >= 10 (F-Q4-002, 004, 005, 006) were made without the workaround. D1 sees no sign of wrong numbers but has not excluded it. Three repeats of B2 es 10 (hard10, *_stk) and D1's crashF test this; until then the parts of H1, H3, and H4 that use es >= 10 are provisional.
 - A converged reference for NNLOsat: emax 12 and 14 are queued (same12, ref14h); 16O HF emax 10 exists (runs/Q1/hard10gpu, -123.788 MeV) but is 2.8 MeV below emax 8. At es 8, B1 is 1.2 MeV below it, B2 and B3 are 0.3 and 0.2 MeV above it.
 - Why B1 and B2/B3 differ by 1.4 to 1.5 MeV for NNLOsat at es 8. The negative-occupation orbitals are not the whole reason, since B3 has none. The different reference state is a candidate.
-- For the hard interactions, the effect of signed ordering (h5sgn) and the hw spread (hwhard running; es 10 and HF references at the same frequencies queued: hwhard10, hwhardr).
+- For the hard interactions, the effect of signed ordering (h5sgn) and the hw spread (hwhard: NNLOsat es 6/8 done, F-Q4-012; DN2LOGO394 4 of 12 runs done, the rest queued; es 10 and HF references at the same frequencies queued: hwhard10, hwhardr).
 - The second nucleus and larger spaces for the hard interactions: 40Ca (ca40h, ca40hr, ca40hr14), es 12 (hard12), e_big 16 (eb16h), all queued.
 - 16O and 40Ca B1/B2/B3 12 -> 12 for the NAT-HF gap (F-Q4-006): queued (same12).
 - B4/B5 (IMSRG density in place of MP2): waits for D1's transform; Q2 runs e_big = e_dens.

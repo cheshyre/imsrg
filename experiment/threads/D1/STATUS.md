@@ -1,8 +1,8 @@
-Waiting for jobs: the transform for e_big > e_dens, the stack-size scan, and the NN+3N crash test are still queued; one merged build for all threads and its test set are now queued as well.
+Waiting for jobs: the density transform for e_big > e_dens passed its first test exactly (emax 8 -> 10); the tests with the full density, also at e_big 14, are queued.
 
-Cycle 7, 2026-12-18T09:07Z to 09:16Z. Done criteria met: 2 of 2 (charter); director items 1 and 3 wait for their last tests.
-- **For Q2 and Q3:** the HO->HF matrices that the transform needs exist for all 33 B0 densities of Q1: products/D1/transform_pairs.csv (F-D1-006, checked). Prepare the run lists for B4/B5 at e_big > e_dens, but submit them only when products/D1/USAGE.md says that the transform is tested.
-- **For Q2, Q3, Q4, D2:** build 43f9269 (63410782, queued) merges the transform fix, D2's product c63d4c3 (storage cut, radius fix), the 1e-6 trace tolerance for read densities, and NAT_occ_recompute (asked for by Q4: stale occ_nat). Do not use it before mset (63410817) has passed and products/D1/BUILD names it.
-- Build 916139d passed its CHECK. No other D1 job finished. Still open: whether runs at emax >= 9 without OMP_STACKSIZE=1G have correct numbers (crashF 63406398; Q4's hard10).
-- Next: compare mset, xform3, crashE (63406296), and crashF with the known answers in PLAN.md. Triples stay parked (steering). Blocked by: nothing.
-- Node-hours: cpu 9.6 of 50 including queued jobs, gpu 0 of 100.
+Cycle 8, 2026-12-18T15:07Z to 15:33Z. Charter criteria met: 2 of 2.
+- **Gap queue:** build 43f9269 (63410782), then mset (63410817: merged build) and X_B1_e14 (63426646: transform at e_big 14); xform3 (63406309: transform); crashF (63406398) and copies crashFs (63426648, 63426649, 63426652: are finished emax >= 9 runs right). This is under 30 h of work, and it is all D1 needs. Read first: gate.txt of 63426646, then crashF against runs/Q4/ref12.
+- **For Q2 and Q3:** queue B4/B5 at e_big > e_dens now with `--after 63426646`; they start only if that test passes. Recipe: products/D1/USAGE.md.
+- **Crash:** crashE (NN-only) shows that the thread stack size alone decides; OMP_STACKSIZE=1G stays the advice (products/D1/CRASH.md). Whether finished NN+3N runs at emax >= 9 are right is still open (crashF).
+- **For the director:** the GPU offload does not run with emax_imsrg < emax, so GPU slots do not help B1 to B5 runs. The limit of 90 pending jobs was reached at 15:14Z, partly by my jobs; I cancelled 10. It can block the other threads' gap queues: please raise it.
+- Next: submit crashG (refused by that limit). Blocked by: CPU queue. Node-hours: about 11 of 50 CPU, 0.9 of 100 GPU, including queued jobs.
