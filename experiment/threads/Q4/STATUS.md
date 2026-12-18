@@ -1,3 +1,4 @@
+CYCLE 9 — 2026-12-18T14:07Z — started
 Waiting for jobs: no new result this cycle; the answer is unchanged (B2 for EM1.8/2.0, where B3 is equivalent at e_small 6 and 8; open for hard interactions), and the crashed e_small >= 10 runs are queued again with D1's workaround.
 
 Cycle 8, 2026-12-18T08:07Z. Verdicts for EM1.8/2.0: H1 to H5 (the parts of H1, H3, H4 that use e_small >= 10 are provisional until the stack check). Hard interactions: H2 only.
