@@ -1,3 +1,5 @@
+Cycle 7, 2026-12-18T00:07Z, started.
+
 On track, waiting for jobs: F-Q1-004 and F-Q1-005 established (MP2 negatives and depletion ratio vs IMSRG(2)); next milestone is the same-build subspace angles from b0e8sb.
 
 Cycle 6, 2026-12-17T21:45Z. Done criteria met: 0 of 2 (B2 e8 for 3 nuclei and 16O e10 exist; 40Ca/48Ca e10 running).
