@@ -22,7 +22,7 @@ Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured
 1. b0e8sb ends: task card Q1-8-E (written, not dispatched in cycle 8 unless STATUS says so). Equal elements settle the signs.
 2. hw8gpu + mp2hw8 end: HF energy check for ME_INVENTORY, T1-T3, products, then occupations and loss at hw 12, 20 (NNLOsat 12, 14) against hw 16.
 3. hard10gpuCa ends: products, then the 40Ca hardness series at e10.
-4. d12 ends (~hour 50): 16O and 40Ca products; loss at e_small 4 to 10 for 16O EM1820 (MP2 e12 exists). 40Ca needs an MP2 e12 run: submit it once d12 40Ca has finished.
+4. d12 ends (~hour 50): 16O and 40Ca products; loss at e_small 4 to 10 for 16O EM1820 (MP2 e12 exists). The 40Ca MP2 partner is in mp2e12.
 5. Optional cause test for NNLOsat: the particle-hole part of the MP2 density (F-Q1-007, "Possible cause").
 
 ## Run sets
@@ -44,6 +44,7 @@ Cycle 8: 34 IMSRG(2) products (23 e8, 11 e10). Subspace loss and angles measured
 | hw8gpu | B0 e8, 16O, 5 interactions at hw 12, 20 (NNLOsat 12, 14) | 10 | gpu-shared-4x4 | 1.1 gpu | submitted cycle 8 |
 | mp2hw8 | MP2 partners of hw8gpu | 10 | cpu-16x8 | 1.5 cpu | submitted cycle 8 |
 | hard10gpuCa | B0 e10, 40Ca EM2020, EM2220, NNLOsat | 3 | gpu-shared-1x16 | 3 gpu | submitted cycle 8 |
+| mp2e12 | MP2 e12: 40Ca EM1820 (partner of d12), 16O EM2220, 16O and 40Ca NNLOsat (occupations only) | 4 | cpu-4x32 | 1 cpu | submitted cycle 8 (63392030) |
 
 ## Stop rule
 
