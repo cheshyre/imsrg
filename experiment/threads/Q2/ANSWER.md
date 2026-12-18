@@ -1,4 +1,4 @@
-Open: no B4/B5 energy or radius has been measured by Q2 yet; sets at e_big 8 and 10 are queued, and the perturbative-limit test T4 waits for a rebuild (a2e0edd). Confidence: open.
+Open: no B4/B5 energy or radius has been measured by Q2 yet; sets at e_big 8 and 10 (and B1/B2 at e_big 12) are queued, and so is the perturbative-limit test T4. Confidence: open.
 
 ## Supporting findings
 
