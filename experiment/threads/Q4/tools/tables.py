@@ -7,7 +7,7 @@ import csv, math, re, sys
 
 NZ = {"O16": (8, 8), "Ca40": (20, 20), "Ca48": (20, 28)}  # (Z, N)
 ID = re.compile(r"^(?P<pre>[a-z0-9]+?)(?:hw(?P<hw>\d+))?_(?P<nuc>[a-z0-9]+)_(?P<b>B[0123])_"
-                r"(?:e(?P<e>\d+)|eb(?P<eb>\d+)_es(?P<es>\d+)(?:_ord(?P<ord>\w+))?)$")
+                r"(?:e(?P<e>\d+)|eb(?P<eb>\d+)_es(?P<es>\d+)(?:_ord(?P<ord>\w+?))?(?P<gs>_gs)?)$")
 
 def f(x):
     try:
@@ -31,7 +31,7 @@ def load(path):
         N, Z = NZ[r["nucleus"]][1], NZ[r["nucleus"]][0]
         d = dict(id=rid, int=m["pre"], hw=int(m["hw"] or 16), nuc=r["nucleus"], b=m["b"],
                  e=int(m["e"]) if m["e"] else None, eb=int(m["eb"]) if m["eb"] else None,
-                 es=int(m["es"]) if m["es"] else None, ord=m["ord"] or "occupation",
+                 es=int(m["es"]) if m["es"] else None, ord=m["ord"] or "occupation", gs=bool(m["gs"]),
                  E=E, EHF=f(r["EHF"]), Eref=f(r["E_ref"]),
                  conv=r["converged"].strip(),
                  rn=f(r.get("max_removed_norm")), ro=r.get("max_removed_orbit", ""))
@@ -58,7 +58,7 @@ def main():
     runs, failed, skipped, bad = load(sys.argv[1])
     def get(**k):
         for d in runs:
-            if all(d[a] == v for a, v in k.items()):
+            if not d["gs"] and all(d[a] == v for a, v in k.items()):
                 return d
         return None
     print("# Q4 level-1 tables\n")
@@ -128,21 +128,21 @@ def main():
     print(table(["change", "dE [keV]", "dR_ch [fm]", "dR_skin [fm]", "|dE|<=500 keV", "|dR_ch|<=0.002", "|dR_skin|<=0.0015", "run ids"], rows))
 
     # H5
-    print("## H5: NAT orderings (B2 eb14), differences to occupation\n")
+    print("## H5: NAT orderings (eb14), differences to occupation\n")
     rows = []
-    for nuc in ("O16", "Ca40", "Ca48"):
-        for es in (6, 8, 10, 12):
-            o = get(int="em1820", hw=16, nuc=nuc, b="B2", eb=14, es=es, ord="occupation")
-            cells = [nuc, str(es), fm(o and o["E"], 3), fm(o and o["Rch"], 4)]
-            used = [o]
-            for od in ("energy", "mp2"):
-                d = get(int="em1820", hw=16, nuc=nuc, b="B2", eb=14, es=es, ord=od)
-                used.append(d)
-                cells += [fm(d and d["E"], 3), fm(d and d["Rch"], 4),
-                          fm(sub(d and d["E"], o and o["E"], 1000), 1), fm(sub(d and d["Rch"], o and o["Rch"]), 4)]
-            rows.append(cells + [ids(*used)])
-    print(table(["nucleus", "es", "E occ", "R_ch occ", "E energy", "R_ch energy", "dE energy [keV]", "dR_ch energy [fm]",
-                 "E mp2", "R_ch mp2", "dE mp2 [keV]", "dR_ch mp2 [fm]", "run ids"], rows))
+    for i, nuc in (("em1820", "O16"), ("em1820", "Ca40"), ("em1820", "Ca48"), ("dn2lo394", "O16"), ("nnlosat", "O16")):
+        for b in ("B1", "B2"):
+            for es in (6, 8, 10, 12):
+                alt = [get(int=i, hw=16, nuc=nuc, b=b, eb=14, es=es, ord=od) for od in ("energy", "mp2", "occsgn")]
+                o = get(int=i, hw=16, nuc=nuc, b=b, eb=14, es=es, ord="occupation")
+                if not (o and any(alt)):
+                    continue
+                cells = [i, nuc, b, str(es), fm(o["E"], 3), fm(o["Rch"], 4)]
+                for d in alt:
+                    cells += [fm(sub(d and d["E"], o["E"], 1000), 1), fm(sub(d and d["Rch"], o["Rch"]), 4)]
+                rows.append(cells + [ids(o, *alt)])
+    print(table(["interaction", "nucleus", "basis", "es", "E occ", "R_ch occ", "dE energy [keV]", "dR_ch energy [fm]",
+                 "dE mp2 [keV]", "dR_ch mp2 [fm]", "dE signed occ [keV]", "dR_ch signed occ [fm]", "run ids"], rows))
 
     print("## H2: removed norm (max over HybridRemovedNorm lines)\n")
     rows = [[d["id"], "%.4e" % d["rn"], d["ro"]] for d in runs if d["rn"] is not None]
