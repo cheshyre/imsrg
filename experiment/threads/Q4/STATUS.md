@@ -1,3 +1,4 @@
+Cycle 12, 2026-12-19T00:07Z: started.
 On track, waiting for jobs: in equal spaces without truncation (8 -> 8) B2 and B3 agree within 30 keV, while B1 and B2 differ by 1.05 MeV (16O) and 3.9 MeV (40Ca) for NNLOsat (F-Q4-013), so the basis choice for NNLOsat stays open; next milestone is the first run at e_small >= 10 with the stack setting.
 **Gap queue** (33 jobs, none started, limits sum to 168.5 node-hours, ids in PLAN.md "Run sets"): h5sgn (signed ordering), hard10, same12, same12h (new, 63431278: does the NNLOsat offset persist at 12 -> 12), nat12, ref14h, ref14c (es >= 10 and references), hwhardr, hwhard10 (16O hw spread, hard), ca40hr, ca40h, ca40hr14 (40Ca, hard), hard12, eb16h (es 12, e_big 16, hard), ca48b3 (B3 in 48Ca).
 **Read first after the gap:** (1) hard10: did flow step 1 pass, and do the three `*_stk` runs match the old ones; (2) same12 and same12h: B2-B1 and B3-B2 at 12 -> 12; (3) ref14h: NNLOsat reference; (4) h5sgn; then PLAN.md "Next cycles".
