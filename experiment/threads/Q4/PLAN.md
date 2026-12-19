@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 11: same8 is in (F-Q4-013): in equal spaces B2 and B3 agree, B1 differs by MeV for NNLOsat. hwhard is complete (F-Q4-012). same12h asks whether the offset persists at 12 -> 12. The whole gap queue is pending. Nothing at e_small >= 10 with the stack setting has started yet.
+Cycle 12: hard10 and h5sgn are in. The stack setting works: all 12 runs at e_small 10 converged and the three repeats give the old digits. The NNLOsat gap between B1 and B2/B3 stays at 1.5 MeV at e_small 10 (F-Q4-014), and signed ordering does not repair B2 (F-Q4-015). B4/B5 at e_big 14 are queued (b45). The rest of the gap queue is pending.
 
 ## Hypotheses under test
 
@@ -14,23 +14,23 @@ Cycle 11: same8 is in (F-Q4-013): in equal spaces B2 and B3 agree, B1 differs by
 |---|---|---|---|---|
 | H1 | B2 converges like B1 | B0/B1/B2(/B3), es 6/8/10, eb 14, vs HF reference; hw spread | errors of B1 and B2 similar, both << B0 | soft: supported (F-Q4-004). DN2LOGO394: within 80 keV. NNLOsat: not shown, B1 and B2 differ by 1.5 to 2 MeV (F-Q4-007); at hw 12 to 16 alike, with similar hw spreads (F-Q4-012) |
 | H2 | Gram-Schmidt changes NAT little | removed norm per orbital | small norms | soft: supported (<= 4.1e-4); DN2LOGO394 1.3e-3; NNLOsat: not supported, 2.9e-2 (F-Q4-009) |
-| H3 | HF reference avoids NAT-reference shifts | E(B2)-E(B0) vs E(B1)-E(B0) at es 10, incl. hard interaction | B2 shift smaller | soft: F-Q4-002; hard at es 10: hard10 queued; at es 8 vs B0 e10: F-Q4-008 |
+| H3 | HF reference avoids NAT-reference shifts | E(B2)-E(B0) vs E(B1)-E(B0) at es 10, incl. hard interaction | B2 shift smaller | soft: F-Q4-002; hard at es 10: B2-B1 -71 keV (DN2LOGO394), +1477 keV (NNLOsat), F-Q4-014; reference for NNLOsat open |
 | H4 | eb 16, E3max 24 -> es 10 converged | 48Ca B2 eb 12/14/16 x es 6/8/10/12 | < 500 keV, 0.002 fm, 0.0015 fm | supported (F-Q4-005) |
-| H5 | occupation ordering is right | NAT_order occupation/energy/mp2, and signed occupation | occupation as good or better | soft: supported (F-Q4-001, F-Q4-003); hard: energy ordering worse, mp2 without a consistent advantage (F-Q4-011); h5sgn queued |
-| B3 | frozen NAT is at least as good as B2 | B3 in the H1 table | B3 errors <= B2 | es 8: yes in energy; es 6: not in Ca, by up to 15 keV (F-Q4-008); equal to B2 in equal spaces at emax 8 (F-Q4-013); es 10: hard10 queued |
+| H5 | occupation ordering is right | NAT_order occupation/energy/mp2, and signed occupation | occupation as good or better | soft: supported (F-Q4-001, F-Q4-003); hard: energy ordering worse, mp2 without a consistent advantage (F-Q4-011); signed occupation not better at es 8 (F-Q4-015) |
+| B3 | frozen NAT is at least as good as B2 | B3 in the H1 table | B3 errors <= B2 | es 8: yes in energy; es 6: not in Ca, by up to 15 keV (F-Q4-008); equal to B2 in equal spaces at emax 8 (F-Q4-013); es 10: within 26 keV of B2 (F-Q4-014) |
 
 ## Next cycles
 
 Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished job: `tools/collect.sh` (rebuilds level1.csv, tables.md, same_space.md), then read:
 
-1. First finished job of hard10, same12, nat12, ref14h, ref14c: did the flow pass step 1? If one crashes, report it to D1 and cancel the pending ones with the same or a larger IMSRG space.
-2. hard10 *_stk against the es 10 runs without the setting (section "Stack check" in tables.md). Expected: 0. If not, every es >= 10 number of Q4 must be repeated. D1's crashF tests B0 e10/e12 (our ref12) and 16O B2 14 -> 12.
-3. h5sgn: H5 for the hard interactions (h5hard is done, F-Q4-011; h5sgn also moves the p1/2 orbitals, so it does not isolate the mp2 gain at es 6). If the kept negative-occupation orbitals cause the B2 offset, B2 NNLOsat es 6 moves from -118.67 toward B3 (-120.64).
+1. (done, cycle 12: the crash workaround works, F-Q4-014.) Still check flow step 1 of the first emax 12 and 14 runs (same12, nat12, ref14h, ref14c).
+2. (done, cycle 12: the *_stk repeats are identical, F-Q4-014)
+3. (done, cycle 12: refuted, F-Q4-015)
 4. (done, cycle 11: F-Q4-012)
 5. same12 and same12h (12 -> 12; data/same_space.md fills itself). Does B2-B1 for NNLOsat stay near +1.05 MeV (16O) and +3.9 MeV (40Ca)? If yes, e_small convergence cannot decide between B1 and B2/B3, and the H1/H3 verdict for NNLOsat says so. Does B3-B2 stay below 30 keV? If yes, the lower B3 energies at es 8 are a smaller truncation error (F-Q4-008).
-6. hard10 with B0 e12/e14 (same12, ref14h): H1 and H3 verdicts for the hard interactions, and B3 at es 10.
+6. B0 e12/e14 (same12, ref14h) against hard10: H1 and H3 verdicts for the hard interactions.
 7. ref14c and nat12: H1 errors in Ca against emax 14, and whether B1/B2 converge at es 12.
-8. Level 2: B4/B5 once D1's transform works for e_big > e_dens (xform3 queued); read Q2's p8b and p10h first.
+8. Level 2: b45. First check both ReadDensityMatrix lines in every out.txt (skipped 0, trace = A) and D1's gates 63454394 and 63426646; if a gate failed, do not use the set. Then compare B4 with B1, B5h with B2, B5f with B3 (e_dens 10 against MP2 at e_big 14), and for NNLOsat with the controls B1d/B2d/B3d (MP2 at e_dens 10), which isolate the density type. Compare with Q2's p8b, p10h, p12s.
 9. After hard10, same12, ref14h: hwhard + hwhard10 + hwhardr (hw spread with HF reference, 16O); hard12 and eb16h (each basis against itself at larger e_small and e_big); ca40h with ca40hr and ca40hr14 (second nucleus); ca48b3 (B3 in the H4 grid against h4, h4e12).
 
 ## Run sets
@@ -55,10 +55,10 @@ Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished jo
 | ref14ca | HF emax 14, 40Ca 48Ca | 2 | cpu-1x128 | 24 | both crashed (rc 134/139), replaced by ref14c |
 | b3h2 | B3 eb14 + B2 _gs (H2 print), build e0f6d48 | 20 | cpu-4x32 | 12.5 | done; 3 es10 runs rc 139 |
 | h5hard | H5 hard: B2 energy/mp2, es 6/8, baseline | 8 | cpu-4x32 | 5 | done (F-Q4-011) |
-| h5sgn | B1/B2 NAT_order=occupation_signed, build 68e15ec | 8 | cpu-4x32 | 5 | pending (63408246, 63408248) |
+| h5sgn | B1/B2 NAT_order=occupation_signed, build 68e15ec | 8 | cpu-4x32 | 5 | done, 8 of 8 (F-Q4-015) |
 | hwhard | B1/B2/B3 hard, hw 12/14 (NNLOsat), 12/20 (DN2LOGO394), es 6/8, build e0f6d48 | 24 | cpu-4x32 | 15 | done, 24 of 24 (F-Q4-012) |
 | same8 | B1/B2/B3 8 -> 8: EM1.8/2.0 (16O, 40Ca, 48Ca), DN2LOGO394 and NNLOsat (16O, 40Ca), EM2.0/2.0 and EM2.2/2.0 (16O); 6 -> 6: 16O NNLOsat B1/B2/B3, EM1.8/2.0 B1/B2; build e0f6d48 | 32 | cpu-32x4 | 1.5 | done, 32 of 32 (F-Q4-013) |
-| hard10 | B1/B2/B3 eb14 es10 for DN2LOGO394 and NNLOsat (16O), B3 es10 EM1.8/2.0 (16O, 40Ca, 48Ca), 3 repeats of B2 es10 (_stk); e0f6d48, OMP_STACKSIZE=1G | 12 | cpu-4x32 | 9 | pending (63408250, 63408254, 63408256) |
+| hard10 | B1/B2/B3 eb14 es10 for DN2LOGO394 and NNLOsat (16O), B3 es10 EM1.8/2.0 (16O, 40Ca, 48Ca), 3 repeats of B2 es10 (_stk); e0f6d48, OMP_STACKSIZE=1G | 12 | cpu-4x32 | 9 | done, 12 of 12 (F-Q4-014) |
 | same12 | B1/B2/B3 12 -> 12 (16O, 40Ca), 16O HF e12 for the hard interactions; as hard10 | 8 | cpu-8x16 | 5 | pending (63408269) |
 | same12h | 12 -> 12: B1/B2/B3 NNLOsat (16O, 40Ca), B1/B2 DN2LOGO394 (16O); as hard10 | 8 | cpu-8x16 | 5 | pending (63431278) |
 | nat12 | eb14 es12: 16O B1, 40Ca B1/B2, 48Ca B1; as hard10 | 4 | cpu-4x32 | 5 | pending (63408271) |
@@ -72,6 +72,7 @@ Always submit with `export OMP_STACKSIZE=1G` in the shell. After any finished jo
 | eb16h | 16O B1/B2/B3 eb16 es8/10, hard | 12 | cpu-4x32 | 13.5 | pending (63423972, 63423974, 63423976) |
 | ca48b3 | 48Ca B3 eb16 es8/10/12, eb14 es12 | 4 | cpu-4x32 | 6 | pending (63423979) |
 | ca40hr14 | 40Ca HF e14, hard | 2 | cpu-1x128 | 24 | pending (63423981, 63423983) |
+| b45 | B4/B5h/B5f from Q1's IMSRG(2) densities (e_dens 10) at eb14, es 6/8: 16O and 40Ca NNLOsat and EM1.8/2.0, 16O DN2LOGO394, 48Ca EM1.8/2.0; MP2 controls B1d/B2d/B3d for NNLOsat; build 43f9269, OMP_STACKSIZE=1G | 48 | cpu-4x32 | 30 | pending (63457919 to 63457936, 12 jobs) |
 
 (The cycle 9 sets use build e0f6d48 and OMP_STACKSIZE=1G.)
 
