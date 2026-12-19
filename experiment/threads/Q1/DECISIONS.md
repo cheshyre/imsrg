@@ -119,3 +119,4 @@
 81. **F-Q1-011 (40Ca at emax 12) and F-Q1-012 (angles) are written, and F-Q1-009 gets its MP2 side;** two checkers verify them in this cycle. Reason: these three carry the final ANSWER.
 82. **The proton and neutron labels in Q1-10-B were swapped;** the CSV header, the script, and a note in the RESULT file are corrected. Found by comparing with `data/mp2_vs_imsrg_occ_e8.csv` (tz-1 is the proton).
 83. **The cards Q1-14-A and Q1-14-B are written now,** so that the first cycle after the gap can dispatch at once.
+84. **F-Q1-009 stays 'likely' and is reworded after its check** (numbers confirmed, first wording not): the order of the interactions is claimed for the occupation only, DN2LOGO394 is named as the exception, and the p1/2 share of the NNLOsat loss is added. No further check, because only the wording narrowed (directive: checkers only for verdicts).
