@@ -27,3 +27,16 @@
 8. **Q1 is told to add the stack setting to hard12gpu** by editing the inner scripts. Reason: these are emax 12 runs; they hold the top queue priority, so resubmission would cost hours. I did not edit them, because the directory belongs to Q1.
 9. **Q4's departure from CRASH.md accepted** (all crashed sets submitted at once). A crash ends a node early, and the queue wait is the larger cost.
 10. **F-Q4-008 stays "likely" and its wording goes back to Q4.** The director's nat-checker confirmed all numbers and rejected three sentences. B2 stays the basis for Q3 (EM1.8/2.0 only). No basis is recommended for hard interactions until same8, same12, and ref14h are read.
+
+## Cycle 3, 2026-12-19T00:07Z (run hour 35)
+
+1. **This cycle takes the role of the pre-gap check** that Matthias's steering gives to the cycle due 21:07Z on 2026-12-18. That cycle ran late, and the next one would fall into the gap.
+2. **The queue limit is the number of jobs, not a backlog of hours.** sacctmgr: MaxJobsAccruePU = 2 for regular, shared, and gpu_shared. sprio: two jobs per QOS carry age priority, all others have 0. This corrects the explanation in decision 2 of cycle 2. Consequence for the threads: few, full, long jobs; no needless resubmission; use each QOS.
+3. **Q5 activated.** D1's transform is tested (F-D1-009, F-D1-011) and Q2 has results. It takes over the e_dens dependence from Q2, so that Q2 can do the two controls below. It adds jobs in `shared`, not in `regular`.
+4. **Q2 gets two controls before any verdict on the new 16O gain:** equal spaces without truncation, and no splitting of the Magnus operator. Reason: the gain (0.06 to 0.08 MeV) is smaller than the basis dependence of IMSRG(2) in equal spaces (0.13 to 0.15 MeV, F-Q4-013) and smaller than the splitting effect (0.42 MeV on E(IMSRG(2)), runs/Q3/q3-spl-i2).
+5. **Q3 submits B4/B5 at e_big 14 now, and (6,15) with the storage cut behind q3-cut1.** The first does not depend on q3-cut1; the second is the likely branch, as the steering asks, and is void if the cut fails.
+6. **Q4 submits nothing new before the gap.** It holds 28 of the 39 pending regular jobs, and each new one delays Q3.
+7. **The rest of Q4's queue stays as it is.** Cancelling jobs to bring Q3 forward would gain little: q3-cut1 is at places 14 to 17 and should run inside the gap, and nobody can act on it before Sunday.
+8. **No budget move and no CONFIG_OVERRIDES.** By the driver's table Q3 has used 269 of 1300 and all threads 556 of 3200 CPU node-hours. No thread is near its cap.
+9. **D1 and D2 are exempt from the 30 h of gap work** and close after their last reads. Their criteria are met, and filler jobs would delay others.
+10. **No separate nat-checker in this cycle.** I recomputed the 16O energy ratios from out.txt myself (runs/Q2/p12s, runs/Q4/ref14). Q2 owns the finding and its check. The report calls the result preliminary.

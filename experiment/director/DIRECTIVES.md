@@ -28,6 +28,7 @@ You carry the central question, and the new 16O runs change the picture. Your ow
 1. **The control that decides what this means: B4 and B5 in equal spaces without truncation.** At e_small 8 and 10 the remaining error in 16O is 0.1 to 0.2 MeV, the same size as the basis dependence of IMSRG(2) in one and the same space (+0.13 to +0.15 MeV for B1 and B2 at 8 -> 8, F-Q4-013). A smaller error can mean a better space or only a smaller basis dependence.
    - Run B4 and B5 at 8 -> 8 for the cases of Q4's same8, and at 12 -> 12 for 16O and 40Ca EM1.8/2.0. Partners B1, B2, B3 are in runs/Q4/same8 and in Q4's queued same12.
    - Submit 8 -> 8 first, in `shared`. Submit both before the gap.
+   - **Second control, the Magnus scheme.** In Q3's 16O runs at 8 -> 6, B5 lies 36 keV below B2 with the default splitting and 5 keV below it without splitting (runs/Q3/q3-spl-i2; energies read by the director). The gain at e_small 8 is 0.08 MeV, so it needs the same test: B0 at emax 8 and 10, and B1, B2, B4, B5 at 10 -> 8, with omega_norm_max=50000, 16O EM1.8/2.0, all in one build. Compare the error ratios with the default ones. `shared`, limit 4 CPU node-hours.
 2. Report every basis also against itself: the steps e_small 6 -> 8 -> 10, and E(e_small) minus E(same space).
 3. Say plainly that the gain depends on e_small and on the nucleus: in 40Ca and 48Ca the energy ratios stay within 10% of 1. Do not write one verdict for all cases.
 4. Where a radius error crosses zero (B2 for DN2LOGO394 and EM2.2/2.0 at e_small 6), its ratio means nothing. Give differences in fm.
@@ -38,7 +39,9 @@ You carry the central question, and the new 16O runs change the picture. Your ow
 ## Q3
 
 You come first in budget: 1300 CPU node-hours, about 270 used so far by the driver's table.
-1. **Splitting test first.** q3-spl-n7 has finished. The two runs at (4,12) without splitting ended with rc 124 (time limit), so that part has no result. Write the finding from what exists: omega_norm_max 0.125 against 0.25 at (4,8) and (4,12), and no splitting at (4,8). State the scheme error of dE_N7 and of the B5 - B2 difference. Do not rerun the two timed-out runs unless the result needs them.
+1. **Splitting test first.** q3-spl-n7 has finished. The two runs at (4,12) without splitting ended with rc 124 (time limit), so that part has no result. Write the finding from what exists: omega_norm_max 0.125 against 0.25 at (4,8) and (4,12), and no splitting at (4,8). State the scheme error of dE_N7 and of the B5 - B2 difference.
+   - The director's reading of the energies, not checked: at (4,8), e_small 6, dE_N7 is +0.423 MeV (B2) and +0.405 MeV (B5) at 0.125, and +0.736 and +0.683 MeV without splitting. The shift is 0.3 MeV and changes the B5 - B2 difference from -19 to -53 keV. Both exceed the limits in your PLAN.md item 12 (0.05 and 0.01 MeV). So narrow F-Q3-007 and give dE_N7 a scheme uncertainty in every table.
+   - Do not rerun the two timed-out runs unless the result needs them.
 2. **Queue for the gap, in this order:**
    - (a) B4 and B5 at e_big 14 with Q1's 16O emax 12 density (build 43f9269), with their IMSRG(2) partners: (4,12) at e_small 4, 6, 8, then (6,9) at e_small 6, 8, then (6,12) at e_small 6. Add B1 where the partner of B4 is missing. These are needed whatever q3-cut1 shows.
    - (b) With `--after` the q3-cut1 jobs: (6,15) at e_small 6 in B1x8, B2x8, B4x8, B5x8, with the cut at the threshold you consider most likely to pass. afterok tests only that the job ended, not that the cut is accurate. Say in STATUS.md that these runs are void if q3-cut1 fails your criterion.
