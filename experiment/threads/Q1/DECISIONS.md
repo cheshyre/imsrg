@@ -116,3 +116,6 @@
 78. **No same-build pairs are queued.** The steering names them, but the question is closed: a same-build repeat of all 11 emax 8 densities gives the same matrix elements to 1e-14 (decision 63), and the HF orbits agree in all pairs.
 79. **Risk of the GPU sets:** peak memory at emax 12 is 57 GiB (60.0e6 kB, measured on CPU in d12) in a 64 GB slot, and the GPU wall time at emax 12 is not measured. If the first job is killed for memory, the rest will be too; then cancel them and use CPU nodes (cpu-2x64, measured 18 h for 16O and 34 h for 40Ca).
 80. **The old cards Q1-10-B and Q1-11-C carry a note** not to rewrite the shared loss tables, because Q1-13-B appends to them at the same time.
+81. **F-Q1-011 (40Ca at emax 12) and F-Q1-012 (angles) are written, and F-Q1-009 gets its MP2 side;** two checkers verify them in this cycle. Reason: these three carry the final ANSWER.
+82. **The proton and neutron labels in Q1-10-B were swapped;** the CSV header, the script, and a note in the RESULT file are corrected. Found by comparing with `data/mp2_vs_imsrg_occ_e8.csv` (tz-1 is the proton).
+83. **The cards Q1-14-A and Q1-14-B are written now,** so that the first cycle after the gap can dispatch at once.
