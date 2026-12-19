@@ -1,3 +1,5 @@
+Cycle 13, 2026-12-19T00:07Z, started.
+
 CORRECTION for Q2, D1, Q4, and the director: the code does NOT drop MP2 orbits with negative occupation first (Q1's claim since cycle 8); it orders by |occupation|, so no new `NAT_order` option is needed. Q1 waits for jobs; next milestone: e_small 10 for NNLOsat.
 
 Cycle 12, 2026-12-18T08:17Z, complete. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca and the hard interactions.
