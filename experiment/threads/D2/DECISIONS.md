@@ -102,3 +102,6 @@
 - New sets close and final (jobs 63437597, 63437599, 63437600, 63437601, 63437602; 0.47 node-hours requested, shared). The director asked for no further sets, but Matthias's steering of 2026-12-18 asks D2 to queue the final-build checks for the gap and overrides. close uses c63d4c3 so that it does not wait for the stuck build job; final depends on D1's build job 63410782 (afterok).
 - Less than 30 h of gap work is queued: D2 has no more useful runs, and filler would only lengthen the shared queue.
 - No task cards: the work was reading, short scripts and submissions by the lead, plus one nat-checker. NEXT = jobs, not `done`, because the two sets must be read once.
+- 2026-12-19T00:07Z (cycle 17). The three ca48 jobs listed as finished were already read and checked in cycle 16 (F-D2-017); nothing new to read. Closed at once, as directive 4 asks. No task cards, no checker, no new runs.
+- 2026-12-19T00:07Z. The build job 63410782 of 43f9269 completed, and D1 made it the product for all threads. D1's tests did not use threebody_cut, so USAGE.md now says that c63d4c3 stays the tested build for the cut until set final is read. The final jobs stay queued: they now bear on a build that all threads use.
+- 2026-12-19T00:07Z. No filler for the 30 h gap target: no open check needs further runs, and the directive forbids regular jobs without an open verdict.
