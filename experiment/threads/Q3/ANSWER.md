@@ -22,7 +22,7 @@ Numbers: measured energies, derived differences; tables data/n7_correction_cycle
 
 ## What is still open
 
-- B4/B5 at e_big 14 with the density at e_dens 12: prepared, queue state in STATUS.md (q3-l4, q3-l4-xl6, q3-l4-xl8).
+- B4/B5 at e_big 14 with the density at e_dens 12: queued, jobs in STATUS.md (q3-l4, q3-l4-xl6, q3-l4-xl8).
 - e_big dependence with MP2 orbitals: the step e4 -> e6 of dE_N7 at (4,12) is -0.028/-0.023 MeV in B1 at e_big 8/10 and -0.021/-0.016/-0.016 MeV in B2 at 8/10/14 (derived, data/n7_correction_cycle12.csv, not checked). B4x10/B5x10 partners exist (q3-l3n3-s: the normalised density reproduces the known e_big-8 energies to 1e-6 MeV); their N7 runs are pending.
 - (6,12) and beyond: one (6,15) run (q3-n7t6-xl, B2 e6) is running. It will probably reach its 48 h limit before it converges.
 - Three-body cut by prod n(1-n) >= eps: at eps 1e-7 and 1e-8 the list holds the same elements at e3max_imsrg 12, 15 and 18 (derived, data/cut_counts_cycle12.csv), so a cut run at (6,12) stands for the full emax_3body_imsrg 6 space within the cut. Its error is not known; q3-cut1 and q3-cut2 measure it.
