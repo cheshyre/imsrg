@@ -1,0 +1,2 @@
+job,dir,host,OMP_STACKSIZE_in_job,ulimit_s_soft,ulimit_s_hard,OMP_STACKSIZE_in_child,submitted_with
+63436685,/pscratch/sd/h/heinzm/nat-study/threads/D1/lead/experiment/threads/D1/tasks/D1-10-A,nid004114,1G,unlimited,unlimited,1G,"export OMP_STACKSIZE=1G; nat.py submit (shared, 2 cpus)"

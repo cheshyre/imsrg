@@ -1,0 +1,13 @@
+nucleus,btag,e_big,e_small,layout,threads,wall_s,peak_GiB,share_of_node,node_hours,run_dir
+ca40,B1,14,10,cpu-4x32,32,5200.0,76.84927749633789,0.25,0.3611111111111111,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_ca40_B1_eb14_es10
+ca40,B1,14,6,cpu-4x32,32,4105.0,76.8218879699707,0.25,0.28506944444444443,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_ca40_B1_eb14_es6
+ca40,B1,14,8,cpu-4x32,32,4286.0,76.81363677978516,0.25,0.2976388888888889,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_ca40_B1_eb14_es8
+ca40,B2,14,10,cpu-4x32,32,5146.0,76.85187530517578,0.25,0.35736111111111113,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_ca40_B2_eb14_es10
+ca40,B2,14,6,cpu-4x32,32,3964.0,76.85105895996094,0.25,0.2752777777777778,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_ca40_B2_eb14_es6
+ca40,B2,14,8,cpu-4x32,32,4109.0,76.87015151977539,0.25,0.2853472222222222,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_ca40_B2_eb14_es8
+o16,B1,14,10,cpu-4x32,32,4208.0,76.8206901550293,0.25,0.2922222222222222,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B1_eb14_es10
+o16,B1,14,6,cpu-4x32,32,3316.66,76.87385940551758,0.25,0.2303236111111111,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B1_eb14_es6
+o16,B1,14,8,cpu-4x32,32,3461.05,76.8204345703125,0.25,0.24035069444444446,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B1_eb14_es8
+o16,B2,14,10,cpu-4x32,32,4291.0,76.86748504638672,0.25,0.2979861111111111,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B2_eb14_es10
+o16,B2,14,6,cpu-4x32,32,3283.05,76.81976699829102,0.25,0.22798958333333336,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B2_eb14_es6
+o16,B2,14,8,cpu-4x32,32,3440.55,76.82008361816406,0.25,0.23892708333333335,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B2_eb14_es8

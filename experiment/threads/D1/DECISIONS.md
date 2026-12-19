@@ -83,3 +83,6 @@
 - 2026-12-18T23:30Z No task cards for workers. Reason: the remaining steps need queued jobs. Item 6 stays an offer to the director: the sweeps that would gain from it are already queued.
 - 2026-12-18T23:45Z tset (63454394, 0.9 node-h, tasks/D1-12-A) submitted by the lead. Reason: the checker of F-D1-011 pointed out that no density with a trace error above 1e-8 was read at e_big > e_dens, which is what Q2 and Q3 need 43f9269 for. The answer is known (an embedded density gives the same orbitals), so the job ends with PASS or FAIL.
 - 2026-12-18T23:45Z The checker calls BUILD = 43f9269 premature before the gate. Kept, for the reasons above; USAGE.md names the untested cases and offers 916139d for the 12 densities it accepts.
+- 2026-12-19T01:20Z (cycle 13) envcheck read: OMP_STACKSIZE=1G arrives in the job, stack limit unlimited. CRASH.md updated; the advice does not change.
+- 2026-12-19T01:20Z No new jobs, task cards, or checker. Reason: directives of director cycle 3 (free queue places go to Q3, Q2, Q4, Q5; D1 is exempt from the 30 h; end at once when the queue stands). Item 6 is not started, because nobody has asked for it.
+- 2026-12-19T01:20Z `done` will be written after tset and the e_big 14 gate (directive D1.1), without waiting for crashG. Reason: crashG tests only the explanation of the crash, not the tooling or the workaround.

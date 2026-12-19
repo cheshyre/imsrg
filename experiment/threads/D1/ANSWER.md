@@ -21,7 +21,7 @@ Product: `products/D1/BUILD` = builds/43f9269 since cycle 12 (baseline digits in
 ## What is still open
 
 - Transform: the hybrid (B5) at different emax has no known answer. 43f9269 takes all 33 of Q1's B0 densities (limit 1e-6; two were run); queued tests: e_big 14 (63426646), and densities above the old limit at e_big > e_dens (tset, 63454394).
-- Crash: that the setting is the reason in crashF is inferred; envcheck (63436685) tests whether the export reaches a job, crashG (63428847) is the 2 MB control. Both queued.
+- Crash: an exported OMP_STACKSIZE=1G reaches the job, and the stack limit there is unlimited (envcheck 63436685, data/envcheck.csv). That the setting is the reason in crashF stays inferred; crashG (63428847), the 2 MB control, is queued.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
 - occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); closed by the flag NAT_occ_recompute in build 43f9269 (F-D1-011). It changed no kept triple in the tested case, so its effect on an energy is not shown.
 - D2's parts of 43f9269 (storage cut, radius fix) are tested by D2 (its set final, queued), not by D1.
