@@ -6,7 +6,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Where we are
 
-(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 43f9269 since cycle 12 (mset passed, F-D1-011). Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). The exported setting reaches a job (envcheck, cycle 13). Open: the gate 63426646 (43f9269 at e_big 14), tset 63454394, and the control crashG. Triples parked by steering.
+(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 43f9269 since cycle 12 (mset passed, F-D1-011). Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). The exported setting reaches a job (envcheck, cycle 13). The control crashG crashed as expected (cycle 14). Open: the gate 63426646 (43f9269 at e_big 14) and tset 63454394. Triples parked by steering.
 
 ## Hypotheses under test
 
@@ -17,13 +17,13 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | H3 | occ_nat lost in truncation; NAT_occ_imsrg restores | dset | D0 Omega_3 = 0, D1 = D2 | confirmed (F-D1-003) |
 | H4 | transform carries a density through HO correctly | xform2, xform3, mset | known E0 | confirmed: equal emax (F-D1-004), 8 -> 10 and 8 -> 14 (F-D1-009) |
 | H5 | crash depends on library / threads / size | crashA / crashB / crashC | A passes / B passes / C passes | A and C pass, B crashes: library and size, not threads |
-| H7 | crash is a thread stack overflow | crashD, crashE, crashF, crashG | runs pass with a larger stack, same digits; 2 MB crashes | NN-only (F-D1-005) and NN+3N (F-D1-010) agree; control crashG queued |
+| H7 | crash is a thread stack overflow | crashD, crashE, crashF, crashG | runs pass with a larger stack, same digits; 2 MB crashes | NN-only (F-D1-005) and NN+3N (F-D1-010) agree; control crashG crashed as predicted |
 | H8 | 43f9269 without new flags = old digits; recompute changes occ_nat only where orbitals were swapped or orthogonalized | mset | see F-D1-011 | confirmed (F-D1-011) |
 | H6 | bch triples are independent of the Omega split | tri-O16-B0-e6, omega_norm_max 0.25 vs 0.05 vs no-split | agree within 5-10% | parked (steering 2026-12-17) |
 
 ## Next cycles
 
-0. (envcheck done: 1G arrives.) When tset and the gate have both passed: final ANSWER.md and `done` (directive D1.1); crashG is read if it has finished, but `done` does not wait for it. Read crashG (63428847): E8 (2 MB stacks) must crash, else the cause in F-D1-005 is wrong. X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL. tset (63454394): its Slurm output has one GATE line per run; all five must say PASS, and it also prints OMP_STACKSIZE. On FAIL of either: set BUILD back to 916139d and name the affected runs of Q2, Q3, Q5 in products/D1/USAGE.md.
+0. (envcheck done: 1G arrives.) When tset and the gate have both passed: final ANSWER.md and `done` (directive D1.1). (crashG: read in cycle 14, both runs crashed as predicted.) X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL. tset (63454394): its Slurm output has one GATE line per run; all five must say PASS, and it also prints OMP_STACKSIZE. On FAIL of either: set BUILD back to 916139d and name the affected runs of Q2, Q3, Q5 in products/D1/USAGE.md.
 
 1. (done) mset: F-D1-011. 2. (done) BUILD = 43f9269.
 3. When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12. Q4's hard10 (*_stk) is a second test of the setting.
@@ -45,7 +45,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | xform3s | copy of xform3 (emax 10) | 2 | shared, 16 cores | 0 | cancelled |
 | msets | X_B1_e14_s6 with 43f9269 | 1 | shared, 32 cores | 0.38 | queued 63426646, build done; 8 copies of mset runs cancelled |
 | gset | merged source, transform 8 -> 10, recompute | 5 | gpu-shared-1x16 | 0.6 GPU | done, all passed on CPU code (F-D1-007) |
-| crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | queued 63428847 |
+| crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | done 63428847: both crashed, as predicted |
 | crashFs | copy of crashF | 3 | shared | 0 | cancelled, crashF started |
 | crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | 63406398, flows done (F-D1-010) |
 | envcheck | does the exported setting reach the job | 1 | shared, 2 cpus | <0.01 | done 63436685: 1G arrives, ulimit -s unlimited |

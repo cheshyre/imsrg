@@ -20,3 +20,5 @@ crashE,E4_dn9_unlim_16M,/pscratch/sd/h/heinzm/nat-study/runs/D1/crashE/E4_dn9_un
 crashE,E5_dn9_unlim_64M,/pscratch/sd/h/heinzm/nat-study/runs/D1/crashE/E5_dn9_unlim_64M,0,,168,82.61511,-174.237983972,"libsci build, 8 threads, ulimit -s unlimited, OMP_STACKSIZE=64M"
 crashE,E6_em12_unlim_8M,/pscratch/sd/h/heinzm/nat-study/runs/D1/crashE/E6_em12_unlim_8M,124,,26,11.80593,-173.269755713,"libsci build, 8 threads, emax 12, ulimit -s unlimited, OMP_STACKSIZE=8M"
 crashE,E7_em12_unlim_64M,/pscratch/sd/h/heinzm/nat-study/runs/D1/crashE/E7_em12_unlim_64M,124,,25,11.30593,-173.269649276,"libsci build, 8 threads, emax 12, ulimit -s unlimited, OMP_STACKSIZE=64M"
+crashG,E8_dn9_8192_2M,/pscratch/sd/h/heinzm/nat-study/runs/D1/crashG/E8_dn9_8192_2M,139,SIGSEGV,0,0.00000,-146.867231972,"libsci build, 8 threads, ulimit -s 8192, OMP_STACKSIZE=2M"
+crashG,E9_em12_unlim_unset,/pscratch/sd/h/heinzm/nat-study/runs/D1/crashG/E9_em12_unlim_unset,139,SIGSEGV,0,0.00000,-151.490361042,"libsci build, 8 threads, emax 12, ulimit -s unlimited, OMP_STACKSIZE unset"
