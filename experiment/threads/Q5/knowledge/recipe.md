@@ -22,7 +22,9 @@ The State column uses the status in the thread named under Evidence. Costs are n
 |---|---|---|---|---|---|
 | 16O | 0.045 / 0.021 | 0.59 / 0.34 | 9.1 | 0.24 | 0.30 |
 | 40Ca | 0.081 / 0.033 | 1.07 / not run | 17.0 | 0.29 | 0.36 |
-| 48Ca | 0.099 / 0.034 | 1.14 / not run | not run on CPU | not extracted | not extracted |
+| 48Ca | 0.099 / 0.034 | 1.14 / not run | not run on CPU | 0.30 | 0.37 |
+
+48Ca with B2 at other sizes (runs/Q4/h4, h4e12; CPU node-hours per run): e_big 12 costs 0.16 (e_small 8) and 0.25 (10); e_big 16 costs 0.61 and 0.66. e_small 12 costs 1.0 at e_big 14 and 1.5 at e_big 16, but there each run held half a node instead of a quarter, so part of that step is the layout.
 
 CPU and GPU node-hours are different units. The e_dens 12 runs held half a node each, so their cost per run depends on that layout.
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cost table of IMSRG(2) density runs (Q1 sets) and h1nat natural-orbital runs (Q4)."""
+"""Cost table of IMSRG(2) density runs (Q1 sets) and natural-orbital runs (Q4 h1nat, h4, h4e12)."""
 import csv, glob, os, re, sys
 
 W = "/pscratch/sd/h/heinzm/nat-study"
@@ -155,8 +155,9 @@ def main():
                     "magnus_ops_so_far", "E0_minus_final_keV", "share_saved_derived", "run_dir"])
         w.writerows(savings)
     nrows = []
-    hd = os.path.join(W, "runs/Q4/h1nat")
-    for d in sorted(glob.glob(os.path.join(hd, "em*"))):
+    for d in [x for q in ("h1nat", "h4", "h4e12")
+              for x in sorted(glob.glob(os.path.join(W, "runs/Q4", q, "em*")))]:
+        hd = os.path.dirname(d)
         try:
             rc = open(os.path.join(d, "rc")).read().strip()
         except OSError:

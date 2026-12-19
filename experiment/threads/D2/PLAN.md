@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished pairs (F-D2-012 to 015, now with n(1-n) 1e-5 at emax_3body 4). The dE list, native truncations with EM1.8/2.0, the scratch-free radius and one weak 48Ca pair agree too (F-D2-017). Product regression passed (F-D2-016).
+All planned sets are read. Checks 1, 2, 4 and 5 pass, check 3 in part (ANSWER.md). The thread is closed in cycle 18.
 
 ## Hypotheses under test
 
@@ -17,9 +17,7 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 
 ## Next cycles
 
-1. close: tools/check2.py (s = j, expected identical flow rows) and check5.py on the s runs. Compare with ca48/c-none and prodreg/g-none (other orbitals) to see that the cuts act.
-2. final: tools/flowdiff.py of f-none, f-s-occ, f-s-occ-B2, f-s-occ-read against prodreg/g-*, f-s-fno against close/s-o-fno, f-s-ca48 against close/s-c-occ5. Expected: 0 differing rows. Then name 43f9269 in USAGE.md; BUILD changes only if all six agree.
-3. Addendum to F-D2-017 with one nat-checker, then `done`. Build 43f9269 completed (2026-12-18T20:05Z), so the final jobs can start.
+None. If the director reopens the thread: PARKED.md, first the m-scheme failures for lists with repeated orbits.
 
 | Set | Purpose | Runs | Layout | Node-hours | State |
 |---|---|---|---|---|---|
@@ -52,8 +50,8 @@ Checks 1, 3 (projection reference), 4 and 5 pass. Check 2 passes in all finished
 | real4n | check 2, native truncations against lists, EM1.8/2.0 | 4 | shared 16 | 0.19 | done, PASS, F-D2-017 |
 | memomega | split run with Omega in memory (radius) | 1 | shared 16 | 0.05 | done, F-D2-017 |
 | ca48 | check 2 in 48Ca (N != Z), EM1.8/2.0, NAT 8 -> 4, e3max 9, build c63d4c3: s, j, no cut | 3 | shared 16 | 0.28 | done, PASS but weak (1 triple removed), F-D2-017 |
-| close | stronger 48Ca pair (n(1-n) 5e-5) and frozen-orbital pair, build c63d4c3 | 4 | shared 16 | 0.25 requested | 63437597, 63437599, 63437600 |
-| final | cut runs repeated on merged build 43f9269 | 6 | shared 16 | 0.23 requested | 63437601, 63437602; the build job 63410782 completed, so they wait only for the queue |
+| close | stronger 48Ca pair (n(1-n) 5e-5) and frozen-orbital pair, build c63d4c3 | 4 | shared 16 | 0.25 requested | done, PASS, F-D2-018 |
+| final | cut runs repeated on merged build 43f9269 | 6 | shared 16 | 0.23 requested | done, agrees, F-D2-018 |
 | lowE3 | (build 654e758) | 16 | cpu-16x8 | 0 | cancelled before start, replaced by lowE3f |
 | part | nontrivial lists, check 5 | 13 | cpu-16x8 | 0.75 | done, F-D2-006 |
 | chk2 | check 2, storage vs projection, one build | 16 | cpu-16x8 | 0.75 | done, F-D2-008 |

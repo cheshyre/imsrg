@@ -1,8 +1,8 @@
-No new result, waiting for 5 queued jobs: check 2 agrees in every finished pair (48Ca only weakly tested so far); what remains is one reading of two small sets, then `done` (milestone hour 144).
+Finished: the storage cut gives the same IMSRG(3)-N7 energy and radius as the projection reference in every finished pair, now also for a strong 48Ca list and for frozen orbitals; one part of check 3 stays open.
 
-**Gap queue** (0.47 node-hours requested, less than 30 h: D2 has no more useful runs): close = 63437597, 63437599, 63437600 (build c63d4c3: does the cut equal the projection for a stronger 48Ca list and for frozen orbitals?); final = 63437601, 63437602 (does the merged build 43f9269 give the same digits with the cut?). All 5 were pending at 2026-12-19T00:07Z; none waits for another job. Read first: close, then final (PLAN.md, Next cycles).
+**Gap queue:** none. No D2 job is pending or running; nothing to read after the gap.
 
-Cycle 17, 2026-12-19T00:07Z, closed. Done criteria: checks 1, 2, 4, 5 pass; check 3 passes against the projection reference (m-scheme only for lists without repeated orbits).
-- The ca48 jobs reported as finished were already read in cycle 16 (F-D2-017).
-- **For Q3 and the director:** D1's product 43f9269 contains the storage cut, but the cut has not been run on it yet. Until set final is read, use products/D2/BUILD (c63d4c3) for runs with `threebody_cut`.
-- Blocked by / needs: the shared queue only. Node-hours: cpu 3.1 of 100 (nat.py), gpu 0 of 100.
+Cycle 18, 2026-12-19T03:20Z, closed. Checks 1, 2, 4, 5 pass. Check 3 passes against the projection reference; against the m-scheme reference only for lists without repeated orbits.
+- **For Q3 and the director:** 43f9269 may be used with `threebody_cut=occnat` (6 of 6 runs give the energies and radii of c63d4c3, F-D2-018). For dE and thesis lists use products/D2/BUILD (c63d4c3).
+- For the director: `done` follows your directive; the open part of check 3 is in PARKED.md (about 0.03 node-hours and one worker task).
+- Blocked by / needs: nothing. Node-hours: cpu 2.8 of 100 (nat.py), gpu 0 of 100.

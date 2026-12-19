@@ -5,7 +5,7 @@ Recipe draft with costs and the list for the new code: knowledge/recipe.md.
 ## Supporting findings
 
 - F-Q5-001 (likely, not checked, derived estimate): a looser eta_criterion saves at most 7% of the commutators of a density run.
-- Costs (wall measured, node-hours derived): data/density_costs.csv (44 density runs), data/nat_costs.csv (12 runs). The comparison in the first line is derived from Q2's error table, with errors at e_big 10 and 12 and natural-orbital costs at e_big 14. It is not checked.
+- Costs (wall measured, node-hours derived): data/density_costs.csv (44 density runs), data/nat_costs.csv (26 runs). The comparison in the first line is derived from Q2's error table, with errors at e_big 10 and 12 and natural-orbital costs at e_big 14. It is not checked.
 
 ## Open
 

@@ -18,10 +18,10 @@ The cost table exists. A looser eta_criterion is predicted to save at most 7%. I
 
 ## Next cycles
 
-1. Cycle 2 (03:00Z): submit the two jobs if the threads ahead are in the queue (commands in STATUS.md).
+1. Cycle 3 (06:15Z, the last planned one before the gap): read DIRECTIVES.md again, then `nat.py jobs --thread Q4`. If the 6 rebuilt b45 jobs are there (or the director has released Q5), submit the two jobs (commands in STATUS.md). If not, Matthias's deadline of 08:00Z decides, see DECISIONS.md, decision 12.
 2. After the gap: read cheapd (commutators, wall, occupations against the default density), then cheapb, then Q2's e_dens series. In every cheapb run check: entries read > 0, skipped 0, trace = A, a "Core Energy" line.
 3. Then: density from B2 truncated to e_dens 6 and 8 at e_big 14 (compute_obdm=true write_omega=true), read by B5. The transform from such a writer is tested only at e_big 8 (F-D1-004).
-4. If e_dens 8 is enough: redo the gain-against-cost table with its cost. Extract the 48Ca costs of the natural-orbital runs.
+4. If e_dens 8 is enough: redo the gain-against-cost table with its cost. (The 48Ca costs of the natural-orbital runs are in data/nat_costs.csv since cycle 2.)
 
 ## Run sets
 
