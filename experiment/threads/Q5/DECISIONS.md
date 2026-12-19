@@ -8,3 +8,7 @@
 4. **Densities with the `gpu` build (gpu2), B4/B5 with 43f9269**, the same two builds as the partners (Q1's GPU densities; Q2's p14o and p14ca), so that the variants are the only difference.
 5. **A density from a B2 basis truncated harder (charter item 3, second half) goes to the next set**, because it needs `write_omega=true` in a new writer run and would break the 15 node-hour limit now.
 6. Iterating the density (B6) is parked (directive, Q5 item 4).
+7. At 01:12Z there were 88 pending jobs, so two places were free. They stay free for Q3 and Q2, whose jobs were not in the list. NEXT is 03:00Z, after the Q3 cycle of 02:00Z and before the gap; an immediate cycle would find the same state.
+8. The recipe is in `experiment/threads/Q5/knowledge/recipe.md`, because RULES item 2 allows writing only in the thread's own directories.
+9. The eta runs are kept although the estimate says they save at most 7%: the directive asks for them, and the estimate says nothing about the quality of the density.
+10. F-Q5-001 gets no checker now: it is an estimate marked likely, and the prepared runs test it directly.
