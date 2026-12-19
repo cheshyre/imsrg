@@ -12,3 +12,9 @@
 8. The recipe is in `experiment/threads/Q5/knowledge/recipe.md`, because RULES item 2 allows writing only in the thread's own directories.
 9. The eta runs are kept although the estimate says they save at most 7%: the directive asks for them, and the estimate says nothing about the quality of the density.
 10. F-Q5-001 gets no checker now: it is an estimate marked likely, and the prepared runs test it directly.
+
+## Cycle 2, 2026-12-19
+
+11. **cheapd and cheapb are still not submitted.** At 03:07Z the jobs of Q3 (63462766, 768, 770, 771) and Q2 (63462775) are in the queue, but Q4's 6 rebuilt b45 jobs are not: the 12 b45 jobs in the list (63457919 to 63457936) were submitted at 00:09Z and are the old ones, and Q4 has had no cycle since the directive. The directive says not to submit while the jobs of a thread ahead are missing. Free places do not change that: the question whether Q5 may go out of order is with the director and has no answer yet.
+12. **NEXT is 06:15Z.** Q4 is called when same12 (63408269) or nat12 (63408271) ends, at the latest at about 07:00Z (their time limits). At 06:15Z the rule is read again. If nothing has changed by then, that cycle is the last before the gap, and Matthias's steering (at least 30 h of work submitted by 08:00Z) ranks above the director's order of places. Q5 then submits its two jobs if at least 8 places are free, so that Q4 keeps its 6, and tells the director in STATUS.md.
+13. The 48Ca costs come from Q4's finished sets h4 and h4e12, added to tools/cost_table.py by the lead: a collection step of a few lines, not worth a worker.
