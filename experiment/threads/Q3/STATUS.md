@@ -1,3 +1,5 @@
+Cycle 12, 2026-12-19T00:07Z: started.
+
 Waiting for jobs: no three-body truncation is converged yet, so the comparison of IMSRG(2)-density and MP2 orbitals stays open; next milestone is the hour-192 verdict table.
 
 Cycle 11, 2026-12-18T09:19Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md).
