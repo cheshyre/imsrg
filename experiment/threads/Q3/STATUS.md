@@ -4,6 +4,6 @@ Gap queue (existing jobs are pending or running; four new jobs wait for queue pl
 - Read first after the gap: PLAN.md item 13 (first the i2 runs of B4x14/B5x14 in q3-l4: trace, skipped 0, Core Energy; if they fail, all B4x14/B5x14 runs are void).
 
 Cycle 12, 2026-12-19T00:20Z. Done criteria met: 1 of 2 (cost map). Waiting for jobs; next milestone is the matched pairs B4/B1 and B5/B2 at (6,12).
-- Done: splitting test (values of dE_N7 uncertain by 0.3 MeV, truncation steps by 3%, F-Q3-012); clean step (4,9) -> (6,9) equal in all bases at e_big 8 (F-Q3-013); dE_N7 at (6,12) e8: B0 +0.165, B2 -0.419 MeV.
+- Done: splitting test (values of dE_N7 uncertain by 0.3 MeV, the tested truncation step by 3%, F-Q3-012); at e_big 8 only the step (4,8) -> (4,9) differs between the bases by more than 0.01 MeV (F-Q3-013, restated after the check); dE_N7 at (6,12) e8: B0 +0.165, B2 -0.419 MeV.
 - Blocked by / needs: queue places (above).
 - Node-hours: cpu 269 of 1300 (driver's table), gpu 0 of 500; the four new jobs request 164.

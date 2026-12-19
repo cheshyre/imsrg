@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 12, hour 35. Splitting: steps in the three-body truncation are usable (3%), values are not (0.3 MeV) (F-Q3-012). B4/B5 show no gain in the clean step to emax_3body_imsrg 6 at e_big 8 (F-Q3-013). (6,12) at e8 gives -0.419 MeV in B2 and +0.165 in B0. The e_big-14 series with the IMSRG(2) density is prepared; the verdict needs its matched pairs (B4/B1, B5/B2) at (6,9) and (6,12).
+Cycle 12, hour 35. Splitting: the step (4,8) -> (4,12) is robust (3%), values are uncertain by up to 0.3 MeV (F-Q3-012). At e_big 8 only (4,8) -> (4,9) differs by more than 0.01 MeV between the bases (F-Q3-013). (6,12) at e8 gives -0.419 MeV in B2 and +0.165 in B0. The e_big-14 series with the IMSRG(2) density is prepared; the verdict needs its matched pairs (B4/B1, B5/B2) at (6,9) and (6,12).
 
 ## Hypotheses under test
 
