@@ -1,3 +1,5 @@
+Cycle 13, 2026-12-19T01:07Z: started.
+
 BUILD is now 43f9269, one build for all threads: its 8 tests passed (F-D1-011, checked); two further tests are queued, e_big 14 and densities above the old trace limit at e_big > e_dens.
 
 Cycle 12, 2026-12-18T23:50Z, closed. Charter criteria met: 2 of 2.
