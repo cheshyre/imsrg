@@ -1,3 +1,4 @@
+Cycle 13, 2026-12-19T02:07Z: started.
 Gap queue (existing jobs are pending or running; four new jobs wait for queue places. REQUEST TO THE DIRECTOR: nat.py refuses them, 90 jobs pending over all threads, limit 90; needed are four places or a higher max_pending_jobs):
 - Queued: q3-n7t6-xl 63398872 (running, (6,15) B2 e6); q3-l3n3-m 63408428, q3-l3p3-l 63408429, q3-l3p4-s/m/l 63408430-32, 63408434 (B4/B5 against B1/B2 at e_big 10, up to (6,9)); q3-l3p5-m 63408436 (36 h, the same at (6,12)); q3-cut1 63411155-58 (error of the n(1-n) cut).
 - NOT queued yet, scripts ready in runs/Q3/<set>/chain.sh: q3-l4 (40 h, e_big 14 with B4/B5 up to (6,9)), q3-l4-xl6 (40 h, (6,12) e6), q3-cut2 (36 h, cut at (6,12)), q3-l4-xl8 (48 h, (6,12) e8). Submit with `nat.py submit --thread Q3 --name <set> --time <HH>:00:00 <chain.sh>`.
