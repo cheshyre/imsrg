@@ -1,0 +1,45 @@
+H_B1_e8_s6 PASS rc 0 steps 133 E0 -126.392345185 known -126.392345185 | Core Energy = -126.392345
+     re-sort lines (_old ->): 0
+D1_e8_s4 PASS rc 0 steps 31 E0 -121.742968581 known -121.742968581 | Core Energy = -121.742969
+     OccNat3Cut_imsrg kept 1886 of 2099
+     re-sort lines (_old ->): 0
+D1r_e8_s4 PASS rc 0 steps 31 E0 -121.742968581 known None | Core Energy = -121.742969
+     OccNat3Cut_imsrg kept 1886 of 2099
+     re-sort lines (_old ->): 0
+     recompute: orbits 90, trace p 8.000000002 n 8.000000002, changed 0
+     occ_nat_imsrg vs |recomputed|: orbits 30, max difference 0.0e+00
+D1hr_e8_s4 PASS rc 0 steps 31 E0 -121.688575768 known None | Core Energy = -121.688576
+     OccNat3Cut_imsrg kept 1886 of 2099
+     re-sort lines (_old ->): 0
+     recompute: orbits 90, trace p 8.000000002 n 8.000000002, changed 26
+        0 0 1 1 0.9716147811 0.9712605297
+        0 0 1 -1 0.9713783657 0.9710299784
+        0 1 1 -1 0.9196983734 0.9194242590
+        1 0 1 1 0.0153791399 0.0156321025
+        1 0 1 -1 0.0153574852 0.0156009954
+        0 1 1 1 0.9182625545 0.9180834085
+        2 1 1 -1 0.0007226459 0.0008413002
+        1 1 1 -1 0.0078405893 0.0079377057
+     occ_nat_imsrg vs |recomputed|: orbits 30, max difference 0.0e+00
+Y_B1_e10_s6 PASS rc 0 steps 125 E0 -126.417390051 known -126.417390051 | Core Energy = -126.417390
+     ReadDensityMatrix: read 100 entries from /pscratch/sd/h/heinzm/nat-study/runs/D1/xform/O_B1_e8_s6/O_B1_e8_s6_Rank0_OBDM.dat, skipped 0 not in modelspace
+     ReadDensityMatrix: trace sum_i rho_ii (2j_i+1) = 16.0000000
+     re-sort lines (_old ->): 9
+P_B1_e10_s6 PASS rc 0 steps 124 E0 -126.435281411 known None | Core Energy = -126.435281
+     ReadDensityMatrix: read 190 entries from /pscratch/sd/h/heinzm/nat-study/products/Q1/densities/O16_EM1820_B0_ebig8_edens8/O16_EM1820_B0_ebig8_edens8_Rank0_OBDM.dat, skipped 0 not in modelspace
+     ReadDensityMatrix: trace sum_i rho_ii (2j_i+1) = 16.0000000
+     re-sort lines (_old ->): 0
+T_B1_e10_s6 PASS rc 0 steps 122 E0 -126.599005814 known None | Core Energy = -126.599006
+     ReadDensityMatrix: read 322 entries from /pscratch/sd/h/heinzm/nat-study/products/Q1/densities/O16_EM1820_B0_ebig10_edens10/O16_EM1820_B0_ebig10_edens10_Rank0_OBDM.dat, skipped 0 not in modelspace
+     ReadDensityMatrix: trace sum_i rho_ii (2j_i+1) = 16.0000000
+     re-sort lines (_old ->): 0
+S_nnlosat_B1_e8_s4 PASS rc 0 steps 82 E0 -104.692341292 known None | Core Energy = -104.692341
+     re-sort lines (_old ->): 2
+     recompute: orbits 90, trace p 7.999999997 n 8.000000001, changed 6
+        2 1 1 -1 0.0016365192 -0.0059138477
+        2 1 1 1 0.0017199567 -0.0039818871
+        3 1 1 -1 0.0059138477 0.0016365192
+        3 1 1 1 0.0039818871 0.0017199567
+        3 1 3 -1 0.0004925624 -0.0004925624
+        3 1 3 1 0.0002751507 -0.0002751507
+     occ_nat_imsrg vs |recomputed|: orbits 30, max difference 0.0e+00
