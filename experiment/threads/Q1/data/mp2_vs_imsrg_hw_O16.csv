@@ -1,4 +1,4 @@
-interaction,hw,E_small,dir_mp2,dir_imsrg,ratio_n,ratio_p,lowest_mp2_eig,loss_signed,loss_abs,loss_HF,discarded
+interaction,hw,E_small,dir_mp2,dir_imsrg,ratio_p,ratio_n,lowest_mp2_eig,loss_signed,loss_abs,loss_HF,discarded
 DN2LOGO394,12,4,/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_DN2LOGO394_hw12_MP2_e8,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_DN2LOGO394_hw12_B0_ebig8_edens8,0.903819540548021,0.9107636967349197,-0.0004541832213695,0.0016079682708341715,0.0016079682708341715,0.4698488954119776,0.03878296135136366
 DN2LOGO394,12,6,/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_DN2LOGO394_hw12_MP2_e8,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_DN2LOGO394_hw12_B0_ebig8_edens8,0.903819540548021,0.9107636967349197,-0.0004541832213695,0.0005481536514777178,0.0005481536514777178,0.21288166643255493,0.002980909826607848
 DN2LOGO394,16,4,/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2e8/O16_DN2LOGO394_MP2_e8,/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard8gpu_O16/O16_DN2LOGO394_B0_ebig8_edens8,0.914925388580257,0.922148879164569,see occ csv,0.001576813212865744,0.001576813212865744,0.3466141106802213,0.04215210046022023

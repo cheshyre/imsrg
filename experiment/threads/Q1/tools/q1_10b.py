@@ -84,7 +84,7 @@ for it in ints:
         r = L[(p, E)]; o = O[f'O16_{it}']
         out.append([it, 16, E, r['mp2_file'].rsplit('/', 1)[0], r['imsrg_file'].rsplit('/', 1)[0], float(o['Npart_tz-1_ratio']), float(o['Npart_tz+1_ratio']), 'see occ csv', float(r['loss_signed']), float(r['loss_abs']), float(r['loss_HF']), float(r['discarded'])])
 out.sort(key=lambda r: (r[0], r[1], r[2]))
-hdr = 'interaction hw E_small dir_mp2 dir_imsrg ratio_n ratio_p lowest_mp2_eig loss_signed loss_abs loss_HF discarded'.split()
+hdr = 'interaction hw E_small dir_mp2 dir_imsrg ratio_p ratio_n lowest_mp2_eig loss_signed loss_abs loss_HF discarded'.split()
 with open('data/mp2_vs_imsrg_hw_O16.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(hdr); w.writerows(out)
 json.dump(checks, open('data/loss_e8hw/checks.json', 'w'), indent=1, default=str)
