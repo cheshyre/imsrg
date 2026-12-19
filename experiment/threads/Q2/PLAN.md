@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 10 (hour 37): the gap queue is complete. 16O EM1.8/2.0 is complete at e_big 12 -> 6, 8, 10 (F-Q2-003), the EM series at 10 -> 6, 8 (F-Q2-004). Errors against B0 mix truncation with the same-space offset of IMSRG(2), so the equal-space runs (s8im, s10, s12im) now come first in reading. D1's transform works: e_dens 8, 10, 12 at e_big 14 is queued.
+Cycle 11 (hour 39): all runs at e_big 8 and 10 with e_small < e_big are done for B1, B2, B4, B5 (frozen sets queued). Q4's first 12 -> 12 runs show that the B1 and B2 errors of 16O EM1.8/2.0 at e_small 10 are almost all offset (F-Q2-005). NNLOsat is the one case with a shorter step 6 -> 8 (F-Q2-006). The offsets of B4 and B5 (s8im, s10, s12im) decide both.
 
 ## Hypotheses under test
 
@@ -15,12 +15,14 @@ Cycle 10 (hour 37): the gap queue is complete. 16O EM1.8/2.0 is complete at e_bi
 | T4 | IMSRG(2) density -> MP2 density as lambda -> 0 (hh, pp blocks), H = E_HF + F + lambda*Gamma | runsets/t4 (16O, emax 4, lambda 1..1/16), tools/t4_analyze.py | r_hhpp falls ~ linearly with lambda | confirmed: F-Q2-001, last ratio 2.07 |
 | PH | HF-basis densities from the GPU build are readable by the CPU build (same HF signs) | Q1 b0e8sb vs d8gpu, hard8gpu_O16; d10 vs hard10gpu | identical elements | confirmed: 0 flips, max diff 1e-15 (16O) |
 | G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, later p12 | ratio <= 0.7 | Ca, e_big 10: not met (F-Q2-002); 16O EM1.8/2.0: met only at 12 -> 8 (F-Q2-003); offset open |
-| G2h | the gain grows with interaction hardness | p8b (e_big 8 -> 6) and p10h (10 -> 6, 8) | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | energy: not supported within the EM series (F-Q2-004); radius and NNLOsat open |
-| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big): 8 -> 6 (s8im + Q4 same8), 10 -> 6, 8 (s10), 12 -> 6, 8, 10 (s12im + Q4 same12) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | open |
+| G2h | the gain grows with interaction hardness | p8b (e_big 8 -> 6) and p10h (10 -> 6, 8) | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | energy: not supported within the EM series (F-Q2-004); NNLOsat: step 6 -> 8 shorter by 36 to 39%, radius mixed (F-Q2-006), offsets of B4/B5 open |
+| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big): 8 -> 6 (s8im + Q4 same8), 10 -> 6, 8 (s10), 12 -> 6, 8, 10 (s12im + Q4 same12) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | open; 16O EM1.8/2.0 at e_big 12: prediction O(B5) <= 109 keV, O(B4) <= 126 keV (F-Q2-005) |
 | G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | open |
 | G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | open |
 
 ## Next cycles
+
+0. First command of every cycle: `python3 tools/trunc.py`. It rereads all sets and writes data/collected.csv and data/trunc.md (offset O, truncation T, per e_dens, with and without splitting). Pure offset in NNLOsat 16O at 8 -> 6 would need O(B4) = -1726 and O(B5) = -857 keV.
 
 1. ns10 (Magnus-scheme control, in job 63462775): compare the B1, B2, B4, B5 errors at 10 -> 8 against B0 e 10, all without splitting of Omega, with the default ones (p10o, p10f, B0 in runs/Q4/ref12), and T(B) with s10. If B5/B1 or B4/B1 in energy moves to within 10% of 1, the gain belongs to the splitting scheme.
 2. Read in this order: (a) fr8 control: em1820_o16_B3file_eb8_es6 must equal em1820_o16_B3_eb8_es6; (b) s8im with p8b, p8f: T(B) for 8 -> 6, all interactions; (c) s10 with p10o, p10h, p10f, p10ca: T(B) for 10 -> 6, 8; (d) p12s im_ca40: 40Ca at e_small 10; (e) p14o, p14ca: e_dens; (f) p14ho, p14hca; (g) fr8, fr10; (h) p12s ca48.
@@ -38,8 +40,8 @@ Cycle 10 (hour 37): the gap queue is complete. 16O EM1.8/2.0 is complete at e_bi
 | p10ca | 40Ca and 48Ca EM1.8/2.0, e_big 10, es 6/8 | 16 | cpu-8x16, 2.5 h | 5 | done, 16 of 16 valid (F-Q2-002) |
 | p10h, p10hca | 16O four hard interactions, 40Ca DN2LOGO394, e_big 10, es 6/8 | 32 + 8 | cpu-8x16, 1.5 h and 2.5 h | 8.5 | jobs 63393994, 63393995, 63394001, 63394002; 63394003 (p10hca) |
 | p12s | EM1.8/2.0, e_big 12, es 6/8/10: 16O and 40Ca B1/B2 (build e8c2cef) and B4/B5 (1e46cfc); 48Ca B1/B4/B5 (1e46cfc) | 12 + 12 + 9 | shared, half node, 3 x 21 threads, OMP_STACKSIZE=1G | 8.4 | jobs 63408285 (16O B1/B2), 63408287 (40Ca B1/B2), 63408288 (16O B4/B5), 63410727 (40Ca B4/B5, after 63357525), 63410728 (48Ca, after 63398877) |
-| p10f | reruns of the B4/B5 runs at e_big 10 that stop at the 1e-8 trace limit, 1 control | 25 | shared, 4 x 16 | 2.9 | jobs 63408289 to 63408291 |
-| p8f | same at e_big 8, 2 controls | 24 | shared, 16 x 4 | 0.75 | job 63408292 |
+| p10f | reruns of the B4/B5 runs at e_big 10 that stop at the 1e-8 trace limit, 1 control | 25 | shared, 4 x 16 | 2.9 | done |
+| p8f | same at e_big 8, 2 controls | 24 | shared, 16 x 4 | 0.75 | done |
 | d12ca48 | 48Ca EM1.8/2.0 B0 density, emax 12 | 1 | 2 GPU slots, 24 h | 12 gpu | job 63398877, OMP_STACKSIZE=1G added before the start |
 | fr8, fr10 | frozen orbitals from the MP2 (B3) and IMSRG(2) (BF) density, 8 -> 6, 10 -> 6, 8; EM1.8/2.0, NNLOsat; 16O, 40Ca | 9 + 16 | shared 16x4, 4x16 | 1.4 | 63457945, 63457950 |
 | s8im | 8 -> 8, B4/B5/BF, partners of Q4 same8 | 27 | shared 16x4 | 0.75 | 63457951 |

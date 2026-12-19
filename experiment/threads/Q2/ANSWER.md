@@ -1,6 +1,6 @@
-Likely not in general: IMSRG(2)-density orbitals (B4, B5) bring the energy closer to the large-space result than B1 by 23 to 36% in 16O at e_small 8 and 10 (at most 78 keV for EM1.8/2.0), but by less than 10% in 40Ca and 48Ca and at e_small 6, and the 30% criterion in both energy and charge radius is met in 1 of 5 cases for 16O EM1.8/2.0 and in none for calcium; whether the 16O gain is a smaller truncation error or the basis dependence of IMSRG(2) is open. Confidence: calcium EM1.8/2.0 at e_big 10 established, 16O likely, NNLOsat and DN2LOGO394 at e_small 8 open.
+Likely not for soft interactions, open for NNLOsat: for 16O EM1.8/2.0 the lower energy error of the IMSRG(2)-density bases (B5 against B1: 34 to 36% at e_big 12, e_small 8 and 10) is mostly a same-space offset of IMSRG(2) and not a better truncated space, 40Ca and 48Ca show less than 10% for EM1.8/2.0, while for NNLOsat in 16O the IMSRG(2) density shortens the energy step from e_small 6 to 8 by 36 to 39%; the 30% criterion in both energy and charge radius is met in 1 of 5 cases for 16O EM1.8/2.0 and in none for calcium or NNLOsat. Confidence: calcium EM1.8/2.0 at e_big 10 established, 16O likely; the offsets of B4 and B5 are queued.
 
-Table so far: data/table_all.md (all errors and ratios, two references). Missing: B4/B5 at e_small 10 for 40Ca, and B4/B5 for NNLOsat in 16O; all queued.
+Table so far: data/table_all.md (all errors and ratios, two references). Offsets and truncation errors per basis: data/trunc.md. Missing: B4/B5 at e_small 10 for 40Ca, and the equal-space runs of B4/B5; all queued.
 
 ## Supporting findings
 
@@ -10,6 +10,9 @@ Table so far: data/table_all.md (all errors and ratios, two references). Missing
 - F-Q2-003 (likely, checked): 16O EM1.8/2.0, error against B0 at e 14, B5/B1: energy 0.96, 0.64, 0.66 and radius 0.28, 0.65, 0.79 at e_big 12, e_small 6, 8, 10. The criterion is met only at 12 -> 8. Of the 78 keV gain at e_small 8, 58 keV remain at e_small 10, so a basis offset is the main open alternative (runs/Q2/p12s, p10o, p10f).
 
 - F-Q2-004 (likely against B0, open as truncation; checked, wording corrected): 16O at e_big 10, e_small 8, B5/B1 in energy is 0.65, 0.64, 0.64 for EM1.8, EM2.0, EM2.2, so the relative gain does not grow with hardness; the radius ratio falls (0.73, 0.49, 0.37), but not through the density alone (runs/Q2/p10h, p10f).
+
+- F-Q2-005 (@5@): 16O EM1.8/2.0, e_big 12. B1 in the full e 12 space already lies 160.6 keV above B0, and its error at 12 -> 10 is 166.8 keV. B5 at 12 -> 10 lies 52 keV below the untruncated B1. If truncation raises the energy, it explains at most 6 of the 58 keV gain at e_small 10 and at most 26 of the 78 keV at e_small 8 (runs/Q4/same12, runs/Q2/p12s).
+- F-Q2-006 (@6@): NNLOsat in 16O: step 6 -> 8 at e_big 10 B4/B1 = 0.61, B5/B2 = 0.64; error at 8 -> 6 B4/B1 = 0.39 to 0.50 and B5/B2 = 0.58 to 0.62 at hw 12, 14, 16. B4 improves the energy and not the radius of B1, B5 the radius and not the energy. DN2LOGO394: step ratios 0.93 to 1.02 (runs/Q2/p8f, p10f).
 
 - Not a finding yet (derived, unchecked), each basis against itself (data/steps.md): for EM1.8/2.0 the energy step from e_small 6 to 8 is as large for B4/B5 as for B1/B2 (B4/B1 and B5/B2 1.01 to 1.06, in 16O, 40Ca, 48Ca at e_big 10 and in 16O at e_big 12). Only the step from 8 to 10 in 16O is smaller (B4/B1 0.51, B5/B2 0.47, e_big 12); calcium has no such step with B4/B5 yet. The answer depends on e_small and on the nucleus.
 
