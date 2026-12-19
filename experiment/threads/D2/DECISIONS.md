@@ -105,3 +105,7 @@
 - 2026-12-19T00:07Z (cycle 17). The three ca48 jobs listed as finished were already read and checked in cycle 16 (F-D2-017); nothing new to read. Closed at once, as directive 4 asks. No task cards, no checker, no new runs.
 - 2026-12-19T00:07Z. The build job 63410782 of 43f9269 completed, and D1 made it the product for all threads. D1's tests did not use threebody_cut, so USAGE.md now says that c63d4c3 stays the tested build for the cut until set final is read. The final jobs stay queued: they now bear on a build that all threads use.
 - 2026-12-19T00:07Z. No filler for the 30 h gap target: no open check needs further runs, and the directive forbids regular jobs without an open verdict.
+- 2026-12-19T03:20Z (cycle 18). close and final read; F-D2-018, checked, restated as proposed. PLAN.md expected 0 differing flow rows; two frozen-orbital comparisons have one row each with a difference of 1e-9 in ||H||. Accepted, because energies and radii agree in all digits. The cause (rounding) is not shown.
+- products/D2/BUILD stays c63d4c3, because only it ran dE and thesis lists and the projection mode. USAGE.md allows 43f9269 with threebody_cut=occnat.
+- NEXT = done, as directive D2 asks. The charter's criterion is not met to the letter: check 3 against the m-scheme reference passes only for lists without repeated orbits. The failures also occur without a cut (F-D2-007), so more cut runs cannot settle them. The item stays in PARKED.md.
+- No task cards and no new runs: reading by the lead, one nat-checker. No gap queue: the director exempts D2.
