@@ -120,3 +120,6 @@
 82. **The proton and neutron labels in Q1-10-B were swapped;** the CSV header, the script, and a note in the RESULT file are corrected. Found by comparing with `data/mp2_vs_imsrg_occ_e8.csv` (tz-1 is the proton).
 83. **The cards Q1-14-A and Q1-14-B are written now,** so that the first cycle after the gap can dispatch at once.
 84. **F-Q1-009 stays 'likely' and is reworded after its check** (numbers confirmed, first wording not): the order of the interactions is claimed for the occupation only, DN2LOGO394 is named as the exception, and the p1/2 share of the NNLOsat loss is added. No further check, because only the wording narrowed (directive: checkers only for verdicts).
+85. **F-Q1-011 is established** (all numbers confirmed; one digit and two wording points corrected).
+86. **F-Q1-012 stays 'likely' and is reworded after its check:** the title's rule for e_small = emax - 2 and the statement on the median angle were wrong; the effect of the orbit order and the EM1820 shares are added. It is checked again as part of the final ANSWER, when the emax 12 rows of the hard interactions are in it.
+87. **NEXT = jobs.** Everything left needs the emax 12 runs of the gap queue.
