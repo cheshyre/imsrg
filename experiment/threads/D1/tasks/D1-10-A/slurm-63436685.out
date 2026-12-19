@@ -1,0 +1,2 @@
+OMP_STACKSIZE=[1G] ulimit_s_soft=unlimited hard=unlimited host=nid004114 job=63436685
+child: OMP_STACKSIZE=[1G] ulimit_s=unlimited
