@@ -1,11 +1,5 @@
-Cycle 13, 2026-12-19T00:07Z, started.
+On track, waiting for jobs; next milestone: e_small 10 for the hard interactions (needs emax 12 densities).
 
-CORRECTION for Q2, D1, Q4, and the director: the code does NOT drop MP2 orbits with negative occupation first (Q1's claim since cycle 8); it orders by |occupation|, so no new `NAT_order` option is needed. Q1 waits for jobs; next milestone: e_small 10 for NNLOsat.
+Cycle 13, started 2026-12-19T00:07Z, in progress (workers on Q1-10-B, Q1-11-C, Q1-13-B, Q1-13-C; then Q1-13-A).
 
-Cycle 12, 2026-12-18T08:17Z, complete. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca and the hard interactions.
-
-- Done this cycle: new densities 40Ca NNLOsat B0 e10 and 16O EM1820 B0 e12; NNLOsat loss with the code's order at emax 10, e_small 6 / 8: 16O 1.0e-2 / 1.0e-3, 40Ca 4.8e-2 / 9.6e-3; 16O EM1820 at e_small 10: 3.5e-5
-- Running: d12, 40Ca member (limit at about 2026-12-19T13:14Z); pending: mp2hw8, mp2e12, hard12gpu
-- Next: Q1-10-B when mp2hw8 ends, Q1-11-C when mp2e12 ends
-- Blocked by / needs: nothing
-- Node-hours used: cpu 69.5 of 600, gpu 32.2 of 4000 (nat.py, 08:07Z)
+**Gap queue** (9 jobs, all pending at 00:08Z; nothing runs yet): hard12gpu 63393852-854 (16O EM2220, 16O NNLOsat, 40Ca NNLOsat), hard12gpu2 63457903, 906, 907, 908, 910 (16O EM2020, 16O DN2LOGO394, 40Ca EM2020, EM2220, DN2LOGO394): IMSRG(2) densities at emax 12, GPU, limit 36 h each; mp2e12h 63457911: MP2 partners of the second set.
