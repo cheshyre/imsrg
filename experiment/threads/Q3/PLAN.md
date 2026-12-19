@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 12, hour 35. Splitting: the step (4,8) -> (4,12) is robust (3%), values are uncertain by up to 0.3 MeV (F-Q3-012). At e_big 8 only (4,8) -> (4,9) differs by more than 0.01 MeV between the bases (F-Q3-013). (6,12) at e8 gives -0.419 MeV in B2 and +0.165 in B0. The e_big-14 series with the IMSRG(2) density is prepared; the verdict needs its matched pairs (B4/B1, B5/B2) at (6,9) and (6,12).
+Cycle 13, hour 37 (no new results since cycle 12). Splitting: the step (4,8) -> (4,12) is robust (3%), values are uncertain by up to 0.3 MeV (F-Q3-012). At e_big 8 only (4,8) -> (4,9) differs by more than 0.01 MeV between the bases (F-Q3-013). (6,12) at e8 gives -0.419 MeV in B2 and +0.165 in B0. The e_big-14 series with the IMSRG(2) density is queued; the verdict needs its matched pairs (B4/B1, B5/B2) at (6,9) and (6,12).
 
 ## Hypotheses under test
 
@@ -31,8 +31,8 @@ Cycle 12, hour 35. Splitting: the step (4,8) -> (4,12) is robust (3%), values ar
 11. Cycle 10 (done): F-Q3-010 (frozen-HF14 control), F-Q3-011 (B0 (6,12)), e_big-10 runs resubmitted (Q3-10-A), cost map rows (Q3-10-B).
 11b. Cycle 11 (now): B1x10/B2x10 e4 (4,12) collected; calibration of the n(1-n) three-body cut submitted (q3-cut1, Q3-11-A), because every open question waits for a converged three-body truncation.
 11c. Reading q3-cut1 (criteria fixed before the runs): (i) controls c0-* must equal -125.959297 (B2x8) and -126.013516 MeV (B5x8) within 1e-5, else stop using the cut; (ii) printed elements must equal data/cut_counts_cycle11.csv; (iii) error = E(cut) - E(uncut) at (4,12): uncut B1x8 -126.518944, B2x8 -126.521099, B4x8 -126.502679, B5x8 -126.542875; (6,9): B2x8 -126.269064, B5x8 -126.303307; (iv) the cut is usable at the largest eps with |error| <= 0.01 MeV in all four bases and at (6,9); then run e6 (6,15) and (6,18) with it in B1/B2/B4/B5; (v) compare the bases by error against stored elements, not at equal eps (B4/B5 keep 1.1 to 2.7 times more elements than B1/B2 at equal eps from 1e-5 to 1e-8): this is the charter's question for the three-body truncation. If no eps passes, keep the existing truncations.
-12. Cycle 12 (now): splitting test and clean step evaluated; q3-l4, q3-l4-xl6, q3-l4-xl8, q3-cut2 prepared (cards Q3-12-A, Q3-12-B).
-12b. Next cycle, first action: submit q3-l4, q3-l4-xl6, q3-cut2, q3-l4-xl8 (commands in STATUS.md), if they are still refused, set NEXT to a time 2 h later, before 08:00Z.
+12. Cycle 12 (done): splitting test and clean step evaluated; q3-l4, q3-l4-xl6, q3-l4-xl8, q3-cut2 prepared (cards Q3-12-A, Q3-12-B).
+12b. Cycle 13 (done): q3-l4, q3-l4-xl6, q3-cut2, q3-l4-xl8 submitted (63462766, 63462768, 63462770, 63462771).
 13. After the gap, read in this order: (a) q3-l4 i2 runs of B4x14/B5x14: ReadDensityMatrix entries > 0, skipped 0, trace 16, a Core Energy line, energies close to B4x10/B5x10; if this fails, all B4x14/B5x14 runs are void; (b) q3-cut1 by item 11c; (c) q3-cut2 against q3-l3p5-m, and c1e-8-n7-O16-B2-e6-t6-E12 against -126.960082 MeV; (d) matched pairs at (6,9) and (6,12); (e) q3-n7t6-xl.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
 15. 40Ca N7 only if 16O shows a difference between the bases.
@@ -78,10 +78,10 @@ Cycle 12, hour 35. Splitting: the step (4,8) -> (4,12) is robust (3%), values ar
 | q3-cut1 | n(1-n) cut calibration, e_big 8, e6: (4,12) B1/B2/B4/B5 at eps 1e-6/1e-7/1e-8, (6,9) B2/B5 at 1e-7, uncut (4,8) B2/B5 as build control | 16 | cpu-4x32, 02:45:00 | <= 11 | submitted cycle 11 (63411155 to 63411158) |
 | q3-spl-n7 | Omega splitting test, e_big 8, B2/B5 e6 (4,8),(4,12), omega_norm_max 0.125 and 50000 | 8 | cpu-4x32, 04:00:00 | <= 8 | submitted cycle 8 (63399060, 63399061, 63399063) |
 | q3-spl-i2 | its IMSRG(2) partners e4/e6 | 8 | cpu-8x16, 00:45:00 | <= 0.75 | submitted cycle 8 (63399060, 63399061, 63399063) |
-| q3-l4 | e_big 14, B4x14/B5x14 (e_dens 12) and missing B1: i2 e4-10, N7 (4,12), (6,9), (4,9), (4,10); 2 runs without splitting at e4 | 37 | chain.py, 40:00:00 | <= 40 | prepared cycle 12, see STATUS.md |
-| q3-l4-xl6 | (6,12) e6 B1/B4x14/B5x14; B2 with the cut 1e-8 (control) | 4 | chain.py, 40:00:00 | <= 40 | prepared cycle 12 |
-| q3-l4-xl8 | (6,12) e8 B1/B4x14/B5x14, e10 B0 | 4 | chain.py, 48:00:00 | <= 48 | prepared cycle 12 |
-| q3-cut2 | (6,12) e6 x10 bases with the n(1-n) cut at 1e-7 and 1e-8 | 8 | chain.py, 36:00:00 | <= 36 | prepared cycle 12 |
+| q3-l4 | e_big 14, B4x14/B5x14 (e_dens 12) and missing B1: i2 e4-10, N7 (4,12), (6,9), (4,9), (4,10); 2 runs without splitting at e4 | 37 | chain.py, 40:00:00 | <= 40 | submitted cycle 13 (63462766) |
+| q3-l4-xl6 | (6,12) e6 B1/B4x14/B5x14; B2 with the cut 1e-8 (control) | 4 | chain.py, 40:00:00 | <= 40 | submitted cycle 13 (63462768) |
+| q3-l4-xl8 | (6,12) e8 B1/B4x14/B5x14, e10 B0 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 13 (63462771) |
+| q3-cut2 | (6,12) e6 x10 bases with the n(1-n) cut at 1e-7 and 1e-8 | 8 | chain.py, 36:00:00 | <= 36 | submitted cycle 13 (63462770) |
 
 ## Stop rule
 

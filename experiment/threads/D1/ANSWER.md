@@ -8,7 +8,7 @@ Yes for (a), (b), (c), (d): the code writes the MP2 density, reads it back to bu
 | F-D1-002 | Frozen NAT keeps HF holes; the hybrid removes at most 2.6e-4 of norm per orbital | E_Nat = EHF in B3; B3 is 0.0284 MeV below B2 at 14->8 (runs/D1/fno, ref-b12) | yes |
 | F-D1-003 | In truncated IMSRG spaces OccNat3Cut sees occ 0/1 and cuts all of IMSRG(3); NAT_occ_imsrg=true fixes it | D0 (flag off) ||Omega_3|| = 0 at every step; D1 on: kept 1886 of 2099, E0 -121.742968581; D2 (read file) = D1 to 9 decimals (runs/D1/dset) | yes |
 | F-D1-004 | The transform reproduces B1/B2 at equal emax; the one run at different emax read nothing | dE0 = 0 at 9 decimals for X_B1, X_B2 at 8->6; 0 of 190 entries at 8->10 (runs/D1/xform2) | yes |
-| F-D1-005 | The crash after flow step 0 is likely an OpenMP thread stack overflow in LibSci dgemm; OMP_STACKSIZE=1G avoids it | 2 of 2 crashing inputs run with it, same digits as the OpenBLAS build (runs/D1/crashA-D) | yes (status: likely; NN-only inputs) |
+| F-D1-005 | The crash after flow step 0 is likely an OpenMP thread stack overflow in LibSci dgemm; OMP_STACKSIZE=1G avoids it | 2 of 2 crashing inputs run with it, same digits as the OpenBLAS build (runs/D1/crashA-E); control: a 2 MB stack crashes the run also at ulimit -s 8192 (runs/D1/crashG) | yes, except the control crashG (status: likely; NN-only inputs) |
 | F-D1-006 | Q1's 33 B0 densities can be paired with the HO->HF matrices of Q1's MP2 runs | elementwise agreement to 5e-7, radii to 1.6e-9 (data/transform_pairs.csv) | yes |
 | F-D1-007 | An IMSRG(2) density from emax 8 (entries up to e = 6) read at emax 10 gives the known energy; the GPU offload does not run in truncated NAT spaces | dE0 = 0 at 9 decimals at all 125 steps (runs/D1/gset/G_Y_B1_e10_s6) | numbers yes; wording corrected after the check |
 | F-D1-008 | Finished NN+3N runs at emax 10 and 12 without the stack setting are reproducible where a repeat exists | 7 Q4 runs: E0 equal at every step, 16O emax 10 also against a GPU run (data/repeat_pairs.csv) | yes (status: likely) |
@@ -21,7 +21,7 @@ Product: `products/D1/BUILD` = builds/43f9269 since cycle 12 (baseline digits in
 ## What is still open
 
 - Transform: the hybrid (B5) at different emax has no known answer. 43f9269 takes all 33 of Q1's B0 densities (limit 1e-6; two were run); queued tests: e_big 14 (63426646), and densities above the old limit at e_big > e_dens (tset, 63454394).
-- Crash: an exported OMP_STACKSIZE=1G reaches the job, and the stack limit there is unlimited (envcheck 63436685, data/envcheck.csv). That the setting is the reason in crashF stays inferred; crashG (63428847), the 2 MB control, is queued.
+- Crash: an exported OMP_STACKSIZE=1G reaches the job, and the stack limit there is unlimited (envcheck 63436685, data/envcheck.csv). The 2 MB control crashG (63428847) crashed as expected, NN-only. That the setting is the reason in crashF (NN+3N) stays inferred.
 - Perturbative triples: parked by Matthias's steering (2026-12-17); needs a run where Omega is never split. pert_triples_omega=bch exists in 0fb82ab (built, CHECK passed), untested and unused. No D1 claim rests on triples.
 - occ_nat belongs to other orbitals after the re-sort (B1) and the hybrid step (B2) (code reading, and Q4's output); closed by the flag NAT_occ_recompute in build 43f9269 (F-D1-011). It changed no kept triple in the tested case, so its effect on an energy is not shown.
 - D2's parts of 43f9269 (storage cut, radius fix) are tested by D2 (its set final, queued), not by D1.
