@@ -11,6 +11,10 @@ Table so far: data/table_all.md (all errors and ratios, two references). Missing
 
 - F-Q2-004 (likely against B0, open as truncation; checked, wording corrected): 16O at e_big 10, e_small 8, B5/B1 in energy is 0.65, 0.64, 0.64 for EM1.8, EM2.0, EM2.2, so the relative gain does not grow with hardness; the radius ratio falls (0.73, 0.49, 0.37), but not through the density alone (runs/Q2/p10h, p10f).
 
+- Not a finding yet (derived, unchecked), each basis against itself (data/steps.md): for EM1.8/2.0 the energy step from e_small 6 to 8 is as large for B4/B5 as for B1/B2 (B4/B1 and B5/B2 1.01 to 1.06, in 16O, 40Ca, 48Ca at e_big 10 and in 16O at e_big 12). Only the step from 8 to 10 in 16O is smaller (B4/B1 0.51, B5/B2 0.47, e_big 12); calcium has no such step with B4/B5 yet. The answer depends on e_small and on the nucleus.
+
+- Radius ratios mean nothing where an error crosses zero: B2 for EM2.2/2.0 and DN2LOGO394 in 16O at 10 -> 6 (errors +0.0008 and +0.0010 fm). Use the differences in fm in data/table_all.md there.
+
 - Not a finding yet (measured, unchecked), 8 -> 6, B4/B1 in energy against B0 at e 8: 16O EM1.8/2.0 0.91, 16O EM2.0/2.0 0.92, 40Ca NNLOsat 0.91, 40Ca with the other four interactions 0.99 to 1.01. This confirms the director's quick read (runs/Q2/p8b).
 
 ## Inputs established in earlier cycles (not findings)
