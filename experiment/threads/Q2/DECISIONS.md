@@ -89,3 +89,11 @@
 6. **r12 cancelled (63458010) and joined to s10 in one job.** Reason: limit of 90 pending jobs for the study. The limit count is updated only by the driver's pulse, so the combined job was refused at 00:13Z; NEXT = asap to submit it.
 7. **F-Q2-002 raised to established**: the references at e 10 repeat (F-D1-008, F-D1-010).
 8. **No worker cards**: extraction, generator, and submission are a few commands. Two checkers, because both findings carry verdicts; their corrections are applied (F-Q2-004 was not confirmed in its first wording).
+
+## Cycle 10, 2026-12-19T02:07Z
+
+1. **s10-all submitted (63462775, shared, 128 CPUs, 14 h) after Q3's four jobs** (63462766 to 63462771) were seen in the queue, as the director's item 0 asks. The job holds ns10, s10 and r12, in this order.
+2. **Magnus-scheme control ns10 added** (directive Q2.1): the 6 runs asked for, plus B1, B2, B4, B5 at 10 -> 10 without splitting. Reason for the 4 extra runs: they give the truncation error T(B) in the same scheme, and the set stays far below the limit of 4 node-hours (about 1, estimated from the wall times of p10o, p10f and ref12).
+3. **ns10 uses build 43f9269 for all 10 runs; the default partners are older builds** (e8c2cef, 1e46cfc). The arguments differ only in omega_norm_max and names (the generator copies them).
+4. **The limit is 14 h instead of 12 h**, for the added runs.
+5. **No worker cards and no checker.** Reason: no run finished since cycle 9; the one table (data/steps.md) is arithmetic on checked energies and carries no verdict.
