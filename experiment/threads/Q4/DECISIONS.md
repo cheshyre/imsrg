@@ -75,3 +75,4 @@
 - cycle 12: b45 does not wait for D1's gate jobs (63454394, 63426646). Reason: if a gate failed or were late, a dependent set would never start in the gap; D1's USAGE.md allows queuing without it. The gates are read before any b45 number is used.
 - cycle 12: extract.py labels runs with a read density B4/B5h/B5f (IMSRG) or B1d/B2d/B3d (MP2). Reason: without this they would appear as B1/B2/B3.
 - cycle 12: The lead did extraction, run set, and submission itself; no task cards. Reason: each step was a few commands.
+- cycle 12: F-Q4-014 and F-Q4-015 checked: numbers confirmed, wording corrected; no second check. Reason: the corrections follow the checkers' reports, and same12h, hard12, and ca40h will extend both findings.

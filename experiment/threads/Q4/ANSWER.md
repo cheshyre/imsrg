@@ -20,7 +20,7 @@ Verdicts for EM1.8/2.0: H1 supported, H2 supported (Gram-Schmidt removes at most
 | F-Q4-012 | 16O, hard: the B1/B2/B3 differences hardly depend on the frequency (NNLOsat hw 12 to 16, below 90 keV; DN2LOGO394 hw 12 to 20, same signs), so frequency does not separate the bases at es 8 | NNLOsat B2-B1 +1987 to +2073 keV (es 6), +1423 to +1506 keV (es 8); DN2LOGO394 +61 to +88 keV (es 6), -61 to -64 keV (es 8), all bases within 90 keV | numbers yes, 2026-12-18; wording corrected after the checks, not rechecked |
 | F-Q4-013 | Equal spaces (8 -> 8), no truncation: B2 and B3 agree closely; B1 differs from them, by MeV for NNLOsat; all natural bases lie above HF except B1 for NNLOsat | B3-B2 at most 1 keV (EM1.8/2.0, EM2.0/2.0, DN2LOGO394), 4 (EM2.2/2.0), 18 / 30 keV (NNLOsat 16O / 40Ca); B2-B1 -206 to -20 keV (softer), +1.05 / +3.88 MeV (NNLOsat); B2-B0 +134 to +976 keV | numbers yes, 2026-12-18; wording corrected after the check, not rechecked |
 | F-Q4-014 | es 10, e_big 14: the B2-B1 gap of 16O NNLOsat does not close; B2 and B3 are close; the runs with the stack setting repeat the old digits | B2-B1 +1477 keV (NNLOsat), -71 (DN2LOGO394); B3-B2 +21 / -0.3 keV (hard), -0.5 / -26 / -25 keV (16O/40Ca/48Ca soft) | numbers yes, 2026-12-19; wording corrected after the check, not rechecked |
-| F-Q4-015 | Signed instead of absolute occupation ordering does not repair B2 for NNLOsat | B2 +0.68 / +2.92 MeV, B1 -0.96 / +0.93 MeV (es 6/8); soft at most 11 keV | check running, 2026-12-19 |
+| F-Q4-015 | Signed instead of absolute occupation ordering does not repair B2 for NNLOsat | B2 +0.68 / +2.92 MeV, B1 -0.96 / +0.93 MeV (es 6/8); soft at most 11 keV | numbers yes, 2026-12-19; wording corrected after the check, not rechecked |
 
 ## What is still open
 
