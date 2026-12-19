@@ -78,3 +78,14 @@
 5. **p8b, p10h and p10hca are not resubmitted**: their IMSRG spaces are e_small <= 8, below the class of products/D1/CRASH.md.
 6. **Time limits**: 48Ca 5:15 for three rounds (59 min with 32 threads at e_small 10 in runs/Q4/h4, about 90 min with 21 threads, derived); 40Ca 3:30 for two rounds.
 7. **No worker cards and no finding this cycle.** Reason: the only newly completed job is the build; there is no new physics output to extract.
+
+## Cycle 9, 2026-12-19T00:07Z
+
+1. **A second measure next to the charter's ratio: the truncation error within each basis**, T(B) = E(B, e_small) - E(B, e_small = e_big). Reason: the same-space offset of IMSRG(2) (F-Q4-013) is as large as the errors at e_small 8 and 10, and B1 for NNLOsat lies below B0, so |error against B0| alone cannot separate the bases. The charter criterion stays as it is and is reported too.
+2. **Equal-space sets added** (s8im, s10, s12im) for this measure.
+3. **Build 43f9269 for all new sets, without waiting for D1's gates** (63454394, 63426646). Reason: D1 allows it (USAGE.md), and a dependency on a failed gate would cancel the gap queue. The gates are read before the p14 results are used.
+4. **e_big 14 sets at e_dens 8, 10, 12 as full sweeps** (steering: no pilots before the gap). All go to the shared queue as half-node jobs.
+5. **Frozen set** (directive Q2.4): the code accepts NAT_frozen with NAT_density_file (read in src/HFMBPT.cc at 43f9269: DiagonalizeRho uses the density that was read). The first run of fr8 tests it: B3 from the MP2 density file must equal B3. fr10 does not wait for this test, because the pending queue is slow.
+6. **r12 cancelled (63458010) and joined to s10 in one job.** Reason: limit of 90 pending jobs for the study. The limit count is updated only by the driver's pulse, so the combined job was refused at 00:13Z; NEXT = asap to submit it.
+7. **F-Q2-002 raised to established**: the references at e 10 repeat (F-D1-008, F-D1-010).
+8. **No worker cards**: extraction, generator, and submission are a few commands. Two checkers, because both findings carry verdicts; their corrections are applied (F-Q2-004 was not confirmed in its first wording).

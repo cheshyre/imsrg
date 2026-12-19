@@ -1,0 +1,16 @@
+run_dir,interaction,nucleus,basis,hw,e_big,e_small,rc,E_HF,E_imsrg2,Rp2,Rn2,Rch,wall_s,maxrss_gb
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/dn2logo394_o16_B4_eb10_es6,dn2logo394,O16,B4,16,10,6,0,-69.4730993,-125.263726,6.371947,6.266009,2.64510,748.4,29.23
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/dn2logo394_o16_B5_eb10_es6,dn2logo394,O16,B5,16,10,6,0,-69.4730993,-125.256112,6.405281,6.292484,2.65139,771.0,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em1820_ca40_B4_eb10_es6,em1820,Ca40,B4,16,10,6,0,-247.0512860,-334.212832,10.229563,9.972980,3.29457,803.9,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em1820_o16_B4_eb10_es6,em1820,O16,B4,16,10,6,0,-90.3088825,-126.599026,5.995469,5.898141,2.57295,630.1,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em1820_o16_B4_eb10_es8,em1820,O16,B4,16,10,8,0,-90.3088825,-127.025014,6.011050,5.913602,2.57598,815.1,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em1820_o16_B5_eb10_es6,em1820,O16,B5,16,10,6,0,-90.3088825,-126.580941,6.008711,5.908302,2.57552,633.7,29.23
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em1820_o16_B5_eb10_es8,em1820,O16,B5,16,10,8,0,-90.3088825,-127.039780,6.009902,5.912044,2.57575,743.4,29.18
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2020_o16_B4_eb10_es6,em2020,O16,B4,16,10,6,0,-75.1702981,-121.525325,6.072271,5.972758,2.58783,721.3,29.23
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2020_o16_B4_eb10_es8,em2020,O16,B4,16,10,8,0,-75.1702981,-122.401499,6.101467,6.001520,2.59347,923.0,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2020_o16_B5_eb10_es6,em2020,O16,B5,16,10,6,0,-75.1702981,-121.490787,6.105670,6.000361,2.59428,784.2,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2020_o16_B5_eb10_es8,em2020,O16,B5,16,10,8,0,-75.1702981,-122.444356,6.110287,6.009011,2.59517,939.2,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2220_o16_B4_eb10_es6,em2220,O16,B4,16,10,6,0,-61.3226839,-117.582734,6.122079,6.021871,2.59744,713.8,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2220_o16_B4_eb10_es8,em2220,O16,B4,16,10,8,0,-61.3226839,-119.126567,6.167904,6.066920,2.60624,928.1,29.22
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2220_o16_B5_eb10_es6,em2220,O16,B5,16,10,6,0,-61.3226839,-117.513893,6.185377,6.075487,2.60959,771.3,29.20
+/pscratch/sd/h/heinzm/nat-study/runs/Q2/p10f/em2220_o16_B5_eb10_es8,em2220,O16,B5,16,10,8,0,-61.3226839,-119.225738,6.192465,6.088652,2.61095,889.3,29.20
