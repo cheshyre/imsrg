@@ -11,7 +11,8 @@ Columns and the source of each:
  nucleus                  args "reference=" (e.g. O16)
  basis                    args "basis=": HF -> B0; NAT -> B1; NAT with
                           NAT_frozen=true -> B3; NAT with
-                          use_HF_reference_in_NAT=true -> B2
+                          use_HF_reference_in_NAT=true -> B2. With NAT_density_file:
+                          IMSRG(2) density -> B4/B5h/B5f, MP2 density -> B1d/B2d/B3d
  emax, emax_imsrg         args "emax=", "emax_imsrg=" (emax_imsrg empty for HF)
  NAT_order                args "NAT_order=" (empty if absent)
  rc                       file rc (or meta.txt "exit=")
@@ -93,6 +94,9 @@ def parse_run(d, setname):
         r["basis"] = "B3"
     elif b == "NAT":
         r["basis"] = "B2" if a.get("use_HF_reference_in_NAT", "").lower() == "true" else "B1"
+    dens = a.get("NAT_density_file", "none")
+    if dens != "none":  # density read from a file: IMSRG(2) -> B4/B5h/B5f, MP2 at other e_dens -> B1d/B2d/B3d
+        r["basis"] = r["basis"] + "d" if "MP2_OBDM" in dens else {"B1": "B4", "B2": "B5h", "B3": "B5f"}[r["basis"]]
     r["emax"] = a.get("emax", "")
     r["emax_imsrg"] = a.get("emax_imsrg", "")
     r["NAT_order"] = a.get("NAT_order", "")
