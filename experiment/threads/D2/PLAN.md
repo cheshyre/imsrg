@@ -6,7 +6,7 @@ Can every three-body truncation (emax_3body/E3max, thesis occupation metric, n(1
 
 ## Where we are
 
-All planned sets are read. Checks 1, 2, 4 and 5 pass, check 3 in part (ANSWER.md). The thread is closed in cycle 18.
+All planned sets are read. Checks 1, 2, 4 and 5 pass, check 3 in part (ANSWER.md). The thread was closed in cycle 18; cycle 19 confirmed it and added nothing.
 
 ## Hypotheses under test
 

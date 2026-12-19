@@ -97,3 +97,11 @@
 3. **ns10 uses build 43f9269 for all 10 runs; the default partners are older builds** (e8c2cef, 1e46cfc). The arguments differ only in omega_norm_max and names (the generator copies them).
 4. **The limit is 14 h instead of 12 h**, for the added runs.
 5. **No worker cards and no checker.** Reason: no run finished since cycle 9; the one table (data/steps.md) is arithmetic on checked energies and carries no verdict.
+
+## Cycle 11, 2026-12-19T04:07Z
+
+1. **No new jobs.** Reason: the director's directive allows nothing more from Q2 before the gap, and 19 jobs are queued.
+2. **Q4's 12 -> 12 runs are used although their job (63408269) is still running.** Reason: each run used has rc 0, a Core Energy line, and a converged flow.
+3. **tools/trunc.py replaces the separate tables for offsets.** Reason: table.py does not know e_dens and would mix the e_dens 8, 10, 12 runs of p14; trunc.py keeps them apart and drops runs whose density check fails.
+4. **The charter ratio stays in the tables, but the verdict rests on T(B).** Reason: F-Q2-005, the B1 error at e_small 10 is almost all offset. For NNLOsat at 10 -> 8 no ratio is quoted, because the sign of the error changes with the reference (B0 at e 10 or e 12).
+5. **No worker cards.** Reason: extraction with existing tools is a few commands. Two checkers, because both findings carry verdicts.

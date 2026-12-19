@@ -59,3 +59,5 @@ run_dir,interaction,nucleus,basis,hw,e_big,e_small,rc,E_HF,E_imsrg2,Rp2,Rn2,Rch,
 /pscratch/sd/h/heinzm/nat-study/runs/Q4/intb0/nnlosat_o16_B0_e8,nnlosat,O16,B0,16,8,,0,-41.2778798,-120.993523,6.621419,6.513591,2.69184,267.2,8.63
 /pscratch/sd/h/heinzm/nat-study/runs/Q4/ref14ca/em1820_ca40_B0_e14,em1820,Ca40,B0,16,14,,134,,,,,,1253.2,80.59
 /pscratch/sd/h/heinzm/nat-study/runs/Q4/ref14ca/em1820_ca48_B0_e14,em1820,Ca48,B0,16,14,,139,,,,,,1274.9,80.59
+/pscratch/sd/h/heinzm/nat-study/runs/Q4/same12/dn2lo394_o16_B0_e12,DN2LOGO394,O16,B0,16,12,,0,-69.4951127,-126.240321,6.409808,6.302222,2.65225,5210.0,59.95
+/pscratch/sd/h/heinzm/nat-study/runs/Q4/same12/nnlosat_o16_B0_e12,NNLOsat,O16,B0,16,12,,0,-41.5565722,-124.375157,6.522263,6.411822,2.67336,5489.0,59.95
