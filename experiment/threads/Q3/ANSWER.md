@@ -1,9 +1,11 @@
-Open: whether IMSRG(2)-density orbitals (B4/B5) make the IMSRG(3)-N7 correction converge faster than MP2 orbitals is not decided, because no three-body truncation is converged yet (from (6,9) to (6,12) the 16O correction at e_small 6 moves by -0.48 MeV in B0 and -0.54 MeV in B2, F-Q3-008, F-Q3-011) and the e_big-10 B4/B5 runs had to be resubmitted; at e_big 8, B4/B5 give the same e_small steps as MP2 orbitals (F-Q3-006) and 4 to 13% smaller steps in the three-body truncation from (4,8) on, which does not show faster convergence (F-Q3-007). At fixed three-body space the correction is flat in e_small up to 10 with MP2 orbitals (B2) and not with HF orbitals (F-Q3-005, F-Q3-009), and freezing HF orbitals at emax 14 does not make it flat (F-Q3-010). The answer rests on IMSRG(3)-N7 only (steering of 2026-12-17). Confidence: open.
+Open: whether IMSRG(2)-density orbitals (B4/B5) make the IMSRG(3)-N7 correction converge faster than MP2 orbitals is not decided, because no three-body truncation is converged: (6,9) -> (6,12) still moves the 16O correction by about -0.54 MeV in B2 at e_small 6 and 8 (F-Q3-008, F-Q3-013). At e_big 8, B4/B5 give the same e_small steps as MP2 orbitals (F-Q3-006), and their truncation steps are 6 to 7% smaller in (4,8) -> (4,9), with no other step differing by more than 0.01 MeV (F-Q3-013). Values of the correction carry a scheme uncertainty of up to 0.3 MeV from the Omega splitting; the tested step (4,8) -> (4,12) changes by 3% (F-Q3-012). Flatness of the MP2 basis in e_small at fixed three-body space is not a payoff (F-Q3-010). The answer rests on IMSRG(3)-N7 only (steering of 2026-12-17). Confidence: open.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-Q3-013 | e_big 8, e6: only (4,8) -> (4,9) differs by more than 0.01 MeV (6 to 7% smaller in B4/B5); new (6,12) at e8 | (4,9)->(6,9): +0.102/+0.101/+0.104/+0.099 MeV (B1x8/B4x8/B2x8/B5x8); dE_N7 (6,12) e8: B0 +0.165, B2 -0.419 MeV | yes (2026-12-19: numbers confirmed, first headline not; restated) |
+| F-Q3-012 | Omega splitting: 0.25 and 0.125 agree; no split shifts dE_N7 by 0.3 MeV; the step (4,8) -> (4,12) changes by 3% | (4,8): B2x8 +0.423/+0.423/+0.736, B5x8 +0.405/+0.404/+0.683 MeV (0.25/0.125/none) | yes (2026-12-19; narrowed) |
 | F-Q3-011 | e6: B0 moves by -0.479 MeV from (6,9) to (6,12), by +0.020 from (4,12) to (6,12); at (6,12) dE_N7 is +0.081 (B0), -0.414 MeV (B2) | see claim | yes (2026-12-18; signs not established as physics: Omega splitting) |
 | F-Q3-010 | control: HF orbitals frozen at emax 14 do not give a flat dE_N7 at (4,12) | +0.046/+0.120/+0.167 MeV (e4/e6/e8); B2 -0.115/-0.131/-0.131 | yes (2026-12-18; narrowed: freezing alone not sufficient) |
 | F-Q3-009 | at (6,9) B2 dE_N7 steps <= 0.003 MeV per +2 e_small (6 to 10), B0 -0.027 and -0.017 MeV; fixed, unconverged three-body space | B0 +0.560/+0.533/+0.516, B2 +0.124/+0.122/+0.125 MeV (e6/e8/e10) | yes (2026-12-18; B0 drift direction depends on the truncation) |
@@ -16,18 +18,15 @@ Open: whether IMSRG(2)-density orbitals (B4/B5) make the IMSRG(3)-N7 correction 
 | F-Q3-004 (triples, not used: steering) | no-split triples -3.4 to -4.6 MeV in 16O scale with ||Omega||^2 (artifact likely); no consistent B0/NAT difference in e_small steps; no-split E(IMSRG2) shifted 0.29-0.45 MeV | steps e4->6/e6->8: B0 -0.84/-0.24, B2 -1.02/-0.21 MeV | yes (2026-12-17) |
 | F-Q3-003 (triples, not used: steering) | printed perturbative triples use only the last Magnus Omega piece (established) | value = -(0.9-1.5) x ||Omega_last||^2 in all 24 runs | yes (2026-12-17) |
 
-Numbers: measured energies, derived differences; tables data/n7_correction_cycle11.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
+Numbers: measured energies, derived differences; tables data/n7_correction_cycle12.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
 ## What is still open
 
-- e_big dependence with MP2 orbitals (cycle 11; measured energies, derived differences; not checked by a second agent): dE_N7 at e4 (4,12) is -0.099/-0.099/-0.099 MeV in B1 and -0.118/-0.115/-0.115 MeV in B2 at e_big 8/10/14 (q3-l3p-m, q3-l3p3-m, q3-n7t2-nat; data/n7_correction_cycle11.csv). Whether B4/B5 are as insensitive waits for q3-l3n3-m.
-- Three-body cut by natural occupations, prod n(1-n) >= eps (D2 build c63d4c3): the predicted kept share at e6 (6,12) is 3.7% (B2x8) and 6.7% (B5x8) at eps 1e-7, 21% and 31% at 1e-8 (derived with D2's count3b.py, data/cut_counts_cycle11.csv). Its error in dE_N7 is not known yet; q3-cut1 measures it in B1x8/B2x8/B4x8/B5x8 against uncut runs. If it is small, (6,15) and (6,18) become affordable.
-- Convergence at emax_3body_imsrg 6: one (6,15) run (q3-n7t6-xl, B2 e6) tests whether (6,12) is enough.
-- Omega splitting: dropping the split moves E(IMSRG(2)) by -0.29 to -0.45 MeV in 16O (F-Q3-004), as large as dE_N7. Whether dE_N7 and its steps are stable against it is untested; q3-spl-n7/i2 tests it at e_big 8 (B2x8, B5x8) with omega_norm_max 0.125 and without splitting (default 0.25).
-- e_small 10 at (4,12): B0 +0.170 MeV (step +0.033 from e8), B2 -0.130 MeV (step +0.001) (F-Q3-005 addendum, checked).
-- Running: (6,12) at e8 in B0/B2 (q3-n7t4-xl). Pending: clean step (4,9) -> (6,9) (q3-n7t5-p/b).
-- Level 3 (pilot because e_big < 14; gate G2 is met, F-Q2-001): the e_big-10 runs B4x10/B5x10 stopped without a flow (density trace off by 1.05e-8, limit 1e-8; rc 0). They are resubmitted (63408427-32, 63408434, 63408436) with a density multiplied by 16/trace (q3-l3n3-s/m, q3-l3p3-l, q3-l3p4-*, q3-l3p5-m). B4/B5 at e_big 14 is blocked on D1's transform for e_big > e_dens (test xform3 queued).
-- Triples: removed from Q3's comparison by steering (2026-12-17); parked (PARKED.md P2).
+- B4/B5 at e_big 14 with the density at e_dens 12: prepared, queue state in STATUS.md (q3-l4, q3-l4-xl6, q3-l4-xl8).
+- e_big dependence with MP2 orbitals: the step e4 -> e6 of dE_N7 at (4,12) is -0.028/-0.023 MeV in B1 at e_big 8/10 and -0.021/-0.016/-0.016 MeV in B2 at 8/10/14 (derived, data/n7_correction_cycle12.csv, not checked). B4x10/B5x10 partners exist (q3-l3n3-s: the normalised density reproduces the known e_big-8 energies to 1e-6 MeV); their N7 runs are pending.
+- (6,12) and beyond: one (6,15) run (q3-n7t6-xl, B2 e6) is running. It will probably reach its 48 h limit before it converges.
+- Three-body cut by prod n(1-n) >= eps: at eps 1e-7 and 1e-8 the list holds the same elements at e3max_imsrg 12, 15 and 18 (derived, data/cut_counts_cycle12.csv), so a cut run at (6,12) stands for the full emax_3body_imsrg 6 space within the cut. Its error is not known; q3-cut1 and q3-cut2 measure it.
+- Splitting dependence of the e_small step: two runs in q3-l4.
 
 ## For the new production code
 

@@ -29,7 +29,7 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 
 - A partial thesis list at emax_3body 4 is not tested (thesis 1e-6 keeps everything there); it is at emax_3body 3 (F-D2-015).
 - Nuclei with N != Z: the one 48Ca pair agrees, but its list is nearly full (F-D2-017). A stronger list (34% of the elements) and a frozen-orbital pair are queued: set close.
-- The merged build 43f9269 contains the cut but is not built yet; repeats of the cut runs on it are queued: set final.
+- The merged build 43f9269 (D1's product for all threads since 2026-12-18) contains the cut, is built and passed D1's tests with the cut off (F-D1-011); the storage cut itself has not been run on it yet. Repeats of the cut runs are queued: set final.
 - Is the fixed radius itself right? s = j cannot show it, both sides share the scratch path. The one-Omega run (nosplit) is a different approximation and cannot decide it (F-D2-012 addendum). With Omega split and kept in memory, Rp2 is the same (memomega, F-D2-017), so the scratch path is right in that case; the splitting dependence stays (parked).
 - Check 3, which reference proves what: the m-scheme reference (independent code) covers 6 of 7 commutators and only lists without repeated orbits (F-D2-007, F-D2-010). The projection reference covers all 7 and lists with repeated orbits (F-D2-011), but it uses the same J-scheme code on both sides, so it shows that the cut is consistent, not that the commutator is correct. comm330ss rests on the projection reference alone (6 lists with nonzero output, 3 of them 16O at e3max 6).
 - The E3max kept-list crash is fixed in unit_test (F-D2-010) and in imsrg++ (F-D2-013).

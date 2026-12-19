@@ -68,3 +68,11 @@
 - cycle 11: The F-Q4-008 rule "same8 decides" is replaced: the checker showed that equal spaces at emax 8 make truncation the likely cause of B3-B2, not a proven one.
 - cycle 11: F-Q4-013 checked: numbers confirmed, title and four statements replaced by the checker's wording; no second check. Reason: same12 and same12h will change the finding.
 - cycle 11: The lead did extraction and submission itself; no task cards. Reason: each step was a few commands.
+- 2026-12-19 cycle 12: The pending sets at es >= 10 stay queued. Reason: hard10 shows that the stack setting works (12 of 12 converged, repeats identical).
+- cycle 12: Submitted b45 (48 runs, 12 jobs, cpu-4x32, 2:30 h, 30 node-hours limit, build 43f9269, OMP_STACKSIZE=1G): B4, B5 hybrid (B5h), and B5 frozen (B5f) at e_big 14 from Q1's densities at e_dens 10. Reason: charter level 2 and the steering ask for it, D1 released the transform on 2026-12-18, and no thread has B4/B5 at e_big 14 (Q2 has e_big = e_dens; checked in its plan and job list). Directive Q4.6 is met: hard10, same8, and h5sgn are read.
+- cycle 12: b45 includes MP2 densities at e_dens 10 for NNLOsat (B1d/B2d/B3d). Reason: B4 against the old B1 changes both the density type and the space of the density; the control separates them. NNLOsat only, because there the choice matters most.
+- cycle 12: b45 has es 6 and 8, not 10. Reason: at es 10 the MP2 bases B2 and B3 already agree within 26 keV, so a density effect would be hard to see.
+- cycle 12: b45 does not wait for D1's gate jobs (63454394, 63426646). Reason: if a gate failed or were late, a dependent set would never start in the gap; D1's USAGE.md allows queuing without it. The gates are read before any b45 number is used.
+- cycle 12: extract.py labels runs with a read density B4/B5h/B5f (IMSRG) or B1d/B2d/B3d (MP2). Reason: without this they would appear as B1/B2/B3.
+- cycle 12: The lead did extraction, run set, and submission itself; no task cards. Reason: each step was a few commands.
+- cycle 12: F-Q4-014 and F-Q4-015 checked: numbers confirmed, wording corrected; no second check. Reason: the corrections follow the checkers' reports, and same12h, hard12, and ca40h will extend both findings.

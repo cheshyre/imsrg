@@ -1,9 +1,10 @@
-Waiting for jobs: no three-body truncation is converged yet, so the comparison of IMSRG(2)-density and MP2 orbitals stays open; next milestone is the hour-192 verdict table.
+Gap queue (existing jobs are pending or running; four new jobs wait for queue places. REQUEST TO THE DIRECTOR: nat.py refuses them, 90 jobs pending over all threads, limit 90; needed are four places or a higher max_pending_jobs):
+- Queued: q3-n7t6-xl 63398872 (running, (6,15) B2 e6); q3-l3n3-m 63408428, q3-l3p3-l 63408429, q3-l3p4-s/m/l 63408430-32, 63408434 (B4/B5 against B1/B2 at e_big 10, up to (6,9)); q3-l3p5-m 63408436 (36 h, the same at (6,12)); q3-cut1 63411155-58 (error of the n(1-n) cut).
+- NOT queued yet, scripts ready in runs/Q3/<set>/chain.sh: q3-l4 (40 h, e_big 14 with B4/B5 up to (6,9)), q3-l4-xl6 (40 h, (6,12) e6), q3-cut2 (36 h, cut at (6,12)), q3-l4-xl8 (48 h, (6,12) e8). Submit with `nat.py submit --thread Q3 --name <set> --time <HH>:00:00 <chain.sh>`.
+- The steering minimum is met without them: q3-n7t6-xl runs until about 2026-12-20T12:00Z and q3-l3p5-m requests 36 h. The four sets hold the e_big-14 series for the final table, so the next cycle submits them first (order as listed).
+- Read first after the gap: PLAN.md item 13 (first the i2 runs of B4x14/B5x14 in q3-l4: trace, skipped 0, Core Energy; if they fail, all B4x14/B5x14 runs are void).
 
-Cycle 11, 2026-12-18T09:19Z. Done criteria met: 1 of 2 (products/Q3/N7_COSTS.md).
-- Done: B1x10/B2x10 e4 (4,12) collected: dE_N7 -0.099/-0.115 MeV, within 0.003 MeV of e_big 8 and 14 (not checked by a second agent). No new finding.
-- Submitted: q3-cut1 (63411155 to 63411158, 16 runs, 11 node-h): error of D2's n(1-n) three-body cut against known uncut energies at e_big 8, e_small 6. Predicted to keep 4 to 31% of the elements at (6,12) for eps 1e-7 to 1e-8 (data/cut_counts_cycle11.csv).
-- Running: B0/B2 e8 (6,12), B1x10/B2x10 e6 (4,12). Pending: 18 jobs, the longest are (6,15) with 48 h and (6,12) x10 with 36 h.
-- Next: PLAN.md items 11c (reading q3-cut1) and 12 (every B4x10/B5x10 run needs a "Core Energy" line; norm controls -126.435222/-126.418059 MeV).
-- Blocked by / needs: B4/B5 at e_big 14 needs D1's transform for e_big > e_dens (xform3 queued).
-- Node-hours: cpu 323.5 of 1300 (nat.py, includes queued jobs), gpu 0 of 500.
+Cycle 12, 2026-12-19T00:49Z. Done criteria met: 1 of 2 (cost map). Waiting for jobs; next milestone is the matched pairs B4/B1 and B5/B2 at (6,12).
+- Done: splitting test (values of dE_N7 uncertain by 0.3 MeV, the tested truncation step by 3%, F-Q3-012); at e_big 8 only the step (4,8) -> (4,9) differs between the bases by more than 0.01 MeV (F-Q3-013, restated after the check); dE_N7 at (6,12) e8: B0 +0.165, B2 -0.419 MeV.
+- Blocked by / needs: queue places (above).
+- Node-hours: cpu 269 of 1300 (driver's table), gpu 0 of 500; the four new jobs request 164.

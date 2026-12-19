@@ -108,3 +108,18 @@
 73. **Q2 is told through STATUS.md and ANSWER.md** that its parked item on `NAT_order` rests on the withdrawn claim.
 74. **F-Q1-007, F-Q1-008, and F-Q1-010 are established** (changes decision 72). Reason: an independent check recomputed all 59 rows from the raw files, confirmed the code's order in all 23 MP2 runs, and confirmed the title claims. Its text corrections are applied; they were not checked a further time.
 75. **NEXT = jobs, no new submissions.** The remaining runs (d12 40Ca, mp2hw8, mp2e12, hard12gpu) are in the queue and cover 48 h. The cycle ends early because the rest of the main line needs them.
+
+## Cycle 13, 2026-12-19T00:07Z
+
+76. **`OMP_STACKSIZE=1G` written into the three `job_00N.inner.sh` files of hard12gpu** (director's directive Q1.1). All three jobs were pending, and each file differs from the old one by this setting only.
+77. **Gap queue: five more IMSRG(2) densities at emax 12 on GPU (hard12gpu2: 16O EM2020, DN2LOGO394; 40Ca EM2020, EM2220, DN2LOGO394) and their MP2 partners (mp2e12h) submitted.** Reason: Matthias's steering of 2026-12-18 asks Q1 to queue the e12 densities and the remaining hardness rows needed at e_small 10. It overrides the director's "no new run sets" (Q1.4). Booked 45 gpu and 1.25 cpu node-hours. The nuclei stay within the charter (16O and one heavier nucleus); 48Ca at emax 12 is not run.
+78. **No same-build pairs are queued.** The steering names them, but the question is closed: a same-build repeat of all 11 emax 8 densities gives the same matrix elements to 1e-14 (decision 63), and the HF orbits agree in all pairs.
+79. **Risk of the GPU sets:** peak memory at emax 12 is 57 GiB (60.0e6 kB, measured on CPU in d12) in a 64 GB slot, and the GPU wall time at emax 12 is not measured. If the first job is killed for memory, the rest will be too; then cancel them and use CPU nodes (cpu-2x64, measured 18 h for 16O and 34 h for 40Ca).
+80. **The old cards Q1-10-B and Q1-11-C carry a note** not to rewrite the shared loss tables, because Q1-13-B appends to them at the same time.
+81. **F-Q1-011 (40Ca at emax 12) and F-Q1-012 (angles) are written, and F-Q1-009 gets its MP2 side;** two checkers verify them in this cycle. Reason: these three carry the final ANSWER.
+82. **The proton and neutron labels in Q1-10-B were swapped;** the CSV header, the script, and a note in the RESULT file are corrected. Found by comparing with `data/mp2_vs_imsrg_occ_e8.csv` (tz-1 is the proton).
+83. **The cards Q1-14-A and Q1-14-B are written now,** so that the first cycle after the gap can dispatch at once.
+84. **F-Q1-009 stays 'likely' and is reworded after its check** (numbers confirmed, first wording not): the order of the interactions is claimed for the occupation only, DN2LOGO394 is named as the exception, and the p1/2 share of the NNLOsat loss is added. No further check, because only the wording narrowed (directive: checkers only for verdicts).
+85. **F-Q1-011 is established** (all numbers confirmed; one digit and two wording points corrected).
+86. **F-Q1-012 stays 'likely' and is reworded after its check:** the title's rule for e_small = emax - 2 and the statement on the median angle were wrong; the effect of the orbit order and the EM1820 shares are added. It is checked again as part of the final ANSWER, when the emax 12 rows of the hard interactions are in it.
+87. **NEXT = jobs.** Everything left needs the emax 12 runs of the gap queue.

@@ -1,0 +1,310 @@
+[
+ {
+  "case": "EM1820_hw12",
+  "EHF_mp2": -90.2921072,
+  "EHF_imsrg": -90.2921072,
+  "ok": true,
+  "tr": {
+   "-1": 8.000000000000107,
+   "1": 7.9999999999998
+  },
+  "trok": true,
+  "nneg": 2,
+  "minneg": -2.192005702976e-05,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_EM1820_hw12_MP2_e8/O16_EM1820_hw12_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM1820_hw12_B0_ebig8_edens8/O16_EM1820_hw12_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.7118613790639515,
+   "1": 0.715638963360143
+  }
+ },
+ {
+  "case": "EM1820_hw20",
+  "EHF_mp2": -90.0620493,
+  "EHF_imsrg": -90.0620493,
+  "ok": true,
+  "tr": {
+   "-1": 8.000000000000135,
+   "1": 8.000000000000153
+  },
+  "trok": true,
+  "nneg": 0,
+  "minneg": null,
+  "negblocks": [],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_EM1820_hw20_MP2_e8/O16_EM1820_hw20_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM1820_hw20_B0_ebig8_edens8/O16_EM1820_hw20_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.7230273752012883,
+   "1": 0.7273867096543077
+  }
+ },
+ {
+  "case": "EM2020_hw12",
+  "EHF_mp2": -75.146195,
+  "EHF_imsrg": -75.146195,
+  "ok": true,
+  "tr": {
+   "-1": 8.000000000000176,
+   "1": 8.00000000000008
+  },
+  "trok": true,
+  "nneg": 2,
+  "minneg": -0.0001288832934943,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_EM2020_hw12_MP2_e8/O16_EM2020_hw12_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2020_hw12_B0_ebig8_edens8/O16_EM2020_hw12_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.75196109193599,
+   "1": 0.7563921568627452
+  }
+ },
+ {
+  "case": "EM2020_hw20",
+  "EHF_mp2": -74.8180786,
+  "EHF_imsrg": -74.8180786,
+  "ok": true,
+  "tr": {
+   "-1": 8.000000000000208,
+   "1": 8.000000000000073
+  },
+  "trok": true,
+  "nneg": 0,
+  "minneg": null,
+  "negblocks": [],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_EM2020_hw20_MP2_e8/O16_EM2020_hw20_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2020_hw20_B0_ebig8_edens8/O16_EM2020_hw20_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.7732394366197183,
+   "1": 0.7782996712071394
+  }
+ },
+ {
+  "case": "EM2220_hw12",
+  "EHF_mp2": -61.2946519,
+  "EHF_imsrg": -61.2946519,
+  "ok": true,
+  "tr": {
+   "-1": 8.000000000000071,
+   "1": 8.000000000000185
+  },
+  "trok": true,
+  "nneg": 2,
+  "minneg": -0.0003862466838151,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_EM2220_hw12_MP2_e8/O16_EM2220_hw12_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2220_hw12_B0_ebig8_edens8/O16_EM2220_hw12_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.7829059829059829,
+   "1": 0.7884396355353074
+  }
+ },
+ {
+  "case": "EM2220_hw20",
+  "EHF_mp2": -60.8413083,
+  "EHF_imsrg": -60.8413083,
+  "ok": true,
+  "tr": {
+   "-1": 7.999999999999847,
+   "1": 8.000000000000048
+  },
+  "trok": true,
+  "nneg": 2,
+  "minneg": -7.664895525774e-05,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_EM2220_hw20_MP2_e8/O16_EM2220_hw20_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_EM2220_hw20_B0_ebig8_edens8/O16_EM2220_hw20_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.8115065410043607,
+   "1": 0.8179516038266742
+  }
+ },
+ {
+  "case": "DN2LOGO394_hw12",
+  "EHF_mp2": -69.3924426,
+  "EHF_imsrg": -69.3924426,
+  "ok": true,
+  "tr": {
+   "-1": 7.999999999999978,
+   "1": 7.999999999999713
+  },
+  "trok": true,
+  "nneg": 2,
+  "minneg": -0.0004541832213695,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_DN2LOGO394_hw12_MP2_e8/O16_DN2LOGO394_hw12_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_DN2LOGO394_hw12_B0_ebig8_edens8/O16_DN2LOGO394_hw12_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.903819540548021,
+   "1": 0.9107636967349197
+  }
+ },
+ {
+  "case": "DN2LOGO394_hw20",
+  "EHF_mp2": -69.0345826,
+  "EHF_imsrg": -69.0345826,
+  "ok": true,
+  "tr": {
+   "-1": 7.999999999999814,
+   "1": 8.000000000000023
+  },
+  "trok": true,
+  "nneg": 2,
+  "minneg": -2.76283538555e-05,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_DN2LOGO394_hw20_MP2_e8/O16_DN2LOGO394_hw20_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_DN2LOGO394_hw20_B0_ebig8_edens8/O16_DN2LOGO394_hw20_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.915216483363497,
+   "1": 0.921855411617217
+  }
+ },
+ {
+  "case": "NNLOsat_hw12",
+  "EHF_mp2": -41.4835736,
+  "EHF_imsrg": -41.4835736,
+  "ok": true,
+  "tr": {
+   "-1": 8.00000000000013,
+   "1": 7.999999999999926
+  },
+  "trok": true,
+  "nneg": 4,
+  "minneg": -0.005561702155955,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    3,
+    -1
+   ],
+   [
+    1,
+    3,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_NNLOsat_hw12_MP2_e8/O16_NNLOsat_hw12_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_NNLOsat_hw12_B0_ebig8_edens8/O16_NNLOsat_hw12_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.9678575696021031,
+   "1": 0.9844590555887627
+  }
+ },
+ {
+  "case": "NNLOsat_hw14",
+  "EHF_mp2": -41.4423402,
+  "EHF_imsrg": -41.4423402,
+  "ok": true,
+  "tr": {
+   "-1": 7.999999999999973,
+   "1": 8.000000000000004
+  },
+  "trok": true,
+  "nneg": 4,
+  "minneg": -0.006516433623881,
+  "negblocks": [
+   [
+    1,
+    1,
+    -1
+   ],
+   [
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    3,
+    -1
+   ],
+   [
+    1,
+    3,
+    1
+   ]
+  ],
+  "f1": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/mp2hw8/O16_NNLOsat_hw14_MP2_e8/O16_NNLOsat_hw14_MP2_e8_Rank0_MP2_OBDM.dat",
+  "f2": "/pscratch/sd/h/heinzm/nat-study/runs/Q1/hw8gpu/O16_NNLOsat_hw14_B0_ebig8_edens8/O16_NNLOsat_hw14_B0_ebig8_edens8_Rank0_OBDM.dat",
+  "rat": {
+   "-1": 0.9859238935941786,
+   "1": 1.0041791044776118
+  }
+ }
+]

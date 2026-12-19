@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 8 (hour 20). No new results: only build 1e46cfc finished, and it passed its check. The results so far are 40Ca and 48Ca EM1.8/2.0, e_big 10, e_small 6 and 8 (F-Q2-002): energy error within 10% of B1, charge-radius error 22 to 40% smaller at e_small 6 and 10 to 17% at e_small 8. The e_small 10 rows come from e_big 12; all of these runs are now queued for 16O, 40Ca and 48Ca, the last two behind their density jobs. e_big = e_dens everywhere until D1 announces the transform.
+Cycle 9 (hour 35). 16O EM1.8/2.0 is complete at e_big 12 -> 6, 8, 10 (F-Q2-003), the EM series at 10 -> 6, 8 (F-Q2-004). Errors against B0 mix truncation with the same-space offset of IMSRG(2), so the equal-space runs (s8im, s10, s12im) now come first in reading. D1's transform works: e_dens 8, 10, 12 at e_big 14 is queued.
 
 ## Hypotheses under test
 
@@ -14,17 +14,18 @@ Cycle 8 (hour 20). No new results: only build 1e46cfc finished, and it passed it
 |---|---|---|---|---|
 | T4 | IMSRG(2) density -> MP2 density as lambda -> 0 (hh, pp blocks), H = E_HF + F + lambda*Gamma | runsets/t4 (16O, emax 4, lambda 1..1/16), tools/t4_analyze.py | r_hhpp falls ~ linearly with lambda | confirmed: F-Q2-001, last ratio 2.07 |
 | PH | HF-basis densities from the GPU build are readable by the CPU build (same HF signs) | Q1 b0e8sb vs d8gpu, hard8gpu_O16; d10 vs hard10gpu | identical elements | confirmed: 0 flips, max diff 1e-15 (16O) |
-| G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, later p12 | ratio <= 0.7 | Ca, e_big 10: not met in E, 0.60 to 0.90 in Rch (F-Q2-002); 16O and e_big 12 open |
-| G2h | the gain grows with interaction hardness | p8b (e_big 8 -> 6) and p10h (10 -> 6, 8) | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | open |
+| G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, later p12 | ratio <= 0.7 | Ca, e_big 10: not met (F-Q2-002); 16O EM1.8/2.0: met only at 12 -> 8 (F-Q2-003); offset open |
+| G2h | the gain grows with interaction hardness | p8b (e_big 8 -> 6) and p10h (10 -> 6, 8) | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | energy: not supported within the EM series (F-Q2-004); radius and NNLOsat open |
+| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big): 8 -> 6 (s8im + Q4 same8), 10 -> 6, 8 (s10), 12 -> 6, 8, 10 (s12im + Q4 same12) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | open |
+| G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | open |
 
 ## Next cycles
 
-1. (done) T4 verdict: F-Q2-001.
-2. (done) Build 1e46cfc passed its check.
-3. Extract p12s, p10f, p8f, p8b, p10h, p10hca (tools/extract.py; rows "0-noE" in p8b, p10h, p10hca are expected and replaced by p8f and p10f). First compare the controls: p10f/em1820_ca40_B4_eb10_es6 with p10ca, p8f/em1820_o16_{B4,B5}_eb8_es6 with p8b.
-4. If 63410727 (40Ca B4/B5) or 63410728 (48Ca) was cancelled because its density job failed, or if runs in p12s have no rc ("density not finished" in slurm-*.out), submit runs/Q2/p12s/im_ca40.sh or ca48.sh again once the density has rc 0.
-   Reference for e_big 12: B0 at e 12 (runs/Q1/d12, runs/Q4/ref12). 48Ca B2 at 12 -> 6, 8, 10: runs/Q4/h4.
-5. When D1 announces the transform (xform3, build 916139d): e_dens 8 against 10 for 16O at e_big 14.
+1. If s10 is not submitted yet: command in STATUS.md.
+2. Read in this order: (a) fr8 control: em1820_o16_B3file_eb8_es6 must equal em1820_o16_B3_eb8_es6; (b) s8im with p8b, p8f: T(B) for 8 -> 6, all interactions; (c) s10 with p10o, p10h, p10f, p10ca: T(B) for 10 -> 6, 8; (d) p12s im_ca40: 40Ca at e_small 10; (e) p14o, p14ca: e_dens; (f) p14ho, p14hca; (g) fr8, fr10; (h) p12s ca48.
+3. In every transform run check the two ReadDensityMatrix lines (skipped 0, trace A), and the gates of D1 (63454394, 63426646): if one fails, do not use p14*, and the NNLOsat runs of s12im.
+4. B1/B2/B3 partners at e_big 14: runs/Q4/{h1nat,h4,intnat,hard10,ca40h}; 8 -> 8: runs/Q4/same8; 12 -> 12: runs/Q4/{same12,same12h}. Arguments compared, equal (tools/gen_gap.py).
+5. tools/extract.py reads B3 and BF with the Q4 parser's frozen label; check the basis column before use.
 
 ## Run sets
 
@@ -39,6 +40,15 @@ Cycle 8 (hour 20). No new results: only build 1e46cfc finished, and it passed it
 | p10f | reruns of the B4/B5 runs at e_big 10 that stop at the 1e-8 trace limit, 1 control | 25 | shared, 4 x 16 | 2.9 | jobs 63408289 to 63408291 |
 | p8f | same at e_big 8, 2 controls | 24 | shared, 16 x 4 | 0.75 | job 63408292 |
 | d12ca48 | 48Ca EM1.8/2.0 B0 density, emax 12 | 1 | 2 GPU slots, 24 h | 12 gpu | job 63398877, OMP_STACKSIZE=1G added before the start |
+| fr8, fr10 | frozen orbitals from the MP2 (B3) and IMSRG(2) (BF) density, 8 -> 6, 10 -> 6, 8; EM1.8/2.0, NNLOsat; 16O, 40Ca | 9 + 16 | shared 16x4, 4x16 | 1.4 | 63457945, 63457950 |
+| s8im | 8 -> 8, B4/B5/BF, partners of Q4 same8 | 27 | shared 16x4 | 0.75 | 63457951 |
+| s10 (+ r12) | 10 -> 10, B1/B2/B4/B5, 16O five interactions, 40Ca, 48Ca; then 16O B0 e 12 for EM2.0, EM2.2 | 32 + 2 | shared 4x16, 2x32 | 6 | ready, not submitted (pending limit) |
+| s12im | 12 -> 12, B4/B5, 16O and 40Ca, EM1.8/2.0 (e_dens 12), NNLOsat (e_dens 10) | 8 | shared 4x16 | 4 | 63458002 |
+| p14o | 16O EM1.8/2.0, e_big 14, e_dens 8/10/12 -> 6, 8, 10 | 18 | shared 3x21 | 6.1 | 63457952, 63457956 |
+| p14ca | same, 40Ca | 18 | shared 3x21 | 8.3 | 63457959, 63457963 |
+| p14c48 | same, 48Ca, e_dens 8/10 | 12 | shared 3x21 | 6 | 63457974, 63457976 |
+| p14ho | 16O hard, e_big 14: B4/B5 (e_dens 10; NNLOsat also 8), B1/B2 for EM2.0, EM2.2 | 40 | shared 3x21 | 14.5 | 63457965, 63457968, 63457979, 63457998 |
+| p14hca | 40Ca NNLOsat, DN2LOGO394, e_big 14, e_dens 10, B4/B5 | 12 | shared 3x21 | 5.5 | 63457970 |
 
 ## Stop rule
 
