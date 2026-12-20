@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 15: EM1.8/2.0 is complete for 16O and 40Ca up to emax 12 and e_small 10 (F-Q1-010, F-Q1-011), the angles exist in the code's order (F-Q1-012), and the MP2 side at other hw is in (F-Q1-009). Open: e_small 10 for the hard interactions, which needs the CPU reruns hard12cpu, hard12cpuO, and hard12cpuCa (the GPU runs were killed for memory). Their MP2 partners (mp2e12, mp2e12h) are done and checked.
+Cycle 16: EM1.8/2.0 is complete for 16O and 40Ca up to emax 12 and e_small 10 (F-Q1-010, F-Q1-011), the angles exist in the code's order (F-Q1-012), and the MP2 side at other hw is in (F-Q1-009). Open: e_small 10 for the hard interactions, which needs the CPU reruns hard12cpu, hard12cpuO, and hard12cpuCa (the GPU runs were killed for memory). All eight run since 2026-12-20T05:17-05:34Z, their flows have converged, and they are in the density step; expected ends (derived): 16O 12-21T01Z to 03Z, 40Ca 12-21T17Z to 22Z. Their MP2 partners (mp2e12, mp2e12h) are done and checked.
 
 ## Hypotheses under test
 
@@ -19,9 +19,9 @@ Cycle 15: EM1.8/2.0 is complete for 16O and 40Ca up to emax 12 and e_small 10 (F
 
 ## Next cycles
 
-1. When a job of hard12cpu, hard12cpuO, or hard12cpuCa ends: card Q1-14-A (check and publish), then Q1-14-B (loss and angles at e_small 4 to 10). Both cards take every finished run that has no row yet.
+1. As soon as a run (not the whole job) of hard12cpu, hard12cpuO, or hard12cpuCa has rc 0, 16O NNLOsat first: card Q1-14-A (check and publish), then Q1-14-B (loss and angles at e_small 4 to 10). Both cards take every finished run that has no row yet.
 2. Expected: the NNLOsat loss keeps falling, below 1e-3 (16O) and 1e-2 (40Ca) at e_small 10, and the order of the interactions at e_small 6 stays as at emax 10. One finding for all emax 12 pairs (F-Q1-013), checked once.
-3. Then the final ANSWER.md, checked as a whole, and `done`. The charter needs e_small 10 for the series EM1820, EM2020, EM2220, NNLOsat in 16O. If the CPU runs are not finished by hour 168 (2026-12-24T13Z), close without them and say so (decision 91; this replaces the limit of hour 96).
+3. Then the final ANSWER.md, checked as a whole, and `done`. The charter needs e_small 10 for the series EM1820, EM2020, EM2220, NNLOsat in 16O. If the CPU runs are not finished by hour 120 (2026-12-22T13Z), close without them and say so (director, cycle 5; decision 95).
 
 ## Run sets
 
@@ -46,9 +46,9 @@ Cycle 15: EM1.8/2.0 is complete for 16O and 40Ca up to emax 12 and e_small 10 (F
 | hard12gpu | B0 e12: 16O EM2220, 16O NNLOsat, 40Ca NNLOsat | 3 | gpu-shared-1x16 | 27 gpu booked | FAILED: killed for memory, replaced by hard12cpu* |
 | hard12gpu2 | B0 e12: 16O EM2020, DN2LOGO394; 40Ca EM2020, EM2220, DN2LOGO394 | 5 | gpu-shared-1x16 | 45 gpu booked | FAILED: killed for memory, replaced by hard12cpu* |
 | mp2e12h | MP2 e12 partners of hard12gpu2 | 5 | cpu-6x21 | 1.25 cpu booked | done, checked (Q1-15-A) |
-| hard12cpu | B0 e12: 16O EM2220 + 40Ca EM2020; 16O NNLOsat + 40Ca EM2220; 16O + 40Ca DN2LOGO394 | 6 | cpu-2x64, 48 h | 144 cpu booked | submitted cycle 15 (63517544, 547, 548) |
-| hard12cpuO | B0 e12: 16O EM2020 | 1 | cpu-1x128, 32 h | 32 cpu booked | submitted cycle 15 (63517550) |
-| hard12cpuCa | B0 e12: 40Ca NNLOsat | 1 | cpu-1x128, 48 h | 48 cpu booked | submitted cycle 15 (63517552) |
+| hard12cpu | B0 e12: 16O EM2220 + 40Ca EM2020; 16O NNLOsat + 40Ca EM2220; 16O + 40Ca DN2LOGO394 | 6 | cpu-2x64, 48 h | 144 cpu booked | running, flows converged (63517544, 547, 548) |
+| hard12cpuO | B0 e12: 16O EM2020 | 1 | cpu-1x128, 32 h | 32 cpu booked | running, flows converged (63517550) |
+| hard12cpuCa | B0 e12: 40Ca NNLOsat | 1 | cpu-1x128, 48 h | 48 cpu booked | running, flows converged (63517552) |
 
 ## Stop rule
 
