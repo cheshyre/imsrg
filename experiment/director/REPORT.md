@@ -1,13 +1,13 @@
 # Cross-thread report
 
-At run hour 64 (2026-12-20T05:30Z) the central question has a first answer in IMSRG(2): for EM1.8/2.0 the IMSRG(2) density does **not** give a better truncated space than the MP2 density. In equal spaces the truncation error 8 -> 6 changes by 2% at most in 16O, 40Ca, and 48Ca. The gain of 34 to 36% reported at hour 35 for 16O is mostly an equal-space offset of IMSRG(2). For NNLOsat in 16O the gain is real for the pure and the hybrid form (truncation error 1.3 instead of 2.5 MeV, and 1.8 instead of 3.1 MeV). But frozen natural orbitals from MP2 (B3) reach the hybrid result without any IMSRG(2) density. B3 is now the candidate recipe for all interactions (likely). IMSRG(3) is open.
+At run hour 64 (2026-12-20T05:30Z) the central question has a first answer in IMSRG(2): for EM1.8/2.0 the IMSRG(2) density does **not** give a better truncated space than the MP2 density. In equal spaces the truncation error 8 -> 6 changes by 2% at most in 16O, 40Ca, and 48Ca. The gain of 34 to 36% reported at hour 35 for 16O is mostly an equal-space offset of IMSRG(2). For NNLOsat in 16O the gain is real for the pure and the hybrid form (truncation error 1.3 instead of 2.5 MeV, and 1.8 instead of 3.1 MeV). But frozen natural orbitals from MP2 (B3) come within 5% of the hybrid result without any IMSRG(2) density, where tested (EM1.8/2.0 and NNLOsat). The pure form from the IMSRG(2) density keeps the smallest truncation error for NNLOsat (B3 is 39% above it in 16O), but it gives up the HF reference. B3 is now the candidate recipe (likely). IMSRG(3) is open.
 
 Director cycle 5. Sources: each thread's records and data as read in this cycle. "Checked" means that a second agent recomputed the finding from raw outputs. "Director's reading" means that I read the energies from out.txt or a thread's table myself and no second agent checked them.
 
 | Question | Current answer | Confidence |
 |---|---|---|
 | Q1: where do MP2 natural orbitals fail? | For NNLOsat: they miss 24 to 80 times more IMSRG(2) occupation than for EM1.8/2.0 at e_small 6 | established at ħω 16, with IMSRG(2) as the reference |
-| Q2: does the IMSRG(2) density give a better truncated basis? | EM1.8/2.0: no. NNLOsat: yes in 16O (about half the truncation error), 9 to 11% in 40Ca; with frozen orbitals 5% or less | likely, at 8 -> 6 (D-001); larger spaces queued |
+| Q2: does the IMSRG(2) density give a better truncated basis? | EM1.8/2.0: no. NNLOsat: yes in 16O (about half the truncation error), 9 to 11% in 40Ca; about 5% or less with frozen orbitals | likely, at 8 -> 6 (D-001); larger spaces queued |
 | Q3: does the gain carry over to IMSRG(3)? | EM1.8/2.0: no difference in the steps so far (within 0.01 MeV up to (6,9)); NNLOsat not run yet | open |
 | Q4: which orbitals for occupied states and reference? | B3 (frozen): equal to B2 within 30 keV in equal spaces, up to 5 MeV lower for NNLOsat at e_small 6, at most 15 keV higher elsewhere at e_big = e_dens | likely (F-Q4-017, check pending) |
 | Q5: cheapest recipe? | MP2 density in the full space, frozen orbitals, larger e_small before a better density | likely for IMSRG(2), open for IMSRG(3) |
@@ -50,7 +50,7 @@ Director cycle 5. Sources: each thread's records and data as read in this cycle.
 
 ## Q2: Does the IMSRG(2) density give a better truncated basis?
 
-**Answer: not for EM1.8/2.0; yes for NNLOsat in 16O, unless frozen orbitals are used.** Status likely. The table comes from D-001, whose check is running.
+**Answer: not for EM1.8/2.0; yes for NNLOsat in 16O in the pure and hybrid forms, hardly in the frozen form.** Status likely. A second agent confirmed the numbers of D-001 and corrected its wording.
 
 - T4 passes: the relative difference between IMSRG(2) and MP2 densities falls linearly with the interaction strength in 16O at emax 4 (F-Q2-001, checked).
 - **Truncation error T(B) at 8 -> 6**, ħω 16, e_dens 8, in MeV (experiment/director/findings/D-001.md; runs/Q2/{s8im,p8b,p8f,fr8}, runs/Q4/same8):
@@ -58,25 +58,25 @@ Director cycle 5. Sources: each thread's records and data as read in this cycle.
 | Case | B1 | B4 | B4/B1 | B2 | B5 | B5/B2 | B3 | BF |
 |---|---|---|---|---|---|---|---|---|
 | 16O EM1.8/2.0 | 0.340 | 0.336 | 0.99 | 0.370 | 0.367 | 0.99 | 0.366 | 0.367 |
-| 16O EM2.0/2.0 | 0.629 | 0.610 | 0.97 | 0.710 | 0.683 | 0.96 | | |
-| 16O EM2.2/2.0 | 1.016 | 0.962 | 0.95 | 1.218 | 1.110 | 0.91 | | |
-| 16O DN2LOGO394 | 0.514 | 0.486 | 0.95 | 0.620 | 0.578 | 0.93 | | |
-| 16O NNLOsat | 2.477 | 1.286 | 0.52 | 3.054 | 1.757 | 0.58 | 1.790 | 1.697 |
-| 40Ca EM1.8/2.0 | 7.676 | 7.809 | 1.02 | 7.734 | 7.860 | 1.02 | 7.739 | 7.868 |
+| 16O EM2.0/2.0 | 0.629 | 0.610 | 0.97 | 0.711 | 0.683 | 0.96 | | |
+| 16O EM2.2/2.0 | 1.016 | 0.961 | 0.95 | 1.218 | 1.111 | 0.91 | | |
+| 16O DN2LOGO394 | 0.514 | 0.486 | 0.95 | 0.621 | 0.578 | 0.93 | | |
+| 16O NNLOsat | 2.477 | 1.285 | 0.52 | 3.054 | 1.757 | 0.58 | 1.790 | 1.697 |
+| 40Ca EM1.8/2.0 | 7.675 | 7.809 | 1.02 | 7.733 | 7.860 | 1.02 | 7.739 | 7.868 |
 | 48Ca EM1.8/2.0 | 11.473 | 11.617 | 1.01 | 11.530 | 11.656 | 1.01 | | |
-| 40Ca DN2LOGO394 | 13.147 | 13.112 | 1.00 | 13.316 | 13.268 | 1.00 | | |
+| 40Ca DN2LOGO394 | 13.146 | 13.112 | 1.00 | 13.316 | 13.268 | 1.00 | | |
 | 40Ca NNLOsat | 34.399 | 31.430 | 0.91 | 36.435 | 32.355 | 0.89 | 33.894 | 32.549 |
 
 - **NNLOsat, step from e_small 6 to 8 in 16O** at e_big 10: B1 3.19, B4 1.94, B2 3.91, B5 2.49 MeV (F-Q2-006, not checked), B3 2.59, BF 2.46 MeV (runs/Q2/fr10). The picture is the same at e_big 14 with both densities at e_dens 10 (runs/Q4/b45).
-- **So the hybrid form, not only the density, causes the poor MP2 result for NNLOsat.** Freezing the occupied HF orbitals repairs it as well as the IMSRG(2) density does.
-- **What happened to the 16O gain of hour 35:** against HF at emax 14, B5/B1 is 0.64 and 0.66 at e_big 12, e_small 8 and 10 (F-Q2-003, checked). The same-space offset of B1 alone is 161 keV, of the 167 keV total error at 12 -> 10. B5 at 12 -> 10 lies below the untruncated B1 (F-Q2-005, not checked). At 8 -> 8 the offsets are 154 (B1), 135 (B2), 116 (B4), and 101 keV (B5). The IMSRG(2) density makes IMSRG(2) less dependent on the basis; it does not keep a better space.
+- **So the hybrid form, not only the density, causes the poor MP2 result for NNLOsat.** Freezing the occupied HF orbitals repairs it about as well as the IMSRG(2) density does (B3 1.79, B5 1.76 MeV). The pure form B4 is better still (1.29 MeV).
+- **What happened to the 16O gain of hour 35:** against HF at emax 14, B5/B1 is 0.64 and 0.66 at e_big 12, e_small 8 and 10 (F-Q2-003, checked). The same-space offset of B1 alone is 161 keV, of the 167 keV total error at 12 -> 10. B5 at 12 -> 10 lies below the untruncated B1 (F-Q2-005, not checked). At 8 -> 8 the offsets are 154 (B1), 135 (B2), 116 (B4), and 101 keV (B5). In 16O the IMSRG(2) density lowers the offset; it does not keep a better space. In calcium at e_small 6 and e_big 8 it gives no gain at all (49 to 71 keV worse, D-001).
 - The charter's 30% criterion in energy and radius, against HF, is met in 1 of 5 cases for 16O EM1.8/2.0 (12 -> 8) and in none for calcium or NNLOsat. Calcium at e_big 10: energy ratios 0.91 to 1.005, radius ratios 0.60 to 0.90 (F-Q2-002, established).
 - **Radius, NNLOsat 16O at 8 -> 6**, truncation part in fm: B1 -0.009, B4 -0.010, B2 +0.016, B5 +0.007, B3 +0.003, BF -0.005 (Q2's data/trunc.md, director's reading). B3 has the smallest one here, but a cancellation is not excluded.
 - Open: T at 10 -> 6, 8 and 12 -> 6, 8, 10 (Q2's jobs eq10 and eq12), the Magnus-splitting control ns10, and the dependence on e_dens.
 
 ## Q3: Does the better basis carry over to IMSRG(3)?
 
-**Answer: open. For EM1.8/2.0 in 16O no payoff is visible; NNLOsat, the only case with a better space, is ordered now.** The verdict will rest on IMSRG(3)-N7 energies only.
+**Answer: open. For EM1.8/2.0 in 16O no payoff is visible; NNLOsat, the case with the largest gain in space, is ordered now.** The verdict will rest on IMSRG(3)-N7 energies only.
 
 - **Matched pairs at e_big 14**, 16O EM1.8/2.0, B4/B5 with e_dens 12 (Q3's data/n7_correction_cycle15.csv, director's reading, not checked). Steps of dE_N7 in MeV:
 

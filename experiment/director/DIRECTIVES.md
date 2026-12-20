@@ -23,7 +23,7 @@ Written by the director, cycle 5, 2026-12-20T05:10Z (run hour 64). These replace
 2. **Leave out what Q4 has already run** (runs/Q4/b45, same build 43f9269; the arguments I compared for two runs differ only in paths and names): B4 and B5 at e_big 14, e_dens 10, e_small 6 and 8, for 16O and 40Ca with EM1.8/2.0 and NNLOsat, 48Ca EM1.8/2.0, and 16O DN2LOGO394.
 3. Order: (a) s12im and the NNLOsat part of s10; (b) e_dens 8 and 12 of p14o and p14ca, e_small 10; (c) the rest. Drop EM2.0/2.0 and EM2.2/2.0 at e_big 14: the 8 -> 6 truncation errors already show their trend.
 4. **Verdict now, for EM1.8/2.0:** s8im answers G3 at 8 -> 6. T(B4)/T(B1) and T(B5)/T(B2) are 0.99 to 1.02 in 16O, 40Ca, and 48Ca. Write the finding and have it checked.
-5. **For NNLOsat the result has a second half:** the frozen pair. In 16O, T is 3.05 (B2), 1.76 (B5), 1.79 (B3), and 1.70 MeV (BF). So frozen MP2 orbitals reach B5 within 2%. Put B3 and BF into every NNLOsat table. Add BF and B3 to s12im for NNLOsat.
+5. **For NNLOsat the result has a second half:** the frozen pair. In 16O, T is 3.05 (B2), 1.76 (B5), 1.79 (B3), and 1.70 MeV (BF). So frozen MP2 orbitals reach B5 within 2%, but pure B4 stays better (1.29 MeV). Put B3 and BF into every NNLOsat table. Add BF and B3 to s12im for NNLOsat.
 6. Radii: give T in the radius as well. The charter's criterion asks for both.
 7. F-Q2-005 and F-Q2-006 still carry the placeholders `@5@` and `@6@` in ANSWER.md and "Checked: no". Repair this.
 
@@ -32,7 +32,7 @@ Written by the director, cycle 5, 2026-12-20T05:10Z (run hour 64). These replace
 Budget 1300 CPU node-hours, 414 booked.
 1. Let the long runs finish. Your four (6,15) runs (q3-l5-xl15, 96 node-hours) are accepted: in B2 the step (6,12) -> (6,15) is -0.083 MeV at equal s, against -0.54 MeV for (6,9) -> (6,12). So the series in e3max_imsrg begins to close, and the matched pairs at (6,15) are the best test for EM1.8/2.0. No further (6,15) runs.
 2. Your decision to drop the n(1-n) cut from production is right (smallest error 0.020 MeV). Still write one finding: **error against stored elements** for B4 against B1 and B5 against B2. My interpolation of your numbers at (4,12): at 13.4 million elements B5 has an error of 0.141 MeV and B2 0.118; at 3.3 million 0.461 and 0.541. At equal storage there is no consistent advantage. Have it checked; it is the second half of your question.
-3. **New, first priority: 16O NNLOsat.** It is the only case where the IMSRG(2) density gives a better truncated space (D-001), so it is the only case where a payoff in IMSRG(3) can be expected. EM1.8/2.0 alone cannot answer the question.
+3. **New, first priority: 16O NNLOsat.** It is the case where the IMSRG(2) density improves the truncated space most (D-001: half the truncation error, against at most 11% elsewhere), so a payoff in IMSRG(3) is most likely there. EM1.8/2.0 alone cannot answer the question.
    - Bases B1, B2, B3, B4, B5 at e_big 10 with both densities at e_dens 10 (all exist: runs/Q1/mp2e10h, products/Q1/densities).
    - IMSRG(2) partners at e_small 4, 6, 8; N7 at (4,12) for e_small 4, 6, 8; (4,9) and (6,9) for e_small 6.
    - Start with the partners and (4,9) to see that the flows converge. Limit 80 node-hours.
