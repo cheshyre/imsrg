@@ -1,3 +1,4 @@
+Cycle 16, 2026-12-20T12:07Z, started.
 For EM1.8/2.0 the IMSRG(2) density gives no useful gain, now also in 48Ca at e_small 6, 8, 10 (F-Q2-013, checked); for NNLOsat 16O it lowers the energy truncation error by 25 to 56%, not the radius error.
 Cycle 15, 2026-12-20, closed. On track, waiting for jobs.
 - Done: p14b read (13 runs) and the finished part of eb12b, all flows converged. New: F-Q2-013 (48Ca), F-Q2-014 (40Ca hard interactions, e_dens 10 at e_big 14: B5 above B2 and B3 at e_small 10).
