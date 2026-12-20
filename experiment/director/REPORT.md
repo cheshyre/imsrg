@@ -50,7 +50,7 @@ Director cycle 5. Sources: each thread's records and data as read in this cycle.
 
 ## Q2: Does the IMSRG(2) density give a better truncated basis?
 
-**Answer: not for EM1.8/2.0; yes for NNLOsat in 16O, unless frozen orbitals are used.** Status likely. D1_STATUS
+**Answer: not for EM1.8/2.0; yes for NNLOsat in 16O, unless frozen orbitals are used.** Status likely. The table comes from D-001, whose check is running.
 
 - T4 passes: the relative difference between IMSRG(2) and MP2 densities falls linearly with the interaction strength in 16O at emax 4 (F-Q2-001, checked).
 - **Truncation error T(B) at 8 -> 6**, ħω 16, e_dens 8, in MeV (experiment/director/findings/D-001.md; runs/Q2/{s8im,p8b,p8f,fr8}, runs/Q4/same8):
