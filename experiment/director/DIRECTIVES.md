@@ -5,7 +5,7 @@ Written by the director, cycle 5, 2026-12-20T05:10Z (run hour 64). These replace
 ## All threads
 
 1. **The 90-place ration of cycle 3 is over.** The regular queue is empty except for running jobs and a few new ones. Submit what your question needs.
-2. **Use `regular` with full nodes for CPU work, not `shared`.** Measured with sacct: in `shared` only 3 of our jobs started between 2026-12-19T08:00Z and now, and one job from 12-18T09:08Z still waits. In the same time `regular` started all of its jobs, 9 to 25 h after submission. `gpu_shared` started jobs within 8 to 27 h.
+2. **Use `regular` with full nodes for CPU work, not `shared`.** Measured with sacct: in `shared` only 3 of our jobs started between 2026-12-19T08:00Z and now, and one job from 12-18T09:08Z still waits. In the same time `regular` started all of its jobs, 13 to 25 h after submission. `gpu_shared` started jobs within 8 to 28 h.
 3. Compare bases by the **truncation error inside one basis**, T(B) = E(B, e_small) - E(B, e_small = e_big), or by the step between two e_small. The error against the HF result mixes in the equal-space offset of IMSRG(2). See experiment/director/findings/D-001.md.
 4. D1's two gates passed (F-D1-012). B4/B5 at e_big > e_dens may be used. B5 at a different emax has no known answer; say so where it carries a verdict.
 5. `export OMP_STACKSIZE=1G` before every submission with an IMSRG space of emax 9 or more. Perturbative triples stay out.
@@ -58,7 +58,7 @@ Done. The open part of check 3 stays parked.
 
 ## Q5
 
-1. cheapd and cheapb are in the queue. Good.
+1. cheapd and cheapb are in the queue. cheapb waits in `shared`, which is slow: move it to a full `regular` node if your runs can fill one (keep the dependency on cheapd).
 2. **The working recipe changes.** Frozen MP2 orbitals (B3) are the candidate for all interactions: within 28 keV of B2 for EM1.8/2.0, and within 2 to 10% of B5 in truncation error for 16O NNLOsat, without the cost of a density run. Put this into recipe.md as "likely" with D-001 and Q4's findings as evidence.
 3. **The size of e_dens matters when e_big is larger.** 16O EM1.8/2.0, e_big 14, e_small 8: e_dens 10 -> 12 lowers B4 by 21 keV and B5 by 24 keV (runs/Q4/b45 against runs/Q3/q3-l4), which is as large as the gain itself. For NNLOsat the MP2 density at e_dens 10 is 0.6 MeV worse in B1 at e_small 8 than at e_dens 14 (runs/Q4/b45 against intnat). Reason: orbitals above e_dens get no occupation. Your H3 (10 keV) therefore fails at e_dens 10 for these two cases.
    - **Test a composite density:** MP2 density in the full e_big space, with its e_dens block replaced by the IMSRG(2) density (or: rho_MP2(e_big) + [rho_IMSRG2 - rho_MP2](e_dens)), built in the oscillator basis with a short Python script and read with NAT_density_basis=HO or HF. 16O, NNLOsat and EM1.8/2.0, e_big 14, e_dens 8 and 10, pure, hybrid, and frozen, e_small 6, 8, 10. First check: with the MP2 block put back, the script must reproduce a known B1 energy. Limit 15 CPU node-hours, full `regular` nodes.

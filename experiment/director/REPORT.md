@@ -107,7 +107,7 @@ Director cycle 5. Sources: each thread's records and data as read in this cycle.
 
 | Claim of the 2024 paper | EM1.8/2.0 | Hard interactions |
 |---|---|---|
-| H1: the hybrid converges like pure natural orbitals | supported, within 65 keV and 0.004 fm (F-Q4-004, F-Q4-014) | supported in rate: distances to e_small 12 agree within 13% for B1 and B2 from e_small 8 on (F-Q4-016) |
+| H1: the hybrid converges like pure natural orbitals | supported, within 65 keV and 0.004 fm (F-Q4-004, F-Q4-014) | supported in rate: distances to e_small 12 agree within 11% for B1 and B2 from e_small 8 on (F-Q4-016) |
 | H2: orthogonalization changes little | supported, at most 4.1e-4 of the norm (F-Q4-009); Loewdin not tested | 1.3e-3 for DN2LOGO394; not supported for NNLOsat, 2.9e-2 |
 | H3: the HF reference avoids an energy shift | supported; the B1 shift is +86, +171, +312 keV in 16O, 40Ca, 48Ca (F-Q4-002) | the reference shift of B1 is 2.6 MeV (16O) and 7.0 MeV (40Ca) for NNLOsat; which result is closer to the truth is not decidable here |
 | H4: e_big 16, e_small 10 is converged for 48Ca | supported for B2 (F-Q4-005) and B3 (F-Q4-017): -246 keV, +0.0009 fm, skin -0.0003 fm from e_small 10 to 12; E3max was not varied | not tested |
@@ -164,7 +164,7 @@ Director cycle 5. Sources: each thread's records and data as read in this cycle.
 3. **Offsets against truncation.** T may still contain a part of the equal-space offset if that offset depends on e_small.
 4. **No method beyond IMSRG(2)** tells which equal-space result is right for NNLOsat, where B1 and B2 differ by 1.4 MeV (16O) and 5.4 MeV (40Ca).
 5. **Agent usage limit.** Cycles of Q1 to Q4 and of the director were cut off on 2026-12-19. Work in unfinished cycles may be lost; threads commit early.
-6. **Queue.** Our jobs in `shared` start slowly: three CPU jobs started between 2026-12-19T08:00Z and now. `regular` started all of its jobs 9 to 25 h after submission. Threads now use full `regular` nodes.
+6. **Queue.** Our jobs in `shared` start slowly: three CPU jobs started between 2026-12-19T08:00Z and now. `regular` started all of its jobs 13 to 25 h after submission. Threads now use full `regular` nodes.
 7. Runs at emax 10 and above without the stack setting and without a repeat are not individually proven; all repeats made so far agree (F-D1-008, F-D1-010, F-Q4-014).
 
 ## Disagreements between threads
