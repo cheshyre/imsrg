@@ -123,3 +123,11 @@
 3. **First unsplit run read:** 16O EM1.8/2.0 B0 e 8, -127.205519 MeV without splitting against -126.886485 with it, -0.319 MeV, both converged (runs/Q2/ns10/em1820_o16_B0_eb8_ns, runs/Q1/d8gpu/O16_EM1820_B0_ebig8_edens8). Q3 found the same shift (F-Q3-004). No finding file here; the pairs B1, B2, B4, B5 of ns10 decide G5.
 4. **ns10s submitted (63521264, one full node, limit 5 h): NNLOsat 16O without splitting of Omega**, 16 runs. Reason: the checker of F-Q2-009 names the splitting as the strongest untested alternative for the only case with a clear gain; ns10 covers EM1.8/2.0 only. An earlier unsplit NNLOsat run at e 10 crashed (runs/Q4/crash10/nnlosat_o16_B0_e10_nsmag, rc 139); ours run with OMP_STACKSIZE=1G.
 5. **No worker cards.** Reason: the extraction runs with existing tools. One checker for the one new finding.
+
+## Cycle 14, 2026-12-20T10:07Z
+
+1. **All unsplit runs used only after a convergence check** (tools/conv.py: 118 runs of ns10, ns10s, s10, s12im, p14*, p12n, r12, 0 flagged).
+2. **G5 and G6 read:** the ratios of T survive without splitting of Omega; the equal-space offsets of B2, B3, B5 against B0 do not. Therefore T stays the measure for the verdict, and the error against B0 is quoted from unsplit runs where they exist.
+3. **cx10 submitted (63529005, one full node, limit 6.5 h, 40 runs, build 43f9269).** Contents: 40Ca EM1.8/2.0 unsplit (B0, B1, B2, B4, B5 at 10 -> 10, 8, 6), 16O EM1.8/2.0 unsplit at e_small 6, 16O NNLOsat BF unsplit, 40Ca NNLOsat at e_big 10 (default splitting; all six bases in equal spaces, B1 and B4 also unsplit). Reason: the charter asks for the error against a reference in 40Ca, and there only split runs exist; 40Ca NNLOsat has no truncation error in equal density spaces beyond 8 -> 6. Arguments are copies of existing runs (diffs read for 8 of them). Limit: about 4 h estimated from the wall times of s10 and ns10, times 1.5.
+4. **NNLOsat runs at e_big 12 with e_dens 10 are not used for T ratios** (T(8) of B5 is 840 against 401 keV for B2). Reason: the density does not cover the space; they go into the e_dens finding (F-Q2-012) instead.
+5. **No worker cards.** Reason: the extraction runs with existing tools in seconds. Two checkers for three findings, because they carry the verdict.

@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 13 (hour 65): T(B) at 8 -> 6 is measured for all bases, and for NNLOsat 16O at 10 -> 6, 8 (F-Q2-009). EM1.8/2.0: no energy gain, a radius gain in calcium at e_small 6 (F-Q2-007). NNLOsat: a real gain, half of T in 16O and 10% in 40Ca, but frozen MP2 orbitals get nearly the same (F-Q2-006). Open: T at 10 -> 8 for the other cases, 12 -> 8, 10, the Magnus-scheme control (also for NNLOsat), e_dens for B5.
+Cycle 14 (hour 69): equal-space truncation errors T are measured at e_big 10 and 12 (F-Q2-011), the splitting control in 16O is read (F-Q2-010), and e_dens for B5 (F-Q2-012). T confirms: gain for NNLOsat 16O; small gains in keV for EM1.8/2.0 at larger e_small. Open: the splitting control in 40Ca, 40Ca NNLOsat in equal density spaces (both cx10), 48Ca at 12 -> 10 and 40Ca NNLOsat at 12 (eb12b).
 
 ## Hypotheses under test
 
@@ -16,20 +16,19 @@ Cycle 13 (hour 65): T(B) at 8 -> 6 is measured for all bases, and for NNLOsat 16
 | PH | HF-basis densities from the GPU build are readable by the CPU build (same HF signs) | Q1 b0e8sb vs d8gpu, hard8gpu_O16; d10 vs hard10gpu | identical elements | confirmed: 0 flips, max diff 1e-15 (16O) |
 | G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, p12s | ratio <= 0.7 | EM1.8/2.0: met only for 16O at 12 -> 8, at least two thirds of the energy gain is offset (F-Q2-003, 005); calcium not met; NNLOsat not met in the radius (F-Q2-006) |
 | G2h | the gain grows with interaction hardness | T at 8 -> 6 | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | supported in 16O: B4/B1 0.99, 0.97, 0.95, 0.52 (F-Q2-006, 007) |
-| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | 8 -> 6: refuted for EM1.8/2.0, confirmed for NNLOsat 16O; 10 -> 6, 8 NNLOsat 16O: B4/B1 met (0.60, 0.44), B5/B2 met at 6 only (0.64, 0.75); rest queued |
-| G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | open |
-| G6 | the NNLOsat gain in T does not come from the splitting of Omega | ns10s against s10, p10h, p10f, fr10 | T(B4)/T(B1) at e_small 6 and 8 within 0.1 of 0.60 and 0.44 | open |
-| G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | open |
+| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | 8 -> 6: refuted for EM1.8/2.0, confirmed for NNLOsat 16O. EM1.8/2.0 at larger e_small: 16O met at 8 and 10, 40Ca not met at 8 (1.00, 0.99) nor at 10 (0.80, 0.74) (F-Q2-011). NNLOsat 16O at 10 -> 6, 8: B4/B1 met, B5/B2 met at 6 only |
+| G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | hypothesis supported in 16O, prediction failed as written: the error ratio B5/B1 moves from 0.65 to 0.42, because the offset vanishes; the T ratios stay (0.57, 0.50 against 0.54, 0.47) (F-Q2-010); 40Ca: cx10 |
+| G6 | the NNLOsat gain in T does not come from the splitting of Omega | ns10s against s10, p10h, p10f, fr10 | T(B4)/T(B1) at e_small 6 and 8 within 0.1 of 0.60 and 0.44 | confirmed in 16O: 0.62 and 0.50 (F-Q2-010) |
+| G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | refuted: B5 from e_dens 8 is above B2 in every case measured (F-Q2-012) |
 
 ## Next cycles
 
-0. First commands of every cycle: `python3 tools/trunc.py; python3 tools/ratios.py; python3 tools/edens.py` (data/collected.csv, data/trunc.md, data/ratios.md, products/Q2/edens.md).
-1. eq10b: NNLOsat 16O is done (F-Q2-009); read T at 10 -> 6, 8 for EM1.8/2.0 in three nuclei and the hardness series. ns10s: G6. Before using unsplit runs, check that each flow converged. ns10: the error ratios at 10 -> 8 without splitting; if B5/B1 moves to within 10% of 1, the soft gain belongs to the splitting (G5).
-2. eq12: O(B5) <= 109 and O(B4) <= 126 keV for 16O EM1.8/2.0? (F-Q2-005). T(8), T(10) for 16O: is the shorter step 8 -> 10 truncation? Then 40Ca.
-3. p14a: e_dens 8, 10, 12 for B5 at e_big 14 (G4). Then run tools/edens.py and tell Q5 in STATUS.md.
-4. eb12b: NNLOsat 12 -> 6, 8, 10 with the frozen pair; 48Ca 12 -> 6, 8, 10; B0 at e 12 for EM2.0, EM2.2. p14b: the rest.
-5. When Q1 publishes 16O NNLOsat at e_dens 12: B4, B5, BF at 12 -> 6, 8, 10, 12 with it (12 runs, about 3 node-hours).
-6. Then the final table and verdict, target hour 110.
+0. First commands of every cycle: `python3 tools/trunc.py; python3 tools/ratios.py; python3 tools/edens.py; python3 tools/conv.py Q2/<new sets>`.
+1. cx10 (63529005): (a) 40Ca EM1.8/2.0 unsplit: expected O(B2), O(B5) near 0 and the T ratios of F-Q2-011 at 10 -> 6, 8 (B4/B1 1.01, 1.00; B5/B2 1.01, 0.99). Then the error against B0 in one scheme is the charter's number for 40Ca. (b) 40Ca NNLOsat: T ratios at 10 -> 6, 8; at 8 -> 6 they were 0.91 and 0.89.
+2. eb12b (63517721): 40Ca NNLOsat 12 -> 8, 10 (e_dens 10: use for e_dens only), 48Ca 12 -> 10.
+3. p14b (63517722): rest of e_big 14; the last e_dens rows.
+4. When Q1 publishes 16O NNLOsat at e_dens 12 (its job 63517544 to 63517552, 20 to 40 h run time): B4, B5, BF at 12 -> 6, 8, 10, 12 with it (12 runs, about 3 node-hours). It tests whether the NNLOsat gain at e_small 8 survives at e_big 12.
+5. After cx10: final table and verdict, target hour 90; after item 4: final ANSWER, then `done`.
 
 ## Run sets
 
@@ -65,6 +64,7 @@ Replaced in cycle 12 (shared jobs never started; run directories and arguments k
 | eb12b | p12n (NNLOsat 12 -> 6, 8, 10), p12s 48Ca, r12 | 44 | 8x16 | 8 h | 63517721 |
 | p14b | p14ho, p14hca, p14c48: what is left | 13 | 4x32 | 6 h | 63517722 |
 | ns10s | ns10 for NNLOsat: B1 to B5 10 -> 10, 8, 6, and B0 e 10, without splitting | 16 | 8x16 | 5 h | 63521264 |
+| cx10 | 40Ca EM1.8/2.0 unsplit; 40Ca NNLOsat e_big 10; 16O rest unsplit (tools/gen_cx10.py) | 40 | 8x16 | 6.5 h | 63529005 |
 
 ## Stop rule
 
