@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 14: the whole gap queue is in (14 sets, all converged) and read (F-Q4-016 to F-Q4-019, data/cycle14.md). H1 to H5 have verdicts, and B3 is the basis to carry. One control job is left: b45c.
+Cycle 15: b45c is in and read (F-Q4-020). H1 to H5 have verdicts, B3 is the basis to carry, the final answer is checked. No job is open.
 
 ## Hypotheses under test
 
@@ -21,8 +21,7 @@ Cycle 14: the whole gap queue is in (14 sets, all converged) and read (F-Q4-016 
 
 ## Next cycles
 
-1. b45c (63517689): run `tools/collect.sh`, check both ReadDensityMatrix lines (322 read, 0 skipped, trace 40 or 48). Compare B2d - B2, B3d - B3 (density space) and B5h - B2d, B5f - B3d (density type) at 14 -> 8 for 40Ca and 48Ca, EM1.8/2.0. If B3d - B2d is as large as B5f - B5h (+100 and +338 keV), e_dens 10 causes the loss of the frozen basis, and not the IMSRG(2) density. Put the result into F-Q4-018 and ANSWER.md.
-2. Then write `done`. No further run sets.
+None: the thread is done. Possible follow-ups are in PARKED.md.
 
 ## Run sets
 
@@ -64,7 +63,7 @@ Cycle 14: the whole gap queue is in (14 sets, all converged) and read (F-Q4-016 
 | ca48b3 | 48Ca B3 eb16 es8/10/12, eb14 es12 | 4 | cpu-4x32 | 6 | done (63423979) |
 | ca40hr14 | 40Ca HF e14, hard | 2 | cpu-1x128 | 24 | done (63423981, 63423983) |
 | b45 | B4/B5h/B5f from Q1's IMSRG(2) densities (e_dens 10) at eb14, es 6/8: 16O and 40Ca NNLOsat and EM1.8/2.0, 16O DN2LOGO394, 48Ca EM1.8/2.0; MP2 controls B1d/B2d/B3d for NNLOsat; build 43f9269, OMP_STACKSIZE=1G | 48 | cpu-4x32 | 30 | done (63457919 to 63457936, 12 jobs) |
-| b45c | MP2 control B2d/B3d at e_dens 10, 40Ca and 48Ca EM1.8/2.0, eb14 es 8; build 43f9269, OMP_STACKSIZE=1G | 4 | cpu-4x32 | 2.5 | pending (63517689) |
+| b45c | MP2 control B2d/B3d at e_dens 10, 40Ca and 48Ca EM1.8/2.0, eb14 es 8; build 43f9269, OMP_STACKSIZE=1G | 4 | cpu-4x32 | 2.5 | done (63517689), F-Q4-020 |
 
 (The cycle 9 sets use build e0f6d48 and OMP_STACKSIZE=1G.)
 
