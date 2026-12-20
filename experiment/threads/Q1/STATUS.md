@@ -1,3 +1,4 @@
+Cycle 16, 2026-12-20T14:07Z: started.
 On track, waiting for jobs; next milestone: e_small 10 for the hard interactions (needs the eight emax 12 densities, now rerun on CPU), then the final ANSWER.
 
 Cycle 15, 2026-12-20, complete. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for the hard interactions.
