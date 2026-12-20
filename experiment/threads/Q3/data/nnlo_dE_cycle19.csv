@@ -1,0 +1,5 @@
+id,scheme,basis,e_small,t,E,E_N7,E_IMSRG2,dE_N7,run_dir_N7,run_dir_IMSRG2
+n7-O16sat-B1x10-e6-t4-E9,default,B1,6,4,9,-119.321734,-121.159082,1.837348,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/n7-O16sat-B1x10-e6-t4-E9,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/i2-O16sat-B1x10-e6
+n7-O16sat-B2x10-e6-t4-E9,default,B2,6,4,9,-116.935763,-119.072694,2.136931,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/n7-O16sat-B2x10-e6-t4-E9,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/i2-O16sat-B2x10-e6
+n7-O16sat-B4x10-e6-t4-E9,default,B4,6,4,9,-120.518327,-122.548559,2.030232,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/n7-O16sat-B4x10-e6-t4-E9,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/i2-O16sat-B4x10-e6
+n7-O16sat-B5x10-e6-t4-E9,default,B5,6,4,9,-118.072955,-120.615727,2.542772,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/n7-O16sat-B5x10-e6-t4-E9,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-nnlo-a/i2-O16sat-B5x10-e6
