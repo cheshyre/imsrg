@@ -1,3 +1,5 @@
+Cycle 15, 2026-12-20T07:10Z: started (reading b45c).
+
 On track, waiting for one job: H1 to H5 have verdicts and frozen natural orbitals (B3) are the basis to carry, with B2 equivalent for EM1.8/2.0; the next milestone is b45c (63517689), then `done`.
 
 Cycle 14, 2026-12-20, closed. F-Q4-016 to 019 checked: numbers confirmed, wording corrected.
