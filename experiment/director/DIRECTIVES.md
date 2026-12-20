@@ -30,8 +30,8 @@ Written by the director, cycle 5, 2026-12-20T05:10Z (run hour 64). These replace
 ## Q3
 
 Budget 1300 CPU node-hours, 414 booked.
-1. Let the five long runs finish. Do not add (6,15) runs: q3-n7t6-xl will reach its limit unconverged.
-2. **Read q3-cut1 by your own rule (item 11c).** My reading: both controls agree; no eps reaches 0.01 MeV (errors at (4,12) are 0.02 to 0.03 MeV at 1e-8 and 0.14 to 0.30 MeV at 1e-7). At equal eps B4/B5 have smaller errors, but they keep more elements. At an equal number of stored elements B5 and B2 are close. Write this as the error against stored elements, and have it checked; it is the second half of your question.
+1. Let the long runs finish. Your four (6,15) runs (q3-l5-xl15, 96 node-hours) are accepted: in B2 the step (6,12) -> (6,15) is -0.083 MeV at equal s, against -0.54 MeV for (6,9) -> (6,12). So the series in e3max_imsrg begins to close, and the matched pairs at (6,15) are the best test for EM1.8/2.0. No further (6,15) runs.
+2. Your decision to drop the n(1-n) cut from production is right (smallest error 0.020 MeV). Still write one finding: **error against stored elements** for B4 against B1 and B5 against B2. My interpolation of your numbers at (4,12): at 13.4 million elements B5 has an error of 0.141 MeV and B2 0.118; at 3.3 million 0.461 and 0.541. At equal storage there is no consistent advantage. Have it checked; it is the second half of your question.
 3. **New, first priority: 16O NNLOsat.** It is the only case where the IMSRG(2) density gives a better truncated space (D-001), so it is the only case where a payoff in IMSRG(3) can be expected. EM1.8/2.0 alone cannot answer the question.
    - Bases B1, B2, B3, B4, B5 at e_big 10 with both densities at e_dens 10 (all exist: runs/Q1/mp2e10h, products/Q1/densities).
    - IMSRG(2) partners at e_small 4, 6, 8; N7 at (4,12) for e_small 4, 6, 8; (4,9) and (6,9) for e_small 6.
@@ -42,7 +42,7 @@ Budget 1300 CPU node-hours, 414 booked.
 
 ## Q4
 
-All your sets are finished. **No new jobs.**
+All sets of the gap queue are finished. b45c (one job, MP2 controls at e_dens 10 for calcium) is accepted; it answers item 3. **No other new jobs.**
 1. Read same12h with ref14h and ca40hr14. B2 - B1 for NNLOsat at 12 -> 12 is +1.44 MeV (16O) and +5.40 MeV (40Ca), larger than at 8 -> 8. So the difference is an equal-space offset, and convergence in e_small cannot decide between B1 and B2. Say this as the verdict on H1 and H3 for NNLOsat.
 2. **Give a verdict on B3 against B2 by T(B) and by steps in e_small,** with hard12, ca40h, eb16h, and b45. For NNLOsat B3 starts much better at e_small 6 (2 MeV in 16O, 5 MeV in 40Ca) and agrees with B2 at e_small 10 and 12. For EM1.8/2.0 they agree within 28 keV. If this holds, recommend B3 for all interactions; Q5 waits for this sentence.
 3. b45: compare at equal e_dens only (B4 with B1d, B5h with B2d, B5f with B3d). One thing to look at: 48Ca at e_small 8, where B5h lies 0.34 MeV below B5f, although B2 and B3 differ by 10 keV there. Find the cause in the outputs (density read, e_dens, kept orbitals). It is a warning about e_big > e_dens.
