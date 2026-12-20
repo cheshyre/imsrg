@@ -8,7 +8,7 @@ How large must the density space be, is one pass enough, and what must the new p
 
 For EM1.8/2.0 in IMSRG(2), a larger e_small pays more in calcium than the IMSRG(2) density, and frozen MP2 orbitals (B3) are the working recipe for all interactions. An e_dens of 10 costs plain B4 about 0.1 MeV in 40Ca. omega_norm_max 1.0 nearly halves the commutators of a density run. Open: the composite density, B5 at e_big 14, and the energies from the cheaper densities.
 
-For NNLOsat at e_big 14, e_small 10 pays more than an IMSRG(2) density at e_dens 10 (F-Q5-005).
+For NNLOsat in 40Ca at e_big 14, e_small 10 lowers the energy more than an IMSRG(2) density at e_dens 10 (F-Q5-005); the radius does not follow this order.
 
 ## Hypotheses under test
 

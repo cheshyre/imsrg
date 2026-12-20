@@ -1,6 +1,6 @@
 # Recipe (draft, cycle 5 of Q5)
 
-Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to the IMSRG(2) hybrid B5 (truncation error within 2 to 5%, Q2 ANSWER; pure B4 stays better, F-Q2-006); in 40Ca the density cuts the truncation error by only 9 to 11% (F-Q2-006). At e_big 14 an e_small of 10 pays more than an IMSRG(2) density at e_dens 10, for NNLOsat too (F-Q5-005).
+Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to the IMSRG(2) hybrid B5 (truncation error within 2 to 5%, Q2 ANSWER; pure B4 stays better, F-Q2-006); in 40Ca the density cuts the truncation error by only 9 to 11% (F-Q2-006). At e_big 14 an e_small of 10 lowers the energy more than an IMSRG(2) density at e_dens 10, for 40Ca with NNLOsat too (F-Q5-005).
 
 The State column uses the status in the thread named under Evidence. Costs are node-hours per run: wall time measured, share of the node derived.
 
@@ -46,7 +46,7 @@ NNLOsat at e_big 14, hw 16 (F-Q5-005; energy changes in keV at e_small 8, pure /
 | e_small 10 instead of 8, MP2 density | -388 / -418 / -278 | -11362 / -11525 / -9989 |
 | e_small 12 instead of 10, MP2 density | -31 / -32 / -28 | -1506 / -1513 / -1386 |
 
-B3 runs for NNLOsat at e_small 8 / 10 / 12 cost 0.24 / 0.30 / 0.49 (16O) and 0.29 / 0.37 / 0.62 (40Ca) CPU node-hours. So 40Ca with NNLOsat needs e_small 12: the last step is still 1.4 MeV. The energies are not variational; only steps inside one basis are free of a constant offset.
+B3 runs for NNLOsat at e_small 8 / 10 / 12 cost 0.24 / 0.30 / 0.49 (16O) and 0.29 / 0.37 / 0.62 (40Ca) CPU node-hours. So 40Ca with NNLOsat needs e_small 12: the last step is still 1.4 MeV. The energies are not variational; only steps inside one basis are free of a constant offset. In the radius the density changes more than e_small in all six cases, so this order holds for energies only. For many runs with one density, the density route can be cheaper in total (estimate in F-Q5-005).
 
 ## What the new code must implement
 

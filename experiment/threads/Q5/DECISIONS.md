@@ -52,3 +52,4 @@
 36. compca has no e_small 10: the question there is the loss at e_small 6 and 8, and the B3 partners at e_small 10 show the step in e_small already.
 37. cheaph was read by the lead with the existing script; no task card for one command.
 38. F-Q5-005 went to a checker because it carries the recommendation for hard interactions. The new parts of F-Q5-003 and F-Q5-004 did not: they extend checked tables, and their e_small 8 and energy parts are still running.
+39. F-Q5-005 was narrowed after the check: energies only, cost for one run only, radii and offsets added. No second check this cycle.
