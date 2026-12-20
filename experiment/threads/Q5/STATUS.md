@@ -1,3 +1,5 @@
+Cycle 3, 2026-12-20T05:07Z, started.
+
 Blocked by queue places: both Q5 jobs are prepared and NOT submitted, because Q4's 6 rebuilt b45 jobs, which the directive puts first, are not in the queue yet; next milestone is their submission before 2026-12-19T08:00Z.
 
 **Gap queue: empty.** Submit once the rebuilt b45 (Q4) are in the job list, or at the 06:15Z cycle under DECISIONS.md, decision 12. Q3's four jobs and Q2's s10-all are in. With `N=/pscratch/sd/h/heinzm/nat-study/main/tools/nat/nat.py` and `R=/pscratch/sd/h/heinzm/nat-study/runs/Q5`:
