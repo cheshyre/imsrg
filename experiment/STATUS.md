@@ -1,8 +1,8 @@
 # Status
 
-Running: hour 81 of 240, 0 agent cycles active.
+Running: hour 82 of 240, 0 agent cycles active.
 
-Written by the driver at 2026-12-20T22:07Z. No model wrote this file.
+Written by the driver at 2026-12-20T23:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
@@ -12,8 +12,8 @@ Written by the driver at 2026-12-20T22:07Z. No model wrote this file.
 | D1 | idle | 15 | 2026-12-20T05:07Z ok | done | 0 / 0 / 48 | 8 of 50 | 0 of 100 | Yes for (a), (b), (c), (d), established: the code writes the MP2 density, reads it back to build pure (B1) and hybrid (B2) natural orbitals (T5 passed exactly a |
 | D2 | idle | 20 | 2026-12-20T06:07Z ok | done | 0 / 0 / 103 | 3 of 100 | 0 of 100 | Yes: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 Me |
 | Q2 | idle | 17 | 2026-12-20T15:07Z ok | jobs | 2 / 0 / 66 | 51 of 400 | 7 of 2500 | For EM1.8/2.0 no useful gain; for NNLOsat a gain in energy and none in radius, so the charter's 30% cut in both energy and charge radius is not met in any usefu |
-| Q5 | idle | 8 | 2026-12-20T18:07Z ok | jobs | 0 / 3 / 7 | 58 of 250 | 3 of 1500 | Likely, for EM1.8/2.0: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small, at 0.24 / 0.29 / 0.30 CPU  |
+| Q5 | idle | 8 | 2026-12-20T18:07Z ok | jobs | 0 / 2 / 8 | 53 of 250 | 3 of 1500 | Likely, for EM1.8/2.0: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small, at 0.24 / 0.29 / 0.30 CPU  |
 | director | idle | 6 | 2026-12-20T20:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | For EM1.8/2.0 the IMSRG(2) density gives no useful gain over the MP2 density; for NNLOsat it lowers the energy truncation error by 25 to 56% in 16O and 14 to 27 |
 
-Node-hours, all threads: CPU 1091 of 3200, GPU 15 of 15000.
+Node-hours, all threads: CPU 1086 of 3200, GPU 15 of 15000.
 Agent cost estimate: 87 USD-equivalent today, 340 in total (client-side estimate, not a bill).
