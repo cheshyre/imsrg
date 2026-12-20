@@ -85,6 +85,7 @@ Cycle 15, hour 64. The gap queue ran: the e_big-10 series is complete up to (6,9
 | q3-l4-xl8 | (6,12) e8 B1/B4x14/B5x14, e10 B0 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 13 (63462771) |
 | q3-cut2 | (6,12) e6 x10 bases with the n(1-n) cut at 1e-7 and 1e-8 | 8 | chain.py, 36:00:00 | <= 36 | submitted cycle 13 (63462770) |
 | q3-l5-xl15 | (6,15) e6 B0/B1/B4x14/B5x14, partner of B2 in q3-n7t6-xl | 4 | cpu-2x64, 48:00:00 | <= 96 | cycle 15 (Q3-15-A) |
+| q3-spl2-n7 | no Omega splitting, e_big 8, B2/B5 e6 (4,12), (6,9) | 4 | cpu-4x32, 17:00:00 | <= 17 | cycle 15 |
 
 ## Stop rule
 
