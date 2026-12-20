@@ -53,3 +53,11 @@
 37. cheaph was read by the lead with the existing script; no task card for one command.
 38. F-Q5-005 went to a checker because it carries the recommendation for hard interactions. The new parts of F-Q5-003 and F-Q5-004 did not: they extend checked tables, and their e_small 8 and energy parts are still running.
 39. F-Q5-005 was narrowed after the check: energies only, cost for one run only, radii and offsets added. No second check this cycle.
+
+## Cycle 6, 2026-12-20
+
+40. **The steering item for Q5 (submit cheapd, then cheapb) is already carried out** (cycle 3, decisions 14 and 20): cheapd 63517522 is running, cheapb 63517735 waits for it. Nothing is submitted twice.
+41. **trunch is submitted (63537312, regular, 15 h, 15 CPU node-hours):** the truncated-B2 density for NNLOsat in 16O and 40Ca. Reason: for EM1.8/2.0 this density is better than the one from the HF basis, and NNLOsat is the case where an IMSRG(2) density pays most. It is charter item 3. Frozen orbitals are included because B3 is the recipe it must beat. No reader at e_small = e_dens (decision 17).
+42. **compca stays unsubmitted although the gate of comp passed.** It exceeds the director's limit of 15 node-hours for the composite test; the director has had no cycle since STATUS.md announced it, so silence is not agreement. The e_small 8 part of comp also gives no reason yet: for NNLOsat the composite lies above the MP2 basis.
+43. The lead read the sets and wrote the generator of trunch itself, without task cards: one script each, extended from existing ones, smaller than a card and its check. No worker was started this cycle.
+44. F-Q5-006 goes to a checker (it changes the recipe, step 3b). F-Q5-007 waits for the rest of comp, so that it is checked once.
