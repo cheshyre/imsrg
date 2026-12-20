@@ -1,3 +1,4 @@
+Cycle 18, 2026-12-20T12:07Z, started
 On track: the EM1.8/2.0 answer stays "likely no", now with finished (6,12) pairs at e_big 10, and the 16O NNLOsat series the director asked for is in the queue; next milestone is its first results.
 
 Cycle 17, 2026-12-20T11:16Z. Done criteria met: 1 of 2 (cost map).
