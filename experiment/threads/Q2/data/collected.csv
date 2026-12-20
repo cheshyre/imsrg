@@ -259,6 +259,12 @@ nnlosat,Ca40,16,BF,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosa
 nnlosat,O16,16,B4,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_B4_eb8_ed8_es8,0,-41.2778798,-121.527502,6.541897,6.434836,2.67703,939.9,8.64
 nnlosat,O16,16,B5,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_B5_eb8_ed8_es8,0,-41.2778798,-120.552513,6.586810,6.479236,2.68541,829.3,8.64
 nnlosat,O16,16,BF,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_BF_eb8_ed8_es8,0,-41.2778798,-120.535410,6.587888,6.480124,2.68561,917.9,8.64
+nnlosat,O16,16,B1,10,,10,0,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s10/nnlosat_o16_B1_eb10_es10,0,-41.5170996,-124.599883,6.458329,6.349166,2.66138,2107.6,29.46
+nnlosat,O16,16,B2,10,,10,0,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s10/nnlosat_o16_B2_eb10_es10,0,-41.5170996,-123.258792,6.511390,6.401435,2.67133,2070.3,29.46
+nnlosat,O16,16,B3,10,,10,0,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s10/nnlosat_o16_B3_eb10_es10,0,-41.5170996,-123.234483,6.510964,6.401286,2.67125,1999.3,29.46
+nnlosat,O16,16,B4,10,10,10,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s10/nnlosat_o16_B4_eb10_ed10_es10,0,-41.5170996,-124.603031,6.455825,6.347059,2.66091,1831.1,29.46
+nnlosat,O16,16,B5,10,10,10,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s10/nnlosat_o16_B5_eb10_ed10_es10,0,-41.5170996,-123.312966,6.510766,6.401320,2.67121,1721.2,29.49
+nnlosat,O16,16,BF,10,10,10,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s10/nnlosat_o16_BF_eb10_ed10_es10,0,-41.5170996,-123.287026,6.512664,6.402891,2.67157,1761.3,29.49
 em1820,O16,16,B0,8,,8,1,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/ns10/em1820_o16_B0_eb8_ns,0,-90.2587934,-127.205519,6.026141,5.931146,2.57890,585.8,8.64
 em1820,Ca40,16,B3,8,,6,0,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/fr8/em1820_ca40_B3_eb8_es6,0,-246.5975503,-333.984461,10.173967,9.925878,3.28612,811.5,8.64
 em1820,Ca40,16,BF,8,8,6,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/fr8/em1820_ca40_BF_eb8_ed8_es6,0,-246.5975503,-333.933005,10.205516,9.957599,3.29091,490.3,8.64
