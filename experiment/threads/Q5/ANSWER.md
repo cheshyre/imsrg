@@ -4,7 +4,7 @@ Recipe with costs and the list for the new code: knowledge/recipe.md.
 
 ## Supporting findings
 
-- F-Q5-006 (likely; first part checked, the control without splitting of Omega not): EM1.8/2.0, e_big 14: hybrid orbitals from the density in the truncated B2 basis (14 -> 10) halve the loss from e_small 10 to 8 in 16O (28 against 59 keV), like a density at e_dens 12 at about 10 times the cost. In 40Ca the gain at e_small 8 is 32 keV, against a step in e_small of 1.3 MeV.
+- F-Q5-006 (likely; numbers checked, wording corrected after the check): EM1.8/2.0, e_big 14: hybrid orbitals from the density in the truncated B2 basis (14 -> 10) halve the loss from e_small 10 to 8 in 16O (28 against 59 keV), like a density at e_dens 12 at about 10 times the cost. In 40Ca the gain at e_small 8 is 32 keV, against a step in e_small of 1.3 MeV; at e_small 10 it gains nothing (0.2 keV, no splitting of Omega).
 - F-Q5-007 (likely; numbers checked, claim narrowed after the check): 16O, e_big 14: the composite density removes most of the dependence on e_dens, but shows no advantage over the MP2 density for NNLOsat at e_small 8 and 10 (42 to 542 keV higher; the basis offset is not measured) and gains at most 56 keV for EM1.8/2.0. Not recommended, a decision on cost; 40Ca is not tested.
 - F-Q5-005 (likely; numbers checked, claim narrowed after the check): energies, NNLOsat, e_big 14, e_small 8: going to e_small 10 lowers the energy by 0.28 to 0.42 MeV (16O) and 10.0 to 11.5 MeV (40Ca); the IMSRG(2) density at e_dens 10 instead of the MP2 density at 14 raises it by 0.44 to 0.48 MeV in 16O and changes it by -1.8 to +0.2 MeV in 40Ca.
 - F-Q5-003 (likely; numbers checked, claim narrowed after the check): EM1.8/2.0, plain B4: e_dens 10 -> 12 lowers the energy by 103 and 106 keV in 40Ca and by 4 and 21 keV in 16O (e_small 6, 8). The MP2 basis loses the same in 40Ca, so the cut of the space matters, not the density method. B5 at e_big 14 loses 4, 24, 27 keV in 16O and 37, 42, 184 keV in 40Ca at e_small 6, 8, 10 (not checked).
@@ -19,7 +19,6 @@ Recipe with costs and the list for the new code: knowledge/recipe.md.
 ## Open
 
 - Truncated-basis density for NNLOsat: trunch (63537312, running). First part, e_dens 8, e_small 6, not a finding yet: frozen orbitals from it lie 0.16 (16O) and 2.2 MeV (40Ca) below B3, about 5% of the step of B3 from e_small 6 to 8.
-- Truncated-basis density in 40Ca at e_small 10 without splitting: truncns (63537373, running).
-- Cheap density settings at e_big 14: cheapb (63517735, running; 4 of 36 runs read, 16O with eta_criterion 1e-2 at e_small 8: +0.8 to +3.2 keV, data/cheapb.md; none yet with omega_norm_max 1.0).
+- Cheap density settings at e_big 14: cheapb (63517735, running; 8 of 36 runs read, eta_criterion 1e-2 at e_small 8: +0.3 to +3.2 keV, data/cheapb.md; none yet with omega_norm_max 1.0).
 - The cheapest density route in one run (truncated MP2 basis, omega_norm_max 1.0, basis matrix from the same run): onerun (63546949, running).
 - Iteration (B6): parked. At fixed e_dens a further pass cannot leave the space of the first one (recipe.md, step 7).

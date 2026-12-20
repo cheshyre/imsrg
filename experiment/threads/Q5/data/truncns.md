@@ -26,3 +26,4 @@ Measured energies; differences in keV / 1e-4 fm (derived).
 | o16 | B5_ed10 | -26.2 |
 | o16 | B5_ed12 | -30.1 |
 | o16 | T5_tb10 | -28.2 |
+| ca40 | B5_ed12 | -1323.9 |
