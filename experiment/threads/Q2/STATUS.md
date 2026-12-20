@@ -1,3 +1,4 @@
+Cycle 15, 2026-12-20T11:07Z: started.
 For EM1.8/2.0 the IMSRG(2) density lowers the energy truncation error by at most 34 keV, for NNLOsat 16O by 25 to 56%; the gain in 16O survives without splitting of Omega (F-Q2-010 to 012, all checked, numbers confirmed, wording corrected).
 Cycle 14, 2026-12-20, closed. On track, waiting for jobs.
 - Done: eq12, eq10b, p14a, ns10s read, all flows converged. Splitting explains the offset of B2, B3, B5 against B0 in 16O, not the gain in T.
