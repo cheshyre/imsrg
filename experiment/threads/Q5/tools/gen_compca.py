@@ -54,15 +54,12 @@ def reader(i, base, dens, n):
                      "intfile": "intfile=" + i, "flowfile": "flowfile=%s.flow" % i}))
 
 os.makedirs(D, exist_ok=True)
-writers, checks, partners, comps, composes = [], [], [], [], []
+writers, checks, comps, composes = [], [], [], []
 for n in INTS:
     i = wdir(n); writers.append(i)
     wr(i, sub(q4(n, "B4", 8), {"emax_imsrg": "emax_imsrg=4", "NAT_write_density": "NAT_write_density=true",
                               "intfile": "intfile=" + i, "flowfile": "flowfile=%s.flow" % i}, drop=DROP))
     i = "%s_ca40_chk_eb14_es6" % n; checks.append(i); reader(i, q4(n, "B4", 6), zd(n), n)
-    i = "%s_ca40_B3_eb14_es10" % n; partners.append(i)
-    wr(i, sub(q4(n, "B4", 10), {"NAT_frozen": "NAT_frozen=true", "intfile": "intfile=" + i,
-                                "flowfile": "flowfile=%s.flow" % i}, drop=DROP))
     sm = small_mp2(n, 8)
     composes.append("%s %s --big-dens %s --big-C %s --big-emax 14 --small-C %s --small-emax 8 --small-mp2 %s --out %s --zero-delta"
                     % (PY, TOOL, wmp2(n), wmat(n), sm[1], sm[0], zd(n)))
@@ -70,7 +67,7 @@ for n in INTS:
         sm = small_mp2(n, ed)
         composes.append("%s %s --big-dens %s --big-C %s --big-emax 14 --small-C %s --small-emax %d --small-mp2 %s --small-imsrg %s --out %s"
                         % (PY, TOOL, wmp2(n), wmat(n), sm[1], ed, sm[0], imsrg(n, ed), comp(n, ed)))
-for es in (8, 10, 6):
+for es in (8, 6):
     for n in ("nnlosat", "em1820"):
         for c, v in VAR.items():
             for ed in (8, 10):
@@ -80,11 +77,13 @@ for es in (8, 10, 6):
 gate = ('g() { cd %s/$1 2>/dev/null && grep "Core Energy" out.txt | tail -1 | awk \'{print $NF}\'; }\n' % T +
         'c1=$(g em1820_ca40_chk_eb14_es6); c2=$(g nnlosat_ca40_chk_eb14_es6)\n'
         'k1=$(grep "Core Energy" %s/runs/Q4/h1nat/em1820_ca40_B1_eb14_es6/out.txt | tail -1 | awk \'{print $NF}\')\n' % W +
-        'k2=$(grep "Core Energy" %s/runs/Q4/intnat/nnlosat_ca40_B1_eb14_es6/out.txt | tail -1 | awk \'{print $NF}\')\n' % W +
+        'k2=$(grep "Core Energy" %s/runs/Q4/ca40h/nnlosat_ca40_B1_eb14_es6/out.txt | tail -1 | awk \'{print $NF}\')\n' % W +
         'ok=$(awk -v a="$c1" -v b="$k1" -v c="$c2" -v d="$k2" \'BEGIN{ if (a==""||c=="") {print 0; exit} x=a-b; if(x<0)x=-x; y=c-d; if(y<0)y=-y; print (x<=5e-6 && y<=5e-6)?1:0 }\')\n'
         '[ "$ok" = 1 ] || { echo "em1820 chk=$c1 known=$k1; nnlosat chk=$c2 known=$k2" > %s/GATE_FAILED; exit 1; }' % T)
 L = ["#!/bin/bash",
-     "# set comp: 2 writers; compose; 2 checks + 2 partners; gate; 36 composite runs (tools/gen_comp.py). 4 at a time, 32 threads, build 43f9269",
+     "# set compca: 2 writers; compose; 2 checks; gate; 24 composite runs (tools/gen_compca.py). 4 at a time, 32 threads, build 43f9269",
+     'TO=%s; r=""; [ -e $TO/GATE_FAILED ] && r="$r comp/GATE_FAILED_exists"; for k in em1820 nnlosat; do [ "$(cat $TO/${k}_o16_chk_eb14_es6/rc 2>/dev/null)" = 0 ] || r="$r ${k}_o16_chk_eb14_es6_rc_not_0"; done; [ -z "$r" ] || { echo "comp gate not passed:$r" > %s/GATE_FAILED; exit 1; }' % (TO, T),
+     "PY=/opt/cray/pe/python/3.11.7/bin/python3; $PY -c \"import numpy\" 2>/dev/null || PY=/usr/bin/python3",
      "export OMP_NUM_THREADS=32 OPENBLAS_NUM_THREADS=1 OMP_PROC_BIND=false OMP_STACKSIZE=1G",
      "B=" + CB,
      'grep -q "EHF = -104.7160805" %s/builds/43f9269/CHECK && grep -q "Core Energy = -142.649636" %s/builds/43f9269/CHECK || { echo "build check failed"; exit 1; }' % (W, W),
@@ -103,8 +102,8 @@ L = ["#!/bin/bash",
      "printf '%s\\n' " + " ".join(writers) + " | xargs -P 4 -I{} bash -c 'one {}'",
      "mkdir -p %s" % D] + composes + [
      'ls %s/zd_*.dat %s/comp_*.dat | wc -l | grep -q "^6$" || { echo "compose failed" > %s/GATE_FAILED; exit 1; }' % (D, D, T),
-     "printf '%s\\n' " + " ".join(checks + partners) + " | xargs -P 4 -I{} bash -c 'one {}'",
+     "printf '%s\\n' " + " ".join(checks) + " | xargs -P 4 -I{} bash -c 'one {}'",
      gate,
      "printf '%s\\n' " + " ".join(comps) + " | xargs -P 4 -I{} bash -c 'one {}'"]
 open(T + "/all.sh", "w").write("\n".join(L) + "\n")
-print(len(writers), "writers", len(checks), "checks", len(partners), "partners", len(comps), "composite runs")
+print(len(writers), "writers", len(checks), "checks", len(comps), "composite runs")
