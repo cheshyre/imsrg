@@ -1,6 +1,6 @@
-# Recipe (draft, cycle 1 of Q5)
+# Recipe (draft, cycle 3 of Q5)
 
-Working recommendation, open: for IMSRG(2) energies use MP2 natural orbitals with the HF reference (B2) and spend extra cost on e_small first; the IMSRG(2) density (B5) can be worth its cost only if e_small cannot be raised, and its gain is not yet shown to be a better space.
+Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to it (director's D-001).
 
 The State column uses the status in the thread named under Evidence. Costs are node-hours per run: wall time measured, share of the node derived.
 
@@ -9,40 +9,39 @@ The State column uses the status in the thread named under Evidence. Costs are n
 | Step | Setting | State | Evidence |
 |---|---|---|---|
 | 1. Large space | e_big 14, 16 for neutron skins | likely | Q4 ANSWER, F-Q4-005 |
-| 2. Density | MP2; the IMSRG(2) density in the HF basis as an option | open | F-Q2-002, F-Q2-003 |
-| 3. e_dens, if the IMSRG(2) density is used | 8 or 10 | open: the series is queued in Q2 (p14o, p14ca, p14c48) | none yet |
-| 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% | likely (estimate) | F-Q5-001 |
-| 5. Orbitals | hybrid with HF reference (B2, B5); frozen (B3) as the candidate for hard interactions | likely / open | Q4 ANSWER, F-Q4-008 |
+| 2. Density | MP2 in the full e_big space | likely for EM1.8/2.0 energies; open for hard interactions and for the 16O radius | F-Q5-002, D-001 |
+| 3. e_dens, if an IMSRG(2) density is used | above 10 or composite | open: at e_big 14, e_small 8, 16O, e_dens 10 -> 12 lowers B4 by 21 and B5 by 24 keV (4 keV at e_small 6), but the two sets differ in solver settings (runs/Q3/q3-l4 has ds_0=0.01, eta_criterion=1e-3; runs/Q4/b45 the defaults). Clean test: Q2's p14o; composite density: set comp | DIRECTIVES cycle 5, Q5.3 |
+| 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% | likely (estimate; cheapd tests it) | F-Q5-001 |
+| 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely: energy within 28 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 and 8, three nuclei) | D-001, F-Q4-002, F-Q4-008, runs/Q4/b3h2 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
-| 7. Iterating the density | not used | open, parked | none |
+| 7. Iterating the density | not used | open, parked; set trunc is one step of it (density from B2, then B4/B5) | none |
 
-## Cost (EM1.8/2.0, hw 16; data/density_costs.csv, data/nat_costs.csv)
+## Cost (EM1.8/2.0, hw 16; CPU node-hours per run unless marked; layouts in data/cost_summary.md)
 
-| Nucleus | Density e_dens 8, CPU / GPU | e_dens 10, CPU / GPU | e_dens 12, CPU | B1/B2 run 14 -> 8, CPU | 14 -> 10, CPU |
+| Nucleus | Recommended run 14 -> 8 / 14 -> 10 | Density e_dens 8, CPU / GPU | e_dens 10, CPU / GPU | e_dens 12, CPU / GPU | Density from B2, 14 -> 8 / 14 -> 10 |
 |---|---|---|---|---|---|
-| 16O | 0.045 / 0.021 | 0.59 / 0.34 | 9.1 | 0.24 | 0.30 |
-| 40Ca | 0.081 / 0.033 | 1.07 / not run | 17.0 | 0.29 | 0.36 |
-| 48Ca | 0.099 / 0.034 | 1.14 / not run | not run on CPU | 0.30 | 0.37 |
+| 16O | 0.24 / 0.30 | 0.045 / 0.021 | 0.59 / 0.34 | 9.1 / none | 0.32 / 0.72 |
+| 40Ca | 0.29 / 0.36 | 0.081 / 0.033 | 1.07 / none | 17.0 / none | 0.43 / 1.24 |
+| 48Ca | 0.30 / 0.37 | 0.099 / 0.034 | 1.14 / none | none / 6.7 (slot with 2 GPUs) | 0.45 / 1.32 |
 
-48Ca with B2 at other sizes (runs/Q4/h4, h4e12; CPU node-hours per run): e_big 12 costs 0.16 (e_small 8) and 0.25 (10); e_big 16 costs 0.61 and 0.66. e_small 12 costs 1.0 at e_big 14 and 1.5 at e_big 16, but there each run held half a node instead of a quarter, so part of that step is the layout.
-
-CPU and GPU node-hours are different units. The e_dens 12 runs held half a node each, so their cost per run depends on that layout.
+The run costs were measured with B2. B3 has the same steps; its Q4 runs at e_small 8 took about the same wall time (16O 57 min, 40Ca 69 min, 48Ca 71 min). CPU and GPU node-hours are different units.
 
 ## Gain against cost
 
-Errors against the large-space HF result (16O emax 14, 40Ca emax 12), from Q2's data/table_all.md; differences derived. Added costs come from the table above, where the natural-orbital runs are at e_big 14 and not at the e_big of the errors.
+At e_big 14, EM1.8/2.0, hw 16, against HF at emax 14 (F-Q5-002; energy errors in keV; data/gain_eb14.md):
 
-| Change | 16O, error in MeV | 40Ca, error in MeV |
-|---|---|---|
-| B2 to B5 at e_big = e_dens = 10, e_small 8 | 0.219 to 0.161, plus 0.59 CPU node-hours | 1.814 to 1.724, plus 1.07 |
-| B2, e_small 8 to 10, at e_big 12 | 0.207 to 0.151, plus 0.06 CPU node-hours | 1.717 to 0.466, plus 0.07 |
+| Change | 16O | 40Ca | 48Ca |
+|---|---|---|---|
+| B2 at e_small 8: error | 201 | 1754 | 2880 |
+| e_dens 10 density instead of MP2 (B5 for B2, e_small 8) | -40 | -57 | -8 |
+| e_small 10 instead of 8 (B2) | -55 | -1266 | -2255 |
 
-So in IMSRG(2), raising e_small by 2 gains as much (16O) or 14 times more (40Ca) than the e_dens 10 density, for about a tenth of its cost or less. The density route can pay if e_dens 8 is enough (it costs about as much as the step in e_small), or where e_small is limited by the method, as in IMSRG(3); there Q3 has no verdict yet. Whether the 16O gain is a better space or a basis offset of IMSRG(2) waits for Q2's equal-space runs (s8im, s12im).
+In calcium the larger e_small wins clearly. In 16O no order follows: at e_big 12 and e_dens 12 it is reversed (67 keV from the density, 56 keV from e_small), and the density gain is mostly an equal-space offset of IMSRG(2) (-33 keV at 8 -> 8). D-001 finds no better truncation from the density for EM1.8/2.0 (ratios 0.99 to 1.02 at 8 -> 6). Where e_small is limited by the method, as in IMSRG(3), Q3 decides.
 
 ## What the new code must implement
 
 Needed:
-- Orbitals that keep the HF reference energy: hybrid (B2), and frozen natural orbitals (B3) next to them (F-Q4-002, F-Q4-008).
+- Frozen natural orbitals (B3): keep the HF holes, diagonalize the particle block of the MP2 density; hybrid (B2) next to them for comparison (F-Q4-002, F-Q4-008, D-001).
 - Order by absolute occupation, print signed occupations, and make the treatment of negative ones an explicit choice (F-Q4-001, F-Q4-009).
 - Report the basis offset of IMSRG(2) in equal spaces as its own uncertainty (F-Q4-006, F-Q4-013).
 

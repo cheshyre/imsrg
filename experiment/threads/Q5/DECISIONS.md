@@ -31,3 +31,7 @@
 21. **trunc is submitted (63517736), regular, 8 h, 8 CPU node-hours.**
 22. The 48Ca density at e_dens 12 is booked with half a GPU node (the job asked for 64 CPUs and 2 GPUs), 6.73 node-hours; task card Q5-3-B had the wrong share and was corrected.
 23. The composite density uses the sum form rho_MP2(e14) + [rho_IMSRG2 - rho_MP2](e_dens), because its trace stays A and no block edge appears. Replacing the block is not run. It is read with `transform` and the writer's own matrix, because that path has a trace gate and does not depend on the signs of the HF orbitals. A gate in the job stops the set when the zero-difference check misses the known B1 energy.
+24. **comp is submitted (63517842), regular, 14 h, 14 CPU node-hours** (director's limit 15).
+25. F-Q5-002 was narrowed to calcium after the checker did not confirm the 16O part. It stays "likely".
+26. **The 21 and 24 keV for e_dens 10 -> 12 are not used as evidence against e_dens 10.** The energies reproduce, but runs/Q3/q3-l4 has ds_0=0.01 and eta_criterion=1e-3 and runs/Q4/b45 the defaults (args.txt compared), and RULES item 8 asks for equal settings. Q2's p14o has e_dens 12 at default settings.
+27. B3 is the working recipe (director, cycle 5, Q5.2), marked likely.

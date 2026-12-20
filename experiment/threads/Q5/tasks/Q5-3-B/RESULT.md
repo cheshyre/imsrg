@@ -1,21 +1,20 @@
-Not done: stopped at step 1 because the 48Ca e_dens 12 run's job.sh does not match the card's "1/4 of a GPU node", so its node-hour cost is ambiguous (0.5 vs 0.25 of a node differ by a factor 2).
+Done: cost tables updated (48Ca e_dens 12 GPU row 6.734 node-hours, 52 new nat rows from b45 and nat12) and cost_summary.md written.
 
-Task Q5-3-B. Done check: fail (tool and tables not changed; cost_summary.md not written).
+Task Q5-3-B. Done check: pass (tool ran without error; density_costs.csv and eta_savings.csv only gained rows; all 26 old nat_costs.csv rows are identical apart from the new last column `interaction`; every number in cost_summary.md is in a CSV).
 
-| What | Value | Kind (measured / derived / assumed) | Source file |
+| What | Value | Kind | Source file |
 |---|---|---|---|
-| Wall time, Ca48 EM1820 B0 ebig12 edens12, rc 0 | 13:28:06 = 48486 s | measured | /pscratch/sd/h/heinzm/nat-study/runs/Q2/d12ca48/Ca48_EM1820_B0_ebig12_edens12/time.txt |
-| Peak RSS | 60187700 kB (57.4 GiB) | measured | same time.txt |
-| Request in job.sh | srun -n1 -c64 --gpus=2 (job.inner.sh: OMP_NUM_THREADS=32, no layout header) | measured | /pscratch/sd/h/heinzm/nat-study/runs/Q2/d12ca48/job.sh, job.inner.sh |
-| Reference: gpu-shared-1x16 (1/4 node) request | srun -n1 -c32 --gpus=1 | measured | /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard10gpu/job_000.sh |
-| Node-hours if 1/4 (card) | 3.37 | derived (48486/3600*0.25) | as above |
-| Node-hours if 1/2 (job.sh request) | 6.74 | derived (48486/3600*0.5) | as above |
+| 48Ca e_dens 12 GPU, wall | 48486 s, peak 57.4 GiB | measured | runs/Q2/d12ca48/Ca48_EM1820_B0_ebig12_edens12/time.txt |
+| its share / node-hours | 0.5 / 6.734 (1 GPU would be 0.25 / 3.367) | share set by hand per lead; hours derived | data/density_costs.csv |
+| new density rows | 1 (eta_savings: 3 rows) | measured | data/density_costs.csv, data/eta_savings.csv |
+| new nat rows | 52 (b45 48: em1820 18, nnlosat 24, dn2lo394 6; nat12 4); total 78 (26 old) | derived | data/nat_costs.csv |
+| 14->8 density from file (b45 B5h) | O16 0.184, Ca40 0.213, Ca48 0.219 | derived | data/nat_costs.csv |
 
 Jobs submitted: none.
-Files written: this file only.
+Files written: experiment/threads/Q5/tools/cost_table.py, data/density_costs.csv, data/eta_savings.csv, data/nat_costs.csv, data/cost_summary.md.
 
-Not done or not verified: steps 1 to 4 (density row, b45 and nat12 rows, tool run and diff, cost_summary.md). The b45 job scripts (layout cpu-4x32, 4 runs side by side) and nat12 (same) do have layouts; I did not process them.
+Not done or not verified: B2 14->12 for 16O does not exist (B1 given); no GPU run for 40Ca/48Ca at e_dens 10 and 16O/40Ca at 12, no CPU run for 48Ca at 12 ("none"); layout from job scripts for b45/nat12 read by the tool, not checked by hand.
 
-Notes: job.sh of the Q2 48Ca e_dens 12 run requests 64 cpus and 2 GPUs (half a GPU node), not one gpu_shared slot; there is also no "layout" header, so the tool's find_job/share_of cannot read it.
+Notes: the b45 runs are 0.02 to 0.08 node-hours cheaper than MP2-density NAT runs at e_small 8 in the same layout; cause not investigated. Row counts: 45 density, 42 eta_savings, 78 nat.
 
-Next: lead decides the share for this run (0.25 per card or 0.5 per job.sh); then rerun this card with that stated.
+Next: use cost_summary.md for the e_big 14 cost-versus-gain comparison.

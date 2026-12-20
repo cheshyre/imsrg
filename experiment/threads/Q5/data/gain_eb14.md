@@ -31,4 +31,5 @@ Missing: B3 at e_small 10 (rc 139) for O16, Ca40, Ca48 in runs/Q4/b3h2/*_B3_eb14
 
 - B2 (runs/Q4/h1nat/em1820_o16_B2_eb14_es8) vs B5h (runs/Q4/b45/em1820_o16_B5h_d10_eb14_es8): only intended differences (NAT_density_file, NAT_density_basis, NAT_density_transform, NAT_density_emax added; intfile, flowfile). Same A, 2bme, 3bme, hw, emax 14, emax_imsrg 8, method, Operators, basis=NAT, use_HF_reference_in_NAT.
 - B2 vs reference B0 (runs/Q4/ref14/em1820_o16_B0_e14): basis=HF instead of NAT, no emax_imsrg, no use_HF_reference_in_NAT, intfile, flowfile. Nothing else.
-- Builds (from time.txt command line): B2 and B0 use builds/libsci-zen3/imsrg++; B5h uses builds/43f9269/libsci-zen3/imsrg++. Different path; identity of the code not checked. CPU pinning also differs: B2 and B5h taskset 0-31,128-159, B0 reference 0-127,128-255.
+- Correction by the checker: the 40Ca and 48Ca B0 references used builds/e0f6d48, not the baseline; only 16O was inspected here.
+- Builds (from time.txt command line), 16O: B2 and B0 use builds/libsci-zen3/imsrg++; B5h uses builds/43f9269/libsci-zen3/imsrg++. Different path; identity of the code not checked. CPU pinning also differs: B2 and B5h taskset 0-31,128-159, B0 reference 0-127,128-255.
