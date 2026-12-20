@@ -1,3 +1,5 @@
+Cycle 15, 2026-12-20T05:07Z, started. Cycle 14 was cut off without a record.
+
 On track, waiting for jobs; next milestone: e_small 10 for the hard interactions (needs emax 12 densities), then the final ANSWER.
 
 **Gap queue** (9 jobs, all pending at 2026-12-19T00:08Z): hard12gpu 63393852, 853, 854 (16O EM2220, 16O NNLOsat, 40Ca NNLOsat) and hard12gpu2 63457903, 906, 907, 908, 910 (16O EM2020, 16O DN2LOGO394, 40Ca EM2020, EM2220, DN2LOGO394): IMSRG(2) densities at emax 12, GPU, limit 36 h each; mp2e12h 63457911: MP2 partners of the second set. Together they answer: how much the MP2 orbitals lose at e_small 10 for the hard interactions. Read first after the gap: cards Q1-14-A, then Q1-14-B.
