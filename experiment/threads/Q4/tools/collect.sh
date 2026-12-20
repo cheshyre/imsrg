@@ -9,3 +9,4 @@ python3 tools/tables.py data/level1.csv > data/tables.md
 python3 tools/same_space.py > data/same_space.md
 python3 tools/hwhard.py > data/hwhard.md
 python3 tools/trunc_split.py > data/trunc_split.md
+python3 tools/cycle14.py > data/cycle14.md
