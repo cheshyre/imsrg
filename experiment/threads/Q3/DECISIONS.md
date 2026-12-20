@@ -98,3 +98,7 @@
 - cycle 18. F-Q3-017 accepted after the check with its corrections (one step of 0.013 MeV left to the full space, as an order of magnitude; split history not identical).
 - cycle 18. The rule for the (6,15) pairs (0.01 MeV, cycle 15) stays, although it needs a step 12% smaller to count. Reason: it was fixed before the runs; the ratio of successive steps is reported beside it.
 - cycle 18. NEXT = jobs, cycle closed early. Reason: every remaining step needs a running or pending job.
+- cycle 19. EM1.8/2.0 control without Omega splitting submitted (card Q3-19-C, q3-em-ns, one node, 28 h): B1/B4/B2/B5 x10, i2 and (4,12) at e_small 4, 6, 8, the mirror of q3-nnlo-ns. Reason: at (4,8), e_big 8 the order of B5 and B2 in the e_small criterion reverses with the splitting (F-Q3-018), so the EM1.8/2.0 answer needs the same control at the space where it is read. Time as for q3-nnlo-ns (cycle 18).
+- cycle 19. Fixed before these runs: the rule of cycle 18 for NNLOsat (change of more than 0.01 MeV and a change of sign of the size difference: "not separable from the scheme") applies unchanged. Applied to the (4,8) pair of F-Q3-018 it gives "not separable".
+- cycle 19. The steps of the total E(N7) are reported beside dE_N7 in both schemes. Reason: at (4,8) the scheme dependence sits in the IMSRG(2) partner. The charter's criterion stays the one for dE_N7.
+- cycle 19. q3-cut3-s complete. The equal-storage rule of cycle 17 is read at (6,12) when q3-cut3-l is done; the (4,12) points are recorded in F-Q3-015 without a verdict.

@@ -1,0 +1,5 @@
+basis,scheme,dE_e4,dE_e6,step_e4_e6,E_N7_e4,run_dirs
+B2x8,default (0.25),0.447463,0.423111,-0.024352,-121.833155,"R/q3-l3p-s/n7-O16-B2x8-e{4,6}-t4-E8"
+B2x8,no splitting,0.691501,0.735927,0.044426,-121.880657,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l4/wns-n7-O16-B2x8-e4-t4-E8 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-n7/wns-n7-O16-B2x8-e6-t4-E8 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-i2/wns-i2-O16-B2x8-e4 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-i2/wns-i2-O16-B2x8-e6
+B5x8,default (0.25),0.442753,0.404543,-0.03821,-121.899037,"R/q3-l3p-s/n7-O16-B5x8-e{4,6}-t4-E8"
+B5x8,no splitting,0.675774,0.683244,0.00747,-121.951944,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l4/wns-n7-O16-B5x8-e4-t4-E8 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-n7/wns-n7-O16-B5x8-e6-t4-E8 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-i2/wns-i2-O16-B5x8-e4 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-i2/wns-i2-O16-B5x8-e6
