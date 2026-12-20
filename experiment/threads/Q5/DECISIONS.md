@@ -63,3 +63,13 @@
 44. F-Q5-006 goes to a checker (it changes the recipe, step 3b). F-Q5-007 waits for the rest of comp, so that it is checked once.
 45. **F-Q5-006 was narrowed after the checker did not confirm its reading.** The numbers stand. "Agrees with e_dens 12" is no longer read as equal quality, and step 3b of the recipe went back to open: the equal-space offset (33 to 80 keV) is as large as most of the differences. No second check this cycle.
 46. **truncns is submitted (63537373, regular, 8 h, 8 CPU node-hours)**, the control the checker named: without splitting of Omega the offset between hybrid bases is below 1 keV, so T5, B5, and B2 can be compared directly. The control that separates the basis from e_big (a density from B2 10 -> 10) is not run: truncns first shows whether there is a gain to explain. trunch has the same weakness for NNLOsat; it is kept, and is read by steps in e_small (6 -> 8), not by energy differences.
+
+## Cycle 7, 2026-12-20
+
+47. The steering item for Q5 (cheapd, then cheapb) is already carried out: cheapd is done, cheapb is running.
+48. **compca is dropped**, without waiting for the director's answer: for NNLOsat in 16O the composite lies above the MP2 basis at e_small 8 and 10 and its step 8 -> 10 is not smaller, so 12 node-hours for 40Ca would not change the recipe.
+49. **onerun is submitted (63546949, regular, 10 h, 10 CPU node-hours).** Each part of the cheapest density route has been tested alone; the recipe would otherwise recommend a combination that never ran. It also keeps work in the queue. The bases and the settings have partners in trunc and trunch.
+50. No run for the two failed NNLOsat readers (eta_criterion 1e-2, 16O, e_small 6): the setting is rejected with the 40Ca numbers.
+51. The two w1 runs of 16O NNLOsat at e_small 6 are compared with runs/Q2/p8f instead of p8b, because the p8b partners have no energy (trace check of build e8c2cef). The builds differ (1e46cfc).
+52. B6 stays parked. Reason added: at fixed e_dens a second pass stays in the space of the first.
+53. The lead read the sets and wrote the generator itself (scripts of a few lines each); no worker was started. F-Q5-004 and F-Q5-007 went to checkers; F-Q5-006 waits for 40Ca at e_small 10, so that it is checked once.
