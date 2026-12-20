@@ -1,9 +1,10 @@
-Likely no, for 16O with EM1.8/2.0: with orbitals from the IMSRG(2) density (B4/B5) the IMSRG(3)-N7 correction does not converge faster in e_small than with MP2 orbitals (B1/B2), and its steps in the three-body truncation are at most about 6% smaller from (4,9) on, too little to save a truncation step. At a fixed three-body space, B4 changes more than B1 in 9 of 9 steps in e_small (by at most 0.0054 MeV, in 6 of the 9 steps within the 0.0034 MeV that a change of the Omega splitting can cause, F-Q3-012), and B5 against B2 is unresolved (F-Q3-014, F-Q3-016). The steps that end at (6,12) are 0.014 to 0.029 MeV smaller in B4/B5, of 0.27 to 0.54 MeV (finished flows at e_big 10, F-Q3-016); the steps (4,9) -> (4,12) and (6,9) -> (6,12) shrink by about the same factor, which shows no faster convergence in the truncation. No truncation is converged: in B2, (6,15) lies 0.083 MeV below (6,12) (unfinished flow). The answer rests on IMSRG(3)-N7 only. Open: 16O NNLOsat, where the IMSRG(2) density improves the truncated space most (director's D-001), is submitted. Confidence: likely; (6,12) at e_big 14 and (6,15) in matched pairs are still running.
+Likely no, for 16O with EM1.8/2.0: with orbitals from the IMSRG(2) density (B4/B5) the IMSRG(3)-N7 correction does not converge faster in e_small than with MP2 orbitals (B1/B2), and its steps in the three-body truncation are at most about 6% smaller from (4,9) on, too little to save a truncation step. At a fixed three-body space, B4 changes more than B1 in 9 of 9 steps in e_small (by at most 0.0054 MeV, in 7 of the 9 steps within the 0.0041 MeV by which a change of the Omega splitting moved a basis difference, F-Q3-012), and B5 against B2 is unresolved (F-Q3-014, F-Q3-016). The steps that end at (6,12) are 0.014 to 0.029 MeV smaller in B4/B5, of 0.27 to 0.54 MeV (finished flows at e_big 10, F-Q3-016); the steps (4,9) -> (4,12) and (6,9) -> (6,12) shrink by about the same factor, which shows no faster convergence in the truncation. No truncation is converged: in B2, (6,15) lies 0.083 MeV below (6,12) (flow stopped at its time limit, F-Q3-017). The answer rests on IMSRG(3)-N7 only. Open: 16O NNLOsat, where the IMSRG(2) density improves the truncated space most (director's D-001), is running. Confidence: likely; (6,12) at e_big 14 and (6,15) in matched pairs are still running.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-Q3-017 | B2 e6: (6,12) not converged in e3max_imsrg; the step to (6,15) is 6.5 times smaller than the step before | (6,9)->(6,12) -0.538, (6,12)->(6,15) -0.083 MeV (equal s, flow not converged) | yes (2026-12-20: confirmed; secondary numbers corrected) |
 | F-Q3-016 | (6,12) pairs finished at e_big 10, e6: steps 5 to 6% smaller in B4/B5; B4 changes more than B1 in all 9 e_small steps at fixed three-body space | (6,9)->(6,12): -0.540/-0.512/-0.538/-0.512 MeV (B1x10/B4x10/B2x10/B5x10) | yes (2026-12-20: numbers confirmed; verdict for B5 and settings corrected) |
 | F-Q3-014 | e_big 8, 10, 14: no gain in e_small at fixed three-body space; truncation steps 1 to 6% smaller in B4/B5, provisional at (6,12) | (6,9)->(6,12), e6: -0.540/-0.511/-0.538/-0.511 MeV (B1x10/B4x10/B2x10/B5x10) | yes (2026-12-20: numbers confirmed, first headline not; restated) |
 | F-Q3-015 | n(1-n) cut misses 0.01 MeV down to eps 1e-8; at equal stored elements B4/B5 better at 3 and 9 million elements at (4,12), undecided above 10 million and at (6,12) | eps 1e-8: (4,12) +0.032/+0.020/+0.033/+0.020, (6,12) +0.193/+0.114/+0.192/+0.114 MeV (B1/B4/B2/B5) | yes (2026-12-20: numbers confirmed, first headline not; restated) |
@@ -25,10 +26,10 @@ Numbers: measured energies, derived differences; tables data/n7_correction_cycle
 
 ## What is still open
 
-- 16O NNLOsat in B1 to B5 at e_big 10: q3-nnlo-a, q3-nnlo-b (submitted).
-- Cut error at equal stored elements without interpolation: q3-cut3-s, q3-cut3-l (submitted).
+- 16O NNLOsat in B1 to B5 at e_big 10: q3-nnlo-a, q3-nnlo-b (running); without Omega splitting: q3-nnlo-ns (pending).
+- Cut error at equal stored elements without interpolation: q3-cut3-s, q3-cut3-l (running). First point, (4,12) at 8.9 million elements: error 6% smaller in B4/B5 (0.286/0.288 against 0.304/0.305 MeV, not checked).
 - (6,12) in matched pairs at e_big 14: e6 (q3-l4-xl6) and e8 (q3-l4-xl8), running.
-- (6,15) in matched pairs at e6: B2 (q3-n7t6-xl, near its end), B1/B4x14/B5x14 and B0 (q3-l5-xl15), all running.
+- (6,15) in matched pairs at e6: B2 is done (F-Q3-017); B1/B4x14/B5x14 and B0 (q3-l5-xl15) are running.
 - Splitting dependence at emax_3body_imsrg 6: q3-spl2-n7 (running); of the e_small step: two runs in q3-l4.
 - The full three-body space is (4,12) at e_small 4 and (6,18) at e_small 6. (6,18) is not affordable; (6,15) is the closest point.
 

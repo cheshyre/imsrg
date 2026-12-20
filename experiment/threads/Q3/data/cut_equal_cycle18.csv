@@ -1,0 +1,3 @@
+basis,run,eps_design,elements,target,E_cut,E_uncut,error,partner,partner_error_at_target,ratio_error,run_dir
+B4,cm1-n7-O16-B4x8-e6-t4-E12,1.99e-7,8892542,8885687,-126.216799,-126.502679,0.28588,B1,0.304142,0.94,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-cut3-s/cm1-n7-O16-B4x8-e6-t4-E12
+B5,cm1-n7-O16-B5x8-e6-t4-E12,1.99e-7,8892542,8885687,-126.254964,-126.542875,0.287911,B2,0.30501,0.944,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-cut3-s/cm1-n7-O16-B5x8-e6-t4-E12
