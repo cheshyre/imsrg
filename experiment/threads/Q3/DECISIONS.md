@@ -102,3 +102,5 @@
 - cycle 19. Fixed before these runs: the rule of cycle 18 for NNLOsat (change of more than 0.01 MeV and a change of sign of the size difference: "not separable from the scheme") applies unchanged. Applied to the (4,8) pair of F-Q3-018 it gives "not separable".
 - cycle 19. The steps of the total E(N7) are reported beside dE_N7 in both schemes. Reason: at (4,8) the scheme dependence sits in the IMSRG(2) partner. The charter's criterion stays the one for dE_N7.
 - cycle 19. q3-cut3-s complete. The equal-storage rule of cycle 17 is read at (6,12) when q3-cut3-l is done; the (4,12) points are recorded in F-Q3-015 without a verdict.
+- cycle 19. F-Q3-018 accepted after the check with its corrections. The splitting difference is reported as "split against unsplit", not as a symmetric error, because the unsplit result may be the worse one.
+- cycle 19. NEXT = jobs. Reason: every remaining step needs a running or pending job.
