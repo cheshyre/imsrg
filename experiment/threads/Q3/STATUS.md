@@ -1,4 +1,4 @@
-Cycle 17, 2026-12-20T11:07Z: started (cycle 16 was cut off after its start; nothing half-finished in git)
+Cycle 17, 2026-12-20T11:07Z: started; cards Q3-17-A (NNLOsat submission), B (collect, (6,12) steps), C (cut error) dispatched, see tasks/ (cycle 16 was cut off after its start).
 On track: the answer is now "likely no" (no faster convergence in e_small with IMSRG(2)-density orbitals, truncation steps from (4,9) on at most about 6% smaller); next milestone is the finished matched pairs at (6,12).
 
 Cycle 15, 2026-12-20T05:14Z. Done criteria met: 1 of 2 (cost map).
