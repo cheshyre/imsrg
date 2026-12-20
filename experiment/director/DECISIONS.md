@@ -57,3 +57,17 @@ Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
 8. **Scope cuts:** EM2.0/2.0 and EM2.2/2.0 at e_big 14 in Q2, and the runs that Q4's b45 has already made. Q4 gets no new sets after b45c and closes.
 9. **Q1's closing hour moves from 96 to 120**, because Matthias ordered the rerun of the 8 densities and they need 20 to 40 h plus queue time.
 10. **No budget move, no CONFIG_OVERRIDES, no new activation.** CPU 904 of 3200 node-hours with queued jobs when I read the table at 05:09Z. Q3 has room for items 5 and 6 (414 + 96 + 80 of 1300). All threads are active or done.
+
+## Cycle 6, 2026-12-20T19:07Z (run hour 78)
+
+1. **Q3 reports the total energy E(N7) beside dE_N7.** Reason: for 16O NNLOsat the charter's criterion shows no gain, but the total energy at e_small 6 is 1.2 MeV lower with B4 than with B1 (D-002). The charter's criterion stays; the second measure answers what a user of the method needs. This was decided after the first NNLOsat numbers were seen, so it is an added measure and not a replaced criterion.
+2. **Q3's request granted, NNLOsat limit of 80 lifted:** (6,12) at e_small 6 in four bases, 48 h booked instead of 36. Reason: the step to (6,12) is the largest one for EM1.8/2.0, and the EM1.8/2.0 runs already took 22 to 25 h.
+3. **Q3 tests the basis dependence in equal spaces at emax 4** (limit 10 node-hours). Reason: the gap between B1 and B2 for NNLOsat (1.4 MeV in 16O) is the largest open uncertainty of Q4's recommendation, Q4 parked it for after Q3, and at emax 4 the three-body space (4,12) is complete and cheap.
+4. **Q3 gets 40Ca NNLOsat at (4,9)** (limit 60 node-hours), after the 16O finding. Reason: cycle 5 made 40Ca depend on a difference in 16O, and the total energy shows one. One nucleus is not enough for the main claim.
+5. **Q5 runs one iteration of the density (B6), limit 12 node-hours.** Reason: "is one pass enough" is in Q5's charter, the charter allows it if the budget does, and 60 of 250 node-hours are used. The derived argument covers e_small = e_dens only.
+6. **Q5 splits the recipe** by whether e_small 10 is affordable. Reason: the advice "spend on e_small first" does not help IMSRG(3), where e_small is limited to 6 or 8.
+7. **Q2 closes after d12o and d12ca, by hour 132; Q1 stays at hour 120.** Q2 must not wait for the 40Ca run that shares a job with 16O NNLOsat.
+8. **B3 is carried forward for hard interactions although B4 has the smaller energy truncation error.** Reason: B3 keeps the HF reference, needs no density run, and the 181 against 110 keV at e_small 8 in 16O are small against the undecided 1.3 MeV between the two reference states.
+9. **D2 is not reopened.** Its milestone allows a statement of what is proven, and the report has it.
+10. **No budget move, no CONFIG_OVERRIDES, no activation.** CPU 1115 of 3200 node-hours (driver's table); Q3 stays below 1300 with the new work (587 + 48 + 10 + 60).
+11. **D-002 checked by a nat-checker,** because it carries a cross-thread verdict.
