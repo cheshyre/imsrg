@@ -19,7 +19,7 @@ Cycle 14 (hour 69): equal-space truncation errors T are measured at e_big 10 and
 | G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | 8 -> 6: refuted for EM1.8/2.0, confirmed for NNLOsat 16O. EM1.8/2.0 at larger e_small: 16O met at 8 and 10, 40Ca not met at 8 (1.00, 0.99) nor at 10 (0.80, 0.74) (F-Q2-011). NNLOsat 16O at 10 -> 6, 8: B4/B1 met, B5/B2 met at 6 only |
 | G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | hypothesis supported in 16O, prediction failed as written: the error ratio B5/B1 moves from 0.65 to 0.42, because the offset vanishes; the T ratios stay (0.57, 0.50 against 0.54, 0.47) (F-Q2-010); 40Ca: cx10 |
 | G6 | the NNLOsat gain in T does not come from the splitting of Omega | ns10s against s10, p10h, p10f, fr10 | T(B4)/T(B1) at e_small 6 and 8 within 0.1 of 0.60 and 0.44 | confirmed in 16O: 0.62 and 0.50 (F-Q2-010) |
-| G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | refuted: B5 from e_dens 8 is above B2 in every case measured (F-Q2-012) |
+| G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | refuted for EM1.8/2.0 and 16O NNLOsat: B5 from e_dens 8 is above B2 in every case measured (F-Q2-012) |
 
 ## Next cycles
 
