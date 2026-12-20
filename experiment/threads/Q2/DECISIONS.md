@@ -140,3 +140,10 @@
 3. **The consequence of F-Q2-014 is replaced** after the check: B4 was not run at e_small 10, and at e_small 8 the loss comes from the density space.
 4. **40Ca NNLOsat at 12 -> 8 is not used for T ratios** (e_dens 10 does not cover the space, as in cycle 14, item 4).
 5. **No worker cards.** Reason: the extraction runs with existing tools in seconds. One checker for two findings.
+
+## Cycle 16, 2026-12-20T12:07Z
+
+1. **d12o and d12ca submitted (63537295, 63537296; one full node each, limits 3.25 h and 4 h, 24 runs, build 43f9269):** NNLOsat in 16O and 40Ca, B4, B5, BF at e_big 12 -> 12, 10, 8, 6 with e_dens 12. Submitted now with a dependency on Q1's density jobs, not after publication. Reason: compute then continues while agents are paused, and the job script checks that the density run has rc 0. Limits: the longest runs took 1.9 h (16O) and 2.4 h (40Ca) at e_dens 10, times about 1.6.
+2. **40Ca is included** (the charter names NNLOsat for 16O only). Reason: F-Q2-014 says B5 loses 3 MeV at e_small 10 with e_dens 10; only e_dens 12 shows whether the density or its space is the cause.
+3. **No new finding and no checker.** Reason: cx10 and c48 are unfinished; the T ratios that carry the verdict need their runs at e_small 8 and 6. The added row of F-Q2-014 is marked unchecked.
+4. **No worker cards.** Reason: the extraction runs with existing tools in seconds.
