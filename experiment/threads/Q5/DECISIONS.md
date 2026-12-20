@@ -75,3 +75,12 @@
 53. The lead read the sets and wrote the generator itself (scripts of a few lines each); no worker was started. F-Q5-004 and F-Q5-007 went to checkers; F-Q5-006 waits for 40Ca at e_small 10, so that it is checked once.
 54. **F-Q5-007 was narrowed after the checker did not confirm its claim.** The numbers stand. "No better space" became "no advantage shown", and the NNLOsat case where the composite lies 1.2 to 1.3 MeV above the plain density was added. Decision 48 stands as a decision on priority and cost, not as a result for 40Ca. The control without splitting of Omega is not run: it could not make the composite cheaper than B3, and the truncated-basis density (trunch) is the better candidate. No second check this cycle.
 55. F-Q5-004 was corrected in scope and wording after its check (numbers confirmed).
+
+## Cycle 8, 2026-12-20
+
+56. The steering item for Q5 (cheapd, then cheapb) is already carried out: cheapd is done, cheapb is running.
+57. comp is complete. The four last runs fill empty cells of F-Q5-007 and stay inside its ranges, so no second check.
+58. The partners of cheapb for B4 at e_dens 8 are the e_big 8 runs of Q2 (p8f, p8b, s8im), because Q2 did not run B4 at e_dens 8 and e_big 14. F-Q2-008 says B4 with e_small <= e_dens does not depend on e_big; tools/trunc_comp.py uses the same rule.
+59. No new compute set. The four sets in work hold all open steps of the recipe (3b, 4), and what comes after depends on their results. The rule of 48 hours of queued work is therefore not met, on purpose: a filler set would not change the recipe.
+60. No task cards and no workers: the work of this cycle was one table script and a few cells.
+61. F-Q5-006 was filled with the converged energies of the four last truncns runs before their rc existed (the flows had ended, only operators were being transformed), and went to a checker in the same cycle. Confirmed; its points were applied (the table in data/ still lacks one row, B2 in 40Ca at e_small 10, until that run ends), except the citation of e_small 10 -> 12, which the title now avoids by naming the step 10 -> 8. No second check.

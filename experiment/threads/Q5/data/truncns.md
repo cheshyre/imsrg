@@ -19,6 +19,8 @@ Measured energies; differences in keV / 1e-4 fm (derived).
 | ca40 | 8 | T5_tb10 - B5_ed12 | -6.2 | -3.0 |
 | ca40 | 8 | B5_ed10 - B2 | 16.1 | -0.5 |
 | ca40 | 8 | B5_ed12 - B2 | -26.2 | -3.8 |
+| ca40 | 10 | T5_tb10 - B5_ed10 | -155.7 | -13.0 |
+| ca40 | 10 | T5_tb10 - B5_ed12 | 22.2 | -1.3 |
 
 | nucleus | basis | step 8 -> 10, keV |
 |---|---|---|
@@ -26,3 +28,6 @@ Measured energies; differences in keV / 1e-4 fm (derived).
 | o16 | B5_ed10 | -26.2 |
 | o16 | B5_ed12 | -30.1 |
 | o16 | T5_tb10 | -28.2 |
+| ca40 | B5_ed10 | -1188.3 |
+| ca40 | B5_ed12 | -1323.9 |
+| ca40 | T5_tb10 | -1295.4 |

@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 19, hour 72. EM1.8/2.0: likely no (F-Q3-016); the e_small criterion depends on the Omega splitting at (4,8) (F-Q3-018), so the control at (4,12) is submitted (q3-em-ns). The matched (6,12) and (6,15) pairs at e_big 14 and the 16O NNLOsat series are running.
+Cycle 20, hour 76. EM1.8/2.0: likely no (F-Q3-016); the e_small criterion depends on the Omega splitting at (4,8) (F-Q3-018), so the control at (4,12) is running (q3-em-ns). (6,12) at e_big 14, e6 is done (F-Q3-019); (6,12) at e8, the (6,15) pairs, and the 16O NNLOsat series are running.
 
 ## Hypotheses under test
 
@@ -36,7 +36,7 @@ Cycle 19, hour 72. EM1.8/2.0: likely no (F-Q3-016); the e_small criterion depend
 13. Cycle 15 (now): gap results read (a: passed; b: cut not usable). Cards Q3-15-A to D.
 13a2. Cycle 17 (now): cards Q3-17-A (NNLOsat), B (collect), C (cut error), D (cut at equal storage). Next cycle: (1) q3-nnlo-a: i2 and (4,9) first, do the flows converge; (2) steps of dE_N7 for NNLOsat with the reading rule of DECISIONS.md, cycle 17; (3) q3-spl2-n7 with its rule of cycle 15; (4) q3-cut3; (5) EM1.8/2.0 verdict by hour 132, NNLOsat verdict by hour 192.
 13a3. Cycle 19 (done): q3-cut3-s read, NNLOsat reader written (tools/nnlo_table.py), F-Q3-018, q3-em-ns submitted (Q3-19-C).
-13a4. Next cycle (20), for what has finished: (1) q3-spl2-n7 (6,9), limit 2026-12-20T23:45Z, rule of cycle 15; (2) q3-cut3-l, limit 2026-12-21T02:31Z, rule of cycle 17, then have F-Q3-015 checked; (3) `python3 tools/nnlo_table.py cycle20`: q3-nnlo-b (limit 2026-12-21T03:25Z) and q3-nnlo-a (11:18Z), rule of cycle 17; (4) q3-l4 and q3-l4-xl6, limit 2026-12-21T07:06Z; (5) q3-nnlo-ns (limit 2026-12-21T16:14Z) and q3-em-ns, rule of cycles 18 and 19.
+13a4. Cycle 20 (done): q3-l4-xl6 read, F-Q3-019, first NNLOsat steps. Next cycle (21), for what has finished: (1) q3-spl2-n7 (6,9), limit 2026-12-20T23:45Z, rule of cycle 15; (2) q3-cut3-l, limit 2026-12-21T02:31Z (cm2 was at s = 9.4 after 5.6 h), rule of cycle 17, then have F-Q3-015 checked; (3) `python3 tools/nnlo_table.py cycle21`: q3-nnlo-b (limit 2026-12-21T03:25Z) and q3-nnlo-a (11:18Z), rule of cycle 17; (4) q3-l4, limit 2026-12-21T07:06Z; (5) q3-nnlo-ns (limit 2026-12-21T16:14Z) and q3-em-ns, rule of cycles 18 and 19.
 13b. Runs of the EM1.8/2.0 line, in this order: (a) q3-l3p5-m, (6,12) e6 at e_big 10: done (F-Q3-016); (b) q3-l4-xl6, (6,12) e6 at e_big 14, limit 2026-12-21T07:06Z; (c) q3-l4-xl8, (6,12) e8 at e_big 14, limit 2026-12-21T15:25Z; (d) q3-n7t6-xl, (6,15) B2, limit 2026-12-20T11:59Z: read the last flow row at equal s; (e) q3-l5-xl15, (6,15) e6 in B0/B1/B4x14/B5x14, rule: DECISIONS.md, cycle 15. A run cut by its limit is read at equal s against its partner and marked as not converged.
 13c. At e_small 4, (4,12) is the full three-body space, so dE_N7 there has no truncation error. At e_small 6 the full space is (6,18). The step e4 -> e6 in the full space is therefore the direct test of the charter's question; (6,15) is its best affordable approximation.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
@@ -84,7 +84,7 @@ Cycle 19, hour 72. EM1.8/2.0: likely no (F-Q3-016); the e_small criterion depend
 | q3-spl-n7 | Omega splitting test, e_big 8, B2/B5 e6 (4,8),(4,12), omega_norm_max 0.125 and 50000 | 8 | cpu-4x32, 04:00:00 | <= 8 | submitted cycle 8 (63399060, 63399061, 63399063) |
 | q3-spl-i2 | its IMSRG(2) partners e4/e6 | 8 | cpu-8x16, 00:45:00 | <= 0.75 | submitted cycle 8 (63399060, 63399061, 63399063) |
 | q3-l4 | e_big 14, B4x14/B5x14 (e_dens 12) and missing B1: i2 e4-10, N7 (4,12), (6,9), (4,9), (4,10); 2 runs without splitting at e4 | 37 | chain.py, 40:00:00 | <= 40 | submitted cycle 13 (63462766) |
-| q3-l4-xl6 | (6,12) e6 B1/B4x14/B5x14; B2 with the cut 1e-8 (control) | 4 | chain.py, 40:00:00 | <= 40 | submitted cycle 13 (63462768) |
+| q3-l4-xl6 | (6,12) e6 B1/B4x14/B5x14; B2 with the cut 1e-8 (control) | 4 | chain.py, 40:00:00 | <= 40 | done, 4/4 rc 0 (63462768, F-Q3-019); the cut control is not tabulated |
 | q3-l4-xl8 | (6,12) e8 B1/B4x14/B5x14, e10 B0 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 13 (63462771) |
 | q3-cut2 | (6,12) e6 x10 bases with the n(1-n) cut at 1e-7 and 1e-8 | 8 | chain.py, 36:00:00 | <= 36 | done, 8/8 rc 0 (63462770, F-Q3-015) |
 | q3-nnlo-a | 16O NNLOsat, B1/B2/B3/B4/B5 x10: i2 e4/6/8, N7 (4,9) e6, (4,12) e4/6/8, (6,9) e6 | 40 | chain.py, 24:00:00 | <= 24 | submitted cycle 17 (63533006) |
