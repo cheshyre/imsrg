@@ -1,11 +1,12 @@
-Likely no: with orbitals from the IMSRG(2) density (B4/B5) the IMSRG(3)-N7 correction of 16O does not converge faster in e_small than with MP2 orbitals (B1/B2), and its steps in the three-body truncation are at most about 6% smaller from (4,9) on, too little to save a truncation step. At a fixed three-body space, B4 changes more than B1 in 7 of 7 steps in e_small (by at most 0.0054 MeV), and B5 against B2 is unresolved (F-Q3-014). The steps that end at (6,12) are 0.014 to 0.028 MeV smaller in B4/B5, of 0.27 to 0.54 MeV; these come from unfinished flows at e_big 10, and a change of the Omega splitting could be as large (F-Q3-012). No truncation is converged: in B2, (6,15) lies 0.083 MeV below (6,12) (unfinished flow). The answer holds for one nucleus and one soft interaction, and rests on IMSRG(3)-N7 only. Confidence: likely; the matched pairs at (6,12) with e_big 14 and at (6,15) are pending.
+Likely no, for 16O with EM1.8/2.0: with orbitals from the IMSRG(2) density (B4/B5) the IMSRG(3)-N7 correction does not converge faster in e_small than with MP2 orbitals (B1/B2), and its steps in the three-body truncation are at most about 6% smaller from (4,9) on, too little to save a truncation step. At a fixed three-body space, B4 changes more than B1 in 9 of 9 steps in e_small (by at most 0.0054 MeV, for most steps within the 0.0034 MeV that a change of the Omega splitting can cause, F-Q3-012), and B5 against B2 is unresolved (F-Q3-014, F-Q3-016). The steps that end at (6,12) are 0.014 to 0.029 MeV smaller in B4/B5, of 0.27 to 0.54 MeV (finished flows at e_big 10, F-Q3-016); the steps shrink by the same factor at every truncation, so the rate of convergence does not improve. No truncation is converged: in B2, (6,15) lies 0.083 MeV below (6,12) (unfinished flow). The answer rests on IMSRG(3)-N7 only. Open: 16O NNLOsat, where the IMSRG(2) density improves the truncated space most (director's D-001), is submitted. Confidence: likely; (6,12) at e_big 14 and (6,15) in matched pairs are still running.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-Q3-016 | (6,12) pairs finished at e_big 10, e6: steps 5 to 6% smaller in B4/B5; B4 changes more than B1 in all 9 e_small steps at fixed three-body space | (6,9)->(6,12): -0.540/-0.512/-0.538/-0.512 MeV (B1x10/B4x10/B2x10/B5x10) | yes (2026-12-20: numbers confirmed; verdict for B5 and settings corrected) |
 | F-Q3-014 | e_big 8, 10, 14: no gain in e_small at fixed three-body space; truncation steps 1 to 6% smaller in B4/B5, provisional at (6,12) | (6,9)->(6,12), e6: -0.540/-0.511/-0.538/-0.511 MeV (B1x10/B4x10/B2x10/B5x10) | yes (2026-12-20: numbers confirmed, first headline not; restated) |
-| F-Q3-015 | n(1-n) cut misses 0.01 MeV at (4,12) down to eps 1e-8; no advantage of B4/B5 shown at equal stored elements | +0.032/+0.020/+0.033/+0.020 MeV at 1e-8 (B1x8/B4x8/B2x8/B5x8) | no |
+| F-Q3-015 | n(1-n) cut misses 0.01 MeV down to eps 1e-8; at equal stored elements B4/B5 better at 3 and 9 million elements at (4,12), undecided above 10 million and at (6,12) | eps 1e-8: (4,12) +0.032/+0.020/+0.033/+0.020, (6,12) +0.193/+0.114/+0.192/+0.114 MeV (B1/B4/B2/B5) | yes (2026-12-20: numbers confirmed, first headline not; restated) |
 | F-Q3-013 | e_big 8, e6: only (4,8) -> (4,9) differs by more than 0.01 MeV (6 to 7% smaller in B4/B5); new (6,12) at e8 | (4,9)->(6,9): +0.102/+0.101/+0.104/+0.099 MeV (B1x8/B4x8/B2x8/B5x8); dE_N7 (6,12) e8: B0 +0.165, B2 -0.419 MeV | yes (2026-12-19: numbers confirmed, first headline not; restated) |
 | F-Q3-012 | Omega splitting: 0.25 and 0.125 agree; no split shifts dE_N7 by 0.3 MeV; the step (4,8) -> (4,12) changes by 3% | (4,8): B2x8 +0.423/+0.423/+0.736, B5x8 +0.405/+0.404/+0.683 MeV (0.25/0.125/none) | yes (2026-12-19; narrowed) |
 | F-Q3-011 | e6: B0 moves by -0.479 MeV from (6,9) to (6,12), by +0.020 from (4,12) to (6,12); at (6,12) dE_N7 is +0.081 (B0), -0.414 MeV (B2) | see claim | yes (2026-12-18; signs not established as physics: Omega splitting) |
@@ -20,13 +21,15 @@ Likely no: with orbitals from the IMSRG(2) density (B4/B5) the IMSRG(3)-N7 corre
 | F-Q3-004 (triples, not used: steering) | no-split triples -3.4 to -4.6 MeV in 16O scale with ||Omega||^2 (artifact likely); no consistent B0/NAT difference in e_small steps; no-split E(IMSRG2) shifted 0.29-0.45 MeV | steps e4->6/e6->8: B0 -0.84/-0.24, B2 -1.02/-0.21 MeV | yes (2026-12-17) |
 | F-Q3-003 (triples, not used: steering) | printed perturbative triples use only the last Magnus Omega piece (established) | value = -(0.9-1.5) x ||Omega_last||^2 in all 24 runs | yes (2026-12-17) |
 
-Numbers: measured energies, derived differences; tables data/n7_correction_cycle15.csv and data/steps_cycle15.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
+Numbers: measured energies, derived differences; tables data/n7_correction_cycle17.csv and data/steps_cycle17.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
 ## What is still open
 
-- (6,12) in matched pairs: e_big 10, e6 (q3-l3p5-m), e_big 14, e6 (q3-l4-xl6) and e8 (q3-l4-xl8), all running.
-- (6,15) in matched pairs at e6: B2 running (q3-n7t6-xl), B1/B4x14/B5x14 and B0 submitted (q3-l5-xl15).
-- Splitting dependence at emax_3body_imsrg 6: q3-spl2-n7 (submitted); of the e_small step: two runs in q3-l4.
+- 16O NNLOsat in B1 to B5 at e_big 10: q3-nnlo-a, q3-nnlo-b (submitted).
+- Cut error at equal stored elements without interpolation: q3-cut3-s, q3-cut3-l (submitted).
+- (6,12) in matched pairs at e_big 14: e6 (q3-l4-xl6) and e8 (q3-l4-xl8), running.
+- (6,15) in matched pairs at e6: B2 (q3-n7t6-xl, near its end), B1/B4x14/B5x14 and B0 (q3-l5-xl15), all running.
+- Splitting dependence at emax_3body_imsrg 6: q3-spl2-n7 (running); of the e_small step: two runs in q3-l4.
 - The full three-body space is (4,12) at e_small 4 and (6,18) at e_small 6. (6,18) is not affordable; (6,15) is the closest point.
 
 ## For the new production code
