@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 13, hour 37 (no new results since cycle 12). Splitting: the step (4,8) -> (4,12) is robust (3%), values are uncertain by up to 0.3 MeV (F-Q3-012). At e_big 8 only (4,8) -> (4,9) differs by more than 0.01 MeV between the bases (F-Q3-013). (6,12) at e8 gives -0.419 MeV in B2 and +0.165 in B0. The e_big-14 series with the IMSRG(2) density is queued; the verdict needs its matched pairs (B4/B1, B5/B2) at (6,9) and (6,12).
+Cycle 15, hour 64. The gap queue ran: the e_big-10 series is complete up to (6,9), and at e_big 14 the B4x14/B5x14 series is valid (density check passed) and complete at e_small 6 up to (6,9). The e_small and truncation steps of the matched pairs are in data/steps_cycle15.csv. The n(1-n) cut missed its limit of 0.01 MeV at eps 1e-8 and is not used. In B2, (6,15) lies 0.083 MeV below (6,12) at equal s (unconverged run), so (6,12) is not converged either. Open: the matched pairs at (6,12) (running) and at (6,15) (submitted).
 
 ## Hypotheses under test
 
@@ -33,7 +33,9 @@ Cycle 13, hour 37 (no new results since cycle 12). Splitting: the step (4,8) -> 
 11c. Reading q3-cut1 (criteria fixed before the runs): (i) controls c0-* must equal -125.959297 (B2x8) and -126.013516 MeV (B5x8) within 1e-5, else stop using the cut; (ii) printed elements must equal data/cut_counts_cycle11.csv; (iii) error = E(cut) - E(uncut) at (4,12): uncut B1x8 -126.518944, B2x8 -126.521099, B4x8 -126.502679, B5x8 -126.542875; (6,9): B2x8 -126.269064, B5x8 -126.303307; (iv) the cut is usable at the largest eps with |error| <= 0.01 MeV in all four bases and at (6,9); then run e6 (6,15) and (6,18) with it in B1/B2/B4/B5; (v) compare the bases by error against stored elements, not at equal eps (B4/B5 keep 1.1 to 2.7 times more elements than B1/B2 at equal eps from 1e-5 to 1e-8): this is the charter's question for the three-body truncation. If no eps passes, keep the existing truncations.
 12. Cycle 12 (done): splitting test and clean step evaluated; q3-l4, q3-l4-xl6, q3-l4-xl8, q3-cut2 prepared (cards Q3-12-A, Q3-12-B).
 12b. Cycle 13 (done): q3-l4, q3-l4-xl6, q3-cut2, q3-l4-xl8 submitted (63462766, 63462768, 63462770, 63462771).
-13. After the gap, read in this order: (a) q3-l4 i2 runs of B4x14/B5x14: ReadDensityMatrix entries > 0, skipped 0, trace 16, a Core Energy line, energies close to B4x10/B5x10; if this fails, all B4x14/B5x14 runs are void; (b) q3-cut1 by item 11c; (c) q3-cut2 against q3-l3p5-m, and c1e-8-n7-O16-B2-e6-t6-E12 against -126.960082 MeV; (d) matched pairs at (6,9) and (6,12); (e) q3-n7t6-xl.
+13. Cycle 15 (now): gap results read (a: passed; b: cut not usable). Cards Q3-15-A to D.
+13b. Next, in this order: (a) q3-l3p5-m, (6,12) e6 at e_big 10, ends 2026-12-20T21:20Z at the latest; (b) q3-l4-xl6, (6,12) e6 at e_big 14, limit 2026-12-21T07:06Z; (c) q3-l4-xl8, (6,12) e8 at e_big 14, limit 2026-12-21T15:25Z; (d) q3-n7t6-xl, (6,15) B2, limit 2026-12-20T11:59Z: read the last flow row at equal s; (e) q3-l5-xl15, (6,15) e6 in B0/B1/B4x14/B5x14, rule: DECISIONS.md, cycle 15. A run cut by its limit is read at equal s against its partner and marked as not converged.
+13c. At e_small 4, (4,12) is the full three-body space, so dE_N7 there has no truncation error. At e_small 6 the full space is (6,18). The step e4 -> e6 in the full space is therefore the direct test of the charter's question; (6,15) is its best affordable approximation.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
 15. 40Ca N7 only if 16O shows a difference between the bases.
 
@@ -82,6 +84,8 @@ Cycle 13, hour 37 (no new results since cycle 12). Splitting: the step (4,8) -> 
 | q3-l4-xl6 | (6,12) e6 B1/B4x14/B5x14; B2 with the cut 1e-8 (control) | 4 | chain.py, 40:00:00 | <= 40 | submitted cycle 13 (63462768) |
 | q3-l4-xl8 | (6,12) e8 B1/B4x14/B5x14, e10 B0 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 13 (63462771) |
 | q3-cut2 | (6,12) e6 x10 bases with the n(1-n) cut at 1e-7 and 1e-8 | 8 | chain.py, 36:00:00 | <= 36 | submitted cycle 13 (63462770) |
+| q3-l5-xl15 | (6,15) e6 B0/B1/B4x14/B5x14, partner of B2 in q3-n7t6-xl | 4 | cpu-2x64, 48:00:00 | <= 96 | cycle 15 (Q3-15-A) |
+| q3-spl2-n7 | no Omega splitting, e_big 8, B2/B5 e6 (4,12), (6,9) | 4 | cpu-4x32, 17:00:00 | <= 17 | cycle 15 |
 
 ## Stop rule
 

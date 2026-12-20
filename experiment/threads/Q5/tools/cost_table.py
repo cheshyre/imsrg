@@ -6,6 +6,10 @@ W = "/pscratch/sd/h/heinzm/nat-study"
 OUT = os.path.join(W, "threads/Q5/lead/experiment/threads/Q5/data")
 SETS = ["d8gpu", "d8cpu", "b0e8sb", "hard8gpu_O16", "hard8gpu_Ca40",
         "hard10gpu", "hard10gpuCa", "d10", "d12"]
+# extra density sets: (name, set dir, run-dir pattern)
+EXTRA = [("d12ca48", os.path.join(W, "runs/Q2/d12ca48"), "Ca48_*")]
+# layout text, threads, share of a node: job script has no layout header (64 CPUs + 2 GPUs = 0.5 GPU node)
+HAND = {"d12ca48": ("gpu_shared 64c 2 GPUs", "", 0.5)}
 
 
 def hms(s):
@@ -106,9 +110,8 @@ def main():
             "share_of_node", "node_hours", "share_kind", "run_dir"]
     rows_out, savings = [], []
     ndirs = 0
-    for s in SETS:
-        sd = os.path.join(W, "runs/Q1", s)
-        for d in sorted(glob.glob(os.path.join(sd, "*_*"))):
+    for s, sd, pat in [(x, os.path.join(W, "runs/Q1", x), "*_*") for x in SETS] + EXTRA:
+        for d in sorted(glob.glob(os.path.join(sd, pat))):
             if not os.path.isdir(d):
                 continue
             ndirs += 1
@@ -126,6 +129,8 @@ def main():
             ed = int(re.search(r"edens(\d+)", name).group(1))
             layout, th = find_job(sd, d)
             sh = share_of(layout)
+            if s in HAND:  # job script has no layout header: set by hand (lead's correction)
+                layout, th, sh = HAND[s]
             wall, rss = read_time(d)
             ntr, nsc = counters(d)
             fl = read_flow(d)
@@ -135,7 +140,7 @@ def main():
                              int(fl[-1][11]) if fl else "", len(fl),
                              round(fl[-1][14] - fl[0][14], 1) if fl else "",
                              cum[-1] if cum else "", n2 if n2 is not None else "",
-                             sh, nh, "derived (1/slots of layout)", d])
+                             sh, nh, "set by hand: 64 CPUs + 2 GPUs asked" if s in HAND else "derived (1/slots of layout)", d])
             if inter == "EM1820" and basis == "HF" and fl and nsc:
                 last = fl[-1]
                 for thr in (1e-2, 1e-3, 1e-6):
@@ -155,8 +160,8 @@ def main():
                     "magnus_ops_so_far", "E0_minus_final_keV", "share_saved_derived", "run_dir"])
         w.writerows(savings)
     nrows = []
-    for d in [x for q in ("h1nat", "h4", "h4e12")
-              for x in sorted(glob.glob(os.path.join(W, "runs/Q4", q, "em*")))]:
+    for d in [x for q in ("h1nat", "h4", "h4e12", "b45", "nat12")
+              for x in sorted(glob.glob(os.path.join(W, "runs/Q4", q, "*_*_B*_eb*")))]:
         hd = os.path.dirname(d)
         try:
             rc = open(os.path.join(d, "rc")).read().strip()
@@ -165,17 +170,19 @@ def main():
         if rc != "0":
             continue
         name = os.path.basename(d)
-        m = re.match(r"em(\d+)_([a-z0-9]+)_(B\d)_eb(\d+)_es(\d+)", name)
+        m = re.match(r"([a-z0-9]+)_([a-z0-9]+)_(B\w+?)_(?:d\d+_)?eb(\d+)_es(\d+)", name)
+        if not m:
+            continue
         layout, th = find_job(hd, d)
         wall, rss = read_time(d)
         sh = share_of(layout)
         nh = wall / 3600.0 * sh if (wall and sh) else None
         nrows.append([m.group(2), m.group(3), int(m.group(4)), int(m.group(5)), layout, th, wall, rss,
-                      sh, nh, d])
+                      sh, nh, d, m.group(1)])
     with open(os.path.join(OUT, "nat_costs.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["nucleus", "btag", "e_big", "e_small", "layout", "threads", "wall_s", "peak_GiB",
-                    "share_of_node", "node_hours", "run_dir"])
+                    "share_of_node", "node_hours", "run_dir", "interaction"])
         w.writerows(nrows)
     print("run dirs scanned:", ndirs, "density rows:", len(rows_out), "savings rows:", len(savings),
           "nat rows:", len(nrows))

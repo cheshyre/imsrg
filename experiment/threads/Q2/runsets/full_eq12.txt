@@ -1,0 +1,8 @@
+s12im/em1820_ca40_B4_eb12_ed12_es12
+s12im/em1820_ca40_B5_eb12_ed12_es12
+s12im/em1820_o16_B4_eb12_ed12_es12
+s12im/em1820_o16_B5_eb12_ed12_es12
+s12im/nnlosat_ca40_B4_eb12_ed10_es12
+s12im/nnlosat_ca40_B5_eb12_ed10_es12
+s12im/nnlosat_o16_B4_eb12_ed10_es12
+s12im/nnlosat_o16_B5_eb12_ed10_es12

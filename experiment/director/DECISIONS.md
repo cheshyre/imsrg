@@ -42,3 +42,18 @@
 10. **No separate nat-checker in this cycle.** I recomputed the 16O energy ratios from out.txt myself (runs/Q2/p12s, runs/Q4/ref14), and Q2's own checker confirmed the finding.
 11. **The limit of 90 pending jobs is reached, and places are rationed.** nat.py refuses submissions of Q3 (four jobs) and Q2 (one job). max_pending_jobs is in the driver's config, and CONFIG_OVERRIDES.json accepts only qos_allowed and budget, so I cannot raise it. I did not cancel jobs of other threads, because rule 4 reserves that to their owners. Order of claims: Q3, Q2, Q4's rebuilt b45, Q5. Reason: Q3 comes first in the steering, and Q2's job is the control for the main result. Even without the new jobs, Q3 holds 11 pending jobs, one of them with 36 h.
 12. **F-Q2-003 and F-Q2-004 were written and checked by Q2 in this hour.** They agree with my own reading of the energies, so the report now cites them.
+
+## Cycle 5, 2026-12-20T05:07Z (run hour 64)
+
+Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
+
+1. **The ration of queue places is lifted.** The gap queue is done, and the limit of 90 is far away.
+2. **CPU work goes to `regular` with full nodes.** This withdraws the advice of cycle 3 to use every QOS. Reason (sacct): `shared` started three of our jobs between 2026-12-19T08:00Z and now, while `regular` started all of its jobs 13 to 25 h after submission. Q2 cancelled its waiting `shared` jobs and moved them in this hour by its own decision; I confirm it.
+3. **The verdict of Q2 rests on the truncation error inside one basis.** Reason: the error against HF is mostly an equal-space offset in 16O (F-Q2-005, s8im). The charter's ratio is still reported. My own finding D-001 collects the numbers of Q2 and Q4, and a nat-checker recomputed it, because it carries a cross-thread verdict. The numbers hold; title and two claims went too far and are corrected. The corrected text was not checked again.
+4. **Frozen natural orbitals (B3) become the candidate recipe.** Reason: for NNLOsat in 16O they reach the hybrid basis of the IMSRG(2) density within 2 to 10% (D-001), and they equal B2 elsewhere (F-Q4-017). This changes the working recipe of Q5, which named B2.
+5. **Q3 gets 16O NNLOsat as first priority, at most 80 node-hours.** Reason: for EM1.8/2.0 there is no better space whose gain could carry over, so EM1.8/2.0 alone cannot answer Q3. e_big 10 with both densities at e_dens 10, because an NNLOsat density at e_dens 12 does not exist yet and an e_dens below e_big would mix in the space effect (F-Q4-018).
+6. **Q3's four (6,15) runs (96 node-hours) are accepted**, although my first version of the directive excluded them. Reason: the (6,15) run in B2 moves by only 0.083 MeV, so the series begins to close.
+7. **Q5 tests a composite density** (MP2 outside e_dens, IMSRG(2) inside). Reason: the missing outer block costs as much as the density gains (F-Q4-018). It is inside Q5's question on the size of the density space. Limit 15 node-hours.
+8. **Scope cuts:** EM2.0/2.0 and EM2.2/2.0 at e_big 14 in Q2, and the runs that Q4's b45 has already made. Q4 gets no new sets after b45c and closes.
+9. **Q1's closing hour moves from 96 to 120**, because Matthias ordered the rerun of the 8 densities and they need 20 to 40 h plus queue time.
+10. **No budget move, no CONFIG_OVERRIDES, no new activation.** CPU 904 of 3200 node-hours with queued jobs when I read the table at 05:09Z. Q3 has room for items 5 and 6 (414 + 96 + 80 of 1300). All threads are active or done.

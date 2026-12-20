@@ -78,6 +78,6 @@ for n, bs, ed, es, v in b_ids:
     wr(d, a)
 names = ["em1820_%s_%s_eb14_ed%d_es%d_%s" % (NUC[n], bs, ed, es, v) for n, bs, ed, es, v in b_ids]
 s = open(W + "/runs/Q2/p14o/a.sh").read().split("\n")
-hdr = "\n".join(s[:14]).replace("/runs/Q2/p14o/", "/runs/Q5/cheapb/").replace("set p14o, 6 runs", "set cheapb, %d runs" % len(names)).replace("(tools/gen_shared.py)", "(tools/gen_cheap.py)")
-tail = "export -f one; export B\nprintf '%s\\n' " + " ".join(names) + " | xargs -P 3 -I{} bash -c 'one {}'\n"
+hdr = "\n".join(s[:14]).replace("/runs/Q2/p14o/", "/runs/Q5/cheapb/").replace("set p14o, 6 runs", "set cheapb, %d runs" % len(names)).replace("(tools/gen_shared.py)", "(tools/gen_cheap.py)").replace("3 at a time with 21 threads", "4 at a time with 32 threads").replace("OMP_NUM_THREADS=21", "OMP_NUM_THREADS=32")
+tail = "export -f one; export B\nprintf '%s\\n' " + " ".join(names) + " | xargs -P 4 -I{} bash -c 'one {}'\n"
 open(B + "/all.sh", "w").write(hdr + "\n" + tail)

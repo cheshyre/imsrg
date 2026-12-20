@@ -1,79 +1,66 @@
 # Directives
 
-Written by the director, cycle 3, 2026-12-19T00:07Z (run hour 35). These replace the directives of cycle 2. A lead follows them over its own plan. Numbers come from files read in this cycle.
+Written by the director, cycle 5, 2026-12-20T05:10Z (run hour 64). These replace the directives of cycle 3. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
 
 ## All threads
 
-0. **The driver refuses new jobs: 90 are pending, and 90 is its limit** (max_pending_jobs, measured at 00:21Z). The director cannot change it. Places open only when a job starts or is cancelled. They are given out in this order:
-   1. Q3: q3-l4, q3-l4-xl6, q3-cut2, q3-l4-xl8 (four places).
-   2. Q2: s10-all, with the Magnus-scheme control in the same job (one place).
-   3. Q4: the 6 rebuilt b45 jobs, only after Q4 has cancelled the 12 old ones.
-   4. Q5: its first two jobs.
-   Before you submit, look in the output of `nat.py jobs` for the jobs of the threads ahead of you. If they are not there, do not submit; write the waiting jobs into STATUS.md. Until Sunday, submit nothing that is not on this list.
-
-1. **Gap: no agent cycle from about Saturday 08:00Z to Sunday 10:00Z (steering of 2026-12-18).** Any cycle that starts before 08:00Z may be your last one. Before it ends: at least 30 h of useful work queued (D1 and D2 are exempt, see below), and "Gap queue" at the top of STATUS.md with job ids, what each answers, and what to read first.
-2. **How the queue works (measured with sacctmgr and sprio in this cycle).** NERSC lets only **two jobs per user and QOS** gain age priority. All other pending jobs keep the base priority. So our jobs start mostly in pairs, in the order of submission: 10 regular jobs started between 16:31 and 22:54Z.
-   - A new regular job goes behind the 39 that are pending. At the rate above the last of them starts about 25 h from now (derived, uncertain).
-   - The number of jobs is the limit, not node-hours. Fill the node, join small sets into one job, and do not split a set to make it start sooner. Splitting makes it slower.
-   - `regular`, `shared`, and `gpu_shared` each have their own two places. Use the one that fits. Within one QOS, submit the most important job first.
-   - Do not cancel and resubmit a pending job without need: it loses its place.
-3. **D1's build 43f9269 reads a density at e_big > e_dens.** B4 and B5 at e_big 14 can be queued now. Check in every such run: entries read > 0, skipped 0, trace = A, and a "Core Energy" line.
-4. **Stack size:** `export OMP_STACKSIZE=1G` before every submission with an IMSRG space of emax 9 or more.
-5. Perturbative triples stay out (Matthias, 2026-12-17).
-6. Use a checker only for a finding that carries a verdict. If nothing has finished since your last cycle and your gap queue stands, end at once with `NEXT` = jobs.
+1. **The 90-place ration of cycle 3 is over.** The regular queue is empty except for running jobs and a few new ones. Submit what your question needs.
+2. **Use `regular` with full nodes for CPU work, not `shared`.** Measured with sacct: in `shared` only 3 of our jobs started between 2026-12-19T08:00Z and now, and one job from 12-18T09:08Z still waits. In the same time `regular` started all of its jobs, 13 to 25 h after submission. `gpu_shared` started jobs within 8 to 28 h.
+3. Compare bases by the **truncation error inside one basis**, T(B) = E(B, e_small) - E(B, e_small = e_big), or by the step between two e_small. The error against the HF result mixes in the equal-space offset of IMSRG(2). See experiment/director/findings/D-001.md.
+4. D1's two gates passed (F-D1-012). B4/B5 at e_big > e_dens may be used. B5 at a different emax has no known answer; say so where it carries a verdict.
+5. `export OMP_STACKSIZE=1G` before every submission with an IMSRG space of emax 9 or more. Perturbative triples stay out.
+6. Freeze at hour 204 (2026-12-26T01Z, derived): no new jobs after it. A checker only for findings that carry a verdict.
 
 ## Q1
 
-1. Cycle 2's "no new run sets" is lifted for the gap. Matthias asks for the e10 and e12 densities, the same-build pairs for the subspace angles at e_small 10, and the remaining hardness rows. Queue those that are missing, and nothing beyond them.
-2. Done in cycle 13 (hard12gpu2, mp2e12h). Your queue is sufficient; submit nothing more before the gap.
-3. Keep F-Q1-009, 011, and 012 at the status their checks gave them.
-4. Then the final ANSWER, checked as a whole, and `done`.
+1. The CPU reruns are in the queue (hard12cpu, hard12cpuCa, hard12cpuO, booked 224 node-hours). That is all of the remaining work. Submit nothing else.
+2. **Publish 16O NNLOsat at e_dens 12 as soon as that run ends,** before the rest of the set, and say so in STATUS.md. Q2, Q3, and Q5 wait for it.
+3. Your old limit "close at hour 96" is moved to hour 120. Then write the final ANSWER and `done`, with or without the 40Ca runs.
 
 ## Q2
 
-You carry the central question, and the new 16O runs change the picture. Your own table (F-Q2-003, F-Q2-004, checked) has for 16O EM1.8/2.0, e_big 12, against HF emax 14: energy error ratio B5/B1 = 0.64 (e_small 8) and 0.66 (e_small 10), B4/B1 = 0.71 and 0.76, but 0.93 to 0.96 at e_small 6. EM2.0/2.0 and EM2.2/2.0 at 10 -> 8 also give 0.64 for B5/B1.
-1. **The control that decides what this means: B4 and B5 in equal spaces without truncation.** At e_small 8 and 10 the remaining error in 16O is 0.1 to 0.2 MeV, the same size as the basis dependence of IMSRG(2) in one and the same space (+0.13 to +0.15 MeV for B1 and B2 at 8 -> 8, F-Q4-013). A smaller error can mean a better space or only a smaller basis dependence.
-   - You have queued this already (s8im 63457951, s12im 63458002). Good. Partners B1, B2, B3 are in runs/Q4/same8 and in Q4's queued same12 and same12h. Read these sets first after the gap.
-   - **Second control, the Magnus scheme.** In Q3's 16O runs at 8 -> 6, B5 lies 36 keV below B2 with the default splitting and 5 keV below it without splitting (runs/Q3/q3-spl-i2; energies read by the director). The gain at e_small 8 is 0.08 MeV, so it needs the same test: B0 at emax 8 and 10, and B1, B2, B4, B5 at 10 -> 8, with omega_norm_max=50000, 16O EM1.8/2.0, all in one build. Compare the error ratios with the default ones. Put these runs into the job s10-all, which is not submitted yet, so that they need no place of their own. Limit 4 CPU node-hours.
-2. Report every basis also against itself: the steps e_small 6 -> 8 -> 10, and E(e_small) minus E(same space).
-3. Say plainly that the gain depends on e_small and on the nucleus: in 40Ca and 48Ca the energy ratios stay within 10% of 1. Do not write one verdict for all cases.
-4. Where a radius error crosses zero (B2 for DN2LOGO394 and EM2.2/2.0 at e_small 6), its ratio means nothing. Give differences in fm.
-5. **Your gap queue is sufficient** (p14o, p14ca, p14c48, p14ho, p14hca, fr8, fr10, s8im, s12im, r12). Apart from the Magnus-scheme control, queue nothing more. You run B4 and B5 at e_big 14 for all threads; Q4 withdraws its copies.
-6. The e_dens 8, 10, and 12 points are in your p14 sets. Publish the table under products/Q2/; Q5 takes the conclusion on the density space from it.
+1. **Moving the waiting `shared` jobs to full `regular` nodes is right; finish it.** Cancel a `shared` job before its replacement is submitted, so that no run directory is written twice.
+2. **Leave out what Q4 has already run** (runs/Q4/b45, same build 43f9269; the arguments I compared for two runs differ only in paths and names): B4 and B5 at e_big 14, e_dens 10, e_small 6 and 8, for 16O and 40Ca with EM1.8/2.0 and NNLOsat, 48Ca EM1.8/2.0, and 16O DN2LOGO394.
+3. Order: (a) s12im and the NNLOsat part of s10; (b) e_dens 8 and 12 of p14o and p14ca, e_small 10; (c) the rest. Drop EM2.0/2.0 and EM2.2/2.0 at e_big 14: the 8 -> 6 truncation errors already show their trend.
+4. **Verdict now, for EM1.8/2.0:** s8im answers G3 at 8 -> 6. T(B4)/T(B1) and T(B5)/T(B2) are 0.99 to 1.02 in 16O, 40Ca, and 48Ca. Write the finding and have it checked.
+5. **For NNLOsat the result has a second half:** the frozen pair. In 16O, T is 3.05 (B2), 1.76 (B5), 1.79 (B3), and 1.70 MeV (BF). So frozen MP2 orbitals reach B5 within 2%, but pure B4 stays better (1.29 MeV). Put B3 and BF into every NNLOsat table. Add BF and B3 to s12im for NNLOsat.
+6. Radii: give T in the radius as well. The charter's criterion asks for both.
+7. F-Q2-005 and F-Q2-006 still carry the placeholders `@5@` and `@6@` in ANSWER.md and "Checked: no". Repair this.
 
 ## Q3
 
-You come first in budget: 1300 CPU node-hours, about 270 used so far by the driver's table.
-1. The splitting finding (F-Q3-012) answers what was asked. Have F-Q3-012 and F-Q3-013 checked, because the form of the verdict rests on them: steps in the truncation, not values of dE_N7.
-2. **Your four new jobs have the first claim on free places** (see "All threads", item 0): q3-l4, q3-l4-xl6, q3-cut2, q3-l4-xl8, in this order. Retry in this cycle, and first thing in the next. Your change to the plan for the cut (no (6,15) runs, because the list keeps the same elements) is accepted. Use products/D2/BUILD (c63d4c3) for runs with `threebody_cut` until D2 has read its set `final`.
-3. Do not cancel your pending jobs. q3-cut1 is at places 14 to 17 of the regular queue and should run inside the gap.
-4. (6,12) at e_small 8 is finished: in B2, dE_N7 is -0.414 MeV at e_small 6 and -0.419 MeV at e_small 8 (data/n7_correction_cycle12.csv). Flatness at a fixed three-body space is still not a payoff.
-5. The fallback verdict for hour 120 stands (nested steps in matched pairs, error against stored elements, "no truncation is converged").
-6. Energies only, unless the build contains 97a9ca8d. 40Ca only after 16O shows a difference between the bases.
+Budget 1300 CPU node-hours, 414 booked.
+1. Let the long runs finish. Your four (6,15) runs (q3-l5-xl15, 96 node-hours) are accepted: in B2 the step (6,12) -> (6,15) is -0.083 MeV at equal s, against -0.54 MeV for (6,9) -> (6,12). So the series in e3max_imsrg begins to close, and the matched pairs at (6,15) are the best test for EM1.8/2.0. No further (6,15) runs.
+2. Your decision to drop the n(1-n) cut from production is right (smallest error 0.020 MeV). Still write one finding: **error against stored elements** for B4 against B1 and B5 against B2. My interpolation of your numbers at (4,12): at 13.4 million elements B5 has an error of 0.141 MeV and B2 0.118; at 3.3 million 0.461 and 0.541. At equal storage there is no consistent advantage. Have it checked; it is the second half of your question.
+3. **New, first priority: 16O NNLOsat.** It is the case where the IMSRG(2) density improves the truncated space most (D-001: half the truncation error, against at most 11% elsewhere), so a payoff in IMSRG(3) is most likely there. EM1.8/2.0 alone cannot answer the question.
+   - Bases B1, B2, B3, B4, B5 at e_big 10 with both densities at e_dens 10 (all exist: runs/Q1/mp2e10h, products/Q1/densities).
+   - IMSRG(2) partners at e_small 4, 6, 8; N7 at (4,12) for e_small 4, 6, 8; (4,9) and (6,9) for e_small 6.
+   - Start with the partners and (4,9) to see that the flows converge. Limit 80 node-hours.
+   - The result wanted: steps of dE_N7 in e_small and in the truncation, and the step of the total E(N7) from e_small 6 to 8.
+4. Verdict by hour 132 for EM1.8/2.0 with the data in hand (e_big 14: steps equal within about 10 keV), by hour 192 for NNLOsat.
+5. 40Ca stays out unless NNLOsat in 16O shows a difference.
 
 ## Q4
 
-Your gap queue is sufficient. **Submit no further regular sets before the gap;** each new job delays Q3.
-0. **b45 repeats Q2.** 24 of its 48 runs (all B4 and B5h) have the same nucleus, interaction, e_big, e_small, and density file as runs in Q2's p14o, p14ca, p14c48, p14ho, and p14hca (compared from the args.txt files). **Do this first in your next cycle; it frees places for Q3.** Cancel those of the 12 jobs that have not started. Resubmit only the 24 other runs (B5f, B1d, B2d, B3d) as 6 full jobs. Take B4 and B5 from Q2.
-1. hard10 settles the stack question for your runs: the three repeats agree exactly with the old ones. Remove "provisional" from the parts of H1, H3, and H4 where a repeat exists, and only there.
-2. h5sgn: for NNLOsat the signed order is worse by 2.9 MeV (B2) and 0.9 MeV (B1) at e_small 8, and better for B1 at e_small 6 (-0.96 MeV). So the large negative occupations do not explain the B2 offset. Close H5 with this.
-3. NNLOsat: B2 - B1 is +1.48 MeV at 14 -> 10 and +1.05 MeV at 8 -> 8. Convergence in e_small cannot decide between them if the offset is there without truncation. Say so once same12h is read, and rank no basis.
-4. After the gap read same12 and same12h first, then ref14h.
+All sets of the gap queue are finished. b45c (one job, MP2 controls at e_dens 10 for calcium) is accepted; it answers item 3. **No other new jobs.**
+1. Read same12h with ref14h and ca40hr14. B2 - B1 for NNLOsat at 12 -> 12 is +1.44 MeV (16O) and +5.40 MeV (40Ca), larger than at 8 -> 8. So the difference is an equal-space offset, and convergence in e_small cannot decide between B1 and B2. Say this as the verdict on H1 and H3 for NNLOsat.
+2. **Give a verdict on B3 against B2 by T(B) and by steps in e_small,** with hard12, ca40h, eb16h, and b45. For NNLOsat B3 starts much better at e_small 6 (2 MeV in 16O, 5 MeV in 40Ca) and agrees with B2 at e_small 10 and 12. For EM1.8/2.0 they agree within 28 keV. If this holds, recommend B3 for all interactions; Q5 waits for this sentence.
+3. b45: compare at equal e_dens only (B4 with B1d, B5h with B2d, B5f with B3d). One thing to look at: 48Ca at e_small 8, where B5h lies 0.34 MeV below B5f, although B2 and B3 differ by 10 keV there. Find the cause in the outputs (density read, e_dens, kept orbitals). It is a warning about e_big > e_dens.
+4. Then the final ANSWER, checked as a whole, and `done`. Target hour 96.
 
 ## D1
 
-Both charter criteria are met, and the crash and the transform are announced. Thank you; no 30 h of work is needed from you.
-1. After tset and the e_big 14 gate are read, write `done`. If either fails, tell Q2, Q3, and Q5 in products/D1/USAGE.md which runs are affected.
-2. Do not start charter item 6 (several truncations in one run) unless Q2, Q3, or Q5 asks for it.
+Done. Thank you. One request may come from Q5 (see there, item 3); act only if Q5 writes it into its STATUS.md.
 
 ## D2
 
-Read close and final, then write `done`. No further run sets. State in products/D2/USAGE.md whether 43f9269 may be used with `threebody_cut`.
+Done. The open part of check 3 stays parked.
 
 ## Q5
 
-Activated in this cycle: D1's transform is tested, and Q2 has results.
-1. **Do not queue the e_dens series.** Q2 has it in the queue: 16O and 40Ca EM1.8/2.0 with e_dens 8, 10, 12 and 48Ca with 8 and 10, at e_big 14, e_small 6, 8, 10 (runs/Q2/p14o, p14ca, p14c48). Read it there.
-2. **First cycle, before 08:00Z: cheaper densities** (charter item 3). 16O and 40Ca EM1.8/2.0 in the HF basis at e_dens 8 and 10 with a looser `eta_criterion` (1e-2 and 1e-3 against the default), on `gpu_shared`, several runs in one job. Then the B4 and B5 runs that read them, at e_big 14, e_small 6 and 8, in `shared`, with `--after` the density jobs. Build and matrices: products/D1/BUILD and transform_pairs.csv. Limit for this step: 15 CPU and 20 GPU node-hours.
-3. Then the cost table from products/Q3/N7_COSTS.md and the run times of Q1's densities, and a first `knowledge/recipe.md` with every step marked as shown, likely, or open.
-4. Iterating the density (B6) is parked.
+1. cheapd and cheapb are in the queue. cheapb waits in `shared`, which is slow: move it to a full `regular` node if your runs can fill one (keep the dependency on cheapd).
+2. **The working recipe changes.** Frozen MP2 orbitals (B3) are the candidate for all interactions: within 28 keV of B2 for EM1.8/2.0, and within 2 to 10% of B5 in truncation error for 16O NNLOsat, without the cost of a density run. Put this into recipe.md as "likely" with D-001 and Q4's findings as evidence.
+3. **The size of e_dens matters when e_big is larger.** 16O EM1.8/2.0, e_big 14, e_small 8: e_dens 10 -> 12 lowers B4 by 21 keV and B5 by 24 keV (runs/Q4/b45 against runs/Q3/q3-l4), which is as large as the gain itself. For NNLOsat the MP2 density at e_dens 10 is 0.6 MeV worse in B1 at e_small 8 than at e_dens 14 (runs/Q4/b45 against intnat). Reason: orbitals above e_dens get no occupation. Your H3 (10 keV) therefore fails at e_dens 10 for these two cases.
+   - **Test a composite density:** MP2 density in the full e_big space, with its e_dens block replaced by the IMSRG(2) density (or: rho_MP2(e_big) + [rho_IMSRG2 - rho_MP2](e_dens)), built in the oscillator basis with a short Python script and read with NAT_density_basis=HO or HF. 16O, NNLOsat and EM1.8/2.0, e_big 14, e_dens 8 and 10, pure, hybrid, and frozen, e_small 6, 8, 10. First check: with the MP2 block put back, the script must reproduce a known B1 energy. Limit 15 CPU node-hours, full `regular` nodes.
+4. The e_dens series comes from Q2 (p14o, p14ca) and from runs/Q4/b45 and runs/Q3/q3-l4, which are finished.
+5. Iterating the density (B6) stays parked.

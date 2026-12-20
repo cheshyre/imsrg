@@ -123,3 +123,13 @@
 85. **F-Q1-011 is established** (all numbers confirmed; one digit and two wording points corrected).
 86. **F-Q1-012 stays 'likely' and is reworded after its check:** the title's rule for e_small = emax - 2 and the statement on the median angle were wrong; the effect of the orbit order and the EM1820 shares are added. It is checked again as part of the final ANSWER, when the emax 12 rows of the hard interactions are in it.
 87. **NEXT = jobs.** Everything left needs the emax 12 runs of the gap queue.
+
+## Cycle 15, 2026-12-20T05:07Z
+
+88. **The eight emax 12 densities are rerun on CPU** (steering of 2026-12-20), in the new sets hard12cpu, hard12cpuO, hard12cpuCa; the failed directories stay as they are. All eight GPU runs ended with rc 137 after 45 to 65 s while reading the 3N file, at 56 GB.
+89. **40Ca NNLOsat and 16O EM2020 run alone on cpu-1x128, the other six in pairs on cpu-2x64.** Reason: 40Ca NNLOsat would need 44 to 45 h on 64 threads, too close to the 48 h limit. Derived from its number of commutators at emax 10 (22290), the growth from emax 10 to 12 in EM1820 (1.50, or about 1.54 from its faster growth at emax 8 to 10), and 4.71 s per commutator in d12. The other 40Ca runs come out at 37 to 39 h. That 128 threads are faster than 64 at emax 12 is assumed, not measured. 16O EM2020 is the run left over from the pairs. Expected use is about 160 of the 224 booked node-hours (derived).
+90. **OMP_STACKSIZE=1G was exported before submission;** `nat.py` hands its environment to sbatch. The job scripts do not contain it, and that it arrives in the jobs is not verified. d12 ran without it at emax 12.
+91. **The closing limit moves from hour 96 to hour 168.** Reason: the steering asks for the reruns, and they need 20 to 40 h after their start.
+92. **The five new rows of negative MP2 occupations go into F-Q1-011 marked as not checked.** They extend the trend and change no claim; they are checked with the final ANSWER.
+93. **Cycle 14 left no record;** nothing of it was found to repair (clean checkout, no commit).
+94. **NEXT = jobs.** Everything left needs the emax 12 densities.

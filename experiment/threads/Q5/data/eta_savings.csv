@@ -38,3 +38,6 @@ Ca40,12,d12,cpu-2x64,1e-06,94,396,11,0.0,0.0,/pscratch/sd/h/heinzm/nat-study/run
 O16,12,d12,cpu-2x64,0.01,19,94,6,3.187,0.028,/pscratch/sd/h/heinzm/nat-study/runs/Q1/d12/O16_EM1820_B0_ebig12_edens12
 O16,12,d12,cpu-2x64,0.001,31,154,6,0.046,0.024,/pscratch/sd/h/heinzm/nat-study/runs/Q1/d12/O16_EM1820_B0_ebig12_edens12
 O16,12,d12,cpu-2x64,1e-06,103,514,6,0.0,0.0,/pscratch/sd/h/heinzm/nat-study/runs/Q1/d12/O16_EM1820_B0_ebig12_edens12
+Ca48,12,d12ca48,gpu_shared 64c 2 GPUs,0.01,29,137,12,1.455,0.01,/pscratch/sd/h/heinzm/nat-study/runs/Q2/d12ca48/Ca48_EM1820_B0_ebig12_edens12
+Ca48,12,d12ca48,gpu_shared 64c 2 GPUs,0.001,42,189,12,0.016,0.0081,/pscratch/sd/h/heinzm/nat-study/runs/Q2/d12ca48/Ca48_EM1820_B0_ebig12_edens12
+Ca48,12,d12ca48,gpu_shared 64c 2 GPUs,1e-06,97,409,12,0.0,0.0,/pscratch/sd/h/heinzm/nat-study/runs/Q2/d12ca48/Ca48_EM1820_B0_ebig12_edens12

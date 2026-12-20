@@ -1,19 +1,19 @@
 # Status
 
-Running: hour 64 of 240, 7 agent cycles active.
+Running: hour 65 of 240, 2 agent cycles active.
 
-Written by the driver at 2026-12-20T05:07Z. No model wrote this file.
+Written by the driver at 2026-12-20T06:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
-| Q1 | running | 15 | 2026-12-19T07:07Z failed | jobs | 0 / 0 / 37 | 55 of 600 | 5 of 4000 | MP2 natural orbitals capture nearly the same occupation as IMSRG(2) ones for EM1.8/2.0 and are much worse for NNLOsat: at e_small 6 and emax 10 the MP2 subspace |
-| Q4 | running | 14 | 2026-12-19T10:07Z failed | jobs | 0 / 0 / 87 | 126 of 500 | 0 of 1500 | Likely: carry B2 (2024 hybrid HF+NAT, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5 for EM1.8/2.0, where frozen natural orbitals (B3) d |
-| Q3 | running | 15 | 2026-12-19T22:07Z failed | jobs | 0 / 6 / 74 | 414 of 1300 | 0 of 500 | Open: whether IMSRG(2)-density orbitals (B4/B5) make the IMSRG(3)-N7 correction converge faster than MP2 orbitals is not decided, because no three-body truncati |
+| Q1 | idle | 15 | 2026-12-20T06:07Z ok | jobs | 0 / 5 / 37 | 279 of 600 | 5 of 4000 | MP2 natural orbitals capture nearly the same occupation as IMSRG(2) ones for EM1.8/2.0 and are much worse for NNLOsat: at e_small 6 and emax 10 the MP2 subspace |
+| Q4 | idle | 14 | 2026-12-20T06:07Z ok | jobs | 0 / 1 / 87 | 128 of 500 | 0 of 1500 | Likely: with MP2 densities, carry frozen natural orbitals (B3, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5; the 2024 hybrid (B2) is e |
+| Q3 | idle | 15 | 2026-12-20T06:07Z ok | jobs | 1 / 8 / 74 | 527 of 1300 | 0 of 500 | Likely no: with orbitals from the IMSRG(2) density (B4/B5) the IMSRG(3)-N7 correction of 16O does not converge faster in e_small than with MP2 orbitals (B1/B2), |
 | D1 | idle | 15 | 2026-12-20T05:07Z ok | done | 0 / 0 / 48 | 8 of 50 | 0 of 100 | Yes for (a), (b), (c), (d), established: the code writes the MP2 density, reads it back to build pure (B1) and hybrid (B2) natural orbitals (T5 passed exactly a |
-| D2 | running | 20 | 2026-12-19T05:07Z ok | done | 0 / 0 / 103 | 3 of 100 | 0 of 100 | Yes: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 Me |
-| Q2 | running | 12 | 2026-12-19T05:07Z failed | jobs | 14 / 0 / 35 | 63 of 400 | 7 of 2500 | Likely not for soft interactions, open for NNLOsat: for 16O EM1.8/2.0 the lower energy error of the IMSRG(2)-density bases (B5 against B1: 34 to 36% at e_big 12 |
-| Q5 | running | 3 | 2026-12-19T04:07Z ok | at 2026-12-19t06:15z | 0 / 0 / 0 | 0 of 250 | 0 of 1500 | Open: for IMSRG(2) the cheapest recipe is so far B2 (MP2 density, HF reference, e_big 14) with a larger e_small, because the step from e_small 8 to 10 gains as  |
-| director | running | 5 | 2026-12-19T15:07Z failed | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | Not in general so far: in 16O (EM1.8/2.0, e_big 12) the hybrid basis from the IMSRG(2) density has 34 to 36% less energy error than MP2 natural orbitals at e_sm |
+| D2 | idle | 20 | 2026-12-20T06:07Z ok | done | 0 / 0 / 103 | 3 of 100 | 0 of 100 | Yes: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 Me |
+| Q2 | running | 13 | 2026-12-20T06:07Z ok | jobs | 3 / 2 / 56 | 41 of 400 | 7 of 2500 | For EM1.8/2.0 no, for NNLOsat yes in energy: in equal spaces the IMSRG(2) density leaves the energy truncation error at 8 -> 6 unchanged for EM1.8/2.0 (ratios 0 |
+| Q5 | running | 4 | 2026-12-20T06:07Z ok | jobs | 3 / 1 / 1 | 34 of 250 | 6 of 1500 | Likely, for EM1.8/2.0: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small, at 0.24 / 0.29 / 0.30 CPU  |
+| director | idle | 5 | 2026-12-20T06:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | For EM1.8/2.0 the IMSRG(2) density does not give a better truncated basis than the MP2 density: in equal spaces the truncation error 8 -> 6 changes by at most 2 |
 
-Node-hours, all threads: CPU 668 of 3200, GPU 12 of 15000.
-Agent cost estimate: 2 USD-equivalent today, 256 in total (client-side estimate, not a bill).
+Node-hours, all threads: CPU 1019 of 3200, GPU 18 of 15000.
+Agent cost estimate: 29 USD-equivalent today, 283 in total (client-side estimate, not a bill).
