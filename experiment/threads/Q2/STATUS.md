@@ -1,3 +1,4 @@
+Cycle 13, 2026-12-20T06:07Z, started.
 For EM1.8/2.0 the IMSRG(2) density gives no better truncated space in energy (T ratios 0.99 to 1.02 at 8 -> 6); for NNLOsat in 16O it halves the truncation error, but frozen MP2 orbitals come within 2% of the hybrid form (B5).
 Cycle 12, 2026-12-20T05:07Z, closed. F-Q2-005 to 008 checked: all numbers confirmed, wording of 005, 006, 007 corrected.
 - Done: s8im, fr8, fr10, p12s 40Ca read; 14 stuck shared jobs replaced by 5 full-node jobs; runs that Q4 (b45) or we already have are left out.
