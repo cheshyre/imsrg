@@ -20,7 +20,7 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 
 ## Next cycles
 
-1. (done in cycle 8) truncns: F-Q5-006 filled for 40Ca at e_small 10 and checked; T5 - B2 is 0.2 keV there, as expected (below 1 keV).
+1. (done in cycle 8) truncns: F-Q5-006 filled for 40Ca at e_small 10 and checked; T5 - B2 is 0.2 keV there, as expected (below 1 keV). Left: when truncns has ended, rerun `tools/truncns_table.py` for the last row (B2, 40Ca, e_small 10) and take the sentence about it out of F-Q5-006.
 2. trunch complete: the gate for e_dens 8 passed (cycle 7). Do it for e_dens 10: `tools/check_c.py <w_*_Rank0C.mat> <d_*_Rank0_OBDM.dat> 14` against R2_p1, R2_n1 in the out.txt of d_*. Then `tools/trunc_comp.py`; read the steps 6 -> 8 of T4, T5, T5f against B1, B2, B3, and T5f - B3 at e_small 8. New finding F-Q5-008, checker. If T5f gains less than the step of B3 from 8 to 10, the recipe stays.
 3. cheapb: rerun `tools/cheapb_table.py` (no arguments, partners built in; 8 of 36 runs read in cycle 8); update F-Q5-004. Only w1 matters for the recipe.
 4. onerun: the matrix gate as in item 2 with C.mat and OBDM.dat of the same d_*_w1 directory; readers against the same names without _w1 in runs/Q5/trunc and trunch. Expected: within 5 keV, density cost about half of data/density_costs.csv. Then the cost row of the density route in recipe.md.
