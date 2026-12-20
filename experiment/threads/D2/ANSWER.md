@@ -1,11 +1,12 @@
 Yes: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 MeV) and radius (1e-6 fm^2) as the full-storage projection reference in every finished pair on builds with the scratch fix 97a9ca8. Confidence: established for the checked cases below (16O, and 48Ca for n(1-n) lists), likely beyond them.
 
-Checks 1, 2, 4 and 5 pass. Check 3 passes only in part: all 7 commutators agree with the projection reference, but the m-scheme reference, which the charter names, agrees only for lists without repeated orbits, and comm330ss is zero in those tests. Check 2 covers n(1-n), thesis and dE lists, the native emax_3body and E3max truncations, NAT, hybrid and frozen orbitals, Minnesota and EM1.8/2.0 (NO2B 3N). In 48Ca a list with 34% of the elements agrees. A nonzero input three-body H is not tested.
+Checks 1, 2, 4 and 5 pass. Check 3 passes only in part: all 7 commutators agree with the projection reference, but the m-scheme reference, which the charter names, agrees only for lists without repeated orbits, and comm330ss is zero in those tests. Check 2 covers n(1-n), thesis and dE lists, the native emax_3body and E3max truncations, NAT, hybrid and frozen orbitals, Minnesota and EM1.8/2.0 (NO2B 3N). In 48Ca a list with 34% of the elements agrees. A nonzero input three-body H is not tested. At emax_imsrg 6 only checks 1 and 5 are covered, not check 2 (F-D2-019).
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-D2-019 | Q3's runs at emax_imsrg 6 (16O, EM1.8/2.0, n(1-n) lists): storage = separate count; at (6,12) the cut lowers flow memory and process peak, at (4,12) the peak stays (it is reached before the flow) | 24 of 24 counts equal; (6,12): flow 34 -> 12-16 GiB, peak 47 -> 28 GiB (8 of 12 runs unfinished, uncut runs on an older build) | yes (restated) |
 | F-D2-018 | Check 2 for a 48Ca list with 34% of the elements and for frozen orbitals in 16O; merged build 43f9269 = c63d4c3 in 6 runs, 5 with n(1-n) cuts | 48Ca: -354.525608465 MeV, 10.000462 fm^2 on all three sides; the cut moves E by 54.4 keV | yes (restated) |
 | F-D2-017 | Check 2 in 4 more pairs with EM1.8/2.0: dE 4 and both native truncations in 16O, n(1-n) 1e-5 in 48Ca (weak); Rp2 does not depend on the scratch files in one case | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; all flow rows identical | yes (restated) |
 | F-D2-016 | Product build c63d4c3 reproduces two D1 runs and one uncut D2 run exactly; storage cut = projection with B1 and B2 orbitals | 0 differing flow digits in 6 of 6 comparisons | yes (restated) |
@@ -37,9 +38,9 @@ Deliverables: `knowledge/three-body-storage.md`, `knowledge/existing-cuts.md`, `
 - The m-scheme reference fails for lists with repeated orbits (F-D2-007); whether the accessor, the test input, or the J-scheme code causes it is parked.
 - The present in-commutator dE3max cut differs from the projection by 5.35 keV at dE4 (diagnostic H2); OccNat3Cut 1e-6 does not.
 
-- Product: products/D2/BUILD = c63d4c3 (F-D2-016), USAGE.md and checks/ written. 43f9269 may be used with threebody_cut=occnat (F-D2-018). Not run: density bases other than HF together with a cut, emax_imsrg above 4.
+- Product: products/D2/BUILD = c63d4c3 (F-D2-016), USAGE.md and checks/ written. 43f9269 may be used with threebody_cut=occnat (F-D2-018). Not run: density bases other than HF together with a cut, emax_imsrg above 4 in check 2.
 
 ## For the new production code
 
-- All charter cuts depend only on the orbit triple; one kept-triple list in the model space is enough, and memory follows `Kets3` (cut-design.md).
+- All charter cuts depend only on the orbit triple; one kept-triple list in the model space is enough, and the storage follows `Kets3` (cut-design.md). Process memory falls only where the three-body operators outweigh the steps before the flow: not at (4,12), clearly at (6,12) in 16O (F-D2-019).
 - The cut must go through the separate IMSRG model space (truncate path); applying it to an existing model space after operators exist leaves storage at full size (F-D2-004).
