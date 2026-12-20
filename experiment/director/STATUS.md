@@ -1,7 +1,8 @@
-On track: yes at hour 64, because the gap queue ran, Q4 is ahead of its milestone, and Q2 has a first verdict; the weak point is Q3, which has no NNLOsat run yet.
+On track: yes at hour 78, because Q2 and Q4 have verdicts ahead of their milestones and Q3 has its first NNLOsat results; the weak point is the three-body truncation in Q3, which is not converged.
 
-Cycle 5, 2026-12-20T05:07Z (cycle 4 was cut off without a record).
-- Result: for EM1.8/2.0 the IMSRG(2) density gives no better truncated space (truncation error 8 -> 6 within 2%); for NNLOsat in 16O it halves the error, but frozen MP2 orbitals (B3) come within 5% of the hybrid form (findings/D-001.md; numbers checked, wording corrected after the check).
-- Directives: B3 is the candidate recipe; Q3 runs 16O NNLOsat first (limit 80 node-hours); Q5 tests a composite density; Q4 closes by hour 96, Q1 by hour 120; CPU jobs go to full `regular` nodes.
-- Done: D1, D2. Q1's 8 densities and Q5's two jobs are queued, as Matthias asked. No budget move. CPU 1078 of 3200, GPU 18 of 15000 node-hours, queued jobs included (driver's table).
-- Read first next time: Q2 eq10 and eq12 (does D-001 hold at 10 and 12?), Q3 (6,12) at e_big 14 and the NNLOsat set, checks of F-Q4-016 to 019, Q5's composite density.
+Cycle 6, 2026-12-20T19:07Z.
+- Result: in 16O NNLOsat at e_small 6 the total N7 energy stays 1.1 to 1.2 MeV lower with the IMSRG(2) density, but B3 gives 96% of the hybrid part; at e_small 8 unresolved (findings/D-002.md; numbers checked, wording corrected, not rechecked).
+- Directives: Q3 gets (6,12) for NNLOsat, an equal-space test at emax 4, and 40Ca at (4,9); Q5 one density iteration and a recipe split by e_small; Q2 closes by hour 132, Q1 by hour 120.
+- Done: D1, D2, Q4. No budget move. CPU 1115 of 3200, GPU 15 of 15000 node-hours (nat.py).
+- Read first next time: Q1's 16O NNLOsat density at e_dens 12 and Q2's d12o; Q3's (6,15) pairs, q3-nnlo-ns, q3-em-ns; Q5's trunch and onerun.
+- HANDOVER.md is not started; begin it next cycle from Q5's recipe.md.

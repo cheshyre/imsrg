@@ -1,6 +1,6 @@
 # Cross-thread report
 
-At run hour 78 (2026-12-20T19:30Z) the IMSRG(2) part of the study has its verdict, and IMSRG(3) has a first answer for both interactions. For EM1.8/2.0 the IMSRG(2) density brings no useful gain over the MP2 density. For NNLOsat it gives a clearly better truncated space in energy, not in radius, so the charter's criterion (30% less error in both) is not met in any useful case. Frozen natural orbitals from the MP2 density (B3) give most of the gain of the hybrid form without an IMSRG(2) density. In 16O with NNLOsat the energy gain at e_small 6 carries over to IMSRG(3)-N7; at e_small 8 little is left. The recommended recipe is B3 at e_big 14, with extra cost spent on e_small first.
+At run hour 78 (2026-12-20T19:30Z) the IMSRG(2) part of the study has its verdict, and IMSRG(3) has a first answer for both interactions. For EM1.8/2.0 the IMSRG(2) density brings no useful gain over the MP2 density. For NNLOsat it gives a clearly better truncated space in energy, not in radius, so the charter's criterion (30% less error in both) is not met in any useful case. Frozen natural orbitals from the MP2 density (B3) give most of the gain of the hybrid form without an IMSRG(2) density. In 16O with NNLOsat the lower energy at e_small 6 is still there in IMSRG(3)-N7 (tested at emax_3body_imsrg 4), and for the hybrid form B3 gives 96% of it; at e_small 8 no clear gain is left. The recommended recipe is B3 at e_big 14, with extra cost spent on e_small first.
 
 Director cycle 6. Sources: each thread's records as read in this cycle. "Checked" means that a second agent recomputed the finding from raw outputs; in many findings it confirmed the numbers and the thread then narrowed the wording without a second check. "Director's reading" means that I read the numbers myself and no second agent checked them.
 
@@ -8,7 +8,7 @@ Director cycle 6. Sources: each thread's records as read in this cycle. "Checked
 |---|---|---|
 | Q1: where do MP2 natural orbitals fail? | For NNLOsat: they miss 24 to 80 times more IMSRG(2) occupation than for EM1.8/2.0 at e_small 6 | established at ħω 16, with IMSRG(2) as the reference; e_small 10 for hard interactions open |
 | Q2: does the IMSRG(2) density give a better truncated basis? | EM1.8/2.0: no useful gain. NNLOsat: energy truncation error 25 to 56% smaller in 16O and 14 to 27% in 40Ca (pure and hybrid), no gain in radius at e_small 8 | likely; e_dens 12 for NNLOsat open |
-| Q3: does the gain carry over to IMSRG(3)? | The correction does not converge faster (EM1.8/2.0, likely). For 16O NNLOsat the total energy keeps the gain at e_small 6 | likely for EM1.8/2.0; first result for NNLOsat (D-002) |
+| Q3: does the gain carry over to IMSRG(3)? | The correction does not converge faster (EM1.8/2.0, likely). For 16O NNLOsat the total energy keeps most of the gain at e_small 6, not resolved at 8 | likely for EM1.8/2.0; first result for NNLOsat (D-002) |
 | Q4: which orbitals for occupied states and reference? | Frozen MP2 orbitals (B3) with the HF reference, density in the full e_big space | likely, thread closed |
 | Q5: cheapest recipe? | B3 at e_big 14, 0.30 to 0.37 CPU node-hours per run at e_small 10 | likely for IMSRG(2); for IMSRG(3) it waits for Q3 |
 
@@ -82,7 +82,7 @@ Director cycle 6. Sources: each thread's records as read in this cycle. "Checked
 
 ## Q3: Does the better basis carry over to IMSRG(3)?
 
-**Answer: the correction does not converge faster with the IMSRG(2) density, likely for EM1.8/2.0. But for 16O NNLOsat the better truncated space itself is kept: the total IMSRG(3)-N7 energy at e_small 6 is about 1.2 MeV lower.** The verdict rests on IMSRG(3)-N7 energies only.
+**Answer: the correction does not converge faster with the IMSRG(2) density, likely for EM1.8/2.0. But for 16O NNLOsat at e_small 6 the total IMSRG(3)-N7 energy stays 1.1 to 1.2 MeV lower than with the MP2 density in the same form.** For the hybrid form, frozen MP2 orbitals give 96% of that gain. The verdict rests on IMSRG(3)-N7 energies only.
 
 Two measures are kept apart. (a) The charter's criterion: does dE_N7 change less between successive e_small? (b) The total energy E(N7): does the smaller truncation error survive?
 
@@ -94,7 +94,7 @@ Two measures are kept apart. (a) The charter's criterion: does dE_N7 change less
 
 ### NNLOsat, 16O
 
-- e_big 10, e_dens 10 (D-002, @@CHECK@@). Differences of total energies in keV:
+- e_big 10, e_dens 10 (D-002; numbers checked, wording corrected after the check and not checked again). Differences of total energies in keV:
 
 | Method | B4 - B1, e_small 6 / 8 | B5 - B2, e_small 6 | B5 - B3, e_small 6 |
 |---|---|---|---|
@@ -102,11 +102,12 @@ Two measures are kept apart. (a) The charter's criterion: does dE_N7 change less
 | N7 (4,12) | -1216 / -45 | -1141 | -50 |
 | N7 (4,9) | -1197 / -20 | -1137 | -35 |
 
-- The step of E(N7) at (4,12) from e_small 6 to 8 is -3.16 (B1) and -1.99 MeV (B4), against -3.19 and -1.94 MeV in IMSRG(2). So the faster convergence of the total energy is kept.
+- The step of E(N7) at (4,12) from e_small 6 to 8 is -3.16 (B1) and -1.99 MeV (B4), against -3.19 and -1.94 MeV in IMSRG(2). So the smaller step is kept at emax_3body_imsrg 4.
 - Criterion (a) is not met here either: the step 6 -> 8 of dE_N7 is +0.035 (B1) and -0.041 MeV (B4).
-- **B3 comes within 50 keV of B5 in N7 at e_small 6.** So most of the gain is there without an IMSRG(2) density.
+- **Frozen MP2 orbitals do most of it:** B3 - B2 is -1091 keV at (4,12) and e_small 6, 96% of B5 - B2, and B3 lies within 50 keV of B5. At e_small 4 B5 is 496 keV below B3. For B4 against B1 no such control exists.
+- **At e_small 8 nothing is resolved:** B4 - B1 (7 to 45 keV) is below the 62 keV by which the splitting moves it in IMSRG(2), and at (6,9) B5 lies 102 keV above B2 (cause open).
 - dE_N7 is large for NNLOsat, +1.2 to +2.0 MeV at (4,12), and its three-body truncation is not converged. (6,12) is ordered.
-- Without splitting of Omega, B4 - B1 at e_small 6 is -1313 (IMSRG(2)) and -1222 keV (N7): the same picture. The rest of this control is running.
+- Without splitting of Omega, B4 - B1 at e_small 6 is -1313 (IMSRG(2)) and -1222 keV (N7). This is a weak control, because the N7 runs warn that the commutator series was not converged. The rest of this control is running.
 
 ### Cost and storage cut
 
@@ -173,7 +174,7 @@ Two measures are kept apart. (a) The charter's criterion: does dE_N7 change less
 
 ## Open risks
 
-1. **The three-body truncation of IMSRG(3)-N7 is not converged** in any case. For NNLOsat the result stops at (4,12) and (6,9) until the (6,12) runs are done.
+1. **The three-body truncation of IMSRG(3)-N7 is not converged** in any case. For NNLOsat, emax_3body_imsrg 4 -> 6 moves the energy by 1.2 to 1.3 MeV at e_small 8. For NNLOsat the result stops at (4,12) and (6,9) until the (6,12) runs are done.
 2. **The NNLOsat result of Q3 rests on 16O at one frequency.** 40Ca is ordered at (4,9); its cost is not known.
 3. **The NNLOsat gain of Q2 is shown at e_big 10.** At e_big 12 with e_dens 10 it is smaller (B5/B2 0.89 at e_small 8 in 40Ca, F-Q2-016). The test with e_dens 12 waits for Q1's densities.
 4. **No method beyond IMSRG(2) tells which equal-space result is right** for NNLOsat, where B1 and B2 differ by 1.4 MeV (16O) and 5.4 MeV (40Ca). A test in emax 4 with IMSRG(3)-N7 is ordered.

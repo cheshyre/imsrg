@@ -71,3 +71,5 @@ Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
 9. **D2 is not reopened.** Its milestone allows a statement of what is proven, and the report has it.
 10. **No budget move, no CONFIG_OVERRIDES, no activation.** CPU 1115 of 3200 node-hours (driver's table); Q3 stays below 1300 with the new work (587 + 48 + 10 + 60).
 11. **D-002 checked by a nat-checker,** because it carries a cross-thread verdict.
+    Result: all numbers confirmed; title and three claims narrowed. Main correction: B3 gives 96% of the B5-B2 gain, so that gain is not specific to the IMSRG(2) density. This supports item 8. The corrected text was not checked again.
+12. **In the (6,12) NNLOsat set B3 replaces B2** (changes item 2). Reason: after the check of D-002 the open question for the recipe is B5 against B3, and one node holds four runs. The step of B5 against B2 at (6,12) is therefore not measured for NNLOsat.
