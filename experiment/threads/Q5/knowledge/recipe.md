@@ -1,6 +1,6 @@
-# Recipe (draft, cycle 3 of Q5)
+# Recipe (draft, cycle 4 of Q5)
 
-Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to it (director's D-001).
+Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to the IMSRG(2) hybrid B5 (truncation error within 2 to 5%, Q2 ANSWER; pure B4 stays better, F-Q2-006); in 40Ca the density cuts the truncation error by only 9 to 11% (F-Q2-006).
 
 The State column uses the status in the thread named under Evidence. Costs are node-hours per run: wall time measured, share of the node derived.
 
@@ -12,7 +12,7 @@ The State column uses the status in the thread named under Evidence. Costs are n
 | 2. Density | MP2 in the full e_big space | likely for EM1.8/2.0 energies; open for hard interactions and for the 16O radius | F-Q5-002, D-001 |
 | 3. e_dens, if an IMSRG(2) density is used | above 10 or composite | open: at e_big 14, e_small 8, 16O, e_dens 10 -> 12 lowers B4 by 21 and B5 by 24 keV (4 keV at e_small 6), but the two sets differ in solver settings (runs/Q3/q3-l4 has ds_0=0.01, eta_criterion=1e-3; runs/Q4/b45 the defaults). Clean test: Q2's p14o; composite density: set comp | DIRECTIVES cycle 5, Q5.3 |
 | 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% | likely (estimate; cheapd tests it) | F-Q5-001 |
-| 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely: energy within 28 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 and 8, three nuclei) | D-001, F-Q4-002, F-Q4-008, runs/Q4/b3h2 |
+| 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. Not for the IMSRG(2) density at e_dens 10: there the frozen form lies up to 338 keV above the hybrid in calcium (cause open, Q4 set b45c) | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
 | 7. Iterating the density | not used | open, parked; set trunc is one step of it (density from B2, then B4/B5) | none |
 

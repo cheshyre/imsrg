@@ -35,3 +35,10 @@
 25. F-Q5-002 was narrowed to calcium after the checker did not confirm the 16O part. It stays "likely".
 26. **The 21 and 24 keV for e_dens 10 -> 12 are not used as evidence against e_dens 10.** The energies reproduce, but runs/Q3/q3-l4 has ds_0=0.01 and eta_criterion=1e-3 and runs/Q4/b45 the defaults (args.txt compared), and RULES item 8 asks for equal settings. Q2's p14o has e_dens 12 at default settings.
 27. B3 is the working recipe (director, cycle 5, Q5.2), marked likely.
+
+## Cycle 4, 2026-12-20
+
+28. **A small NNLOsat set is added (cheaph, cheapr):** cheap densities (eta 1e-2, omega_norm_max 1.0) at e_dens 8 and their readers at e_big 8. Reason: the IMSRG(2) density pays most for NNLOsat, and cheapd covers only EM1.8/2.0. At e_big 8 a reader is cheap, and B4 with e_small <= e_dens does not depend on e_big (F-Q2-008). It also tests the density without Magnus splitting (ns), which cheapb does not read.
+29. The finished e_dens 8 part of cheapd is evaluated now, although the job still runs: each run has its own rc.
+30. The e_dens 10 -> 12 question (H3) is answered for B4 from Q2's finished runs instead of waiting for p14o. B5 at e_big 14 still needs p14o.
+31. B3 is recommended for all interactions with the MP2 density, on Q4's answer of 2026-12-20 (this is the sentence the director asked Q5 to wait for).
