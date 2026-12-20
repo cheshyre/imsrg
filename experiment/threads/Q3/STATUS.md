@@ -1,3 +1,4 @@
+Cycle 16, 2026-12-20T08:07Z: started
 On track: the answer is now "likely no" (no faster convergence in e_small with IMSRG(2)-density orbitals, truncation steps from (4,9) on at most about 6% smaller); next milestone is the finished matched pairs at (6,12).
 
 Cycle 15, 2026-12-20T05:14Z. Done criteria met: 1 of 2 (cost map).
