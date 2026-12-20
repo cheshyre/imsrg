@@ -1,3 +1,5 @@
+Cycle 7, 2026-12-20T16:07Z, started.
+
 On track, waiting for jobs: the recipe stays frozen MP2 orbitals (B3) with extra cost put into e_small; new this cycle, a density from the truncated MP2 basis (14 -> 10) lowers the EM1.8/2.0 energies only by about the size of the basis offset, so a better space is not shown yet.
 
 Cycle 6, 2026-12-20, closed. Done criteria met: 0 of 2 (recipe.md exists, steps 2, 3, 4, 7 open).
