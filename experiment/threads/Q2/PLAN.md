@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 15 (hour 70): the 48Ca table at e_big 12 is complete (F-Q2-013, criterion not met), and the e_dens rows for 40Ca hard interactions are read (F-Q2-014). T is measured at e_big 10 and 12 (F-Q2-011), the splitting control in 16O is read (F-Q2-010). Open: the splitting control in 40Ca and 40Ca NNLOsat in equal density spaces (both cx10), T of B4, B5 in 48Ca at e_big 12 and the splitting control there (c48), 40Ca NNLOsat 12 -> 10 (eb12b).
+Cycle 16 (hour 71): eb12b is complete and read (40Ca NNLOsat 12 -> 10 added to F-Q2-014). cx10 is at 10 of 40 runs: the 40Ca offsets of B2 and B5 without splitting are 3 keV. Open: the 40Ca T ratios without splitting and 40Ca NNLOsat in equal density spaces (cx10), T of B4, B5 in 48Ca at e_big 12 and the splitting control there (c48), NNLOsat at e_big 12 with e_dens 12 (d12o, d12ca).
 
 ## Hypotheses under test
 
@@ -25,9 +25,10 @@ Cycle 15 (hour 70): the 48Ca table at e_big 12 is complete (F-Q2-013, criterion 
 
 0. First commands of every cycle: `python3 tools/trunc.py; python3 tools/ratios.py; python3 tools/edens.py; python3 tools/conv.py Q2/<new sets>`.
 1. cx10 (63529005): (a) 40Ca EM1.8/2.0 unsplit: expected O(B2), O(B5) near 0 and the T ratios of F-Q2-011 at 10 -> 6, 8 (B4/B1 1.01, 1.00; B5/B2 1.01, 0.99). Then the error against B0 in one scheme is the charter's number for 40Ca. (b) 40Ca NNLOsat: T ratios at 10 -> 6, 8; at 8 -> 6 they were 0.91 and 0.89.
-2. eb12b (63517721): left are 40Ca NNLOsat 12 -> 10 (e_dens 10: add the rows to F-Q2-014; not for T).
+2. eb12b: done in cycle 16.
 3. c48 (63532985): (a) 48Ca B4, B5 12 -> 12: T(8), T(10); expected as in 40Ca (B4/B1 and B5/B2 near 1.00 at 8, 0.74 to 0.80 at 10; B1 and B2 have T(10) 207.8 and 219.4 keV). (b) 48Ca without splitting at e_big 10: expected O(B2), O(B5) near 0 and unchanged T ratios.
-4. When Q1 publishes 16O NNLOsat at e_dens 12 (its job 63517544 to 63517552, 20 to 40 h run time): B4, B5, BF at 12 -> 6, 8, 10, 12 with it (12 runs, about 3 node-hours). It tests whether the NNLOsat gain at e_small 8 survives at e_big 12.
+4. d12o (63537295, starts after Q1's 63517547) and d12ca (63537296, after 63517552): NNLOsat 12 -> 12, 10, 8, 6 with e_dens 12. They test whether the gain at e_small 8 survives at e_big 12; expected for 16O as at e_big 10: T(B4)/T(B1) 0.60 and 0.44, T(B5)/T(B2) 0.64 and 0.75 at 6 and 8, and no loss at e_small 10. Before use: compare the HF phases of the density with the transform of mp2e12 (tools/cmp_obdm.py; EHF agrees, phases at e 12 are not tested).
+   The dependency waits for both runs of 63517547. If runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0 and its partner Ca40_EM2220 still runs: cancel 63537295 with nat.py, then submit runs/Q2/full/d12o.sh without --after. The same resubmission is needed if a dependency fails.
 5. After cx10: final table and verdict, target hour 90; after item 4: final ANSWER, then `done`.
 
 ## Run sets
@@ -66,6 +67,7 @@ Replaced in cycle 12 (shared jobs never started; run directories and arguments k
 | ns10s | ns10 for NNLOsat: B1 to B5 10 -> 10, 8, 6, and B0 e 10, without splitting | 16 | 8x16 | 5 h | 63521264 |
 | cx10 | 40Ca EM1.8/2.0 unsplit; 40Ca NNLOsat e_big 10; 16O rest unsplit (tools/gen_cx10.py) | 40 | 8x16 | 6.5 h | 63529005 |
 | c48 | 48Ca: B4, B5 12 -> 12; B0, B1, B2, B4, B5 at e_big 10 unsplit (tools/gen_c48.py) | 15 | 8x16 | 4.5 h | 63532985 |
+| d12o, d12ca | NNLOsat 16O, 40Ca: B4, B5, BF 12 -> 12, 10, 8, 6 with e_dens 12 (tools/gen_d12n.py) | 12 + 12 | 8x16 | 3.25 h, 4 h | 63537295, 63537296 |
 
 ## Stop rule
 
