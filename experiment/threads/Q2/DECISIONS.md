@@ -132,3 +132,11 @@
 4. **NNLOsat runs at e_big 12 with e_dens 10 are not used for T ratios** (T(8) of B5 is 840 against 401 keV for B2). Reason: the density does not cover the space; they go into the e_dens finding (F-Q2-012) instead.
 5. **No worker cards.** Reason: the extraction runs with existing tools in seconds. Two checkers for three findings, because they carry the verdict.
 6. **Corrections of both checkers applied** to F-Q2-010, 011, 012. The rule "e_dens at least 2 shells above e_small" is withdrawn: the table contradicts it.
+
+## Cycle 15, 2026-12-20T11:07Z
+
+1. **c48 submitted (63532985, one full node, limit 4.5 h, 15 runs, build 43f9269):** 48Ca B4, B5 at 12 -> 12 and the unsplit control at e_big 10. Reason: the charter asks for 48Ca after 40Ca; B1 and B2 at 12 -> 12 exist in Q4, so two runs complete T there; the control fills the node and treats 48Ca like 40Ca. Limit: about 3 h estimated from the same runs in 40Ca and from 9893 s for B2 at 12 -> 12, times 1.5.
+2. **Finished runs of eb12b are used although the job still runs**, if rc is 0 and the flow converged.
+3. **The consequence of F-Q2-014 is replaced** after the check: B4 was not run at e_small 10, and at e_small 8 the loss comes from the density space.
+4. **40Ca NNLOsat at 12 -> 8 is not used for T ratios** (e_dens 10 does not cover the space, as in cycle 14, item 4).
+5. **No worker cards.** Reason: the extraction runs with existing tools in seconds. One checker for two findings.
