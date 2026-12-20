@@ -6,7 +6,7 @@ How large must the density space be, is one pass enough, and what must the new p
 
 ## Where we are
 
-Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working recipe for all interactions. Where an IMSRG(2) density is wanted: compute it in the truncated MP2 basis at e_dens 10 (F-Q5-006) with omega_norm_max 1.0 (F-Q5-004). The composite density is dropped (F-Q5-007). Open: whether the truncated-basis density beats B3 for NNLOsat (trunch), and whether the pieces work together in one run (onerun).
+Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working recipe for all interactions. Where an IMSRG(2) density is wanted: compute it in the truncated MP2 basis at e_dens 10 (F-Q5-006) with omega_norm_max 1.0 (F-Q5-004). The composite density is dropped for its cost (F-Q5-007). Open: whether the truncated-basis density beats B3 for NNLOsat (trunch), and whether the pieces work together in one run (onerun).
 
 ## Hypotheses under test
 
@@ -16,7 +16,7 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 | H2 | fewer Magnus operators make the density much cheaper without harm | w1 (omega_norm_max 1.0) at e_dens 8, 10; ns (no split) at e_dens 8; NNLOsat w1 at e_dens 8 | fewer commutators; B4/B5 energies change by less than 5 keV | holds for omega_norm_max 1.0 at e_big 8: commutators -42 to -50%, energies within 3.3 keV; fails without splitting (33 keV) (F-Q5-004); e_big 14 running (cheapb) |
 | H3 | e_dens 10 is enough at e_big 14 | B4 from Q2 (F-Q5-003); B5 at e_big 14 with e_dens 8, 10, 12 (Q2 p14o, p14ca; runs/Q4/b45) | change of at most 10 keV | fails for plain B4: 106 keV in 40Ca, 21 keV in 16O at e_small 8; for B5 at e_big 14, e_small 6: 4 keV in 16O, 37 keV in 40Ca; at e_small 8 and 10 24, 27 and 42, 184 keV: fails (F-Q5-003) |
 | H4 | a density from a truncated B2 basis is as good as one from the HF basis | trunc: 14 -> 8 read at e_small 6, 14 -> 10 at e_small 6 and 8, against b45 | within 10 keV of B4/B5 from the HF basis | fails in the good direction: without splitting T5 is 22 (16O) and 49 keV (40Ca) below B5 at e_small 8 and agrees with B5 at e_dens 12 (F-Q5-006); NNLOsat running (trunch) |
-| H5 | the composite density removes the dependence on e_dens | comp: e_dens 8 and 10, 16O, EM1.8/2.0 and NNLOsat | e_dens 8 and 10 agree within 10 keV (EM1.8/2.0) | fails at e_small 8 (18 to 21 keV), holds at e_small 10 (2 to 3 keV); no better space than MP2 (F-Q5-007). Closed |
+| H5 | the composite density removes the dependence on e_dens | comp: e_dens 8 and 10, 16O, EM1.8/2.0 and NNLOsat | e_dens 8 and 10 agree within 10 keV (EM1.8/2.0) | fails at e_small 6 and 8 (12 to 21 keV), holds at e_small 10 (2 to 3 keV); no advantage over MP2 shown for NNLOsat (F-Q5-007). Closed |
 
 ## Next cycles
 

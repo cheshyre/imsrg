@@ -73,3 +73,5 @@
 51. The two w1 runs of 16O NNLOsat at e_small 6 are compared with runs/Q2/p8f instead of p8b, because the p8b partners have no energy (trace check of build e8c2cef). The builds differ (1e46cfc).
 52. B6 stays parked. Reason added: at fixed e_dens a second pass stays in the space of the first.
 53. The lead read the sets and wrote the generator itself (scripts of a few lines each); no worker was started. F-Q5-004 and F-Q5-007 went to checkers; F-Q5-006 waits for 40Ca at e_small 10, so that it is checked once.
+54. **F-Q5-007 was narrowed after the checker did not confirm its claim.** The numbers stand. "No better space" became "no advantage shown", and the NNLOsat case where the composite lies 1.2 to 1.3 MeV above the plain density was added. Decision 48 stands as a decision on priority and cost, not as a result for 40Ca. The control without splitting of Omega is not run: it could not make the composite cheaper than B3, and the truncated-basis density (trunch) is the better candidate. No second check this cycle.
+55. F-Q5-004 was corrected in scope and wording after its check (numbers confirmed).
