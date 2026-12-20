@@ -81,3 +81,4 @@
 - cycle 14: B3 replaces B2 as the basis to carry. Reason: equal without truncation, smaller truncation error for hard interactions in 16O and 40Ca, same HF reference, no orthogonalization. B2 runs for EM1.8/2.0 stay valid.
 - cycle 14: Submitted b45c (4 runs, one cpu-4x32 job, 2.5 node-hours limit, 63517689, OMP_STACKSIZE=1G in the submitting shell). Reason: B5f lies 100 and 338 keV above B5h in calcium, and without an MP2 control at e_dens 10 the cause (density space or density type) is open; Q5 needs it if it uses B5f.
 - cycle 14: The lead did extraction, findings, and submission itself; no task cards. Reason: one script on finished runs. Two checkers read F-Q4-016 to 019.
+- cycle 14: F-Q4-016 to 019 checked: numbers confirmed except one radius rounding and one range in a title; wording replaced along the checkers' reports. No second check. Reason: the new sentences follow the reports.

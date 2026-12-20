@@ -2,13 +2,13 @@ Likely: with MP2 densities, carry frozen natural orbitals (B3, occupation orderi
 
 | Claim of the 2024 paper | EM1.8/2.0 (16O, 40Ca, 48Ca) | DN2LOGO394, NNLOsat (16O, 40Ca) | Findings |
 |---|---|---|---|
-| H1: the hybrid keeps the convergence of the natural orbitals | supported | supported, each basis measured against its own value at e_small 12 | F-Q4-004, 016 |
+| H1: the hybrid keeps the convergence of the natural orbitals | supported | supported, each basis measured against its own value at e_small 12; 40Ca NNLOsat still moves by 1.5 MeV from 10 to 12 | F-Q4-004, 016 |
 | H2: the orthogonalization changes little | supported (removed norm at most 4.1e-4; Loewdin not tested) | 16O only: 1.3e-3 for DN2LOGO394; not supported for NNLOsat (2.9e-2) | F-Q4-009 |
 | H3: the HF reference avoids the shift of the natural-orbital reference | supported | supported; the shift of the reference energy is 2.6 MeV (16O) and 7.0 MeV (40Ca) for NNLOsat | F-Q4-002, 016 |
 | H4: e_big 16 and e_small 10 are converged for 48Ca | supported, with B2 and with B3 | not tested | F-Q4-005, 017 |
 | H5: ordering by occupation | supported | supported against energy ordering (16O); mp2 ordering is inconclusive (16O, 40Ca); signed occupation does not help (16O) | F-Q4-001, 003, 011, 015, 019 |
 
-What limits the answer: for NNLOsat, B1 lies 1.4 MeV (16O) and 5.4 MeV (40Ca) below B2 in one and the same space (12 -> 12). That is a basis dependence of IMSRG(2), and no IMSRG(2) run can say which of the two is closer to the exact energy. B3 is preferred over B1 because it keeps the HF reference, not because B1 is shown to be wrong.
+What limits the answer: for NNLOsat, B1 lies 1.4 MeV (16O) and 5.4 MeV (40Ca) below B2 in one and the same space (12 -> 12). That is a basis dependence of the calculation (normal ordering of the 3N force plus IMSRG(2)); it follows the reference, since B3 agrees with B2 within 26 keV there. No IMSRG(2) run can say which of the two is closer to the exact energy. B3 is preferred over B1 because it keeps the HF reference, not because B1 is shown to be wrong.
 
 IMSRG(2) densities (B4/B5, e_big 14, e_dens 10, F-Q4-018): they change EM1.8/2.0 energies by -40 to -12 keV in 16O and by -57 to +340 keV in calcium, where the frozen form (B5f) is up to 338 keV above the hybrid (B5h). The preference for B3 over B2 therefore holds for MP2 densities and does not carry over to B5f over B5h. Q2 decides on the density.
 
@@ -31,10 +31,10 @@ IMSRG(2) densities (B4/B5, e_big 14, e_dens 10, F-Q4-018): they change EM1.8/2.0
 | F-Q4-013 | Equal spaces (8 -> 8), no truncation: B2 and B3 agree closely; B1 differs from them, by MeV for NNLOsat; all natural bases lie above HF except B1 for NNLOsat | B3-B2 at most 1 keV (EM1.8/2.0, EM2.0/2.0, DN2LOGO394), 4 (EM2.2/2.0), 18 / 30 keV (NNLOsat 16O / 40Ca); B2-B1 -206 to -20 keV (softer), +1.05 / +3.88 MeV (NNLOsat); B2-B0 +134 to +976 keV | numbers yes, 2026-12-18; wording corrected after the check, not rechecked |
 | F-Q4-014 | es 10, e_big 14: the B2-B1 gap of 16O NNLOsat does not close; B2 and B3 are close; the runs with the stack setting repeat the old digits | B2-B1 +1477 keV (NNLOsat), -71 (DN2LOGO394); B3-B2 +21 / -0.3 keV (hard), -0.5 / -26 / -25 keV (16O/40Ca/48Ca soft) | numbers yes, 2026-12-19; wording corrected after the check, not rechecked |
 | F-Q4-015 | Signed instead of absolute occupation ordering does not repair B2 for NNLOsat | B2 +0.68 / +2.92 MeV, B1 -0.96 / +0.93 MeV (es 6/8); soft at most 11 keV | numbers yes, 2026-12-19; wording corrected after the check, not rechecked |
-| F-Q4-016 | Hard: the B2-B1 gap for NNLOsat is there without truncation; B1 and B2 converge alike in e_small | B2-B1 at 12 -> 12 +1.44 MeV (16O), +5.40 MeV (40Ca) | @16@ |
+| F-Q4-016 | Hard: the B2-B1 gap for NNLOsat is there without truncation; B1 and B2 converge alike in e_small | B2-B1 at 12 -> 12 +1.44 MeV (16O), +5.40 MeV (40Ca) | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
 | F-Q4-017 | B3 equals B2 without truncation and lies below it at e_small 8 in all seven cases | 12 -> 12 at most 26 keV; es 8 -10 keV to -1.65 MeV | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
 | F-Q4-018 | B4/B5 at e_big 14, e_dens 10 | see above; 48Ca B5f-B5h +338 keV | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
-| F-Q4-019 | H5, 40Ca NNLOsat: mp2 ordering without a consistent advantage | -226 / +111 keV (es 6/8) | @19@ |
+| F-Q4-019 | H5, 40Ca NNLOsat: mp2 ordering without a consistent advantage | -226 / +111 keV (es 6/8) | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
 
 ## What is still open
 
