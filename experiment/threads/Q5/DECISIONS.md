@@ -42,3 +42,6 @@
 29. The finished e_dens 8 part of cheapd is evaluated now, although the job still runs: each run has its own rc.
 30. The e_dens 10 -> 12 question (H3) is answered for B4 from Q2's finished runs instead of waiting for p14o. B5 at e_big 14 still needs p14o.
 31. B3 is recommended for all interactions with the MP2 density, on Q4's answer of 2026-12-20 (this is the sentence the director asked Q5 to wait for).
+32. **F-Q5-003 was rewritten after the checker did not confirm it.** The numbers stand; the title now claims only the size of the loss, and e_small 6, where the density does not lower the energy in calcium, is in the table. B5 and the 48Ca B2 rows were added from the outputs. No second check this cycle: it carries no verdict beyond the numbers.
+33. F-Q5-004 stays "likely" until cheapr and cheapb give energies.
+34. The composite for 40Ca is not submitted yet: it waits for the gate and the 16O result of comp, so that 14 node-hours are not spent on an unproven script.

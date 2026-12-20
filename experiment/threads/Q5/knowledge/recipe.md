@@ -10,8 +10,8 @@ The State column uses the status in the thread named under Evidence. Costs are n
 |---|---|---|---|
 | 1. Large space | e_big 14, 16 for neutron skins | likely | Q4 ANSWER, F-Q4-005 |
 | 2. Density | MP2 in the full e_big space | likely for EM1.8/2.0 energies; open for hard interactions and for the 16O radius | F-Q5-002, D-001 |
-| 3. e_dens, if an IMSRG(2) density is used | above 10 or composite | open: at e_big 14, e_small 8, 16O, e_dens 10 -> 12 lowers B4 by 21 and B5 by 24 keV (4 keV at e_small 6), but the two sets differ in solver settings (runs/Q3/q3-l4 has ds_0=0.01, eta_criterion=1e-3; runs/Q4/b45 the defaults). Clean test: Q2's p14o; composite density: set comp | DIRECTIVES cycle 5, Q5.3 |
-| 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% | likely (estimate; cheapd tests it) | F-Q5-001 |
+| 3. e_dens, if an IMSRG(2) density is used | full orbital space, or a composite density | likely that 10 is too small for plain B4: e_dens 10 -> 12 lowers it by 103 and 106 keV in 40Ca (e_small 6, 8), 4 and 21 keV in 16O, and MP2 bases in 48Ca by about 250 keV. Open for B5 at e_big 14 (Q2: p14o, p14ca) and for the composite (set comp) | F-Q5-003 |
+| 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% of the commutators. `omega_norm_max=1.0` saves 42 to 48% at e_dens 8 and leaves the e_small 6 subspace unchanged within 1e-7 nucleons | likely for EM1.8/2.0 (measured at e_dens 8; energies in the truncated space pending: cheapr, cheapb); NNLOsat pending (cheaph) | F-Q5-001, F-Q5-004 |
 | 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. Not for the IMSRG(2) density at e_dens 10: there the frozen form lies up to 338 keV above the hybrid in calcium (cause open, Q4 set b45c) | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
 | 7. Iterating the density | not used | open, parked; set trunc is one step of it (density from B2, then B4/B5) | none |
@@ -48,4 +48,5 @@ Needed:
 Only if the density route is kept:
 - Write the density together with its orbital coefficients, and read it in a larger space (F-D1-004, F-D1-009). A failed trace check must stop with an error code; normalise the density when it is read (Q3 ANSWER).
 - **Avoid one transformation per matrix element.** The present code transforms 190, 322, or 504 operators (e_dens 8, 10, 12) through every Magnus operator. The expectation value is linear in the operator, so applying the adjoint of the truncated commutator chain once should give all elements for roughly the cost of one transformation. This is an idea, not tested.
-- Allow fewer Magnus operators for the density (`omega_norm_max`). The test is prepared, not run.
+- Allow fewer Magnus operators for the density (`omega_norm_max`): 42 to 48% fewer commutators at e_dens 8 (F-Q5-004). Use such a density for the basis only, not its energy.
+- Do not let the density space limit the orbital space: 40Ca loses about 0.1 MeV at e_dens 10 against 12 (F-Q5-003).
