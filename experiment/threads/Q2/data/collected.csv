@@ -259,6 +259,7 @@ nnlosat,Ca40,16,BF,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosa
 nnlosat,O16,16,B4,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_B4_eb8_ed8_es8,0,-41.2778798,-121.527502,6.541897,6.434836,2.67703,939.9,8.64
 nnlosat,O16,16,B5,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_B5_eb8_ed8_es8,0,-41.2778798,-120.552513,6.586810,6.479236,2.68541,829.3,8.64
 nnlosat,O16,16,BF,8,8,8,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_BF_eb8_ed8_es8,0,-41.2778798,-120.535410,6.587888,6.480124,2.68561,917.9,8.64
+em1820,O16,16,B0,8,,8,1,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/ns10/em1820_o16_B0_eb8_ns,0,-90.2587934,-127.205519,6.026141,5.931146,2.57890,585.8,8.64
 em1820,Ca40,16,B3,8,,6,0,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/fr8/em1820_ca40_B3_eb8_es6,0,-246.5975503,-333.984461,10.173967,9.925878,3.28612,811.5,8.64
 em1820,Ca40,16,BF,8,8,6,0,1,/pscratch/sd/h/heinzm/nat-study/runs/Q2/fr8/em1820_ca40_BF_eb8_ed8_es6,0,-246.5975503,-333.933005,10.205516,9.957599,3.29091,490.3,8.64
 em1820,O16,16,B3,8,,6,0,,/pscratch/sd/h/heinzm/nat-study/runs/Q2/fr8/em1820_o16_B3_eb8_es6,0,-90.2587934,-126.386444,6.000981,5.904077,2.57402,561.1,8.64
