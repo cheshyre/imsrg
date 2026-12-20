@@ -105,3 +105,13 @@
 3. **tools/trunc.py replaces the separate tables for offsets.** Reason: table.py does not know e_dens and would mix the e_dens 8, 10, 12 runs of p14; trunc.py keeps them apart and drops runs whose density check fails.
 4. **The charter ratio stays in the tables, but the verdict rests on T(B).** Reason: F-Q2-005, the B1 error at e_small 10 is almost all offset. For NNLOsat at 10 -> 8 no ratio is quoted, because the sign of the error changes with the reference (B0 at e 10 or e 12).
 5. **No worker cards.** Reason: extraction with existing tools is a few commands. Two checkers, because both findings carry verdicts.
+
+## Cycle 12, 2026-12-20T05:07Z
+
+1. **All 14 pending shared jobs cancelled and replaced by full-node jobs in `regular`** (runs/Q2/full, tools/gen_full.py). Reason: `shared` started 3 of our jobs in a day, `regular` all of its jobs; the director's directive of cycle 5 asks for it. No run had started (no run.info), and each job was cancelled before its replacement was submitted. A first set of 7 replacements (63517665 to 63517671) was cancelled again within minutes, for items 2 to 4; eq12 (63517664) stayed.
+2. **24 runs of p14* are not run:** Q4's b45 has them (same arguments, same density files by content, same build). Their empty run directories stay.
+3. **B4 runs with e_small <= e_dens at larger e_big are not run** (F-Q2-008): they repeat the runs at e_big = e_dens exactly.
+4. **EM2.0/2.0 and EM2.2/2.0 at e_big 14 dropped** (directive). Set p12n added: NNLOsat, 16O and 40Ca, e_big 12 -> 6, 8, 10, with B3 and BF, because s12im had no truncated partners. B3 and BF for NNLOsat 10 -> 10 added to s10.
+5. **B4, B5, BF at e_big 12 for NNLOsat use e_dens 10** for now; the clean comparison at equal spaces is e_big 10. When Q1 publishes the 16O density at e_dens 12, repeat them with it.
+6. **The verdict rests on T(B) in energy and radius**, the charter ratio is reported next to it.
+7. **No worker cards.** Reason: extraction runs with existing tools. Two checkers for four findings, because they carry verdicts.
