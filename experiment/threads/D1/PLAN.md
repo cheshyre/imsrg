@@ -6,7 +6,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Where we are
 
-(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 43f9269 since cycle 12 (mset passed, F-D1-011). Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). The exported setting reaches a job (envcheck, cycle 13). The control crashG crashed as expected (cycle 14). Open: the gate 63426646 (43f9269 at e_big 14) and tset 63454394. Triples parked by steering.
+(a)-(d) and T5 established (F-D1-001..003). Transform: exact at equal emax (F-D1-004) and at 8 -> 10 and 8 -> 14 (F-D1-009); BUILD = 43f9269 since cycle 12 (mset passed, F-D1-011). Crash: cause likely a thread stack overflow (F-D1-005), NN+3N runs submitted with the setting pass (F-D1-010). The exported setting reaches a job (envcheck, cycle 13). The control crashG crashed as expected (cycle 14). The gate 63426646 and tset 63454394 passed (cycle 15, F-D1-012); nothing is open. Triples parked by steering.
 
 ## Hypotheses under test
 
@@ -23,7 +23,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 
 ## Next cycles
 
-0. (envcheck done: 1G arrives.) When tset and the gate have both passed: final ANSWER.md and `done` (directive D1.1). (crashG: read in cycle 14, both runs crashed as predicted.) X_B1_e14_s6 in msets (63426646) is the gate of the merged build at e_big 14; gate.txt says PASS or FAIL. tset (63454394): its Slurm output has one GATE line per run; all five must say PASS, and it also prints OMP_STACKSIZE. On FAIL of either: set BUILD back to 916139d and name the affected runs of Q2, Q3, Q5 in products/D1/USAGE.md.
+0. (done, cycle 15) tset and the gate passed; final ANSWER.md and `done` (directive D1.1). D1 runs again only on a request or a directive.
 
 1. (done) mset: F-D1-011. 2. (done) BUILD = 43f9269.
 3. When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12. Q4's hard10 (*_stk) is a second test of the setting.
@@ -43,14 +43,14 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 | crashD | gdb backtrace, stack size | 4 | 1 node script | 0.33 | done |
 | crashE | stack size scan, emax 12 | 8 | half node, shared | 0.25 | done: only E0 (2 MB stacks) crashed |
 | xform3s | copy of xform3 (emax 10) | 2 | shared, 16 cores | 0 | cancelled |
-| msets | X_B1_e14_s6 with 43f9269 | 1 | shared, 32 cores | 0.38 | queued 63426646, build done; 8 copies of mset runs cancelled |
+| msets | X_B1_e14_s6 with 43f9269 | 1 | shared, 32 cores | 0.38 | done 63426646, passed (F-D1-012); 8 copies of mset runs cancelled |
 | gset | merged source, transform 8 -> 10, recompute | 5 | gpu-shared-1x16 | 0.6 GPU | done, all passed on CPU code (F-D1-007) |
 | crashG | control: 2 MB stacks must crash; emax 12 without setting | 2 | shared, 16 cores | 0.02 | done 63428847: both crashed, as predicted |
 | crashFs | copy of crashF | 3 | shared | 0 | cancelled, crashF started |
 | crashF | setting on NN+3N, repeat of ref12 runs | 4 | cpu-4x32 | 2.5 | 63406398, flows done (F-D1-010) |
 | envcheck | does the exported setting reach the job | 1 | shared, 2 cpus | <0.01 | done 63436685: 1G arrives, ulimit -s unlimited |
 | mset | merged build 43f9269, recompute, Q1 densities | 8 | 1 node script, 2 waves | 1.0 | done, 8 of 8 passed (F-D1-011) |
-| tset | trace error > 1e-8 at e_big > e_dens: 16O EM1.8/2.0 10 -> 12, NNLOsat 16O 8 -> 10, 40Ca 10 -> 12, known answers | 5 | shared, half node | 0.9 | queued 63454394 |
+| tset | trace error > 1e-8 at e_big > e_dens: 16O EM1.8/2.0 10 -> 12, NNLOsat 16O 8 -> 10, 40Ca 10 -> 12, known answers | 5 | shared, half node | 0.9 | done 63454394, 5 of 5 passed (F-D1-012) |
 | trival | triples bch validation | 8 | cpu-8x16 | 0.34 | parked (steering), not submitted |
 
 ## Stop rule
