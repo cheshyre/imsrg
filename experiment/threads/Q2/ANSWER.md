@@ -1,4 +1,4 @@
-For EM1.8/2.0 no, for NNLOsat yes in energy: in equal spaces the IMSRG(2) density leaves the energy truncation error at 8 -> 6 unchanged for EM1.8/2.0 (ratios 0.99 to 1.02 in 16O, 40Ca, 48Ca) and cuts it by 42 to 48% for NNLOsat in 16O but only by 9 to 11% in 40Ca, where frozen MP2 orbitals come within 2 to 5% of the IMSRG(2) hybrid; the charter's 30% in both energy and charge radius is not met as a truncation gain in any case measured so far. Confidence: likely; larger e_big, the Magnus-scheme control, and e_dens for B5 are queued.
+For EM1.8/2.0 no, for NNLOsat yes in energy: in equal spaces the IMSRG(2) density leaves the energy truncation error at 8 -> 6 unchanged for EM1.8/2.0 (ratios 0.99 to 1.02 in 16O, 40Ca, 48Ca) and cuts it by 42 to 48% for NNLOsat in 16O but only by 9 to 11% in 40Ca, where frozen MP2 orbitals come within 2 to 5% of the IMSRG(2) hybrid; a 30% cut of the truncation error in both energy and charge radius is not seen in any case measured so far (40Ca EM1.8/2.0 reaches it in the radius only, 16O NNLOsat in the energy only). Confidence: likely; larger e_big, the Magnus-scheme control, and e_dens for B5 are queued.
 
 Tables: data/ratios.md (all bases side by side: truncation T, steps S, offsets O, errors against B0; energy and radius), data/trunc.md, data/table_all.md, products/Q2/edens.md (e_dens).
 
@@ -8,18 +8,18 @@ The error against the HF result (B0) holds two parts: the equal-space offset O(B
 
 ## Supporting findings
 
-- F-Q2-007 (likely, check @7@): EM1.8/2.0, 8 -> 6: T(B4)/T(B1) and T(B5)/T(B2) in energy 0.99 to 1.02 in three nuclei. In radius 0.71 to 0.80 in 40Ca and 48Ca; the step 8 -> 10 in 40Ca shows no radius gain. In 16O the energy ratio falls with hardness: B4/B1 0.99, 0.97, 0.95, B5/B2 0.99, 0.96, 0.91 for EM1.8, EM2.0, EM2.2 (runs/Q2/s8im, p8b, fr8, p12s; runs/Q4/same8).
+- F-Q2-007 (likely, checked, wording corrected): EM1.8/2.0, 8 -> 6: T(B4)/T(B1) and T(B5)/T(B2) in energy 0.99 to 1.02 in three nuclei. In radius the same pairs give 0.71 to 0.80 in 40Ca and 48Ca, and B5/B1 is 0.63 (40Ca) and 0.70 (48Ca); the step 8 -> 10 in 40Ca shows no radius gain from the density. In 16O the energy ratio falls with hardness: B4/B1 0.99, 0.97, 0.95, B5/B2 0.99, 0.96, 0.91 for EM1.8, EM2.0, EM2.2 (runs/Q2/s8im, p8b, fr8, p12s; runs/Q4/same8).
 - F-Q2-006 (likely, check @6@): NNLOsat, 8 -> 6, energy: B4/B1 0.52, B5/B2 0.58 in 16O; 0.91 and 0.89 in 40Ca. BF/B3 0.95 and 0.96: with the HF occupied orbitals kept and only the particle block used, the density hardly matters. B4 does not improve the radius of B1 (runs/Q2/s8im, p8b, p8f, fr8, fr10).
-- F-Q2-005 (likely, check @5@): 16O EM1.8/2.0, e_big 12: the B1 error at 12 -> 10 is 96% equal-space offset, so most of the gain of B5 there is not truncation (runs/Q4/same12, runs/Q2/p12s).
+- F-Q2-005 (likely, checked, wording corrected): 16O EM1.8/2.0, e_big 12: the B1 error at 12 -> 10 is 96% equal-space offset, so at least 52 of the 58 keV that B5 gains there are offset (if T(B5) >= 0); at 12 -> 8 at least 52 of 78 keV (runs/Q4/same12, runs/Q2/p12s).
 - F-Q2-008 (likely, check @8@): B4 with e_small <= e_dens does not depend on e_big: 10 pairs at e_big 10 and 14 are identical. Compare B4 with B1 at equal density space.
 - F-Q2-001 (established, checked): T4 passes for 16O at emax 4: the IMSRG(2) density goes to the MP2 density in the perturbative limit (runs/Q2/t4).
 - F-Q2-002 (established, checked): 40Ca and 48Ca EM1.8/2.0, e_big 10, e_small 6 and 8, error against B0 relative to B1: energy 0.91 to 1.005, radius 0.60 to 0.90 (runs/Q2/p10ca, runs/Q1/d10).
-- F-Q2-003 (likely, checked): 16O EM1.8/2.0, e_big 12, error against B0 e 14, B5/B1 at e_small 6, 8, 10: energy 0.96, 0.64, 0.66, radius 0.28, 0.65, 0.79. The charter criterion is met at 12 -> 8 only; F-Q2-005 and 007 show that the energy part is an offset (runs/Q2/p12s, p10o, p10f).
+- F-Q2-003 (likely, checked): 16O EM1.8/2.0, e_big 12, error against B0 e 14, B5/B1 at e_small 6, 8, 10: energy 0.96, 0.64, 0.66, radius 0.28, 0.65, 0.79. The charter criterion is met at 12 -> 8 only; by F-Q2-005 at least two thirds of the energy gain there are offset (runs/Q2/p12s, p10o, p10f).
 - F-Q2-004 (checked, wording corrected): 16O at 10 -> 8, B5/B1 against B0 in energy is 0.64 to 0.65 for EM1.8, EM2.0, EM2.2 (runs/Q2/p10h, p10f). In T a weak growth with hardness appears (F-Q2-007).
 
 ## Not findings yet (measured, unchecked)
 
-- 40Ca EM1.8/2.0 at 12 -> 10, error against B0 e 12 (B1, B2, B4, B5): 525, 466, 423, 353 keV and -0.0028, -0.0024, -0.0016, -0.0025 fm. The step 8 -> 10 shows no energy gain (B4/B1 1.01, B5/B2 1.01), so this is the offset (runs/Q2/p12s, runs/Q4/same12). With it the table at e_small 6, 8, 10 is complete for 16O and 40Ca.
+- 40Ca EM1.8/2.0 at 12 -> 10, error against B0 e 12 (B1, B2, B4, B5): 525, 466, 423, 353 keV and -0.0028, -0.0024, -0.0016, -0.0025 fm. The step 8 -> 10 shows no energy gain (B4/B1 1.01, B5/B2 1.01), so this is likely mostly the offset; at least 50 of the 173 keV between B1 and B5 are, if T(B5) >= 0 (runs/Q2/p12s, runs/Q4/same12). With it the table at e_small 6, 8, 10 is complete for 16O and 40Ca.
 - 16O EM1.8/2.0, step 8 -> 10 at e_big 12: 46 (B1) to 24 keV (B4), 56 (B2) to 26 keV (B5). The one soft case with a shorter energy step; eq12 decides.
 - e_dens for B4, EM1.8/2.0 (products/Q2/edens.md): against e_dens 12, e_dens 8 raises the energy of 16O by 0.17 (e_small 6) and 0.28 MeV (e_small 8), e_dens 10 by 0.004 and 0.021 MeV; 40Ca: 0.39 and 1.13 MeV at e_dens 8, 0.10 and 0.11 MeV at e_dens 10. B5 is queued (p14a).
 - The control of the density file passes: B3 from the MP2 density file equals B3 at 8 -> 6 within 0.1 keV (runs/Q2/fr8).
