@@ -20,6 +20,6 @@ Recipe with costs and the list for the new code: knowledge/recipe.md.
 
 - Truncated-basis density for NNLOsat: trunch (63537312, running). First part, e_dens 8, e_small 6, not a finding yet: frozen orbitals from it lie 0.16 (16O) and 2.2 MeV (40Ca) below B3, about 5% of the step of B3 from e_small 6 to 8.
 - Truncated-basis density in 40Ca at e_small 10 without splitting: truncns (63537373, running).
-- Cheap density settings at e_big 14: cheapb (63517735, running).
-- The cheapest density route in one run (truncated MP2 basis, omega_norm_max 1.0, basis matrix from the same run): onerun (63546949, pending).
+- Cheap density settings at e_big 14: cheapb (63517735, running; 4 of 36 runs read, 16O with eta_criterion 1e-2 at e_small 8: +0.8 to +3.2 keV, data/cheapb.md; none yet with omega_norm_max 1.0).
+- The cheapest density route in one run (truncated MP2 basis, omega_norm_max 1.0, basis matrix from the same run): onerun (63546949, running).
 - Iteration (B6): parked. At fixed e_dens a further pass cannot leave the space of the first one (recipe.md, step 7).
