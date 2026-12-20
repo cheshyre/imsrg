@@ -45,3 +45,11 @@
 32. **F-Q5-003 was rewritten after the checker did not confirm it.** The numbers stand; the title now claims only the size of the loss, and e_small 6, where the density does not lower the energy in calcium, is in the table. B5 and the 48Ca B2 rows were added from the outputs. No second check this cycle: it carries no verdict beyond the numbers.
 33. F-Q5-004 stays "likely" until cheapr and cheapb give energies.
 34. The composite for 40Ca is not submitted yet: it waits for the gate and the 16O result of comp, so that 14 node-hours are not spent on an unproven script.
+
+## Cycle 5, 2026-12-20
+
+35. **The composite set for 40Ca (compca, 28 runs, about 12 node-hours) is prepared but not submitted.** It goes beyond the director's limit of 15 node-hours for the composite test (14 are booked), and it is useful only if comp works in 16O. Steering of 2026-12-20 (submit cheapd, then cheapb) was already done in cycle 3.
+36. compca has no e_small 10: the question there is the loss at e_small 6 and 8, and the B3 partners at e_small 10 show the step in e_small already.
+37. cheaph was read by the lead with the existing script; no task card for one command.
+38. F-Q5-005 went to a checker because it carries the recommendation for hard interactions. The new parts of F-Q5-003 and F-Q5-004 did not: they extend checked tables, and their e_small 8 and energy parts are still running.
+39. F-Q5-005 was narrowed after the check: energies only, cost for one run only, radii and offsets added. No second check this cycle.

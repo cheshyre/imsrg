@@ -48,7 +48,7 @@ for i, n in CASES:
         print(f"| {i} {n} | {es} | " + ' | '.join([k(d['B4'],b['B1']), k(d['B5h'],b['B2']), k(d['B5f'],b['B3']), k(d['B1d'],b['B1']), k(d['B2d'],b['B2']), k(d['B3d'],b['B3']), k(d['B4'],d['B1d']), k(d['B5h'],d['B2d']), k(d['B5f'],d['B3d']), k(d['B5h'],d['B4']), k(d['B5f'],d['B5h'])]) + ' | ' + ' / '.join(k(d[x], z) for x in ('B4', 'B5h', 'B5f')) + ' |')
 print('\n## Runs in the sets read in this cycle without rc 0 or convergence\n')
 for r in ALL:
-    if r['set'] in ('same12','same12h','nat12','ref14h','ref14c','hwhardr','hwhard10','ca40hr','hard12','ca40h','eb16h','ca48b3','ca40hr14','b45') and not (r['rc'] == '0' and r['converged'] == '1'):
+    if r['set'] in ('same12','same12h','nat12','ref14h','ref14c','hwhardr','hwhard10','ca40hr','hard12','ca40h','eb16h','ca48b3','ca40hr14','b45','b45c') and not (r['rc'] == '0' and r['converged'] == '1'):
         print('-', r['set'], r['run_id'], 'rc', r['rc'], 'converged', r['converged'])
 print('\n## Truncation error of each basis against its own es 12 value (e_big 14)\n\n| case | es | B1 / B2 / B3 [keV] | dR_ch B1 / B2 / B3 [fm] |\n|' + '---|' * 4)
 for i, n in CASES:

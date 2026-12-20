@@ -7,3 +7,5 @@
 - (taken up in cycle 7 as set same8) B3 against B2 at e_big = e_small (separates basis dependence from truncation, F-Q4-008): 16O and 40Ca 8 -> 8, below 1 node-hour.
 - Which of B1 and B2/B3 is right for NNLOsat (gap of 1.4 MeV in 16O at 12 -> 12, F-Q4-016): needs a method beyond IMSRG(2), for example IMSRG(3)-N7 for 16O in all three bases at equal spaces. Cost not estimated; Q3 reports that no three-body truncation is converged, so it belongs after Q3's verdict.
 - (taken up in cycle 14 as set b45c) B5f is 100 (40Ca) and 338 keV (48Ca) above B5h at 14 -> 8 with EM1.8/2.0 and e_dens 10 (F-Q4-018).
+
+- Frozen orbitals from a density with the e_dens holes projected out first (F-Q4-020, tools/clean_holes.py): needs a small code change or a prepared density file, then 2 to 4 runs at 14 -> 8 (40Ca, 48Ca), about 2.5 node-hours. Interesting for Q5's composite density.
