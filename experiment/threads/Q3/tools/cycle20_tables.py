@@ -63,7 +63,7 @@ def last(d):
 for b, d in (("B1", R + "/q3-l4-xl6/n7-O16-B1-e6-t6-E12"), ("B4x14", R + "/q3-l4-xl6/n7-O16-B4x14-e6-t6-E12"),
              ("B5x14", R + "/q3-l4-xl6/n7-O16-B5x14-e6-t6-E12"), ("B2", R + "/q3-n7t3-xl/n7-O16-B2-e6-t6-E12")):
     core, row, ns, dens = last(d)
-    e = [float(row[i]) for i in (7, 8, 9)]
+    e = [float(row[i]) for i in (8, 9, 10)]
     print("CHECK", b, d, "rc", open(d + "/rc").read().strip(), "core", core, "csv", dE[(b, 6, 6, 12)][1], "equal", abs(core - dE[(b, 6, 6, 12)][1]) < 5e-7,
           "step", row[0], "s", row[1], "eta123", e, "norm", "%.3e" % math.sqrt(sum(x * x for x in e)),
           "splits", ns, "exe", open(d + "/exe.txt").read().strip() if os.path.exists(d + "/exe.txt") else "no exe.txt")

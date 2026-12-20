@@ -60,3 +60,7 @@ E_N7 rows at e_big 10 are in the CSV (e_big column 10).
 - Scripts: T/tools/cycle20_tables.py. Nothing committed.
 - Relative percents of dE_N7 rows are large where dE_N7 is near zero; use the step rows.
 - B1 at e_big 14 is the run label "B1" (no x14 suffix); at e_big 10 the label is "B1x10".
+
+## Correction by the lead (cycle 20)
+
+The eta columns in step 4 were read one column too far left (||Omega_3||, ||Eta_1||, ||Eta_2||). The correct norms are 9.75e-4 (B1), 9.96e-4 (B4x14), 9.62e-4 (B5x14), 9.61e-4 (B2): all four flows meet eta_criterion 1e-3. The script is corrected; the CSV does not change.
