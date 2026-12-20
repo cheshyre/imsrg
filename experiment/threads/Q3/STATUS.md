@@ -1,3 +1,5 @@
+Cycle 20, 2026-12-20T17:07Z: started.
+
 On track: the EM1.8/2.0 answer stays "likely no", but the e_small criterion depends on the Omega splitting at (4,8), so a control at (4,12) is submitted; next milestone is the first NNLOsat steps of dE_N7.
 
 Cycle 19, 2026-12-20T13:15Z. Done criteria met: 1 of 2 (cost map).
