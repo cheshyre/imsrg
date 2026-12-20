@@ -9,8 +9,8 @@ import csv, glob, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import extract
 R = "/pscratch/sd/h/heinzm/nat-study/runs/"
-SETS = ["Q2/" + s for s in "p8b p8f p10o p10ca p10h p10hca p10f p12s s8im s10 ns10 s12im r12 fr8 fr10 p14o p14ca p14c48 p14ho p14hca".split()] + \
-       ["Q4/" + s for s in "same8 same12 same12h h1nat h4 intnat hard10 ca40h ref12 ref14 intb0 ref14ca ref14h intref14".split()] + \
+SETS = ["Q2/" + s for s in "p8b p8f p10o p10ca p10h p10hca p10f p12s s8im s10 ns10 s12im p12n r12 fr8 fr10 p14o p14ca p14c48 p14ho p14hca".split()] + \
+       ["Q4/" + s for s in "same8 same12 same12h h1nat h4 intnat hard10 ca40h hard12 nat12 b45 ref12 ref14 intb0 ref14ca ref14c ref14h intref14 ca40hr ca40hr14".split()] + \
        ["Q1/" + s for s in "d8gpu hard8gpu_O16 hard8gpu_Ca40 hw8gpu d10 hard10gpu d12".split()]
 NAME = {"dn2lo394": "dn2logo394"}
 def arg(a, k):
@@ -24,7 +24,7 @@ def main():
             a = open(d + "/args.txt").read(); r = extract.row(d)
             if arg(a, "method") != "magnus" or "ordmp2" in n or arg(a, "NAT_order") not in ("", "occupation"): continue
             if arg(a, "3bme") == "none" or "IMSRG3=true" in a: continue
-            if "gpuchk" in n.lower(): continue
+            if "gpuchk" in n.lower() or re.search(r"_B[123]d_", n): continue  # B1d..B3d: MP2 density of e 10
             i = r["interaction"].lower(); r["interaction"] = NAME.get(i, i)
             f = arg(a, "NAT_density_file")
             if f and f != "none":
