@@ -1,4 +1,4 @@
-Likely: with MP2 densities, carry frozen natural orbitals (B3, occupation ordering, e_big 14, or 16 for neutron skins) into Q3 and Q5; the 2024 hybrid (B2) is equivalent for EM1.8/2.0 (within 29 keV at e_small 6 to 12, e_big 14), so finished B2 runs need no repeat, while for hard interactions at e_small 6 and 8 B3 lies 0.02 to 5.3 MeV below B2 and agrees with it within 27 keV at e_small 12.
+Likely: with MP2 densities, carry frozen natural orbitals (B3, occupation ordering, e_big 14, or 16 for neutron skins, density in the full e_big space) into Q3 and Q5; the 2024 hybrid (B2) is equivalent for EM1.8/2.0 (within 29 keV at e_small 6 to 12, e_big 14), so finished B2 runs need no repeat, while for hard interactions at e_small 6 and 8 B3 lies 0.02 to 5.3 MeV below B2 and agrees with it within 27 keV at e_small 12.
 
 | Claim of the 2024 paper | EM1.8/2.0 (16O, 40Ca, 48Ca) | DN2LOGO394, NNLOsat (16O, 40Ca) | Findings |
 |---|---|---|---|
@@ -10,7 +10,19 @@ Likely: with MP2 densities, carry frozen natural orbitals (B3, occupation orderi
 
 What limits the answer: for NNLOsat, B1 lies 1.4 MeV (16O) and 5.4 MeV (40Ca) below B2 in one and the same space (12 -> 12). That is a basis dependence of the calculation (normal ordering of the 3N force plus IMSRG(2)); it follows the reference, since B3 agrees with B2 within 26 keV there. No IMSRG(2) run can say which of the two is closer to the exact energy. B3 is preferred over B1 because it keeps the HF reference, not because B1 is shown to be wrong.
 
-IMSRG(2) densities (B4/B5, e_big 14, e_dens 10, F-Q4-018): they change EM1.8/2.0 energies by -40 to -12 keV in 16O and by -57 to +340 keV in calcium, where the frozen form (B5f) is up to 338 keV above the hybrid (B5h). The preference for B3 over B2 therefore holds for MP2 densities and does not carry over to B5f over B5h. Q2 decides on the density.
+B3 against B2 by the truncation error inside each basis (distance from its own e_small 12 value, e_big 14, MP2 densities, F-Q4-017):
+
+| Case | e_small 6, B2 / B3 [MeV] | e_small 8, B2 / B3 [MeV] |
+|---|---|---|
+| 16O NNLOsat | 5.25 / 3.26 | 0.45 / 0.31 |
+| 40Ca NNLOsat | 58.86 / 53.54 | 13.04 / 11.38 |
+| 40Ca DN2LOGO394 | 16.28 / 16.17 | 2.53 / 2.12 |
+| 40Ca EM1.8/2.0 | 9.88 / 9.88 | 1.41 / 1.38 |
+| 48Ca EM1.8/2.0 | 15.23 / 15.26 | 2.50 / 2.52 |
+
+So B3 is recommended for all interactions: clearly better for the hard ones at small e_small, equal for EM1.8/2.0.
+
+Condition: the density must span the full e_big space. With a density from e_dens 10 at e_big 14 the frozen form lies 100 to 359 keV above the hybrid one in calcium (EM1.8/2.0, e_small 8), for MP2 and for IMSRG(2) densities alike (F-Q4-020). With such a density use the hybrid form there. At equal density space the IMSRG(2) density lowers these energies by 69 to 129 keV, of which 55 to 78 keV are there without truncation. Q2 decides on the density.
 
 ## Evidence
 
@@ -33,19 +45,21 @@ IMSRG(2) densities (B4/B5, e_big 14, e_dens 10, F-Q4-018): they change EM1.8/2.0
 | F-Q4-015 | Signed instead of absolute occupation ordering does not repair B2 for NNLOsat | B2 +0.68 / +2.92 MeV, B1 -0.96 / +0.93 MeV (es 6/8); soft at most 11 keV | numbers yes, 2026-12-19; wording corrected after the check, not rechecked |
 | F-Q4-016 | Hard: the B2-B1 gap for NNLOsat is there without truncation; B1 and B2 converge alike in e_small | B2-B1 at 12 -> 12 +1.44 MeV (16O), +5.40 MeV (40Ca) | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
 | F-Q4-017 | B3 equals B2 without truncation and lies below it at e_small 8 in all seven cases | 12 -> 12 at most 26 keV; es 8 -10 keV to -1.65 MeV | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
-| F-Q4-018 | B4/B5 at e_big 14, e_dens 10 | see above; 48Ca B5f-B5h +338 keV | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
+| F-Q4-018 | B4/B5 at e_big 14, e_dens 10, against MP2 densities at e 14 | 16O -138 to -12 keV (EM1.8/2.0, DN2LOGO394); calcium -57 to +340 keV (EM1.8/2.0) | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
 | F-Q4-019 | H5, 40Ca NNLOsat: mp2 ordering without a consistent advantage | -226 / +111 keV (es 6/8) | numbers yes, 2026-12-20; wording corrected after the check, not rechecked |
+| F-Q4-020 | Frozen orbitals from a density with e_dens < e_big lose energy in calcium, for both density types | B3d-B2d +135 / +359 keV, B5f-B5h +100 / +338 keV (40Ca / 48Ca) | @CHECK@ |
 
 ## What is still open
 
 - Which of B1 and B2/B3 is closer to the exact NNLOsat energy. It needs a method beyond IMSRG(2) (PARKED.md).
-- Why B5f is worse than B5h in calcium at e_dens 10: the MP2 control at e_dens 10 is queued (b45c).
+- The explanation in F-Q4-020 (hole occupation left in the particle block) is read from the orbital tables and not tested by a run.
 - Not run: 16O EM1.8/2.0 B2 at 14 -> 12, DN2LOGO394 B3 at 12 -> 12, 40Ca DN2LOGO394 at 12 -> 12, Loewdin orthogonalization.
 - Not repeated with the stack setting: B1 at es 10, 48Ca B2 at es 12, and some HF runs. Nothing points to an error there.
 
 ## For the new production code
 
 - Make frozen natural orbitals (B3) the default and keep B2 as an option: B3 keeps the HF reference energy, needs no orthogonalization, and loses less to truncation for hard interactions (F-Q4-017).
+- With a density read from a smaller space (e_dens < e_big), warn or refuse for the frozen form (F-Q4-020).
 - Do not offer energy ordering of natural orbitals as a default (F-Q4-001); mp2 ordering costs about 1.5x the wall time for no gain (F-Q4-003).
 - Make the treatment of negative occupations an explicit choice, and print signed occupations (F-Q4-009).
 - Report the IMSRG(2) basis offset (natural orbitals vs HF in the same space) as its own uncertainty: for B2 +0.13 MeV (16O), +0.31 (40Ca), +0.30 (48Ca) at emax 8 with EM1.8/2.0, 0.33 MeV in 48Ca at emax 12, and 1.0 to 1.1 MeV for 40Ca NNLOsat at emax 8 and 12 (F-Q4-006, F-Q4-013, data/same_space.md).
