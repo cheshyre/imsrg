@@ -1,4 +1,4 @@
-Cycle 3, 2026-12-20T05:07Z, started.
+Cycle 3, 2026-12-20T05:07Z, started. cheapd 63517522 and cheapb 63517546 (after cheapd) are submitted; the text below is from cycle 2.
 
 Blocked by queue places: both Q5 jobs are prepared and NOT submitted, because Q4's 6 rebuilt b45 jobs, which the directive puts first, are not in the queue yet; next milestone is their submission before 2026-12-19T08:00Z.
 

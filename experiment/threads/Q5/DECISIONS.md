@@ -18,3 +18,8 @@
 11. **cheapd and cheapb are still not submitted.** At 03:07Z the jobs of Q3 (63462766, 768, 770, 771) and Q2 (63462775) are in the queue, but Q4's 6 rebuilt b45 jobs are not: the 12 b45 jobs in the list (63457919 to 63457936) were submitted at 00:09Z and are the old ones, and Q4 has had no cycle since the directive. The directive says not to submit while the jobs of a thread ahead are missing. Free places do not change that: the question whether Q5 may go out of order is with the director and has no answer yet.
 12. **NEXT is 06:15Z.** Q4 is called when same12 (63408269) or nat12 (63408271) ends, at the latest at about 07:00Z (their time limits). At 06:15Z the rule is read again. If nothing has changed by then, that cycle is the last before the gap, and Matthias's steering (at least 30 h of work submitted by 08:00Z) ranks above the director's order of places. Q5 then submits its two jobs if at least 8 places are free, so that Q4 keeps its 6, and tells the director in STATUS.md.
 13. The 48Ca costs come from Q4's finished sets h4 and h4e12, added to tools/cost_table.py by the lead: a collection step of a few lines, not worth a worker.
+
+## Cycle 3, 2026-12-20
+
+14. **cheapd (63517522) and cheapb (63517546, after cheapd) are submitted**, as Matthias's steering of 2026-12-20 asks. This replaces decisions 11 and 12.
+15. **cheapb runs 2 at a time with 32 threads instead of 3 with 21, limit 24 h instead of 28 h (12 CPU node-hours).** Reason: the slot gives 243840 MB = 238 GiB (sacct, Q2's jobs of the same shape), and e_big 14 runs peak at 78.3 GiB each (Q4's b45), so three need 235 GiB. 18 rounds of at most 51 min (b45, 32 threads) give 15.4 h.
