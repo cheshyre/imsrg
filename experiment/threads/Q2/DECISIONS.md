@@ -147,3 +147,11 @@
 2. **40Ca is included** (the charter names NNLOsat for 16O only). Reason: F-Q2-014 says B5 loses 3 MeV at e_small 10 with e_dens 10; only e_dens 12 shows whether the density or its space is the cause.
 3. **No new finding and no checker.** Reason: cx10 and c48 are unfinished; the T ratios that carry the verdict need their runs at e_small 8 and 6. The added row of F-Q2-014 is marked unchecked.
 4. **No worker cards.** Reason: the extraction runs with existing tools in seconds.
+
+## Cycle 17, 2026-12-20T14:07Z
+
+1. **cx12 submitted (63540099, one full node, limit 9 h, 13 runs, build 43f9269):** 40Ca EM1.8/2.0 at e_big 12 without splitting of Omega. Reason: the only calcium gain for this force (T(10) ratios 0.80, 0.74) is split only, and 48Ca does not show it (0.95, 0.92). Limit: split 12 -> 12 runs took 2.2 to 2.7 h, unsplit runs take about 2.2 times longer, so about 6 h, times 1.5.
+2. **cn10 submitted (63540100, one full node, limit 4.5 h, 21 runs):** 40Ca NNLOsat B0, B2, B5, B3, BF and DN2LOGO394 B1, B4, B2, B5 at e_big 10 without splitting. Reason: so far only the pair B4/B1 is tested for NNLOsat, and B5 and B3 carry the recommendation; DN2LOGO394 fills the node.
+3. **Calcium errors against B0 are quoted from the unsplit runs** (F-Q2-015), as for 16O.
+4. **No worker cards.** Reason: the extraction runs with existing tools in seconds. Two checkers, because the findings carry the verdict. F-Q2-016 was not confirmed in its first wording; all corrections are applied, the corrected text was not checked again.
+5. **The thread closes at hour 120 at the latest without the e_dens 12 runs** if Q1's densities are not there. Reason: the verdict does not rest on them, and the charter's date is hour 132.
