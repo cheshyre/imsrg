@@ -1,9 +1,9 @@
-Cycle 16, 2026-12-20T14:07Z: started.
-On track, waiting for jobs; next milestone: e_small 10 for the hard interactions (needs the eight emax 12 densities, now rerun on CPU), then the final ANSWER.
+On track, waiting for jobs: all eight emax 12 densities for the hard interactions are running on CPU with converged flows; next milestone: publish 16O NNLOsat at e_dens 12 (Q2, Q3, and Q5 wait for it), expected about 2026-12-21T02:30Z.
 
-Cycle 15, 2026-12-20, complete. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for the hard interactions.
+Cycle 16, 2026-12-20T14:07Z, complete. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for the hard interactions.
 
-- Queue (5 CPU jobs, pending at 05:08Z): 63517544, 547, 548 (hard12cpu, six runs in pairs), 63517550 (16O EM2020), 63517552 (40Ca NNLOsat). Expected run times 20 to 40 h (derived). When one ends: card Q1-14-A, then Q1-14-B.
-- Done this cycle: cause of the 8 GPU failures confirmed (killed for memory while reading the 3N file, 56 GB); the 5 MP2 partners at emax 12 checked; negative MP2 occupations grow in size up to emax 12 for these too (F-Q1-011, new rows not checked by a second agent).
-- Blocked by / needs: nothing. Risk: the 40Ca runs in pairs need an estimated 37 to 39 h of their 48 h limit.
-- Node-hours: cpu 278.7 of 600 (224 of it booked for the new jobs), gpu 5.3 of 4000 (nat.py)
+- Done this cycle: progress check only, no new results. Flows of all 8 runs converged; EHF equals that of the MP2 partner in all 8 pairs (printed digits); memory at most 136 GB per node.
+- Running: 63517544, 547, 548, 550, 552 since 05:17 to 05:34Z. Expected ends (derived): 16O 12-21T01Z to 03Z; 40Ca 12-21T17Z to 22Z. Limit of the jobs: 48 h (16O EM2020: 32 h).
+- Next: cards Q1-14-A, then Q1-14-B for every run with rc 0, 16O NNLOsat first; final ANSWER by hour 120 (2026-12-22T13Z).
+- Blocked by / needs: nothing.
+- Node-hours booked: cpu 278.7 of 600, gpu 5.3 of 4000 (nat.py)

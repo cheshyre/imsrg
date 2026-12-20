@@ -133,3 +133,10 @@
 92. **The five new rows of negative MP2 occupations go into F-Q1-011 marked as not checked.** They extend the trend and change no claim; they are checked with the final ANSWER.
 93. **Cycle 14 left no record;** nothing of it was found to repair (clean checkout, no commit).
 94. **NEXT = jobs.** Everything left needs the emax 12 densities.
+
+## Cycle 16, 2026-12-20T14:07Z
+
+95. **The closing limit is hour 120 (2026-12-22T13Z), not hour 168** (changes decision 91). Reason: the director's directive Q1.3. It does not conflict with the steering: the last run is expected at 12-21T22Z, and the job limits end at 12-22T05:34Z at the latest.
+96. **NEXT is a fixed time, 2026-12-21T03:30Z, instead of `jobs`.** Reason: 16O NNLOsat shares a job with 40Ca EM2220, so its job ends about 15 h after the run itself. A finished job still starts a cycle earlier (`cmd_pulse` in nat.py).
+97. **Expected ends (derived, not measured):** measured flow time plus the density time of the EM1820 run of the same nucleus in d12, scaled by the number of Magnus operators (16O 12, 12, 12, 13 against 11; 40Ca 17, 17, 18, 19 against 16). For the two runs on 128 threads this assumes the speed of 64 threads.
+98. **No workers, no new jobs in this cycle.** No run has finished, and the director asks for no other submissions.
