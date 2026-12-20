@@ -1,0 +1,41 @@
+space,pair,direction,target_basis,eps,elements,target_error,interpolated_error,method,ratio_density_over_mp2,uses_uncut_end,methods_disagree_on_better_basis
+"(4,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-6,3252205,0.45053,0.538831,loglog,0.836,no,no
+"(4,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-6,3252205,0.45053,0.679148,linear,0.663,no,no
+"(4,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-7,13383491,0.139054,0.11718,loglog,1.187,no,yes
+"(4,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-7,13383491,0.139054,0.218967,linear,0.635,no,yes
+"(4,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-8,25877281,0.019778,,loglog,outside range,no,no
+"(4,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-8,25877281,0.019778,0.025733,linear,0.769,yes,no
+"(4,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-6,1684299,0.783519,,loglog,outside range,no,no
+"(4,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-6,1684299,0.783519,,linear,outside range,no,no
+"(4,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-7,8885687,0.304142,0.195432,loglog,0.643,no,no
+"(4,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-7,8885687,0.304142,0.277334,linear,0.912,no,no
+"(4,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-8,23233564,0.032436,0.027203,loglog,0.839,no,yes
+"(4,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-8,23233564,0.032436,0.045017,linear,1.388,no,yes
+"(4,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-6,3252205,0.461354,0.541495,loglog,0.852,no,no
+"(4,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-6,3252205,0.461354,0.683207,linear,0.675,no,no
+"(4,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-7,13383491,0.141392,0.117548,loglog,1.203,no,yes
+"(4,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-7,13383491,0.141392,0.219599,linear,0.644,no,yes
+"(4,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-8,25877281,0.019877,,loglog,outside range,no,no
+"(4,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-8,25877281,0.019877,0.025823,linear,0.77,yes,no
+"(4,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-6,1684299,0.788467,,loglog,outside range,no,no
+"(4,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-6,1684299,0.788467,,linear,outside range,no,no
+"(4,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-7,8885687,0.30501,0.199125,loglog,0.653,no,no
+"(4,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-7,8885687,0.30501,0.28344,linear,0.929,no,no
+"(4,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-8,23233564,0.03255,0.027392,loglog,0.842,no,yes
+"(4,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-8,23233564,0.03255,0.04559,linear,1.401,no,yes
+"(6,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-7,31988004,0.41776,0.407992,loglog,1.024,no,yes
+"(6,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-7,31988004,0.41776,0.532803,linear,0.784,no,yes
+"(6,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-8,147209230,0.113833,,loglog,outside range,no,no
+"(6,12)",B4/B1,density point vs interpolated MP2 curve,B4,1e-8,147209230,0.113833,,linear,outside range,no,no
+"(6,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-7,17530526,0.604474,,loglog,outside range,no,no
+"(6,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-7,17530526,0.604474,,linear,outside range,no,no
+"(6,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-8,100530270,0.193014,0.157525,loglog,0.816,no,yes
+"(6,12)",B4/B1,MP2 point vs interpolated density curve,B1,1e-8,100530270,0.193014,0.236961,linear,1.228,no,yes
+"(6,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-7,31988004,0.418892,0.40647,loglog,1.031,no,yes
+"(6,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-7,31988004,0.418892,0.530749,linear,0.789,no,yes
+"(6,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-8,147209230,0.113853,,loglog,outside range,no,no
+"(6,12)",B5/B2,density point vs interpolated MP2 curve,B5,1e-8,147209230,0.113853,,linear,outside range,no,no
+"(6,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-7,17530526,0.602127,,loglog,outside range,no,no
+"(6,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-7,17530526,0.602127,,linear,outside range,no,no
+"(6,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-8,100530270,0.19235,0.157652,loglog,0.82,no,yes
+"(6,12)",B5/B2,MP2 point vs interpolated density curve,B2,1e-8,100530270,0.19235,0.237432,linear,1.234,no,yes
