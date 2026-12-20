@@ -1,4 +1,4 @@
-Cycle 15, 2026-12-20T05:07Z: started (collecting the gap queue; cycle 14 left no commit).
+Cycle 15, 2026-12-20T05:07Z: in progress. Gap results collected (data/runs_cycle15.csv), cards Q3-15-A to D given to workers; next: read their RESULT.md, write F-Q3-014 and F-Q3-015.
 
 On track: the gap queue is complete (the four sets refused in cycle 12 are submitted, 1 job running, 15 pending); next milestone is the matched pairs B4/B1 and B5/B2 at (6,12).
 
