@@ -115,3 +115,11 @@
 5. **B4, B5, BF at e_big 12 for NNLOsat use e_dens 10** for now; the clean comparison at equal spaces is e_big 10. When Q1 publishes the 16O density at e_dens 12, repeat them with it.
 6. **The verdict rests on T(B) in energy and radius**, the charter ratio is reported next to it.
 7. **No worker cards.** Reason: extraction runs with existing tools. Two checkers for four findings, because they carry verdicts.
+
+## Cycle 13, 2026-12-20T06:07Z
+
+1. **The 21 cancelled jobs listed by the driver need no action.** They are the cancellations of cycle 12 (replaced by eq12, eq10b, p14a, eb12b, p14b); no run in them had started.
+2. **This cycle waits for the six NNLOsat 10 -> 10 runs inside eq10b** (they were in or near the flow at 06:07Z), because they give T at 10 -> 8, the main open number of F-Q2-006. No new jobs: three jobs are pending, and they cover the plan.
+3. **First unsplit run read:** 16O EM1.8/2.0 B0 e 8, -127.205519 MeV without splitting against -126.886485 with it, -0.319 MeV, both converged (runs/Q2/ns10/em1820_o16_B0_eb8_ns, runs/Q1/d8gpu/O16_EM1820_B0_ebig8_edens8). Q3 found the same shift (F-Q3-004). No finding file here; the pairs B1, B2, B4, B5 of ns10 decide G5.
+4. **ns10s submitted (63521264, one full node, limit 5 h): NNLOsat 16O without splitting of Omega**, 16 runs. Reason: the checker of F-Q2-009 names the splitting as the strongest untested alternative for the only case with a clear gain; ns10 covers EM1.8/2.0 only. An earlier unsplit NNLOsat run at e 10 crashed (runs/Q4/crash10/nnlosat_o16_B0_e10_nsmag, rc 139); ours run with OMP_STACKSIZE=1G.
+5. **No worker cards.** Reason: the extraction runs with existing tools. One checker for the one new finding.

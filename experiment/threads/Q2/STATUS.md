@@ -1,9 +1,10 @@
-For EM1.8/2.0 the IMSRG(2) density gives no better truncated space in energy (T ratios 0.99 to 1.02 at 8 -> 6); for NNLOsat in 16O it halves the truncation error, but frozen MP2 orbitals come within 2% of the hybrid form (B5).
-Cycle 12, 2026-12-20T05:07Z, closed. F-Q2-005 to 008 checked: all numbers confirmed, wording of 005, 006, 007 corrected.
-- Done: s8im, fr8, fr10, p12s 40Ca read; 14 stuck shared jobs replaced by 5 full-node jobs; runs that Q4 (b45) or we already have are left out.
-- Queue: eq12 63517664 (12 -> 12), eq10b 63517719 (10 -> 10, Magnus control, NNLOsat first), p14a 63517720 (e_dens for B5), eb12b 63517721 (NNLOsat 12 -> 6, 8, 10; 48Ca), p14b 63517722.
-- Read first next cycle: PLAN.md "Next cycles".
-- For Q5: products/Q2/edens.md has the e_dens series of B4 (a B4 basis does not depend on e_big > e_dens, F-Q2-008); B5 follows with p14a.
-- Needs: 16O NNLOsat density at e_dens 12 from Q1 (hard12cpu).
+For NNLOsat 16O the gain of the IMSRG(2) density holds at e_big 10: the energy truncation error at e_small 8 is 110 (B4) against 249 keV (B1), but the radius gets worse, and frozen MP2 orbitals (B3) do as well as B5; for EM1.8/2.0 there is no energy gain at 8 -> 6.
+Cycle 13, 2026-12-20, closed. On track, waiting for jobs. F-Q2-009 checked: numbers confirmed, wording corrected.
+- Done: NNLOsat 10 -> 10 read (part of eq10b). First unsplit run: 16O EM1.8/2.0 B0 e 8 moves by -0.319 MeV, as in F-Q3-004.
+- Running: eq12 63517664 (12 -> 12), eq10b 63517719 (ns10, rest of 10 -> 10). Submitted: ns10s 63521264 (NNLOsat without splitting).
+- Queue: p14a 63517720 (e_dens for B5), eb12b 63517721 (NNLOsat 12 -> 6, 8, 10; 48Ca), p14b 63517722.
+- Read first next cycle: PLAN.md "Next cycles"; G5 and G6 decide whether T depends on the splitting.
+- For Q5: products/Q2/edens.md has the e_dens series of B4; B5 follows with p14a.
+- Needs: 16O NNLOsat density at e_dens 12 from Q1 (running).
 - Done criteria: the table for 16O and 40Ca at e_small 6, 8, 10 is complete; the verdict is likely, not final.
-- Node-hours: cpu 63 used, 32 reserved, of 400; gpu 7 of 2500.
+- Node-hours: see the driver's ledger (cpu 41 used at the start of this cycle, of 400; gpu 7 of 2500).

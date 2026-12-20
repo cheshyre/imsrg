@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 12 (hour 64): T(B) at 8 -> 6 is measured for all bases. EM1.8/2.0: no energy gain, a radius gain in calcium at e_small 6 (F-Q2-007). NNLOsat: a real gain, half of T in 16O and 10% in 40Ca, but frozen MP2 orbitals get nearly the same (F-Q2-006). Open: T at 10 -> 8 and 12 -> 8, 10, the Magnus-scheme control, e_dens for B5.
+Cycle 13 (hour 65): T(B) at 8 -> 6 is measured for all bases, and for NNLOsat 16O at 10 -> 6, 8 (F-Q2-009). EM1.8/2.0: no energy gain, a radius gain in calcium at e_small 6 (F-Q2-007). NNLOsat: a real gain, half of T in 16O and 10% in 40Ca, but frozen MP2 orbitals get nearly the same (F-Q2-006). Open: T at 10 -> 8 for the other cases, 12 -> 8, 10, the Magnus-scheme control (also for NNLOsat), e_dens for B5.
 
 ## Hypotheses under test
 
@@ -16,14 +16,15 @@ Cycle 12 (hour 64): T(B) at 8 -> 6 is measured for all bases. EM1.8/2.0: no ener
 | PH | HF-basis densities from the GPU build are readable by the CPU build (same HF signs) | Q1 b0e8sb vs d8gpu, hard8gpu_O16; d10 vs hard10gpu | identical elements | confirmed: 0 flips, max diff 1e-15 (16O) |
 | G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, p12s | ratio <= 0.7 | EM1.8/2.0: met only for 16O at 12 -> 8, at least two thirds of the energy gain is offset (F-Q2-003, 005); calcium not met; NNLOsat not met in the radius (F-Q2-006) |
 | G2h | the gain grows with interaction hardness | T at 8 -> 6 | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | supported in 16O: B4/B1 0.99, 0.97, 0.95, 0.52 (F-Q2-006, 007) |
-| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | 8 -> 6: refuted for EM1.8/2.0, confirmed for NNLOsat 16O; 10 and 12 queued |
+| G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | 8 -> 6: refuted for EM1.8/2.0, confirmed for NNLOsat 16O; 10 -> 6, 8 NNLOsat 16O: B4/B1 met (0.60, 0.44), B5/B2 met at 6 only (0.64, 0.75); rest queued |
 | G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | open |
+| G6 | the NNLOsat gain in T does not come from the splitting of Omega | ns10s against s10, p10h, p10f, fr10 | T(B4)/T(B1) at e_small 6 and 8 within 0.1 of 0.60 and 0.44 | open |
 | G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | open |
 
 ## Next cycles
 
 0. First commands of every cycle: `python3 tools/trunc.py; python3 tools/ratios.py; python3 tools/edens.py` (data/collected.csv, data/trunc.md, data/ratios.md, products/Q2/edens.md).
-1. eq10b: NNLOsat 16O T at 10 -> 8 and 10 -> 6, all six bases (F-Q2-006). ns10: the error ratios at 10 -> 8 without splitting; if B5/B1 moves to within 10% of 1, the soft gain belongs to the splitting (G5).
+1. eq10b: NNLOsat 16O is done (F-Q2-009); read T at 10 -> 6, 8 for EM1.8/2.0 in three nuclei and the hardness series. ns10s: G6. Before using unsplit runs, check that each flow converged. ns10: the error ratios at 10 -> 8 without splitting; if B5/B1 moves to within 10% of 1, the soft gain belongs to the splitting (G5).
 2. eq12: O(B5) <= 109 and O(B4) <= 126 keV for 16O EM1.8/2.0? (F-Q2-005). T(8), T(10) for 16O: is the shorter step 8 -> 10 truncation? Then 40Ca.
 3. p14a: e_dens 8, 10, 12 for B5 at e_big 14 (G4). Then run tools/edens.py and tell Q5 in STATUS.md.
 4. eb12b: NNLOsat 12 -> 6, 8, 10 with the frozen pair; 48Ca 12 -> 6, 8, 10; B0 at e 12 for EM2.0, EM2.2. p14b: the rest.
@@ -63,6 +64,7 @@ Replaced in cycle 12 (shared jobs never started; run directories and arguments k
 | p14a | p14o, p14ca: B5 all e_dens, B4 e_dens 8 at e_small 10 | 16 | 4x32 | 6 h | 63517720 |
 | eb12b | p12n (NNLOsat 12 -> 6, 8, 10), p12s 48Ca, r12 | 44 | 8x16 | 8 h | 63517721 |
 | p14b | p14ho, p14hca, p14c48: what is left | 13 | 4x32 | 6 h | 63517722 |
+| ns10s | ns10 for NNLOsat: B1 to B5 10 -> 10, 8, 6, and B0 e 10, without splitting | 16 | 8x16 | 5 h | 63521264 |
 
 ## Stop rule
 
