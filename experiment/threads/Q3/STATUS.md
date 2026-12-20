@@ -1,3 +1,5 @@
+Cycle 15, 2026-12-20T05:07Z: started (collecting the gap queue; cycle 14 left no commit).
+
 On track: the gap queue is complete (the four sets refused in cycle 12 are submitted, 1 job running, 15 pending); next milestone is the matched pairs B4/B1 and B5/B2 at (6,12).
 
 Gap queue: request to the director for queue places is withdrawn.
