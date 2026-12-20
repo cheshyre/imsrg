@@ -121,3 +121,21 @@ nnlosat,o16,B1,14,10,-125.364229,2.65505,no density file,,/pscratch/sd/h/heinzm/
 nnlosat,o16,B2,14,10,-123.887439,2.66563,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/hard10/nnlosat_o16_B2_eb14_es10
 nnlosat,o16,B3,14,10,-123.865998,2.66660,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/hard10/nnlosat_o16_B3_eb14_es10
 nnlosat,o16,B5h,10,10,-123.267349,2.67604,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q2/p14ho/nnlosat_o16_B5_eb14_ed10_es10
+nnlosat,ca40,B1,14,6,-272.901188,3.48148,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B1_eb14_es6
+nnlosat,ca40,B2,14,6,-267.122964,3.52466,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B2_eb14_es6
+nnlosat,ca40,B3,14,6,-272.429065,3.50975,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B3_eb14_es6
+nnlosat,ca40,B4,8,6,-278.412011,3.44544,"190 read, trace 40.0000000","{'emax': ('8', '14')}",/pscratch/sd/h/heinzm/nat-study/runs/Q2/p8b/nnlosat_ca40_B4_eb8_es6
+nnlosat,ca40,B4,10,6,-280.640746,3.44628,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_ca40_B4_d10_eb14_es6
+nnlosat,ca40,B5h,10,6,-274.153021,3.51253,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_ca40_B5h_d10_eb14_es6
+nnlosat,ca40,B5f,10,6,-273.524568,3.48457,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_ca40_B5f_d10_eb14_es6
+nnlosat,ca40,B1,14,8,-318.683401,3.46101,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B1_eb14_es8
+nnlosat,ca40,B2,14,8,-312.947809,3.47766,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B2_eb14_es8
+nnlosat,ca40,B3,14,8,-314.598740,3.47371,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B3_eb14_es8
+nnlosat,ca40,B4,8,8,-309.842099,3.46991,"190 read, trace 40.0000000","{'emax': ('8', '14')}",/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_ca40_B4_eb8_ed8_es8
+nnlosat,ca40,B4,10,8,-320.529283,3.44350,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_ca40_B4_d10_eb14_es8
+nnlosat,ca40,B5h,10,8,-314.123330,3.48767,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_ca40_B5h_d10_eb14_es8
+nnlosat,ca40,B5f,10,8,-314.392357,3.46650,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_ca40_B5f_d10_eb14_es8
+nnlosat,ca40,B1,14,10,-330.044974,3.45568,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B1_eb14_es10
+nnlosat,ca40,B2,14,10,-324.473286,3.46981,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B2_eb14_es10
+nnlosat,ca40,B3,14,10,-324.588224,3.47001,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/ca40h/nnlosat_ca40_B3_eb14_es10
+nnlosat,ca40,B5h,10,10,-321.102425,3.49051,"322 read, trace 40.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q2/p14hca/nnlosat_ca40_B5_eb14_ed10_es10

@@ -16,7 +16,7 @@ P14 = {"o16": "p14o", "ca40": "p14ca", "ca48": "p14c48"}
 def cands(v, n, es, ed, it):
     s = f"{it}_{n}"
     if v in ("B1", "B2", "B3"):
-        return [f"{R4}{x}/{s}_{v}_eb14_es{es}" for x in ("h1nat", "h4", "intnat", "b3h2", "hard10")] + [f"{R5}comp/{s}_{v}_eb14_es{es}"]
+        return [f"{R4}{x}/{s}_{v}_eb14_es{es}" for x in ("h1nat", "h4", "intnat", "b3h2", "hard10", "ca40h")] + [f"{R5}comp/{s}_{v}_eb14_es{es}"]
     if v in ("B4", "B5h", "B5f"):
         c = [f"{R4}b45/{s}_{v}_d{ed}_eb14_es{es}"]
         if v != "B5f":
@@ -25,8 +25,9 @@ def cands(v, n, es, ed, it):
             if v == "B4" and es <= ed:  # e_small <= e_dens: independent of e_big (F-Q2-008)
                 c += [f"{R2}{x}/{s}_B4_eb{ed}_es{es}" for x in ("p8f", "p8b", "p10f", "p10ca", "p10h", "p10o")] + ([f"{R2}s8im/{s}_B4_eb8_ed8_es8"] if (es, ed) == (8, 8) else [])
         return c
-    if v in ("T4", "T5"):
-        return [f"{R5}trunc/{s}_B{v[1]}_eb14_tb{ed}_es{es}"]
+    if v in ("T4", "T5", "T5f"):  # trunc (EM1.8/2.0) and trunch (NNLOsat)
+        b = {"T4": "B4", "T5": "B5h", "T5f": "B5f"}[v]
+        return [f"{R5}trunc/{s}_{v.replace('T', 'B')}_eb14_tb{ed}_es{es}", f"{R5}trunch/{s}_{b}_eb14_tb{ed}_es{es}"]
     return [f"{R5}comp/{s}_{v}_eb14_ed{ed}_es{es}"]
 
 def toks(d): return {k: v for k, v in (t.split("=", 1) for t in open(d + "/args.txt").read().split() if "=" in t) if k not in OWN}
@@ -47,9 +48,9 @@ def load(v, n, es, ed, it):
         val[k] = (float(r["E_imsrg2"]), float(r["Rch"]))
         rows.append(dict(interaction=it, nucleus=n, variant=v, e_dens=ed, e_small=es, E=r["E_imsrg2"], Rch=r["Rch"], gate=gate, args_diff="", run_dir=d))
         return
-MP2 = {"B4": "B1", "T4": "B1", "C4": "B1", "B5h": "B2", "T5": "B2", "C5": "B2", "B5f": "B3", "C5f": "B3"}
+MP2 = {"B4": "B1", "T4": "B1", "C4": "B1", "B5h": "B2", "T5": "B2", "C5": "B2", "B5f": "B3", "C5f": "B3", "T5f": "B3"}
 ES = (6, 8, 10)
-for it, ns in (("em1820", ("o16", "ca40", "ca48")), ("nnlosat", ("o16",))):
+for it, ns in (("em1820", ("o16", "ca40", "ca48")), ("nnlosat", ("o16", "ca40"))):
     for n in ns:
         for es in ES:
             for v in ("B1", "B2", "B3"): load(v, n, es, 14, it)
@@ -74,11 +75,11 @@ def tab(title, cols, its):
         for es in ES:
             cs = [c((it, n, a, ea, es), (it, n, b, eb, es)) for _, a, ea, b, eb in cols]
             if any(x != "-" for x in cs): L.append(f"| {it} {n} | {es} | " + " | ".join(cs) + " |")
-em = [("em1820", n) for n in ("o16", "ca40", "ca48")]; ox = [("em1820", "o16"), ("nnlosat", "o16")]
+em = [("em1820", n) for n in ("o16", "ca40", "ca48")] + [("nnlosat", n) for n in ("o16", "ca40")]; ox = [("em1820", "o16"), ("nnlosat", "o16")]
 tab("trunc: density from the truncated B2 basis (T4, T5) minus density from HF (B4, B5h)",
-    [(f"{t}-{b} ed{e}", t, e, b, e) for e in (8, 10) for t, b in (("T4", "B4"), ("T5", "B5h"))], em)
+    [(f"{t}-{b} ed{e}", t, e, b, e) for e in (8, 10) for t, b in (("T4", "B4"), ("T5", "B5h"), ("T5f", "B5f"))], em)
 tab("trunc: minus the MP2 basis at e_dens 14",
-    [(f"{t}-{b} ed{e}", t, e, b, 14) for e in (8, 10) for t, b in (("T4", "B1"), ("B4", "B1"), ("T5", "B2"), ("B5h", "B2"))], em)
+    [(f"{t}-{b} ed{e}", t, e, b, 14) for e in (8, 10) for t, b in (("T4", "B1"), ("B4", "B1"), ("T5", "B2"), ("B5h", "B2"), ("T5f", "B3"), ("B5f", "B3"))], em)
 tab("e_dens dependence, ed10 minus ed8 (composite, then plain)",
     [(f"{v} 10-8", v, 10, v, 8) for v in ("C4", "C5", "C5f", "B4", "B5h")], ox)
 tab("composite minus plain at equal e_dens", [(f"{a}-{b} ed{e}", a, e, b, e) for e in (8, 10) for a, b in (("C4", "B4"), ("C5", "B5h"), ("C5f", "B5f"))], ox)
