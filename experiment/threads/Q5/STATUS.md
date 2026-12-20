@@ -1,3 +1,5 @@
+Cycle 4, 2026-12-20T06:07Z, started.
+
 On track, waiting for jobs: the working recipe for EM1.8/2.0 is frozen MP2 orbitals (B3) with extra cost put into e_small; next milestone is the test of the cheaper and the composite densities.
 
 Cycle 3, 2026-12-20, closed. Done criteria met: 0 of 2 (recipe.md exists, steps 2, 3, 4, 7 open).
