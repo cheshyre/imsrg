@@ -88,3 +88,7 @@
 - 2026-12-19T01:20Z `done` will be written after tset and the e_big 14 gate (directive D1.1), without waiting for crashG. Reason: crashG tests only the explanation of the crash, not the tooling or the workaround.
 - 2026-12-19T02:08Z (cycle 14) crashG read: both runs crashed after step 0, as predicted (F-D1-005, new section). The status stays "likely" and no checker is started. Reason: directive "all threads" 6 keeps checkers for findings with a verdict; the workaround is already checked and does not change.
 - 2026-12-19T02:08Z No new jobs and no task cards. Reason: the directive reserves free queue places for Q3, Q2, Q4, Q5; D1 is exempt from the 30 h; tset and the gate are the only open items. `done` is not written, because both are still pending.
+- 2026-12-20T04:20Z (cycle 15) BUILD stays 43f9269. Reason: the four runs with a known energy (three in tset, the e_big 14 gate) are within 1e-6 MeV, and their two partner runs completed.
+- 2026-12-20T04:20Z No rerun of mset/T_B1_e10_s6 with the emax18 two-body file, which would test the explanation of the 3.3e-7 MeV. Reason: finished Q4 and Q2 runs already test it (F-D1-012).
+- 2026-12-20T04:20Z No new jobs. Reason: no open question in D1, no request from Q2 to Q5, and the directive keeps queue places for the others.
+- 2026-12-20T04:35Z NEXT = done. Reason: charter criteria met, tset and the gate read (directive D1.1), F-D1-012 checked, no request from another thread. The GPU offload and triples items stay parked.
