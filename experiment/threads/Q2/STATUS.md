@@ -1,3 +1,5 @@
+Cycle 17, 2026-12-20T14:07Z: started.
+
 On track, waiting for jobs: for EM1.8/2.0 the IMSRG(2) density gives no useful gain; for NNLOsat in 16O it cuts the energy truncation error by 25 to 56%, not the radius error. Next milestone: final verdict after cx10 (target hour 90).
 
 Cycle 16, 2026-12-20, closed. Done criteria: table for 16O and 40Ca complete, verdict likely.
