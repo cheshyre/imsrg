@@ -1,3 +1,4 @@
+Cycle 6, 2026-12-20T12:07Z, started.
 On track, waiting for jobs: the recipe stays frozen MP2 orbitals (B3) with extra cost put into e_small; new this cycle, for NNLOsat at e_big 14 in 40Ca going to e_small 10 also lowers the energy more than an IMSRG(2) density at e_dens 10 (10 to 11.5 MeV against at most 1.8 MeV).
 
 Cycle 5, 2026-12-20, closed. Done criteria met: 0 of 2 (recipe.md exists, steps 2, 3, 4, 7 open).
