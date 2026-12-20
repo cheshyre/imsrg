@@ -1,6 +1,6 @@
-# Recipe (draft, cycle 4 of Q5)
+# Recipe (draft, cycle 5 of Q5)
 
-Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to the IMSRG(2) hybrid B5 (truncation error within 2 to 5%, Q2 ANSWER; pure B4 stays better, F-Q2-006); in 40Ca the density cuts the truncation error by only 9 to 11% (F-Q2-006).
+Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to the IMSRG(2) hybrid B5 (truncation error within 2 to 5%, Q2 ANSWER; pure B4 stays better, F-Q2-006); in 40Ca the density cuts the truncation error by only 9 to 11% (F-Q2-006). At e_big 14 an e_small of 10 pays more than an IMSRG(2) density at e_dens 10, for NNLOsat too (F-Q5-005).
 
 The State column uses the status in the thread named under Evidence. Costs are node-hours per run: wall time measured, share of the node derived.
 
@@ -10,8 +10,8 @@ The State column uses the status in the thread named under Evidence. Costs are n
 |---|---|---|---|
 | 1. Large space | e_big 14, 16 for neutron skins | likely | Q4 ANSWER, F-Q4-005 |
 | 2. Density | MP2 in the full e_big space | likely for EM1.8/2.0 energies; open for hard interactions and for the 16O radius | F-Q5-002, D-001 |
-| 3. e_dens, if an IMSRG(2) density is used | full orbital space, or a composite density | likely that 10 is too small for plain B4: e_dens 10 -> 12 lowers it by 103 and 106 keV in 40Ca (e_small 6, 8), 4 and 21 keV in 16O, and MP2 bases in 48Ca by about 250 keV. Open for B5 at e_big 14 (Q2: p14o, p14ca) and for the composite (set comp) | F-Q5-003 |
-| 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% of the commutators. `omega_norm_max=1.0` saves 42 to 48% at e_dens 8 and leaves the e_small 6 subspace unchanged within 1e-7 nucleons | likely for EM1.8/2.0 (measured at e_dens 8; energies in the truncated space pending: cheapr, cheapb); NNLOsat pending (cheaph) | F-Q5-001, F-Q5-004 |
+| 3. e_dens, if an IMSRG(2) density is used | full orbital space, or a composite density | likely that 10 is too small for plain B4: e_dens 10 -> 12 lowers it by 103 and 106 keV in 40Ca (e_small 6, 8), 4 and 21 keV in 16O, and MP2 bases in 48Ca by about 250 keV. B5 at e_big 14, e_small 6: 4 keV in 16O, 37 keV in 40Ca (not checked); e_small 8 is running (Q2: p14o, p14ca). NNLOsat: an MP2 density at e_dens 10 instead of 14 costs 0.4 to 1.6 MeV at e_small 8 (F-Q5-005). Open for the composite (set comp) | F-Q5-003 |
+| 4. Solver settings of the density | defaults; a looser eta_criterion saves at most 7% of the commutators. `omega_norm_max=1.0` saves 42 to 49% at e_dens 8 and leaves the e_small 6 subspace unchanged within 1.4e-7 nucleons | likely for EM1.8/2.0 and NNLOsat (measured at e_dens 8, the NNLOsat part not checked; energies in the truncated space pending: cheapr, cheapb) | F-Q5-001, F-Q5-004 |
 | 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. Not for the IMSRG(2) density at e_dens 10: there the frozen form lies up to 338 keV above the hybrid in calcium (cause open, Q4 set b45c) | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
 | 7. Iterating the density | not used | open, parked; set trunc is one step of it (density from B2, then B4/B5) | none |
@@ -38,6 +38,16 @@ At e_big 14, EM1.8/2.0, hw 16, against HF at emax 14 (F-Q5-002; energy errors in
 
 In calcium the larger e_small wins clearly. In 16O no order follows: at e_big 12 and e_dens 12 it is reversed (67 keV from the density, 56 keV from e_small), and the density gain is mostly an equal-space offset of IMSRG(2) (-33 keV at 8 -> 8). D-001 finds no better truncation from the density for EM1.8/2.0 (ratios 0.99 to 1.02 at 8 -> 6). Where e_small is limited by the method, as in IMSRG(3), Q3 decides.
 
+NNLOsat at e_big 14, hw 16 (F-Q5-005; energy changes in keV at e_small 8, pure / hybrid / frozen; data/gain_nnlosat.md):
+
+| Change | 16O | 40Ca |
+|---|---|---|
+| IMSRG(2) density at e_dens 10 instead of MP2 at 14 | +483 / +443 / +471 | -1846 / -1176 / +206 |
+| e_small 10 instead of 8, MP2 density | -388 / -418 / -278 | -11362 / -11525 / -9989 |
+| e_small 12 instead of 10, MP2 density | -31 / -32 / -28 | -1506 / -1513 / -1386 |
+
+B3 runs for NNLOsat at e_small 8 / 10 / 12 cost 0.24 / 0.30 / 0.49 (16O) and 0.29 / 0.37 / 0.62 (40Ca) CPU node-hours. So 40Ca with NNLOsat needs e_small 12: the last step is still 1.4 MeV. The energies are not variational; only steps inside one basis are free of a constant offset.
+
 ## What the new code must implement
 
 Needed:
@@ -48,5 +58,5 @@ Needed:
 Only if the density route is kept:
 - Write the density together with its orbital coefficients, and read it in a larger space (F-D1-004, F-D1-009). A failed trace check must stop with an error code; normalise the density when it is read (Q3 ANSWER).
 - **Avoid one transformation per matrix element.** The present code transforms 190, 322, or 504 operators (e_dens 8, 10, 12) through every Magnus operator. The expectation value is linear in the operator, so applying the adjoint of the truncated commutator chain once should give all elements for roughly the cost of one transformation. This is an idea, not tested.
-- Allow fewer Magnus operators for the density (`omega_norm_max`): 42 to 48% fewer commutators at e_dens 8 (F-Q5-004). Use such a density for the basis only, not its energy.
+- Allow fewer Magnus operators for the density (`omega_norm_max`): 42 to 49% fewer commutators at e_dens 8 (F-Q5-004). Use such a density for the basis only, not its energy.
 - Do not let the density space limit the orbital space: 40Ca loses about 0.1 MeV at e_dens 10 against 12 (F-Q5-003).
