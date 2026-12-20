@@ -1,3 +1,5 @@
+Cycle 5, 2026-12-20T07:07Z: started.
+
 On track, waiting for jobs: the working recipe stays frozen MP2 orbitals (B3) with extra cost put into e_small; new this cycle, an IMSRG(2) density at e_dens 10 is too small for plain B4 in 40Ca (106 keV at e_small 8), and omega_norm_max=1.0 saves 42 to 48% of the commutators of a density run.
 
 Cycle 4, 2026-12-20, closed. Done criteria met: 0 of 2 (recipe.md exists, steps 2, 3, 4, 7 open).
