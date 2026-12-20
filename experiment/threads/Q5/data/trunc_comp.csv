@@ -7,12 +7,16 @@ em1820,o16,T4,8,6,-126.593453,2.57365,"190 read, trace 16.0000000",,/pscratch/sd
 em1820,o16,C4,8,6,-126.592792,2.57370,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/em1820_o16_C4_eb14_ed8_es6
 em1820,o16,B5h,8,6,-126.442539,2.57851,"190 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q2/p14o/em1820_o16_B5_eb14_ed8_es6
 em1820,o16,T5,8,6,-126.583511,2.57630,"190 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunc/em1820_o16_B5_eb14_tb8_es6
+em1820,o16,C5,8,6,-126.570927,2.57671,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/em1820_o16_C5_eb14_ed8_es6
+em1820,o16,C5f,8,6,-126.570115,2.57604,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/em1820_o16_C5f_eb14_ed8_es6
 em1820,o16,B4,10,6,-126.599026,2.57295,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/em1820_o16_B4_d10_eb14_es6
 em1820,o16,T4,10,6,-126.606160,2.57308,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunc/em1820_o16_B4_eb14_tb10_es6
 em1820,o16,C4,10,6,-126.604937,2.57338,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/em1820_o16_C4_eb14_ed10_es6
 em1820,o16,B5h,10,6,-126.580085,2.57655,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/em1820_o16_B5h_d10_eb14_es6
 em1820,o16,T5,10,6,-126.587032,2.57625,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunc/em1820_o16_B5_eb14_tb10_es6
+em1820,o16,C5,10,6,-126.583291,2.57648,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/em1820_o16_C5_eb14_ed10_es6
 em1820,o16,B5f,10,6,-126.575918,2.57571,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/em1820_o16_B5f_d10_eb14_es6
+em1820,o16,C5f,10,6,-126.582604,2.57579,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/em1820_o16_C5f_eb14_ed10_es6
 em1820,o16,B5h,12,6,-126.584477,2.57642,"504 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q2/p14o/em1820_o16_B5_eb14_ed12_es6
 em1820,o16,B1,14,8,-126.987722,2.57531,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B1_eb14_es8
 em1820,o16,B2,14,8,-126.999669,2.57589,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/h1nat/em1820_o16_B2_eb14_es8
