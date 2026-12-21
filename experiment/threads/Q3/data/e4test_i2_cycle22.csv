@@ -1,0 +1,9 @@
+basis,scheme,EHF,Core_Energy,run_dir
+B0,default,-39.2276477,-90.559613,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/i2-O16sat-B0e4-e4
+B1,default,-39.2276477,-90.383900,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/i2-O16sat-B1e4-e4
+B2,default,-39.2276477,-90.325665,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/i2-O16sat-B2e4-e4
+B3,default,-39.2276477,-90.325794,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/i2-O16sat-B3e4-e4
+B0,none,-39.2276477,-90.985746,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/wns-i2-O16sat-B0e4-e4
+B1,none,-39.2276477,-91.051373,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/wns-i2-O16sat-B1e4-e4
+B2,none,-39.2276477,-90.987829,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/wns-i2-O16sat-B2e4-e4
+B3,none,-39.2276477,-90.987830,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-e4test/wns-i2-O16sat-B3e4-e4

@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 21, hour 83. EM1.8/2.0: likely no (F-Q3-016, F-Q3-019); splitting does not change the B5 gain toward emax_3body 6 (F-Q3-016 addendum); cut closed (F-Q3-015). NNLOsat: total-energy gain 1.2 MeV at e6, nearly gone at e8; e_small criterion waits for the no-split control (F-Q3-020). Director's items Q3.2 (q3-nnlo-612), Q3.3 (q3-e4test), Q3.4 (q3-ca-nnlo) submitted.
+Cycle 22, hour 85. EM1.8/2.0: likely no for B5 against B2 (F-Q3-021); B4 against B1 depends on the splitting at e4 -> e6, waits for q3-em-ns. NNLOsat: gain of 1.2 MeV in E(N7) at e6, nearly gone at e8 in all three spaces; criterion waits for q3-nnlo-ns (F-Q3-020, addendum). 40Ca resubmitted after an input error.
 
 ## Hypotheses under test
 
@@ -38,6 +38,7 @@ Cycle 21, hour 83. EM1.8/2.0: likely no (F-Q3-016, F-Q3-019); splitting does not
 13a3. Cycle 19 (done): q3-cut3-s read, NNLOsat reader written (tools/nnlo_table.py), F-Q3-018, q3-em-ns submitted (Q3-19-C).
 13a4. Cycle 20 (done): q3-l4-xl6 read, F-Q3-019, first NNLOsat steps. Next cycle (21), for what has finished: (1) q3-spl2-n7 (6,9), limit 2026-12-20T23:45Z, rule of cycle 15; (2) q3-cut3-l, limit 2026-12-21T02:31Z (cm2 was at s = 9.4 after 5.6 h), rule of cycle 17, then have F-Q3-015 checked; (3) `python3 tools/nnlo_table.py cycle21`: q3-nnlo-b (limit 2026-12-21T03:25Z) and q3-nnlo-a (11:18Z), rule of cycle 17; (4) q3-l4, limit 2026-12-21T07:06Z; (5) q3-nnlo-ns (limit 2026-12-21T16:14Z) and q3-em-ns, rule of cycles 18 and 19.
 13a5. Cycle 21 (done): spl2 and cut3-l read; total-energy tables (data/total_*_cycle21.csv); F-Q3-020 checked and restated; q3-nnlo-612, q3-e4test, q3-ca-nnlo submitted. Next cycle (22), for what has finished: (1) q3-e4test (10 h): IMSRG(2) offsets B0/B1/B2/B3 at emax 4 first; below 50 keV -> test uninformative, consider emax 6 at (4,12) (directive Q3.3); else compare the offsets in IMSRG(2) and N7, both schemes; (2) q3-nnlo-a B3/B5 (6,9) e6 (limit 11:18Z), add to F-Q3-020; also directive Q3.3 last item (B5 vs B2 at (6,9)); (3) q3-nnlo-ns (16:14Z): rule of cycle 18, then F-Q3-020 verdict on (a), with the BCH warning count; (4) q3-l4-xl8 and q3-em-ns: EM1.8/2.0 verdict by hour 132 (2026-12-22T13Z); (5) q3-ca-nnlo: time per step of the first N7 runs.
+13a6. Cycle 22 (done): q3-nnlo-a complete; F-Q3-020 addendum; F-Q3-021 drafted; q3-ca-nnlo failed (A=16), q3-ca-nnlo2 submitted. Next cycle (23), for what has finished: (0) q3-ca-nnlo2, as soon as it has started: EHF must be -94.5768920 (as in Q1's 40Ca density run) and no "Mass != Tr(rho)" line; if it is wrong, cancel at once; (1) q3-e4test N7: offsets B1 - B2, B3 - B2, B0 - B2 against IMSRG(2), both schemes; (2) B1 (6,12) e8 in q3-l4-xl8: replace the provisional value (tools/cycle22_em.py); (3) q3-nnlo-ns and q3-em-ns: rerun tools/nnlo_table.py and tools/cycle22_em.py, apply the rule of cycle 18, then send F-Q3-021 and the updated F-Q3-020 to a checker; EM1.8/2.0 verdict by hour 132 (2026-12-22T13Z); (4) 40Ca: time per step of the first N7 runs.
 13b. Runs of the EM1.8/2.0 line, in this order: (a) q3-l3p5-m, (6,12) e6 at e_big 10: done (F-Q3-016); (b) q3-l4-xl6, (6,12) e6 at e_big 14, limit 2026-12-21T07:06Z; (c) q3-l4-xl8, (6,12) e8 at e_big 14, limit 2026-12-21T15:25Z; (d) q3-n7t6-xl, (6,15) B2, limit 2026-12-20T11:59Z: read the last flow row at equal s; (e) q3-l5-xl15, (6,15) e6 in B0/B1/B4x14/B5x14, rule: DECISIONS.md, cycle 15. A run cut by its limit is read at equal s against its partner and marked as not converged.
 13c. At e_small 4, (4,12) is the full three-body space, so dE_N7 there has no truncation error. At e_small 6 the full space is (6,18). The step e4 -> e6 in the full space is therefore the direct test of the charter's question; (6,15) is its best affordable approximation.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
@@ -88,7 +89,7 @@ Cycle 21, hour 83. EM1.8/2.0: likely no (F-Q3-016, F-Q3-019); splitting does not
 | q3-l4-xl6 | (6,12) e6 B1/B4x14/B5x14; B2 with the cut 1e-8 (control) | 4 | chain.py, 40:00:00 | <= 40 | done, 4/4 rc 0 (63462768, F-Q3-019); the cut control is not tabulated |
 | q3-l4-xl8 | (6,12) e8 B1/B4x14/B5x14, e10 B0 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 13 (63462771) |
 | q3-cut2 | (6,12) e6 x10 bases with the n(1-n) cut at 1e-7 and 1e-8 | 8 | chain.py, 36:00:00 | <= 36 | done, 8/8 rc 0 (63462770, F-Q3-015) |
-| q3-nnlo-a | 16O NNLOsat, B1/B2/B3/B4/B5 x10: i2 e4/6/8, N7 (4,9) e6, (4,12) e4/6/8, (6,9) e6 | 40 | chain.py, 24:00:00 | <= 24 | submitted cycle 17 (63533006) |
+| q3-nnlo-a | 16O NNLOsat, B1/B2/B3/B4/B5 x10: i2 e4/6/8, N7 (4,9) e6, (4,12) e4/6/8, (6,9) e6 | 40 | chain.py, 24:00:00 | <= 24 | done, 40/40 rc 0 (63533006) |
 | q3-nnlo-b | same bases: (6,9), (4,9) e8 | 10 | chain.py, 16:00:00 | <= 16 | submitted cycle 17 (63533007) |
 | q3-cut3-s / -l | B4/B5 with the cut at the element counts of B1/B2, (4,12) and (6,12) | 4 + 4 | cpu-4x32, 02:00:00 / 15:00:00 | <= 17 | submitted cycle 17 (63533319, 63533322) |
 | q3-nnlo-ns | NNLOsat without Omega splitting, B1/B4/B2/B5 x10: i2 and (4,12) at e4/6/8 | 24 | chain.py, 28:00:00 | <= 28 | submitted cycle 18 (63537298) |
@@ -97,7 +98,8 @@ Cycle 21, hour 83. EM1.8/2.0: likely no (F-Q3-016, F-Q3-019); splitting does not
 | q3-spl2-n7 | no Omega splitting, e_big 8, B2/B5 e6 (4,12), (6,9) | 4 | cpu-4x32, 17:00:00 | <= 17 | done, 4/4 rc 0 (63517789; F-Q3-016 addendum) |
 | q3-nnlo-612 | 16O NNLOsat (6,12) e6, B1/B4/B3/B5 x10 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 21 (63568622) |
 | q3-e4test | 16O NNLOsat emax = emax_imsrg = 4, B0/B1/B2/B3, i2 and N7 (4,12), with and without splitting | 16 | chain.py, 10:00:00 | <= 10 | submitted cycle 21 (63568630) |
-| q3-ca-nnlo | 40Ca NNLOsat (4,9), e_big 10, B1/B4/B2/B5/B3 x10, i2 and N7 at e6/e8 | 20 | chain.py, 48:00:00 | <= 48 | submitted cycle 21 (63569014) |
+| q3-ca-nnlo | 40Ca NNLOsat (4,9), e_big 10, B1/B4/B2/B5/B3 x10, i2 and N7 at e6/e8 | 20 | chain.py, 48:00:00 | <= 48 | failed, 20/20 rc 1: A=16 in the input (63569014) |
+| q3-ca-nnlo2 | the same with A=40 | 20 | chain.py, 48:00:00 | <= 48 | submitted cycle 22 (63573562) |
 
 ## Stop rule
 

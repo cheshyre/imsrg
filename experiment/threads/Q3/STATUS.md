@@ -1,11 +1,9 @@
-Cycle 22, 2026-12-21T02:08Z: started.
+On track, waiting for jobs, after one own mistake: the 40Ca NNLOsat job failed on a wrong input (A=16) and is resubmitted; EM1.8/2.0 stays "likely no", 16O NNLOsat stays open until the no-split control ends.
 
-On track, waiting for jobs: EM1.8/2.0 stays "likely no"; 16O NNLOsat shows a 1.2 MeV gain in E(N7) at e_small 6 that is nearly gone at e_small 8, and its e_small criterion waits for the no-split control.
+Cycle 22, 2026-12-21T02:12Z. Done criteria met: 1 of 2 (cost map).
 
-Cycle 21, 2026-12-21T00:28Z. Done criteria met: 1 of 2 (cost map).
-
-- Done: q3-spl2-n7 (splitting separable, F-Q3-016 addendum), q3-cut3-l (no consistent advantage, F-Q3-015 closed), total-energy tables with B3 (directive Q3.1), F-Q3-020 checked and restated.
-- Submitted: q3-nnlo-612 (63568622, 48 h, directive Q3.2), q3-e4test (63568630, 10 h, Q3.3), q3-ca-nnlo (63569014, 48 h, Q3.4).
-- Running: q3-l4-xl8, q3-l5-xl15, q3-nnlo-a, q3-nnlo-ns, q3-em-ns; queued work lasts to about 2026-12-23.
-- Next: PLAN.md item 13a5. Blocked by: nothing.
-- Node-hours: cpu 672 of 1300 booked (nat.py jobs), gpu 0 of 500.
+- Done: q3-nnlo-a complete (F-Q3-020 addendum: B5 above B2 at e_small 8 in all three spaces; B3 keeps 96% of the B5 gain at (4,12) e6, 89% at (6,9)); F-Q3-021 drafted for EM1.8/2.0, not checked.
+- emax-4 test: IMSRG(2) offset B1 - B2 is 58 to 64 keV, above the 50 keV limit; N7 runs going.
+- Submitted: q3-ca-nnlo2 (63573562, 48 h, pending). Not verified yet that it passes the trace check.
+- Running: q3-nnlo-ns, q3-em-ns, q3-nnlo-612, q3-e4test, q3-l4-xl8, q3-l5-xl15.
+- Next: PLAN.md item 13a6. Blocked by: nothing. Node-hours: cpu 663 of 1300 booked (nat.py jobs), gpu 0 of 500.
