@@ -1,3 +1,5 @@
+Cycle 23, 2026-12-21T06:08Z: started.
+
 On track, waiting for jobs, after one own mistake: the 40Ca NNLOsat job failed on a wrong input (A=16) and is resubmitted; EM1.8/2.0 stays "likely no", 16O NNLOsat stays open until the no-split control ends.
 
 Cycle 22, 2026-12-21T02:12Z. Done criteria met: 1 of 2 (cost map).
