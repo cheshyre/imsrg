@@ -1,10 +1,8 @@
-Cycle 20, 2026-12-21T07:07Z: started.
+The verdict is mostly no, likely (unchanged): the IMSRG(2) density lowers the energy truncation error clearly only for NNLOsat; the 30% criterion is met only formally (B5 in 16O), never in calcium. The last 16O test is submitted.
 
-The verdict is mostly no, likely: the IMSRG(2) density lowers the energy truncation error clearly only for NNLOsat; the 30% criterion is met only formally (B5 in 16O), never in calcium. Waiting for Q1's NNLOsat e12 densities.
-
-Cycle 19, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
-- Done: ANSWER.md checked as a whole (all table rows recomputed, at most 0.05 keV off); its first paragraph was not confirmed and is rewritten: corrected, not rechecked. 11 ratios in the final table corrected by 0.01.
-- Pending: d12o 63537295, d12ca 63537296 (dependency on Q1's 63517547, 63517552). The 16O NNLOsat density had no density file and no rc at 05:48Z (job running, 24.5 h).
-- Next (07:00Z): if runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0, cancel 63537295 with nat.py and submit runs/Q2/full/d12o.sh without the dependency (PLAN item 4); then NEXT=jobs.
-- Needs: Q1's jobs 63517547 (16O NNLOsat) and 63517552 (40Ca NNLOsat). Closes by hour 120 with or without them.
-- Node-hours: cpu 51 of 400 (nat.py), gpu 7 of 2500.
+Cycle 20, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
+- Done: Q1's 16O NNLOsat density at e_dens 12 finished (rc 0, 07:16Z); its HF phases, trace, and EHF fit the HO->HF transform (DECISIONS cycle 20). 63537295 cancelled, d12o resubmitted without dependency.
+- Pending: d12o 63590321 (12 runs, 3.25 h limit; pending at 07:17Z); d12ca 63537296 (after Q1's 63517552, expected 12-22 between 01Z and 05Z, close to its limit 05:34Z).
+- Next: when d12o ends, PLAN item 4: T ratios of 16O at e_big 12 with e_dens 12, one finding, one checker, ANSWER.
+- Needs: Q1's 40Ca NNLOsat density (63517552). Closes by hour 120 (2026-12-22T13Z) with or without it.
+- Node-hours: cpu 54 of 400 (nat.py, booked), gpu 7 of 2500.

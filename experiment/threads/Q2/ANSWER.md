@@ -54,7 +54,7 @@ The error against the HF result (B0) holds two parts: the equal-space offset O(B
 ## Not findings yet (measured, unchecked)
 
 - The control of the density file passes: B3 from the MP2 density file equals B3 at 8 -> 6 within 0.1 keV (runs/Q2/fr8).
-- Open: NNLOsat at e_big 12 with e_dens 12, 16O (d12o, 63537295) and 40Ca (d12ca, 63537296).
+- Open: NNLOsat at e_big 12 with e_dens 12, 16O (d12o, 63590321) and 40Ca (d12ca, 63537296).
 
 ## Inputs established in earlier cycles (not findings)
 
