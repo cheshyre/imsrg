@@ -179,3 +179,9 @@
 2. **The density is accepted for use before the runs.** Same EHF as the run that wrote the HO->HF transform (-41.5565722 MeV), trace 15.99999997 (the reader's limit is 1e-6), and the HF phases agree with that run's MP2 density: 42 blocks with off-diagonal elements, no orbital sign change needed, lowest overlap 0.960 (e_big 10 control, whose runs are in use: 34 blocks, 0.960). New tool tools/phase.py. tools/cmp_obdm.py is not enough here: it compares element by element, and the two densities differ physically.
 3. **d12ca stays as it is.** Its dependency is a job with one run, so nothing is gained by a resubmission. Q1 expects that density on 12-22 between 01Z and 05Z, close to its job limit (05:34Z).
 4. **No worker cards, no checker, no other jobs.** Reason: there is no new result yet; director's directive Q2 item 1.
+
+## Cycle 21, 2026-12-21T08:07Z
+
+1. **Nothing evaluated as a finding, no worker cards, no checker.** Reason: the call came from the cancelled job 63537295, which cycle 20 replaced by 63590321; that job is 32 minutes into its run and has 2 of 12 runs finished (p12n/nnlosat_o16_B4 and B5_eb12_ed12_es8). T needs the 12 -> 12 runs.
+2. **No new compute jobs.** Reason: director's directive Q2 item 1.
+3. **NEXT stays `jobs`:** the end of 63590321 starts the next cycle.

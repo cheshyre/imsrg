@@ -73,3 +73,14 @@ Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
 11. **D-002 checked by a nat-checker,** because it carries a cross-thread verdict.
     Result: all numbers confirmed; title and three claims narrowed. Main correction: B3 gives 96% of the B5-B2 gain, so that gain is not specific to the IMSRG(2) density. This supports item 8. The corrected text was not checked again.
 12. **In the (6,12) NNLOsat set B3 replaces B2** (changes item 2). Reason: after the check of D-002 the open question for the recipe is B5 against B3, and one node holds four runs. The step of B5 against B2 at (6,12) is therefore not measured for NNLOsat.
+
+## Cycle 7, 2026-12-21T08:07Z (run hour 91)
+
+1. **D-003 written: the N7 correction hardly depends on e_small at a fixed three-body space.** Reason: Q5's recipe recommends an IMSRG(2) density for 40Ca NNLOsat because it takes IMSRG(3) as limited to e_small 6 or 8. Q3's own numbers show that only the IMSRG(2) part converges slowly, and that part is cheap at e_small 10 to 12. No thread had written this down. A nat-checker checked it, because it changes the recipe.
+    Result: numbers and claims 1 and 2 confirmed, one secondary number corrected (0.09 to 0.41 MeV for mixing the schemes). Claim 3 ("cheapest route") not confirmed: no cost advantage is shown, only 6 -> 8 is tested, and the splitting is untested in 40Ca. It is now called a candidate route everywhere. Fixed now, before the e_small 10 runs end: it becomes a recommendation only if the error from 6 to 10 stays below 0.3 MeV in 40Ca. Reason for 0.3: it is below the 0.48 MeV that the density still changes at e_small 8. The corrected text was not checked again.
+2. **Q3 gets three new sets, at most 94 node-hours:** the recommended bases at e_big 14 in N7, (8,9) at e_small 8, and 40Ca at (6,9) with an unsplit B3 pair at (4,9). Reason: the recommended recipe was never run in IMSRG(3), D-003 rests on a fixed three-body space, and 40Ca has only emax_3body_imsrg 4. CPU is at 1163 of 3200 node-hours with 113 hours to the freeze, so node-hours are not the limit.
+3. **No rerun of Q1's 40Ca NNLOsat density if it is cut.** Reason: it would end about 40 h before the freeze, and no verdict rests on it. Q2's 16O test at e_dens 12 is running.
+4. **Hour 132 corrected to 2026-12-23T01Z** for Q2 and Q3, which used 12-22T13Z (hour 120). Q3 gains 12 hours for its unsplit controls.
+5. **Q2's criterion is reported as "met formally by B5 in 16O at e_small 8 and 10".** My report of cycle 6 said it passes only for EM1.8/2.0 at 12 -> 8. Q2's check of its whole answer found more cases; the direction of the verdict does not change.
+6. **HANDOVER.md started** from Q5's recipe.md and the finding files.
+7. **No budget move, no CONFIG_OVERRIDES, no activation.** Q3 stays below 750 of 1300.

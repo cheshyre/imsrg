@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 20 (hour 90): d12o runs on its own (63590321), because Q1's 16O NNLOsat density at e_dens 12 is finished and passes the phase check (tools/phase.py). ANSWER.md was checked as a whole in cycle 19. Only NNLOsat at e_big 12 with e_dens 12 is open: d12o, and d12ca, which waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
+Cycle 21 (hour 91): d12o (63590321) runs since 07:36Z, 2 of 12 runs finished; at e_small 8 B5 with e_dens 12 is again below B2 (0.140 MeV) and B3 (0.038 MeV), T is still open. ANSWER.md was checked as a whole in cycle 19. Only NNLOsat at e_big 12 with e_dens 12 is open: d12o, and d12ca, which waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
 
 ## Hypotheses under test
 
