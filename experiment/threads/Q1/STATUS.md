@@ -1,3 +1,4 @@
+Cycle 17, 2026-12-21T04:07Z: started.
 On track, waiting for jobs: all eight emax 12 densities for the hard interactions are running on CPU with converged flows; next milestone: publish 16O NNLOsat at e_dens 12 (Q2, Q3, and Q5 wait for it), expected about 2026-12-21T02:30Z.
 
 Cycle 16, 2026-12-20T14:07Z, complete. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for the hard interactions.
