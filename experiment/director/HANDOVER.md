@@ -1,0 +1,49 @@
+# Handover: what the new production code has to implement
+
+First version, director cycle 7, run hour 91. Items marked "waits" can still change. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
+
+The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 density: large space e_big 14, truncation to e_small 10 (12 for 40Ca with NNLOsat), HF reference. It needs one new orbital construction and no IMSRG(2) density.
+
+## Needed
+
+| Item | What to build | Evidence |
+|---|---|---|
+| 1. Frozen natural orbitals | Keep the HF holes. Diagonalize only the particle-particle block of the MP2 density in the HF basis of the full e_big space. Keep pure and hybrid natural orbitals beside it for comparison | F-D1-002; F-Q4-008, F-Q4-017; D-001. For NNLOsat it lies 0.02 to 5.3 MeV below the hybrid at e_small 6 and 8, for EM1.8/2.0 within 29 keV of it |
+| 2. Ordering | Order by descending absolute occupation in each (l, j, tz) channel. Print signed occupations. Say explicitly what happens with negative ones | F-Q4-001, F-Q4-003 (energy ordering is worse by 0.4 to 4.4 MeV); F-Q1-008, F-Q1-011 (negative MP2 occupations down to -1.8e-2 for NNLOsat, not converged up to emax 12); F-Q1-013 (absolute order costs up to 1.7 times the best choice in 16O NNLOsat at emax 12; a signed order is worse from e_small 6 on) |
+| 3. Density as an input | One replaceable function that returns the one-body density in the HF basis. Everything after it stays the same | F-D1-001 |
+| 4. Occupations in truncated spaces | Carry the natural-orbital occupations into the truncated model space, separate from the reference occupations 0 and 1 | F-D1-003: without this an occupation cut removes all of IMSRG(3) |
+| 5. Splitting of the Magnus operator | Make the threshold a stated input, print the number of pieces, and compare runs only at equal threshold | F-Q2-010, F-Q2-015, F-Q2-017, F-Q4-021: without splitting, HF, hybrid, and frozen orbitals agree within 11 keV in equal spaces at emax 10; with the default they differ by up to 1.1 MeV. Which scheme is more accurate is not known |
+| 6. IMSRG(3)-N7 correction from a small space | Allow E(IMSRG(2)) at large e_small plus the N7 correction at e_small 6 or 8, both with the same splitting | D-003, F-Q3-020, F-Q3-023. Waits: growing three-body space, e_small 10 |
+| 7. Three-body storage | One list of kept orbit triples in the model space; storage follows from it. Emax, E3max, and occupation cuts are all such lists | F-D2-011 to F-D2-019; cut-design.md of D2. At (6,12) in 16O the peak memory falls from 47 to 28 GiB. The occupation cut n(1-n) costs 0.11 to 0.19 MeV there at eps 1e-8, so it is no default (F-Q3-015) |
+| 8. Operators with split Omega | Every operator must pass through all pieces of Omega, three-body pieces included | F-D2-012 (radii were wrong until commit 97a9ca8); F-Q3-003 (the perturbative triples use only the last piece; parked, no result rests on them) |
+| 9. Failure behaviour | A failed trace or particle-number check stops with a nonzero exit code. The BLAS thread stack is set by the program | F-D1-004, F-Q5-004; F-D1-005 (likely) |
+
+## Only if a density beyond MP2 is wanted
+
+A better density lowers the energy at small e_small for hard interactions only. For EM1.8/2.0 it brings no useful gain (Q2).
+
+| Item | What to build | Evidence |
+|---|---|---|
+| 10. Where to compute it | In the truncated MP2 basis (14 -> 10), not in the HF basis at emax 10 | F-Q5-006, F-Q5-008: for NNLOsat 0.25 to 1.95 MeV lower |
+| 11. Write density and orbitals together | One run writes both. Read them in a larger space through the oscillator basis | F-Q5-009, F-D1-009, F-D1-012. The hybrid and frozen forms at different emax have no known answer to test against |
+| 12. Cheaper settings | omega_norm_max 1.0 for a density that serves as a basis only: about half the commutators, energies within 11 keV | F-Q5-004, F-Q5-009 |
+| 13. No iteration loop | One pass is enough at e_dens 10 in the hybrid form | F-Q5-010 |
+| 14. One adjoint pass instead of one transformation per matrix element | The present code transforms 190, 322, or 504 operators at e_dens 8, 10, 12. The expectation value is linear in the operator, so one adjoint pass should give all elements | Idea, not tested |
+
+## Tests to carry over
+
+| Test | Known answer |
+|---|---|
+| Density written and read back gives the same natural orbitals | Equal E0 at 9 decimals (F-D1-001) |
+| Density from a smaller space, pure natural orbitals | Equal E0 at every flow step (F-D1-009, F-D1-012) |
+| Trace, block structure, radius from the density against the evolved operator | F-Q1-001 |
+| IMSRG(2) density goes to the MP2 density in the perturbative limit | F-Q2-001 |
+| HF, hybrid, and frozen orbitals in one equal space without splitting | Energies within 11 keV at emax 10 (F-Q4-021, not checked by a second agent; the Q2 findings behind it are) |
+| Three-body cut in storage against projection of full storage | Energy to 1e-9 MeV, radius to 1e-6 fm² (F-D2-013 to F-D2-018) |
+
+## Not proven
+
+- The independent m-scheme test of the three-body commutators covers 6 of 7 and only lists without repeated orbits (F-D2-007, F-D2-010).
+- No three-body truncation of IMSRG(3)-N7 is converged.
+- Pure and hybrid orbitals give different energies in the same space for NNLOsat (1.3 to 1.6 MeV in 16O, 4.9 to 5.9 MeV in 40Ca). The normal ordering of the three-body force is a candidate for the cause (F-Q3-022, open).
+- All tests use ħω = 16 MeV except part of Q1.
