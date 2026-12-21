@@ -1,3 +1,5 @@
+Cycle 18, 2026-12-21T06:07Z: started.
+
 On track, waiting for jobs: 16O EM2.0/2.0, EM2.2/2.0, and DN2LOGO394 at e_dens 12 are published; 16O NNLOsat (Q2 waits for it) is still running, expected end 2026-12-21T04:09Z to 05:34Z (derived).
 
 Cycle 17, 2026-12-21T04:15Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for NNLOsat.
