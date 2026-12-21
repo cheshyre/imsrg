@@ -1,6 +1,6 @@
-For EM1.8/2.0 no useful gain; for NNLOsat a gain in energy and none in radius, so the charter's 30% cut in both energy and charge radius is not met in any useful case: in equal spaces the IMSRG(2) density leaves the energy truncation error for EM1.8/2.0 unchanged at e_small 6 (ratios 0.99 to 1.02 in 16O, 40Ca, 48Ca) and in calcium at e_small 8 (0.99 to 1.00), and lowers it elsewhere by at most 34 keV; for NNLOsat at e_big 10 it cuts it by 40 to 56% (pure, B4 against B1) and 25 to 36% (hybrid, B5 against B2) in 16O and by 14 to 27% in 40Ca, and frozen MP2 orbitals (B3) already give most of the gain of B5 over B2. Confidence: likely; open are 40Ca at e_small 10 without splitting of Omega and NNLOsat at e_big 12 with e_dens 12.
+For EM1.8/2.0 no useful gain; for NNLOsat a gain in energy and none in radius, so the charter's 30% cut in both energy and charge radius is not met in any useful case: in equal spaces the IMSRG(2) density leaves the energy truncation error for EM1.8/2.0 unchanged at e_small 6 (ratios 0.99 to 1.02 in 16O, 40Ca, 48Ca) and in calcium at e_small 8 (0.98 to 1.00), lowers it by 19 to 26% in 40Ca at e_small 10 (24 to 37 keV, with and without splitting of Omega) and elsewhere by at most 34 keV; for NNLOsat at e_big 10 it cuts it by 40 to 56% (pure, B4 against B1) and 25 to 36% (hybrid, B5 against B2) in 16O and by 13 to 27% in 40Ca, and frozen MP2 orbitals (B3) already give most of the gain of B5 over B2. Confidence: likely; open is only NNLOsat at e_big 12 with e_dens 12 (d12o, d12ca).
 
-Tables: data/ratios.md (all bases side by side: truncation T, steps S, offsets O, errors against B0; energy and radius; column ns = 1 without splitting of Omega), data/trunc.md, data/table_all.md, products/Q2/edens.md (e_dens).
+Tables: data/final_table.md (one row per case: T of B1, B4, B2, B5, B3, BF at e_small 6, 8, 10 and scheme), data/ratios.md (all bases side by side: truncation T, steps S, offsets O, errors against B0; energy and radius; column ns = 1 without splitting of Omega), data/trunc.md, data/table_all.md, products/Q2/edens.md (e_dens).
 
 ## How to read the numbers
 
@@ -8,6 +8,7 @@ The error against the HF result (B0) holds two parts: the equal-space offset O(B
 
 ## Supporting findings
 
+- F-Q2-017 (likely, numbers checked, wording corrected): without splitting of Omega in the final flow (densities from split B0 flows) the 40Ca T ratios stay within 0.03 of the split ones: EM1.8/2.0 at e_big 12, e_small 10 B4/B1 0.81, B5/B2 0.75 (at 8: 0.99, 0.98); NNLOsat at e_big 10, e_small 6, 8 B5/B2 0.87, 0.80, BF/B3 0.97, 0.91; DN2LOGO394 at 8 B4/B1 0.85, B5/B2 0.83. Offsets of B2, B5 3 keV (EM1.8/2.0), 10 to 16 keV (NNLOsat); B1 keeps 71 keV (runs/Q2/ns12, ns10s).
 - F-Q2-016 (likely, numbers checked, wording corrected): 40Ca NNLOsat at e_big 10, T in energy at e_small 6 and 8: B4/B1 0.85 and 0.73, B5/B2 0.86 and 0.77, BF/B3 0.96 and 0.89; B4/B1 without splitting 0.86 and 0.75. T(8) is 8.1 (B1), 5.9 (B4), 8.7 (B2), 6.6 (B5), 7.3 (B3), 6.5 MeV (BF). The radius does not improve at e_small 8 (runs/Q2/s10, p10n, fr10, ns10s).
 - F-Q2-015 (likely, checked, wording corrected): 40Ca and 48Ca EM1.8/2.0 at e_big 10 without splitting of Omega: T ratios at e_small 6 and 8 stay at 0.99 to 1.01. Offsets of B2 and B5 fall to 3-4 keV. Error against B0, B5/B1 at e_small 6, 8: energy 1.01, 0.95 (40Ca), 1.00, 0.97 (48Ca); radius 0.60, 0.87 and 0.70, 0.91 (runs/Q2/ns10).
 - F-Q2-013 (likely, checked): 48Ca EM1.8/2.0 at e_big 12, error against B0, e_small 6, 8, 10: B4/B1 1.00, 0.97, 0.84, B5/B1 1.01, 0.96, 0.77 in energy; 0.78, 0.90, 0.78 and 0.69, 0.90, 0.90 in radius. The criterion is not met. In T at e_small 6, 8, 10: B4/B1 1.01, 1.00, 0.95, B5/B2 1.01, 0.99, 0.92; at e_small 10 90% of the gain of B4 on B1 is offset (split scheme) (runs/Q2/p12s, runs/Q4/h4, ref12).
@@ -28,7 +29,7 @@ The error against the HF result (B0) holds two parts: the equal-space offset O(B
 ## Not findings yet (measured, unchecked)
 
 - The control of the density file passes: B3 from the MP2 density file equals B3 at 8 -> 6 within 0.1 keV (runs/Q2/fr8).
-- Open: 40Ca EM1.8/2.0 at e_big 12 without splitting (cx12, 63540099); 40Ca NNLOsat B0, B2, B5, B3, BF and 40Ca DN2LOGO394 at e_big 10 without splitting (cn10, 63540100); NNLOsat at e_big 12 with e_dens 12, 16O (d12o, 63537295) and 40Ca (d12ca, 63537296).
+- Open: NNLOsat at e_big 12 with e_dens 12, 16O (d12o, 63537295) and 40Ca (d12ca, 63537296).
 
 ## Inputs established in earlier cycles (not findings)
 

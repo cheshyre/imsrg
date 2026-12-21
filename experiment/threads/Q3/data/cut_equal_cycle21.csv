@@ -1,0 +1,5 @@
+basis,run,elements_printed,target,E_cut,E_uncut,error,partner,partner_error_at_target,ratio_error,run_dir,uncut_run_dir
+B4,cm1-n7-O16-B4x10-e6-t6-E12,17515767,17530526,-126.406279,-126.933466,0.527187,B1,0.604474,0.872,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-cut3-l/cm1-n7-O16-B4x10-e6-t6-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B4x10-e6-t6-E12
+B5,cm1-n7-O16-B5x10-e6-t6-E12,17515767,17530526,-126.438182,-126.966339,0.528157,B2,0.602127,0.877,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-cut3-l/cm1-n7-O16-B5x10-e6-t6-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B5x10-e6-t6-E12
+B4,cm2-n7-O16-B4x10-e6-t6-E12,100660216,100530270,-126.753141,-126.933466,0.180325,B1,0.193014,0.934,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-cut3-l/cm2-n7-O16-B4x10-e6-t6-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B4x10-e6-t6-E12
+B5,cm2-n7-O16-B5x10-e6-t6-E12,100660216,100530270,-126.786224,-126.966339,0.180115,B2,0.19235,0.936,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-cut3-l/cm2-n7-O16-B5x10-e6-t6-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p5-m/n7-O16-B5x10-e6-t6-E12

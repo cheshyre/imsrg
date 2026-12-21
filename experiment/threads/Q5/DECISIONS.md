@@ -84,3 +84,15 @@
 59. No new compute set. The four sets in work hold all open steps of the recipe (3b, 4), and what comes after depends on their results. The rule of 48 hours of queued work is therefore not met, on purpose: a filler set would not change the recipe.
 60. No task cards and no workers: the work of this cycle was one table script and a few cells.
 61. F-Q5-006 was filled with the converged energies of the four last truncns runs before their rc existed (the flows had ended, only operators were being transformed), and went to a checker in the same cycle. Confirmed; its points were applied (the table in data/ still lacks one row, B2 in 40Ca at e_small 10, until that run ends), except the citation of e_small 10 -> 12, which the title now avoids by naming the step 10 -> 8. No second check.
+
+## Cycle 9, 2026-12-21
+
+62. The steering item for Q5 (cheapd, then cheapb) is already carried out: both are COMPLETED (63517522, 63517735). Nothing is submitted twice.
+63. **B6 is taken up, as the director's directive 3 asks (limit 12 CPU node-hours).** Set b6: 2 second-pass densities (NNLOsat 16O, 40Ca) computed in the pass-1 hybrid basis of onerun (B5h from the w1 density, e_big 14, truncated to 10) with omega_norm_max 1.0; 4 readers B6h at e_small 6, 8; 2 pass-1 partners B5h_w1 at e_small 6 (onerun has only e_small 8), so pass 1 and pass 2 differ only in the density. Criterion as given: energies move by less than 5% of the step 6 -> 8 → "one pass is enough".
+64. b6 is submitted after the onerun matrix gate (task Q5-9-B) passes, and before trunch is complete. Reason: b6 reads only onerun files; trunch 40Ca at e_dens 10 cannot change the setup of b6, and waiting would leave the queue empty for a further cycle.
+65. Four task cards this cycle (Q5-9-A to D): collection and the b6 generator are worker tasks.
+66. onerun's matrix gate passed for all 4 densities (task Q5-9-B: trace and r^2 within 1e-10 relative), so b6 was submitted: 63568983, regular, 10:30:00 (1.5 x the onerun 40Ca NNLOsat density 21495 s plus one reader 3150 s), 10.5 CPU node-hours, inside the director's 12.
+67. The queue holds about 10.5 h of work, not 48 h. No filler set: the open steps (trunch 40Ca, onerun 40Ca partners, b6) are all in work, and none of the other candidates would change the recipe (as decision 59).
+68. onerun is not written as a finding yet: its 40Ca NNLOsat partners in trunch are still running, and the finding should be checked once, complete. Same for trunch at e_dens 10 (F-Q5-008).
+69. The cheapb results go into F-Q5-004 as a new section, sent to a checker this cycle. eta_criterion 1e-2 shifts 40Ca at e_small 6 by -11.8 keV at e_big 14; it stays rejected.
+70. The checker confirmed the cheapb section of F-Q5-004 (all numbers) with three wording points, applied: the build difference of the B4 e_dens 8 partners is stated; only the two e_dens 10 omega_norm_max 1.0 runs test truncation; e_small 6 is not run. No new EM1.8/2.0 run for omega_norm_max 1.0 at e_small 6: b6 holds NNLOsat B5h_w1 at e_small 6 against the trunch default-density partners, the harder interaction, at no extra cost. No second check.
