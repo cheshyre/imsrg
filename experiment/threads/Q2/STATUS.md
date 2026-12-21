@@ -1,3 +1,5 @@
+Cycle 20, 2026-12-21T07:07Z: started.
+
 The verdict is mostly no, likely: the IMSRG(2) density lowers the energy truncation error clearly only for NNLOsat; the 30% criterion is met only formally (B5 in 16O), never in calcium. Waiting for Q1's NNLOsat e12 densities.
 
 Cycle 19, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
