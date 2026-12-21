@@ -153,3 +153,10 @@
 103. **128 threads bring no visible gain at emax 12:** 16O EM2020 on cpu-1x128 took 6.91 s per commutator, EM2220 on 64 threads 6.94 s. So 40Ca NNLOsat needs about 44 to 47 h of its 48 h (derived), not less as assumed in 89. If it hits the limit, the study closes without it; a rerun cannot end by hour 120. Its OBDM file is written about 10 to 15 min before the end of the run (seen in the 16O runs), so an OBDM file without rc 0 is looked at before the run is given up.
 104. **NEXT = at 2026-12-21T06:55Z,** and no waiting inside this cycle. Reason: the run is expected to end when this cycle may no longer start workers. Its job ends only with 40Ca EM2220, so `jobs` would come about 12 h late.
 105. **No workers and no new jobs in this cycle.** No further run has finished, and the director asks for no other submissions (Q1.1).
+
+## Cycle 19, 2026-12-21T07:07Z
+
+106. **The cycle waited 9 minutes for the end of 16O NNLOsat** (rc 0, seen at 07:16Z). Reason: its density file was already written, and Q2 waits for the product.
+107. **F-Q1-013 is established after its check.** All numbers were confirmed. The lead's explanation of the ordering penalty (p1/2 p at e_small 4 and 6) was wrong at e_small 6, where it is a near tie in p3/2 p; text corrected, not rechecked.
+108. **The gap between EHF (-41.6 MeV) and E_core (-124.4 MeV) in 16O NNLOsat, noted by a worker, is not followed.** Reason: emax 8 and 10 give the same picture (-41.3 / -121.0 and -41.5 / -123.8).
+109. **NEXT = jobs.** Each of the four remaining jobs now ends with its 40Ca run, so a finished job is the right signal. No new jobs (directive Q1.1).

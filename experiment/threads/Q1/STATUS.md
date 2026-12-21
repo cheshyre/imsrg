@@ -1,10 +1,9 @@
-Cycle 19, 2026-12-21T07:07Z: started
-On track, waiting for jobs: 16O NNLOsat at e_dens 12 (Q2 waits for it) is still running, new expected end 2026-12-21T06:49Z (derived; the estimate of cycle 17, 05:34Z at the latest, was too early).
+On track, waiting for jobs: the 16O NNLOsat density at e_dens 12 (Q2 waits for it) is published, and 16O is complete; the next milestone is the 40Ca runs with hard interactions, then the final ANSWER.
 
-Cycle 18, 2026-12-21T06:10Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for NNLOsat.
+Cycle 19, 2026-12-21T07:25Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca with the hard interactions.
 
-- Done this cycle: job 63517547 checked (running, CPU time grows, flow converged, density step started); cards Q1-18-A and Q1-18-B written for the 40Ca runs. No new density, no new finding; F-Q1-013 still not checked.
-- Running: 63517544, 547, 548, 552. 40Ca (derived): EM2020, EM2220, DN2LOGO394 12-21T18Z to 23Z; NNLOsat 12-22T01Z to 05Z, with only 1.2 h left to its 48 h limit in the slow case.
-- Next: cards Q1-17-C and Q1-17-D when 16O NNLOsat has rc 0; final ANSWER by hour 120 (2026-12-22T13Z).
-- Blocked by / needs: nothing.
-- Node-hours booked: cpu 268.5 of 600, gpu 5.3 of 4000 (nat.py)
+- New density: `products/Q1/densities/O16_NNLOsat_B0_ebig12_edens12` (T1 to T3 pass, no negative occupations).
+- Done this cycle: F-Q1-013 established: at e_small 10 MP2 loses at most 1.9e-4 particles in 16O for all five interactions. For NNLOsat at emax 12, e_small 6, the code's order loses 1.5e-2, the best choice of the same orbits 1.1e-2 (near tie in p3/2 p; matters for Q2's MP2 bases).
+- Running: 63517544, 547, 548 (40Ca EM2020, EM2220, DN2LOGO394; 12-21T18Z to 23Z) and 552 (40Ca NNLOsat; 12-22T01Z to 05Z, limit 05:34Z), all derived.
+- Next: cards Q1-18-A and Q1-18-B when a 40Ca run has rc 0; final ANSWER by hour 120 (2026-12-22T13Z).
+- Blocked by / needs: nothing. Node-hours booked: cpu 268.5 of 600, gpu 5.3 of 4000 (nat.py)
