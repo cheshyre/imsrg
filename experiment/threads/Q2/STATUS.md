@@ -1,3 +1,4 @@
+Cycle 18, 2026-12-21T00:07Z, started.
 The 30% criterion (energy and radius) is not met, likely: no useful gain for EM1.8/2.0, a gain in energy only for NNLOsat (16O, 40Ca). On track, waiting for jobs; next milestone: final ANSWER after cx12, cn10, d12o, d12ca.
 
 Cycle 17, 2026-12-20, closed. Done criteria: table for 16O and 40Ca complete, verdict likely.
