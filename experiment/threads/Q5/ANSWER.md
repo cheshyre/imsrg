@@ -1,9 +1,10 @@
-Likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, with extra cost going into e_small, at 0.24 / 0.29 / 0.30 CPU node-hours per run for 14 -> 8 and 0.30 / 0.35 / 0.37 for 14 -> 10 (16O / 40Ca / 48Ca, EM1.8/2.0, measured with B3); this holds for NNLOsat too, where an IMSRG(2) density, in its cheapest form (e_dens 10 in the truncated MP2 basis, omega_norm_max 1.0, 0.9 to 1.5 CPU node-hours), shortens the steps in e_small of the frozen form by only 5 to 18% (16O) and 2 to 15% (40Ca). Open: whether iterating the density helps (16O at e_small 6: 16 keV, 0.6% of the step in e_small 6 -> 8; three runs outstanding).
+Likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, with extra cost going into e_small, at 0.24 / 0.29 / 0.30 CPU node-hours per run for 14 -> 8 and 0.30 / 0.35 / 0.37 for 14 -> 10 (16O / 40Ca / 48Ca, EM1.8/2.0, measured with B3); this holds for NNLOsat too, where an IMSRG(2) density, in its cheapest form (e_dens 10 in the truncated MP2 basis, omega_norm_max 1.0, 0.9 to 1.5 CPU node-hours), shortens the steps in e_small of the frozen form by only 5 to 18% (16O) and 2 to 15% (40Ca). One pass is enough: a second pass of the density moves the NNLOsat energies in 16O and 40Ca by at most 0.6% of the step in e_small 6 -> 8.
 
 Recipe with costs and the list for the new code: knowledge/recipe.md.
 
 ## Supporting findings
 
+- F-Q5-010 (likely, check running): NNLOsat, hybrid form, e_dens 10: pass 2 - pass 1 = +15.9 / +15.3 keV (16O) and +27.8 / +74.1 keV (40Ca) at e_small 6 / 8, i.e. 0.56 / 0.54% and 0.07 / 0.18% of the step 6 -> 8. Not tested: a larger e_dens, the frozen form, EM1.8/2.0.
 - F-Q5-008 (likely; numbers checked, wording corrected after the check): NNLOsat, density in the truncated MP2 basis against the MP2 density: step 6 -> 8 / 8 -> 10 shorter by 5 / 18% (16O) and 2 / 15% (40Ca) in the frozen form, by 41 / 20% and 11 / 24% in the hybrid and 48 / 60% and 12 / 32% in the pure form (in 40Ca partly because the energy at e_small 10 is higher). At e_small 8 it gains 72 keV (16O) and 1.26 MeV (40Ca) in the frozen form, against 278 keV and 9.99 MeV from e_small 10. With this density the frozen form agrees with the hybrid within 4 keV in 40Ca and 48Ca (EM1.8/2.0, e_small 8).
 - F-Q5-009 (likely; numbers checked, scope corrected after the check): the one-run density route needs about half the commutators, and energies move by at most 0.2 keV (EM1.8/2.0, hybrid, e_small 8) and 11 keV (NNLOsat).
 - F-Q5-006 (likely; numbers checked, wording corrected after the check): EM1.8/2.0, e_big 14: hybrid orbitals from the density in the truncated B2 basis (14 -> 10) halve the loss from e_small 10 to 8 in 16O (28 against 59 keV), like a density at e_dens 12 at about 10 times the cost. In 40Ca the gain at e_small 8 is 32 keV, against a step in e_small of 1.3 MeV; at e_small 10 it gains nothing (0.2 keV, no splitting of Omega).
@@ -20,5 +21,4 @@ Recipe with costs and the list for the new code: knowledge/recipe.md.
 
 ## Open
 
-- One iteration of the density (B6, director's directive 3): set b6 (63568983, NNLOsat 16O and 40Ca, e_small 6 and 8; data/b6.md). If pass 2 moves the energies by less than 5% of the step 6 -> 8, one pass is enough.
-- Q3's final verdict for NNLOsat, for the case where e_small is limited to 6 or 8 (recipe, first table).
+- Q3's final numbers for NNLOsat with e_small limited to 6 or 8. Provisional for 40Ca: B3 gives only 76% of the gain of B5 over B2 in E(N7) at e_small 6 (F-Q3-023, not checked), so there an IMSRG(2) density is worth its 1.49 node-hours (recipe, first table).

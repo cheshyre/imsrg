@@ -1,6 +1,6 @@
-# Recipe (draft, cycle 11 of Q5)
+# Recipe (cycle 12 of Q5; one row waits for Q3)
 
-Recommendation, likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small. No IMSRG(2) density is needed for EM1.8/2.0, and for NNLOsat it gains less than the next step in e_small.
+Recommendation, likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small. No IMSRG(2) density is needed for EM1.8/2.0, and for NNLOsat it gains less than the next step in e_small. Iterating the density does not help. Exception, provisional: IMSRG(3) limited to e_small 6 or 8 for NNLOsat in 40Ca (table below).
 
 ## Which recipe for which e_small
 
@@ -8,7 +8,8 @@ Recommendation, likely: one pass with frozen natural orbitals from the MP2 densi
 |---|---|---|
 | e_small 10 or more is affordable (IMSRG(2)) | B3, MP2 density in the full space. EM1.8/2.0: e_small 10, the step 10 -> 12 is then -4 / -113 / -246 keV in 16O / 40Ca / 48Ca. NNLOsat: e_small 10 for 16O (step 10 -> 12: -28 keV), 12 for 40Ca (step 10 -> 12: -1386 keV) | Q4 ANSWER, F-Q5-005; runs/Q4/{hard10,hard12,ca48b3,ca40h} |
 | e_small limited to 6 or 8 (IMSRG(3)), EM1.8/2.0 | B3 as well, no IMSRG(2) density: the IMSRG(3)-N7 correction does not converge faster with it (Q3: likely no). B3 itself was not run in IMSRG(3) for EM1.8/2.0; the choice of B3 over B2 rests on IMSRG(2) | Q3 ANSWER, D-001 |
-| e_small limited to 6 or 8 (IMSRG(3)), NNLOsat | B3: at e_small 6 in 16O it gives 96% ((4,12)) and 89% ((6,9)) of the gain of the IMSRG(2) hybrid B5 over B2 in E(N7). B4 is 1.2 MeV below B1 at e_small 6, at most 45 keV at e_small 8, and gives up the HF reference. Open in Q3 (control without splitting, 40Ca) | Q3 ANSWER and STATUS, D-002 |
+| e_small limited to 6 or 8 (IMSRG(3)), NNLOsat, 16O | B3: at e_small 6 it gives 96% ((4,12)) and 89% ((6,9)) of the gain of the IMSRG(2) hybrid B5 over B2 in E(N7). B4 is 1.2 MeV below B1 at e_small 6, at most 45 keV at e_small 8, and gives up the HF reference | Q3 ANSWER and STATUS, D-002 |
+| e_small limited to 6 or 8 (IMSRG(3)), NNLOsat, 40Ca | provisional (Q3's numbers not checked, B3 and B5 at e_small 8 still running): an IMSRG(2) density is worth one run here. B3 gives only 76% of the gain of B5 over B2 in E(N7) at e_small 6 and lies 1.8 MeV above B5 (e_big 10). In IMSRG(2) at e_big 14 the frozen form gains 2.2 MeV at e_small 6 and 1.3 MeV at e_small 8 from the density of step 3b, for 1.49 node-hours once. B4 is lowest (8.0 and 2.1 MeV below B1 in E(N7)) but gives up the HF reference. E(N7) still falls by 40 to 46 MeV from e_small 6 to 8, so neither choice is converged | F-Q3-023, F-Q5-008, F-Q5-009 |
 | e_small 4 | an IMSRG(2) density still pays for NNLOsat: B5 lies 0.5 MeV below B3 in 16O | D-002 |
 
 The State column uses the status in the thread named under Evidence. Costs are node-hours per run: wall time measured, share of the node derived.
@@ -24,7 +25,7 @@ The State column uses the status in the thread named under Evidence. Costs are n
 | 4. Solver settings of the density | `omega_norm_max=1.0`: 42 to 50% fewer commutators at e_dens 8 and 10, energies in the truncated space unchanged within 3.3 keV. Default eta_criterion: 1e-2 saves at most 7% and shifts NNLOsat energies by up to 146 keV. Not without splitting: up to 33 keV in 40Ca | likely (energies at e_big 8; at e_big 14 for EM1.8/2.0, B5, e_small 8: within 0.4 keV, cheapb; eta_criterion 1e-2 there: -11.8 keV in 40Ca at e_small 6) | F-Q5-001, F-Q5-004 |
 | 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. With an IMSRG(2) density the frozen form needs the density from step 3b: at e_small 8 with EM1.8/2.0 it lies 2 (40Ca) and 4 keV (48Ca) above the hybrid, against 100 and 338 keV with the density from the HF basis at e_dens 10 | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001, F-Q5-008 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
-| 7. Iterating the density | not used, one pass | likely for iterations at fixed e_dens: a density computed in the truncated space has no entries outside it, so its natural orbitals at e_small = e_dens span the same space (derived); measured: T5 - B2 at e_small 10 is 0.5 keV in 16O and 0.2 keV in 40Ca without splitting. What such a pass can still change is the order inside the space (step 3b). A full iteration (B6) for NNLOsat is running (set b6) | F-Q5-006 |
+| 7. Iterating the density | not used, one pass | likely: for NNLOsat (16O, 40Ca, hybrid form, e_dens 10) a second pass shifts the energies at e_small 6 and 8 by +15 to +74 keV, at most 0.6% of the step 6 -> 8 (limit 5%), for 0.83 (16O) and 1.39 (40Ca) CPU node-hours more. At fixed e_dens a pass only changes the order and mixing inside the space of the first one; iteration at a larger e_dens, in the frozen form, or for EM1.8/2.0 is not tested | F-Q5-010, F-Q5-006 |
 
 ## Cost (hw 16, e_big 14)
 
@@ -87,4 +88,5 @@ Only if the density route is kept:
 - **Avoid one transformation per matrix element.** The present code transforms 190, 322, or 504 operators (e_dens 8, 10, 12) through every Magnus operator. The expectation value is linear in the operator, so applying the adjoint of the truncated commutator chain once should give all elements for roughly the cost of one transformation. This is an idea, not tested.
 - Allow fewer Magnus operators for the density (`omega_norm_max=1.0`): 42 to 50% fewer commutators at e_dens 8 and 10 (F-Q5-004). Use such a density for the basis only, not its energy.
 - Stop with an error code when the trace check of a density fails: build e8c2cef ended with rc 0 and no energy (F-Q5-004).
+- No iteration loop: one pass is enough (F-Q5-010).
 - Do not let the density space limit the orbital space: 40Ca loses about 0.1 MeV at e_dens 10 against 12 (F-Q5-003).
