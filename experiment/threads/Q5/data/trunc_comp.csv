@@ -119,11 +119,14 @@ nnlosat,o16,C5,8,6,-119.240534,2.69388,"744 read, trace 16.0000000",,/pscratch/s
 nnlosat,o16,C5f,8,6,-120.682116,2.67827,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5f_eb14_ed8_es6
 nnlosat,o16,T5f,8,6,-120.792115,2.66457,"190 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B5f_eb14_tb8_es6
 nnlosat,o16,B4,10,6,-122.548630,2.65162,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_o16_B4_d10_eb14_es6
+nnlosat,o16,T4,10,6,-123.061225,2.64544,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B4_eb14_tb10_es6
 nnlosat,o16,C4,10,6,-121.356349,2.65483,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C4_eb14_ed10_es6
 nnlosat,o16,B5h,10,6,-120.527819,2.69199,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_o16_B5h_d10_eb14_es6
+nnlosat,o16,T5,10,6,-120.778973,2.68819,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B5h_eb14_tb10_es6
 nnlosat,o16,C5,10,6,-119.191394,2.69241,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5_eb14_ed10_es6
 nnlosat,o16,B5f,10,6,-120.533763,2.66924,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_o16_B5f_d10_eb14_es6
 nnlosat,o16,C5f,10,6,-120.828488,2.67179,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5f_eb14_ed10_es6
+nnlosat,o16,T5f,10,6,-120.859495,2.66346,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B5f_eb14_tb10_es6
 nnlosat,o16,B1,14,8,-124.975973,2.65616,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/intnat/nnlosat_o16_B1_eb14_es8
 nnlosat,o16,B2,14,8,-123.469570,2.66697,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/intnat/nnlosat_o16_B2_eb14_es8
 nnlosat,o16,B3,14,8,-123.588325,2.66837,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b3h2/nnlosat_o16_B3_eb14_es8
@@ -133,11 +136,14 @@ nnlosat,o16,B5h,8,8,-120.505162,2.69910,"190 read, trace 16.0000000",,/pscratch/
 nnlosat,o16,C5,8,8,-122.961094,2.67487,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5_eb14_ed8_es8
 nnlosat,o16,C5f,8,8,-123.263511,2.68179,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5f_eb14_ed8_es8
 nnlosat,o16,B4,10,8,-124.493077,2.65944,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_o16_B4_d10_eb14_es8
+nnlosat,o16,T4,10,8,-125.245535,2.65189,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B4_eb14_tb10_es8
 nnlosat,o16,C4,10,8,-124.788708,2.65702,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C4_eb14_ed10_es8
 nnlosat,o16,B5h,10,8,-123.026380,2.68197,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_o16_B5h_d10_eb14_es8
+nnlosat,o16,T5,10,8,-123.590911,2.67305,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B5h_eb14_tb10_es8
 nnlosat,o16,C5,10,8,-123.202142,2.67470,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5_eb14_ed10_es8
 nnlosat,o16,B5f,10,8,-123.117454,2.67141,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q4/b45/nnlosat_o16_B5f_d10_eb14_es8
 nnlosat,o16,C5f,10,8,-123.500500,2.67341,"744 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/comp/nnlosat_o16_C5f_eb14_ed10_es8
+nnlosat,o16,T5f,10,8,-123.660542,2.66403,"322 read, trace 16.0000000",,/pscratch/sd/h/heinzm/nat-study/runs/Q5/trunch/nnlosat_o16_B5f_eb14_tb10_es8
 nnlosat,o16,B1,14,10,-125.364229,2.65505,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/hard10/nnlosat_o16_B1_eb14_es10
 nnlosat,o16,B2,14,10,-123.887439,2.66563,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/hard10/nnlosat_o16_B2_eb14_es10
 nnlosat,o16,B3,14,10,-123.865998,2.66660,no density file,,/pscratch/sd/h/heinzm/nat-study/runs/Q4/hard10/nnlosat_o16_B3_eb14_es10

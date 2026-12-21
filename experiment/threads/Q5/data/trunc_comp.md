@@ -12,7 +12,8 @@ Energies measured, differences derived. Each cell: dE in keV / dRch in 1e-4 fm. 
 | em1820 ca40 | 8 | - | - | - | -113.2 / +30.9 | -47.1 / -6.3 | - |
 | em1820 ca48 | 6 | -873.3 / +19.3 | -181.5 / -13.9 | - | -344.3 / +8.5 | -106.8 / -7.5 | - |
 | em1820 ca48 | 8 | - | - | - | -302.1 / +13.8 | -74.8 / -6.0 | - |
-| nnlosat o16 | 6 | -2742.8 / -206.3 | -2133.4 / -228.9 | - | - | - | - |
+| nnlosat o16 | 6 | -2742.8 / -206.3 | -2133.4 / -228.9 | - | -512.6 / -61.8 | -251.2 / -38.0 | -325.7 / -57.8 |
+| nnlosat o16 | 8 | - | - | - | -752.5 / -75.5 | -564.5 / -89.2 | -543.1 / -73.8 |
 | nnlosat ca40 | 6 | -3273.5 / +61.2 | - | - | - | - | - |
 
 ## trunc: minus the MP2 basis at e_dens 14
@@ -28,8 +29,8 @@ Energies measured, differences derived. Each cell: dE in keV / dRch in 1e-4 fm. 
 | em1820 ca48 | 6 | -3.6 / +31.6 | +869.7 / +12.3 | -42.1 / +32.5 | +139.4 / +46.4 | - | - | -4.3 / +40.4 | +340.0 / +31.9 | -6.9 / +40.4 | +99.9 / +47.9 | - | +89.8 / +46.5 |
 | em1820 ca48 | 8 | - | +1911.5 / +33.5 | - | +1127.8 / +65.1 | - | - | -75.9 / +5.5 | +226.2 / -8.3 | -82.6 / -0.8 | -7.9 / +5.2 | - | +340.0 / +9.5 |
 | em1820 ca48 | 10 | - | +3010.7 / -24.0 | - | +1884.7 / +4.6 | - | - | - | - | - | +243.0 / +16.8 | - | - |
-| nnlosat o16 | 6 | -2239.8 / -183.6 | +503.1 / +22.7 | -2071.2 / -39.8 | +62.1 / +189.1 | -155.7 / -172.4 | - | - | -1803.5 / -132.9 | - | -1856.0 / -15.3 | - | +102.7 / -125.7 |
-| nnlosat o16 | 8 | - | +3448.5 / +208.7 | - | +2964.4 / +321.3 | - | - | - | +482.9 / +32.8 | - | +443.2 / +150.0 | - | +470.9 / +30.4 |
+| nnlosat o16 | 6 | -2239.8 / -183.6 | +503.1 / +22.7 | -2071.2 / -39.8 | +62.1 / +189.1 | -155.7 / -172.4 | - | -2316.1 / -194.7 | -1803.5 / -132.9 | -2107.1 / -53.3 | -1856.0 / -15.3 | -223.1 / -183.5 | +102.7 / -125.7 |
+| nnlosat o16 | 8 | - | +3448.5 / +208.7 | - | +2964.4 / +321.3 | - | - | -269.6 / -42.7 | +482.9 / +32.8 | -121.3 / +60.8 | +443.2 / +150.0 | -72.2 / -43.4 | +470.9 / +30.4 |
 | nnlosat o16 | 10 | - | - | - | - | - | - | - | - | - | +620.1 / +104.1 | - | - |
 | nnlosat ca40 | 6 | -8784.4 / -299.2 | -5510.8 / -360.4 | -7764.1 / -170.4 | - | -2207.0 / -267.7 | - | - | -7739.6 / -352.0 | - | -7030.1 / -121.3 | - | -1095.5 / -251.8 |
 | nnlosat ca40 | 8 | - | +8841.3 / +89.0 | - | - | - | - | - | -1845.9 / -175.1 | - | -1175.5 / +100.1 | - | +206.4 / -72.1 |
@@ -142,6 +143,9 @@ Energies measured, differences derived. Each cell: dE in keV / dRch in 1e-4 fm. 
 | nnlosat o16 | C5 | 10 | -4010.7 | -589.2 |
 | nnlosat o16 | C5f | 8 | -2581.4 | -532.7 |
 | nnlosat o16 | C5f | 10 | -2672.0 | -269.4 |
+| nnlosat o16 | T4 | 10 | -2184.3 | - |
+| nnlosat o16 | T5 | 10 | -2811.9 | - |
+| nnlosat o16 | T5f | 10 | -2801.0 | - |
 
 Rejected runs: [('/pscratch/sd/h/heinzm/nat-study/runs/Q4/b3h2/em1820_o16_B3_eb14_es10', '139'), ('/pscratch/sd/h/heinzm/nat-study/runs/Q4/b3h2/em1820_ca40_B3_eb14_es10', '139'), ('/pscratch/sd/h/heinzm/nat-study/runs/Q4/b3h2/em1820_ca48_B3_eb14_es10', '139'), ('/pscratch/sd/h/heinzm/nat-study/runs/Q4/intnat/nnlosat_o16_B1_eb14_es10', '139'), ('/pscratch/sd/h/heinzm/nat-study/runs/Q4/intnat/nnlosat_o16_B2_eb14_es10', '139')]
 Argument differences beyond density and file names: [('/pscratch/sd/h/heinzm/nat-study/runs/Q2/p8f/em1820_o16_B4_eb8_es6', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/em1820_o16_B4_eb8_ed8_es8', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/p8b/em1820_ca40_B4_eb8_es6', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/em1820_ca40_B4_eb8_ed8_es8', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/p8b/em1820_ca48_B4_eb8_es6', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/em1820_ca48_B4_eb8_ed8_es8', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/p8f/nnlosat_o16_B4_eb8_es6', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_o16_B4_eb8_ed8_es8', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/p8b/nnlosat_ca40_B4_eb8_es6', "{'emax': ('8', '14')}"), ('/pscratch/sd/h/heinzm/nat-study/runs/Q2/s8im/nnlosat_ca40_B4_eb8_ed8_es8', "{'emax': ('8', '14')}")]
