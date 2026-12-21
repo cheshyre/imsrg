@@ -1,3 +1,4 @@
+Cycle 25, 2026-12-21T10:08Z: started
 On track, waiting for jobs: with NNLOsat the IMSRG(2)-density bases lower E(N7) in 40Ca by 7.5 to 8.0 MeV at e_small 6 and by 1.7 to 2.1 MeV at e_small 8 (default splitting, checked); a faster convergence of the correction itself is not seen independent of the Omega splitting.
 
 Cycle 24, 2026-12-21. Done criteria met: 1 of 2 (cost map).
