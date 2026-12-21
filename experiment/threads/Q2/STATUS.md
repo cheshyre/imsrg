@@ -1,3 +1,4 @@
+Cycle 23, 2026-12-21T20:07Z: started.
 The verdict is mostly no, likely (unchanged); the last 16O test is done: for NNLOsat the gain in energy truncation error holds at e_big 12 with e_dens 12. Waiting for Q1's 40Ca NNLOsat density.
 
 Cycle 22, 2026-12-21, called 10:07Z, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
