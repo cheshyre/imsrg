@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 25, hour 93. EM1.8/2.0: no gain with default splitting, B4/B5 0.02 to 0.03 MeV better at e4 -> e6 without (F-Q3-021). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets are submitted.
+Cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only, through the IMSRG(2) reference (F-Q3-021, checked). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
 
 ## Hypotheses under test
 
@@ -49,6 +49,15 @@ Cycle 25, hour 93. EM1.8/2.0: no gain with default splitting, B4/B5 0.02 to 0.03
    - (4) q3-ca-nnlo3: rule of cycle 18 for 40Ca (4,9), copy of tools/cycle25_ca.py for (4,12) e8.
    - (5) q3-nnlo-89: dE_N7(8,9; e8) - dE_N7(6,9; e6) for B1/B4/B3/B5.
    - (6) By hour 192: charter table, steps of dE_N7 for B1/B4, B2/B5, B3 in both schemes and both nuclei, one verdict line per case.
+13a10. Cycle 26 (done): q3-em-ns complete, F-Q3-021 completed; 40Ca e_small 10 at (4,9) read (card Q3-26-A); no new compute. First runs of the three new sets pass item (0): EHF -95.5456413 at e_big 14 as in Q5's run. Next cycle (27), for what has finished; the job limits in brackets:
+   - (1) q3-nnlo-ns (2026-12-21T16:13Z): B5 e8 only, at s = 16 now. `python3 tools/nnlo_table.py cycle27`; rule of cycle 18 for B5 against B2; then F-Q3-020 to a checker.
+   - (2) q3-nnlo-e10 (22:32Z): B3 40Ca into data/ca_e10 (rerun tools/cycle26_ca10.py), then 16O (4,12) e10, five bases; B3 may be cut, read at equal s.
+   - (3) q3-eb14 (12-22T02:35Z): dE_N7 at e6/e8/e10 in B3 and BF (40Ca), B3 x14 against B2 and B5x14 (EM1.8/2.0).
+   - (4) q3-l5-xl15 (12-22T05:43Z): equal s against B2 of q3-n7t6-xl; addendum to F-Q3-021; EM1.8/2.0 verdict by 12-23T01Z.
+   - (5) q3-ca-nnlo3 (12-22T06:21Z): unsplit (4,9), rule of cycle 18; (4,12) e8, steps e6 -> e8.
+   - (6) q3-ca-69 (12-22T10:22Z): (6,9) e6/e8; unsplit B3.
+   - (7) q3-nnlo-612 (12-23T00:18Z), q3-nnlo-89 (12-23T10:21Z, about 16 h needed): dE_N7(8,9; e8) - dE_N7(6,9; e6), rule in DECISIONS.md, cycle 26.
+   - (8) By hour 192 (12-25T13Z): charter table, steps of dE_N7 for B1/B4, B2/B5, B3 in both schemes and both nuclei, one verdict line per case.
 13b. Runs of the EM1.8/2.0 line, in this order: (a) q3-l3p5-m, (6,12) e6 at e_big 10: done (F-Q3-016); (b) q3-l4-xl6, (6,12) e6 at e_big 14, limit 2026-12-21T07:06Z; (c) q3-l4-xl8, (6,12) e8 at e_big 14, limit 2026-12-21T15:25Z; (d) q3-n7t6-xl, (6,15) B2, limit 2026-12-20T11:59Z: read the last flow row at equal s; (e) q3-l5-xl15, (6,15) e6 in B0/B1/B4x14/B5x14, rule: DECISIONS.md, cycle 15. A run cut by its limit is read at equal s against its partner and marked as not converged.
 13c. At e_small 4, (4,12) is the full three-body space, so dE_N7 there has no truncation error. At e_small 6 the full space is (6,18). The step e4 -> e6 in the full space is therefore the direct test of the charter's question; (6,15) is its best affordable approximation.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
@@ -103,7 +112,7 @@ Cycle 25, hour 93. EM1.8/2.0: no gain with default splitting, B4/B5 0.02 to 0.03
 | q3-nnlo-b | same bases: (6,9), (4,9) e8 | 10 | chain.py, 16:00:00 | <= 16 | submitted cycle 17 (63533007) |
 | q3-cut3-s / -l | B4/B5 with the cut at the element counts of B1/B2, (4,12) and (6,12) | 4 + 4 | cpu-4x32, 02:00:00 / 15:00:00 | <= 17 | submitted cycle 17 (63533319, 63533322) |
 | q3-nnlo-ns | NNLOsat without Omega splitting, B1/B4/B2/B5 x10: i2 and (4,12) at e4/6/8 | 24 | chain.py, 28:00:00 | <= 28 | submitted cycle 18 (63537298) |
-| q3-em-ns | EM1.8/2.0 without Omega splitting, B1/B4/B2/B5 x10: i2 and (4,12) at e4/6/8 | 24 | chain.py, 28:00:00 | <= 28 | submitted cycle 19 (63538603) |
+| q3-em-ns | EM1.8/2.0 without Omega splitting, B1/B4/B2/B5 x10: i2 and (4,12) at e4/6/8 | 24 | chain.py, 28:00:00 | <= 28 | done, 24/24 rc 0 (63538603, F-Q3-021) |
 | q3-l5-xl15 | (6,15) e6 B0/B1/B4x14/B5x14, partner of B2 in q3-n7t6-xl | 4 | cpu-2x64, 48:00:00 | <= 96 | cycle 15 (Q3-15-A) |
 | q3-spl2-n7 | no Omega splitting, e_big 8, B2/B5 e6 (4,12), (6,9) | 4 | cpu-4x32, 17:00:00 | <= 17 | done, 4/4 rc 0 (63517789; F-Q3-016 addendum) |
 | q3-nnlo-612 | 16O NNLOsat (6,12) e6, B1/B4/B3/B5 x10 | 4 | chain.py, 48:00:00 | <= 48 | submitted cycle 21 (63568622) |
