@@ -1,9 +1,9 @@
-Cycle 18, 2026-12-21T00:07Z, started.
-The 30% criterion (energy and radius) is not met, likely: no useful gain for EM1.8/2.0, a gain in energy only for NNLOsat (16O, 40Ca). On track, waiting for jobs; next milestone: final ANSWER after cx12, cn10, d12o, d12ca.
+The 30% criterion in energy and radius is not met, likely: no useful gain for EM1.8/2.0, a gain in energy only for NNLOsat; waiting for Q1's NNLOsat e12 densities (d12o, d12ca), the last open item.
 
-Cycle 17, 2026-12-20, closed. Done criteria: table for 16O and 40Ca complete, verdict likely.
-- Done: cx10 and c48 read (55 runs valid). F-Q2-015 (calcium without splitting of Omega), F-Q2-016 (40Ca NNLOsat), F-Q2-013 extended (T in 48Ca); numbers checked, wording corrected after the check.
-- Pending: cx12 63540099, cn10 63540100 (40Ca without splitting); on Q1's densities: d12o 63537295, d12ca 63537296 (NNLOsat, e_dens 12).
-- Next: PLAN.md "Next cycles", items 1, 2, 4, then the final ANSWER.
-- Needs: Q1's jobs 63517547 (16O NNLOsat) and 63517552 (40Ca NNLOsat).
-- Node-hours: cpu 56 of 400 (nat.py, with booked jobs), gpu 7 of 2500.
+Cycle 18, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
+- Done: cx12 and cn10 read (34 runs, all converged). F-Q2-017: 40Ca T ratios without splitting in the final flow are within 0.03 of the split ones; F-Q2-011 stands. Checked, corrected, not rechecked.
+- Done: data/final_table.md (one row per case: T of B1, B4, B2, B5, B3, BF at e_small 6, 8, 10, scheme), tools/final_table.py.
+- Pending: d12o 63537295, d12ca 63537296 (dependency on Q1's 63517547, 63517552; 16O NNLOsat run has no rc yet at 00:12Z).
+- Next (04:30Z): if runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0 and d12o still pending, cancel 63537295 with nat.py and submit runs/Q2/full/d12o.sh without the dependency (PLAN item 4).
+- Needs: Q1's jobs 63517547 (16O NNLOsat) and 63517552 (40Ca NNLOsat). Close by hour 132 with or without them.
+- Node-hours: cpu 51 of 400 (nat.py), gpu 7 of 2500.
