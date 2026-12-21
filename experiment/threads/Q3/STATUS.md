@@ -1,3 +1,5 @@
+Cycle 21, 2026-12-21T00:07Z, started.
+
 On track, waiting for jobs: the EM1.8/2.0 answer stays "likely no", now with finished (6,12) flows at e_big 14; next milestone is the NNLOsat verdict with its splitting control.
 
 Cycle 20, 2026-12-20T17:13Z. Done criteria met: 1 of 2 (cost map).
