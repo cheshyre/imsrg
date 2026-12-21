@@ -92,3 +92,6 @@
 - 2026-12-20T04:20Z No rerun of mset/T_B1_e10_s6 with the emax18 two-body file, which would test the explanation of the 3.3e-7 MeV. Reason: finished Q4 and Q2 runs already test it (F-D1-012).
 - 2026-12-20T04:20Z No new jobs. Reason: no open question in D1, no request from Q2 to Q5, and the directive keeps queue places for the others.
 - 2026-12-20T04:35Z NEXT = done. Reason: charter criteria met, tset and the gate read (directive D1.1), F-D1-012 checked, no request from another thread. The GPU offload and triples items stay parked.
+- 2026-12-21T05:15Z (cycle 16) The driver calls a finished thread once every 24 h; there was no finished job, no request, and the director's directive says "Done". No task cards, jobs, or checker. Reason: nothing in the charter is open. The one leftover of PLAN (item 3) needed only finished runs and was read by the lead: F-D1-008, addendum.
+- 2026-12-21T05:15Z Perturbative triples stay parked, although D1 has nothing else to do and the steering would allow a look. Reason: the director's directive "all threads" 3 keeps them out, no finding may rest on them, and the queue places serve Q1, Q2, Q3, Q5.
+- 2026-12-21T05:15Z NEXT stays `done`; BUILD stays 43f9269 (the binary is present).

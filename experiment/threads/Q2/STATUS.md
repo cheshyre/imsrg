@@ -1,9 +1,8 @@
-The 30% criterion in energy and radius is not met, likely: no useful gain for EM1.8/2.0, a gain in energy only for NNLOsat; waiting for Q1's NNLOsat e12 densities (d12o, d12ca), the last open item.
+The verdict is mostly no, likely: the IMSRG(2) density lowers the energy truncation error clearly only for NNLOsat; the 30% criterion is met only formally (B5 in 16O), never in calcium. Waiting for Q1's NNLOsat e12 densities.
 
-Cycle 18, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
-- Done: cx12 and cn10 read (34 runs, all converged). F-Q2-017: 40Ca T ratios without splitting in the final flow are within 0.03 of the split ones; F-Q2-011 stands. Checked, corrected, not rechecked.
-- Done: data/final_table.md (one row per case: T of B1, B4, B2, B5, B3, BF at e_small 6, 8, 10, scheme), tools/final_table.py.
-- Pending: d12o 63537295, d12ca 63537296 (dependency on Q1's 63517547, 63517552; 16O NNLOsat run has no rc yet at 00:12Z).
-- Next (04:30Z): if runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0 and d12o still pending, cancel 63537295 with nat.py and submit runs/Q2/full/d12o.sh without the dependency (PLAN item 4).
-- Needs: Q1's jobs 63517547 (16O NNLOsat) and 63517552 (40Ca NNLOsat). Close by hour 132 with or without them.
+Cycle 19, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
+- Done: ANSWER.md checked as a whole (all table rows recomputed, at most 0.05 keV off); its first paragraph was not confirmed and is rewritten: corrected, not rechecked. 11 ratios in the final table corrected by 0.01.
+- Pending: d12o 63537295, d12ca 63537296 (dependency on Q1's 63517547, 63517552). The 16O NNLOsat density had no density file and no rc at 05:48Z (job running, 24.5 h).
+- Next (07:00Z): if runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0, cancel 63537295 with nat.py and submit runs/Q2/full/d12o.sh without the dependency (PLAN item 4); then NEXT=jobs.
+- Needs: Q1's jobs 63517547 (16O NNLOsat) and 63517552 (40Ca NNLOsat). Closes by hour 120 with or without them.
 - Node-hours: cpu 51 of 400 (nat.py), gpu 7 of 2500.

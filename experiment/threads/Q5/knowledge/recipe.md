@@ -1,6 +1,15 @@
-# Recipe (draft, cycle 10 of Q5)
+# Recipe (draft, cycle 11 of Q5)
 
-Working recommendation, likely for EM1.8/2.0: frozen natural orbitals from the MP2 density (B3) at e_big 14, one pass, and extra cost goes into e_small first; an IMSRG(2) density is not needed there. For NNLOsat the IMSRG(2) density gives a better truncated space in 16O, but B3 comes close to the IMSRG(2) hybrid B5 (truncation error within 2 to 5%, Q2 ANSWER; pure B4 stays better, F-Q2-006); in 40Ca the density cuts the truncation error by only 9 to 11% (F-Q2-006). At e_big 14 an e_small of 10 lowers the energy more than an IMSRG(2) density at e_dens 10, for 40Ca with NNLOsat too (F-Q5-005).
+Recommendation, likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small. No IMSRG(2) density is needed for EM1.8/2.0, and for NNLOsat it gains less than the next step in e_small.
+
+## Which recipe for which e_small
+
+| Case | Recipe | Evidence |
+|---|---|---|
+| e_small 10 or more is affordable (IMSRG(2)) | B3, MP2 density in the full space. EM1.8/2.0: e_small 10, the step 10 -> 12 is then -4 / -113 / -246 keV in 16O / 40Ca / 48Ca. NNLOsat: e_small 10 for 16O (step 10 -> 12: -28 keV), 12 for 40Ca (step 10 -> 12: -1386 keV) | Q4 ANSWER, F-Q5-005; runs/Q4/{hard10,hard12,ca48b3,ca40h} |
+| e_small limited to 6 or 8 (IMSRG(3)), EM1.8/2.0 | B3 as well, no IMSRG(2) density: the IMSRG(3)-N7 correction does not converge faster with it (Q3: likely no). B3 itself was not run in IMSRG(3) for EM1.8/2.0; the choice of B3 over B2 rests on IMSRG(2) | Q3 ANSWER, D-001 |
+| e_small limited to 6 or 8 (IMSRG(3)), NNLOsat | B3: at e_small 6 in 16O it gives 96% ((4,12)) and 89% ((6,9)) of the gain of the IMSRG(2) hybrid B5 over B2 in E(N7). B4 is 1.2 MeV below B1 at e_small 6, at most 45 keV at e_small 8, and gives up the HF reference. Open in Q3 (control without splitting, 40Ca) | Q3 ANSWER and STATUS, D-002 |
+| e_small 4 | an IMSRG(2) density still pays for NNLOsat: B5 lies 0.5 MeV below B3 in 16O | D-002 |
 
 The State column uses the status in the thread named under Evidence. Costs are node-hours per run: wall time measured, share of the node derived.
 
@@ -11,21 +20,35 @@ The State column uses the status in the thread named under Evidence. Costs are n
 | 1. Large space | e_big 14, 16 for neutron skins | likely | Q4 ANSWER, F-Q4-005 |
 | 2. Density | MP2 in the full e_big space | likely for EM1.8/2.0 energies; open for hard interactions and for the 16O radius | F-Q5-002, D-001 |
 | 3. e_dens, if an IMSRG(2) density is used | the density in the truncated MP2 basis (step 3b) at e_dens 10; no composite density | likely that 10 is too small for a density from the HF basis: e_dens 10 -> 12 lowers plain B4 by 103 and 106 keV in 40Ca (e_small 6, 8), 4 and 21 keV in 16O; B5 at e_big 14 (not checked) by 4, 24, 27 keV in 16O and 37, 42, 184 keV in 40Ca at e_small 6, 8, 10. NNLOsat: an MP2 density at e_dens 10 instead of 14 costs 0.4 to 1.6 MeV at e_small 8 (F-Q5-005). The composite density removes most of this loss in 16O, but shows no advantage over the MP2 density for NNLOsat at e_small 8 and 10 (42 to 542 keV higher, offset not measured) and gains at most 56 keV for EM1.8/2.0; left out for its cost, 40Ca not tested | F-Q5-003, F-Q5-007 |
-| 3b. Basis of the density, if an IMSRG(2) density is used | the truncated MP2 basis (B2, 14 -> 10) instead of the HF basis at small emax | likely for 16O with EM1.8/2.0: without splitting of Omega it halves the loss from e_small 10 to 8 (28 against 59 keV), as a density at e_dens 12 does at about 10 times the cost; 40Ca gains 32 keV at e_small 8, 2% of its step of 1.3 MeV, and nothing at e_small 10 (0.2 keV). NNLOsat (likely, not checked): energies 251 to 1952 keV below those from the HF-basis density at emax 10; against the MP2 density the step 6 -> 8 shrinks by 48 / 41 / 5% (16O) and 12 / 11 / 2% (40Ca) for pure / hybrid / frozen, so for the recommended frozen form it does not replace a larger e_small (F-Q5-008; e_small 10 running, set tb10) | F-Q5-006, F-Q5-008 |
+| 3b. Basis of the density, if an IMSRG(2) density is used | the truncated MP2 basis (B2, 14 -> 10) instead of the HF basis at small emax | likely for 16O with EM1.8/2.0: without splitting of Omega it halves the loss from e_small 10 to 8 (28 against 59 keV), as a density at e_dens 12 does at about 10 times the cost; 40Ca gains 32 keV at e_small 8, 2% of its step of 1.3 MeV, and nothing at e_small 10 (0.2 keV). NNLOsat (likely): at e_small 6 and 8 energies 251 to 1952 keV below those from the HF-basis density at emax 10; against the MP2 density the steps 6 -> 8 / 8 -> 10 shrink by 5 / 18% (16O) and 2 / 15% (40Ca) in the frozen form, by 12 to 60% in the pure and hybrid forms, so it does not replace a larger e_small; in 40Ca 0.1 to 0.3 MeV of the shorter 8 -> 10 step is a higher energy at e_small 10 (F-Q5-008) | F-Q5-006, F-Q5-008 |
 | 4. Solver settings of the density | `omega_norm_max=1.0`: 42 to 50% fewer commutators at e_dens 8 and 10, energies in the truncated space unchanged within 3.3 keV. Default eta_criterion: 1e-2 saves at most 7% and shifts NNLOsat energies by up to 146 keV. Not without splitting: up to 33 keV in 40Ca | likely (energies at e_big 8; at e_big 14 for EM1.8/2.0, B5, e_small 8: within 0.4 keV, cheapb; eta_criterion 1e-2 there: -11.8 keV in 40Ca at e_small 6) | F-Q5-001, F-Q5-004 |
-| 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. Not for the IMSRG(2) density at e_dens 10: there the frozen form lies up to 338 keV above the hybrid in calcium (cause open, Q4 set b45c) | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001 |
+| 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. With an IMSRG(2) density the frozen form needs the density from step 3b: at e_small 8 with EM1.8/2.0 it lies 2 (40Ca) and 4 keV (48Ca) above the hybrid, against 100 and 338 keV with the density from the HF basis at e_dens 10 | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001, F-Q5-008 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
 | 7. Iterating the density | not used, one pass | likely for iterations at fixed e_dens: a density computed in the truncated space has no entries outside it, so its natural orbitals at e_small = e_dens span the same space (derived); measured: T5 - B2 at e_small 10 is 0.5 keV in 16O and 0.2 keV in 40Ca without splitting. What such a pass can still change is the order inside the space (step 3b). A full iteration (B6) for NNLOsat is running (set b6) | F-Q5-006 |
 
-## Cost (EM1.8/2.0, hw 16; CPU node-hours per run unless marked; layouts in data/cost_summary.md)
+## Cost (hw 16, e_big 14)
 
-| Nucleus | Recommended run 14 -> 8 / 14 -> 10 | Density e_dens 8, CPU / GPU | e_dens 10, CPU / GPU | e_dens 12, CPU / GPU | Density from B2, 14 -> 8 / 14 -> 10 |
+Recommended run, B3 with the MP2 density, everything included (3N read, HF, density, normal ordering, IMSRG(2)). CPU node-hours per run: wall time measured (time.txt), a quarter node with 32 threads.
+
+| Interaction | Nucleus | e_small 6 | 8 | 10 | 12 |
 |---|---|---|---|---|---|
-| 16O | 0.24 / 0.30 | 0.045 / 0.021 | 0.59 / 0.34 | 9.1 / none | 0.32 / 0.72 |
-| 40Ca | 0.29 / 0.36 | 0.081 / 0.033 | 1.07 / none | 17.0 / none | 0.43 / 1.24 |
-| 48Ca | 0.30 / 0.37 | 0.099 / 0.034 | 1.14 / none | none / 6.7 (slot with 2 GPUs) | 0.45 / 1.32 |
+| EM1.8/2.0 | 16O | 0.23 | 0.24 | 0.30 | 0.50 |
+| EM1.8/2.0 | 40Ca | 0.28 | 0.29 | 0.35 | 0.60 |
+| EM1.8/2.0 | 48Ca | 0.28 | 0.30 | 0.37 | 0.63 |
+| NNLOsat | 16O | 0.23 | 0.24 | 0.30 | 0.49 |
+| NNLOsat | 40Ca | 0.28 | 0.29 | 0.37 | 0.62 |
 
-With `omega_norm_max=1.0` the density at e_dens 10 costs 0.20 (16O) and 0.30 (40Ca) GPU node-hours (wall measured, F-Q5-004). The run costs were measured with B2. B3 has the same steps; its Q4 runs at e_small 8 took about the same wall time (16O 57 min, 40Ca 69 min, 48Ca 71 min). CPU and GPU node-hours are different units.
+Runs: runs/Q4/{b3h2,hard10,hard12,ca40h,ca48b3}, *_B3_eb14_es*. NNLOsat in 48Ca was not run. Four runs share a node; a single run alone on a node costs more.
+
+Extra cost of an IMSRG(2) density, EM1.8/2.0 (layouts in data/cost_summary.md; CPU and GPU node-hours are different units):
+
+| Nucleus | HF basis, e_dens 8, CPU / GPU | e_dens 10, CPU / GPU | e_dens 12, CPU / GPU | From B2, 14 -> 8 / 14 -> 10, CPU |
+|---|---|---|---|---|
+| 16O | 0.045 / 0.021 | 0.59 / 0.34 | 9.1 / none | 0.32 / 0.72 |
+| 40Ca | 0.081 / 0.033 | 1.07 / none | 17.0 / none | 0.43 / 1.24 |
+| 48Ca | 0.099 / 0.034 | 1.14 / none | none / 6.7 (slot with 2 GPUs) | 0.45 / 1.32 |
+
+With `omega_norm_max=1.0` the density at e_dens 10 costs 0.20 (16O) and 0.30 (40Ca) GPU node-hours (wall measured, F-Q5-004).
 
 IMSRG(2) density and its basis matrix in one run (B2, 14 -> 10, `omega_norm_max=1.0`), CPU node-hours: 1.10 (40Ca) and 1.20 (48Ca) for EM1.8/2.0, 0.94 (16O) and 1.49 (40Ca) for NNLOsat (wall measured, a quarter node; F-Q5-009). 16O with EM1.8/2.0 was not run this way.
 

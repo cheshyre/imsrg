@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 18 (hour 83): cx12 and cn10 complete and read (34 runs, all converged): F-Q2-017. Every calcium T ratio is now measured without splitting of Omega and agrees with the split one within 0.03. Only NNLOsat at e_big 12 with e_dens 12 (d12o, d12ca) is open; both wait for Q1's jobs 63517547 and 63517552.
+Cycle 19 (hour 88): ANSWER.md checked as a whole against the raw outputs and rewritten. Every calcium T ratio except 48Ca at 12 -> 10 is measured without splitting of Omega (F-Q2-015, 016, 017). Only NNLOsat at e_big 12 with e_dens 12 is open: d12o waits for Q1's 16O NNLOsat run (in 63517547), d12ca for 63517552 (Q1 expects the 40Ca runs on 12-21 between 17Z and 22Z).
 
 ## Hypotheses under test
 
@@ -29,7 +29,7 @@ Cycle 18 (hour 83): cx12 and cn10 complete and read (34 runs, all converged): F-
 3. cx10, c48, eb12b: done.
 4. d12o (63537295, starts after Q1's 63517547) and d12ca (63537296, after 63517552): NNLOsat 12 -> 12, 10, 8, 6 with e_dens 12. They test whether the gain at e_small 8 survives at e_big 12; expected for 16O as at e_big 10: T(B4)/T(B1) 0.60 and 0.44, T(B5)/T(B2) 0.64 and 0.75 at 6 and 8, and no loss at e_small 10. Before use: compare the HF phases of the density with the transform of mp2e12 (tools/cmp_obdm.py; EHF agrees, phases at e 12 are not tested).
    The dependency waits for both runs of 63517547. If runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0 and its partner Ca40_EM2220 still runs: cancel 63537295 with nat.py, then submit runs/Q2/full/d12o.sh without --after. The same resubmission is needed if a dependency fails.
-5. After item 4: correct findings, final table, ANSWER checked as a whole by nat-checker, then `done`. If Q1's densities are later than hour 120, close without item 4.
+5. After item 4: one finding for the e_dens 12 runs with one checker, final table (tools/final_table.py), the e_dens lines of ANSWER, then `done`. The whole-text check of ANSWER is done (cycle 19). If Q1's densities are later than hour 120, close without item 4.
 
 ## Run sets
 
