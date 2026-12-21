@@ -164,3 +164,10 @@
 4. **No new compute jobs.** Reason: director's directive Q2 item 1 (no sets beyond d12o, d12ca); the verdict does not need more.
 5. **d12o not yet resubmitted.** Q1's run runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12 has no rc yet (flow at s = 33.9, dE ~ 1e-11 per step at 00:10Z). NEXT is `at 2026-12-21T04:30Z` as the director asks; then PLAN item 4.
 6. **F-Q2-017 not confirmed in its first wording** (checker: all numbers reproduced; "0.02" should be 0.03, split DN2LOGO394 B5/B2 is 0.81, run attribution wrong, caveats missing: densities come from split B0 flows, split comparisons mix builds). All corrections applied; corrected, not rechecked (directive 5). The verdict is unchanged: no 40Ca case reaches 30% in T.
+
+## Cycle 19, 2026-12-21T05:07Z
+
+1. **ANSWER checked as a whole now, not after d12o** (PLAN item 5). Reason: the density was not finished, and the verdict does not rest on it. The check did not confirm the first paragraph: it left out the 16O cases in which B5 meets the charter criterion, the 16O and medium-force gains in T, the radius gain at e_small 6, and the loss with e_dens 10. Rewritten; corrected, not rechecked (director, all threads, item 5). Direction of the verdict unchanged.
+2. **Ratios in data/final_table.md come from T, not from the rounded ratio column.** 11 ratios move by 0.01; no T value changes.
+3. **d12o not resubmitted yet:** runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12 has no rc at 05:27Z. Q1 derives its end between 04:09Z and 05:34Z. NEXT is 06:00Z. Not started without the density: the job script would refuse every run.
+4. **No new compute jobs, no task cards.** Reason: director's directive Q2 item 1; the extraction and the table fix run in seconds.
