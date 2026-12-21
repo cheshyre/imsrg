@@ -1,8 +1,8 @@
-MP2 natural orbitals capture nearly the same occupation as IMSRG(2) ones for EM1.8/2.0 and are much worse for NNLOsat: at e_small 6 and emax 10 the MP2 subspace misses 1.3e-4 (16O) and 2.0e-3 (40Ca) particles of IMSRG(2) occupation for EM1.8/2.0, but 1.0e-2 and 4.8e-2 for NNLOsat, falling to 1.0e-3 and 9.6e-3 at e_small 8; the loss is in the MP2 orbitals, mostly not in their order. Confidence: established at hw 16 with IMSRG(2) as the reference (F-Q1-004 to F-Q1-008, F-Q1-010, F-Q1-011, all checked); open at e_small 10 for the hard interactions.
+MP2 natural orbitals capture nearly the same occupation as IMSRG(2) ones for EM1.8/2.0 and are much worse for NNLOsat: at e_small 6 and emax 10 the MP2 subspace misses 1.3e-4 (16O) and 2.0e-3 (40Ca) particles of IMSRG(2) occupation for EM1.8/2.0, but 1.0e-2 and 4.8e-2 for NNLOsat, falling to 1.0e-3 and 9.6e-3 at e_small 8; the loss is in the MP2 orbitals, mostly not in their order. Confidence: established at hw 16 with IMSRG(2) as the reference (F-Q1-004 to F-Q1-008, F-Q1-010, F-Q1-011, all checked); likely at e_small 10 in 16O for EM2.0/2.0, EM2.2/2.0, and DN2LOGO394 (loss at most 1.2e-4, F-Q1-013, not checked); open at e_small 10 for NNLOsat and for 40Ca with the hard interactions.
 
 **Correction, cycle 12:** answers of cycles 8 to 11 said that the code drops orbits with negative MP2 occupation first and that the NNLOsat loss stays at 2.5e-2 at e_small 8. This is withdrawn: the code orders by absolute occupation (`src/HFMBPT.cc`, `GetNaturalOrbitals`). No new ordering option is needed.
 
-Scope: HF basis, emax 8 and 10 (emax 12 for 16O and 40Ca EM1.8/2.0), hw 16 (16O at emax 8 also at hw 12 and 20, NNLOsat at hw 12 and 14). The loss is the IMSRG(2) occupation that the MP2-selected orbits miss, compared with the best subspace of the same size. It takes IMSRG(2) as the reference: for the hard interactions an error of IMSRG(2) itself is not excluded. e_small 10 is measured for EM1.8/2.0 only: 3.5e-5 (16O) and 1.7e-4 (40Ca) at emax 12.
+Scope: HF basis, emax 8 and 10 (emax 12 for 16O and 40Ca EM1.8/2.0 and for 16O EM2.0/2.0, EM2.2/2.0, DN2LOGO394), hw 16 (16O at emax 8 also at hw 12 and 20, NNLOsat at hw 12 and 14). The loss is the IMSRG(2) occupation that the MP2-selected orbits miss, compared with the best subspace of the same size. It takes IMSRG(2) as the reference: for the hard interactions an error of IMSRG(2) itself is not excluded. e_small 10 is measured at emax 12 only: EM1.8/2.0 3.5e-5 (16O) and 1.7e-4 (40Ca); 16O EM2.0/2.0 7.7e-5, EM2.2/2.0 1.2e-4, DN2LOGO394 8.6e-5 (F-Q1-013).
 
 How the difference scales:
 
@@ -17,6 +17,7 @@ How the difference scales:
 
 ## Supporting findings
 
+- F-Q1-013 (H2, H4, space; likely, not checked): 16O at emax 12 for EM2020, EM2220, DN2LOGO394, e_small 4 to 10; the NNLOsat row is missing.
 - F-Q1-012 (angles; likely; numbers checked, text corrected after the check): largest principal angle for 24 pairs at e_small 4 to 10, in the code's order.
 - F-Q1-011 (H3, H4, space; established): 40Ca EM1.8/2.0 at emax 12, e_small 4 to 10; negative MP2 occupations at emax 8, 10, 12 in five cases.
 - F-Q1-010 (H3, H4, space; established): 16O EM1.8/2.0 at emax 12, e_small 4 to 10.
@@ -34,7 +35,7 @@ How the difference scales:
 
 - F-Q1-001 (G0 + T1-T3 at e6 + GPU = CPU; established, checked 2026-12-17): replicas agree to 9 decimals in energy and 2e-15 in the OBDM; T1 deviations ~3e-9.
 
-Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities under `products/Q1/densities/`: 33 at e_dens 8 (16O B0 at hw 12 and 20 for 4 interactions and at hw 12 and 14 for NNLOsat, cycle 9; 16O/40Ca/48Ca EM1820 B0+B2, 16O B1, 16O and 40Ca B0+B2 for 4 more interactions), 14 at e_dens 10 (40Ca EM2020, EM2220 B0 on GPU, cycle 11; 40Ca NNLOsat B0 on GPU, cycle 12; 40Ca DN2LOGO394 B0 on GPU, cycle 8; 16O/40Ca/48Ca EM1820 B0+B2; 16O B0 EM2020, EM2220, NNLOsat, DN2LOGO394 on GPU; cycles 6-7), 2 at e_dens 12 (16O EM1820 B0, cycle 12; 40Ca EM1820 B0, cycle 13).
+Products: `products/Q1/ME_INVENTORY.md` final (2026-12-17, cycle 2). Densities under `products/Q1/densities/`: 33 at e_dens 8 (16O B0 at hw 12 and 20 for 4 interactions and at hw 12 and 14 for NNLOsat, cycle 9; 16O/40Ca/48Ca EM1820 B0+B2, 16O B1, 16O and 40Ca B0+B2 for 4 more interactions), 14 at e_dens 10 (40Ca EM2020, EM2220 B0 on GPU, cycle 11; 40Ca NNLOsat B0 on GPU, cycle 12; 40Ca DN2LOGO394 B0 on GPU, cycle 8; 16O/40Ca/48Ca EM1820 B0+B2; 16O B0 EM2020, EM2220, NNLOsat, DN2LOGO394 on GPU; cycles 6-7), 5 at e_dens 12 (16O EM1820 B0, cycle 12; 40Ca EM1820 B0, cycle 13; 16O EM2020, EM2220, DN2LOGO394 B0, cycle 17).
 
 ## Known so far (not a finding)
 
