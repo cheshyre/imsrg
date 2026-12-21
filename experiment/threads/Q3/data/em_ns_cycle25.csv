@@ -1,0 +1,61 @@
+kind,scheme,basis,e_small,E_IMSRG2,E_N7,dE_N7,run_dir_N7,run_dir_IMSRG2
+value,default,B1,4,-122.386818,-122.486250,-0.099432,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-m/n7-O16-B1x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-s/i2-O16-B1x10-e4
+value,default,B1,6,-126.557667,-126.680422,-0.122755,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-m/n7-O16-B1x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-s/i2-O16-B1x10-e6
+value,default,B1,8,-126.972058,-127.098753,-0.126695,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-l/n7-O16-B1x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-s/i2-O16-B1x10-e8
+value,default,B2,4,-122.318543,-122.433908,-0.115365,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-m/n7-O16-B2x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-s/i2-O16-B2x10-e4
+value,default,B2,6,-126.544652,-126.676458,-0.131806,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-m/n7-O16-B2x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-s/i2-O16-B2x10-e6
+value,default,B2,8,-126.981842,-127.115350,-0.133508,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-l/n7-O16-B2x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-s/i2-O16-B2x10-e8
+value,default,B4,4,-122.465203,-122.502937,-0.037734,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-m/n7-O16-B4x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-s/i2-O16-B4x10-e4
+value,default,B4,6,-126.598947,-126.664046,-0.065099,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-m/n7-O16-B4x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-s/i2-O16-B4x10-e6
+value,default,B4,8,-127.024930,-127.094714,-0.069784,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-l/n7-O16-B4x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-s/i2-O16-B4x10-e8
+value,default,B5,4,-122.388311,-122.488858,-0.100547,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-m/n7-O16-B5x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-s/i2-O16-B5x10-e4
+value,default,B5,6,-126.580874,-126.697483,-0.116609,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-m/n7-O16-B5x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-s/i2-O16-B5x10-e6
+value,default,B5,8,-127.039715,-127.155974,-0.116259,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p3-l/n7-O16-B5x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3n3-s/i2-O16-B5x10-e8
+value,none,B1,4,-122.673517,-122.551482,0.122035,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B1x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B1x10-e4
+value,none,B1,6,-126.972554,-126.810882,0.161672,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B1x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B1x10-e6
+value,none,B1,8,-127.419363,-127.245197,0.174166,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B1x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B1x10-e8
+value,none,B2,4,-122.608242,-122.497356,0.110886,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B2x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B2x10-e4
+value,none,B2,6,-126.961518,-126.804430,0.157088,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B2x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B2x10-e6
+value,none,B2,8,-127.430090,-127.258510,0.171580,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B2x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B2x10-e8
+value,none,B4,4,-122.740766,-122.572057,0.168709,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B4x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B4x10-e4
+value,none,B4,6,-126.977590,-126.795020,0.182570,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B4x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B4x10-e6
+value,none,B4,8,-127.435164,-127.241448,0.193716,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B4x10-e8-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B4x10-e8
+value,none,B5,4,-122.672800,-122.553477,0.119323,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B5x10-e4-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B5x10-e4
+value,none,B5,6,-126.967634,-126.824720,0.142914,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-n7-O16-B5x10-e6-t4-E12,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-em-ns/wns-i2-O16-B5x10-e6
+scheme shift dE_N7 (none-default),,B1,4,,,0.221467,,
+scheme shift dE_N7 (none-default),,B1,6,,,0.284427,,
+scheme shift dE_N7 (none-default),,B1,8,,,0.300861,,
+scheme shift dE_N7 (none-default),,B4,4,,,0.206443,,
+scheme shift dE_N7 (none-default),,B4,6,,,0.247669,,
+scheme shift dE_N7 (none-default),,B4,8,,,0.263500,,
+scheme shift dE_N7 (none-default),,B2,4,,,0.226251,,
+scheme shift dE_N7 (none-default),,B2,6,,,0.288894,,
+scheme shift dE_N7 (none-default),,B2,8,,,0.305088,,
+scheme shift dE_N7 (none-default),,B5,4,,,0.219870,,
+scheme shift dE_N7 (none-default),,B5,6,,,0.259523,,
+step,none,B1,e4->e6,,-4.259400,0.039637,,
+step,none,B1,e6->e8,,-0.434315,0.012494,,
+step,none,B4,e4->e6,,-4.222963,0.013861,,
+step,none,B4,e6->e8,,-0.446428,0.011146,,
+step,none,B2,e4->e6,,-4.307074,0.046202,,
+step,none,B2,e6->e8,,-0.454080,0.014492,,
+step,none,B5,e4->e6,,-4.271243,0.023591,,
+step,none,B5,e6->e8,,,,,
+step,default,B1,e4->e6,,-4.194172,-0.023323,,
+step,default,B1,e6->e8,,-0.418331,-0.003940,,
+step,default,B4,e4->e6,,-4.161109,-0.027365,,
+step,default,B4,e6->e8,,-0.430668,-0.004685,,
+step,default,B2,e4->e6,,-4.242550,-0.016441,,
+step,default,B2,e6->e8,,-0.438892,-0.001702,,
+step,default,B5,e4->e6,,-4.208625,-0.016062,,
+step,default,B5,e6->e8,,-0.458491,0.000350,,
+|B4|-|B1| of dE_N7 step,none | default | rule,,e4->e6,-0.025776,0.004042,NOT SEPARABLE,,
+|B4|-|B1| of dE_N7 step,none | default | rule,,e6->e8,-0.001348,0.000745,separable (rule not met),,
+|B5|-|B2| of dE_N7 step,none | default | rule,,e4->e6,-0.022611,-0.000379,separable (rule not met),,
+|B5|-|B2| of dE_N7 step,none | default | rule,,e6->e8,,-0.001352,not applicable (a number is missing),,
+E_N7(B4)-E_N7(B1),none | default | change,,4,-0.020575,-0.016687,-0.003888,,
+E_N7(B4)-E_N7(B1),none | default | change,,6,0.015862,0.016376,-0.000514,,
+E_N7(B4)-E_N7(B1),none | default | change,,8,0.003749,0.004039,-0.000290,,
+E_N7(B5)-E_N7(B2),none | default | change,,4,-0.056121,-0.054950,-0.001171,,
+E_N7(B5)-E_N7(B2),none | default | change,,6,-0.020290,-0.021025,0.000735,,
+E_N7(B5)-E_N7(B2),none | default | change,,8,,-0.040624,,,

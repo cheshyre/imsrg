@@ -185,3 +185,11 @@
 1. **Nothing evaluated as a finding, no worker cards, no checker.** Reason: the call came from the cancelled job 63537295, which cycle 20 replaced by 63590321; that job is 32 minutes into its run and has 2 of 12 runs finished (p12n/nnlosat_o16_B4 and B5_eb12_ed12_es8). T needs the 12 -> 12 runs.
 2. **No new compute jobs.** Reason: director's directive Q2 item 1.
 3. **NEXT stays `jobs`:** the end of 63590321 starts the next cycle.
+
+## Cycle 22, 2026-12-21T10:07Z
+
+1. **d12o used** (12 runs rc 0, tools/conv.py 0 flagged, density read with 0 skipped, trace 16.0000000). One finding (F-Q2-018) and one checker, because it changes the first sentence of ANSWER (range of the hybrid gain, e_big 12).
+2. **F-Q2-018 not confirmed in its first wording.** All table numbers were reproduced; one growth range was wrong (43 to 59%, not 32 to 59%), and two consequences were too strong (e_dens = e_big needed in general; nothing to gain at e_small 10). Corrections applied, not rechecked (director, all threads, item 4).
+3. **NNLOsat 12 -> 10 is listed as a formal pass of the charter criterion**, with the note that B2 passes as well and that it fails against e 14. Reason: leaving it out would make the table incomplete; the density does not cause it.
+4. **No new compute jobs, no task cards.** Reason: director's directive Q2 (only d12ca is left); the extraction runs in seconds. An unsplit 16O run at e_big 12 would be the next test; the verdict does not need it.
+5. **NEXT = jobs.** d12ca ends at the latest about 4 h after it starts, before the closing time 12-22T18Z if the queue wait is short.
