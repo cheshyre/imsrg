@@ -105,3 +105,12 @@
 74. **F-Q5-009 was corrected after the check.** The EM1.8/2.0 claim is limited to what ran, the 0.44 of cycle 9 is withdrawn (32 against 16 threads), and no EM1.8/2.0 saving in node-hours is claimed. No second check.
 75. The lead read the two sets with existing scripts and wrote one generator; no task cards (as decision 43).
 76. The queue holds about 9 h of work, not 48 h: no other set would change the recipe (as decision 67).
+
+## Cycle 11, 2026-12-21
+
+77. The steering item for Q5 (cheapd, then cheapb) is already carried out: both COMPLETED. Nothing is submitted twice.
+78. The recipe is split by what limits e_small (director's directive 2) with the numbers of Q3's cycle 22 ANSWER; to be updated when Q3 closes.
+79. The cost table now uses the B3 runs themselves (time.txt of runs/Q4), not B2 as a stand-in.
+80. F-Q5-008 went to a checker because it carries the verdict on NNLOsat. Numbers confirmed, wording corrected (the statement on the pure form was wrong). Corrected, not rechecked.
+81. No new compute set: b6 is the last open test. The rule of 48 hours of queued work is not met, on purpose (as decision 59).
+82. No task cards: the work was one table script per set and text (as decision 43).
