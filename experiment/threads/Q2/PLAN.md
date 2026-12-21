@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T holds at e_big 12 with e_dens 12. Only 40Ca NNLOsat at e_big 12 with e_dens 12 is open: d12ca waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
+Cycle 23 (hour 103): no new result. Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T holds at e_big 12 with e_dens 12. Only 40Ca NNLOsat at e_big 12 with e_dens 12 is open: d12ca waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
 
 ## Hypotheses under test
 
@@ -30,6 +30,7 @@ Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T h
 4. d12o: done (F-Q2-018). Expected B4/B1 0.60, 0.44 and B5/B2 0.64, 0.75 at e_small 6 and 8; found 0.52, 0.48 and 0.60, 0.79.
 5. d12ca (63537296, after 63517552, limit 4 h): 40Ca, expected as at e_big 10: B4/B1 0.85, 0.73, B5/B2 0.86, 0.77 at 6 and 8, and the loss of B5 at 10 (3.5 with e_dens 10) gone.
    - Before use: `python3 tools/phase.py <Ca40 IMSRG OBDM> <runs/Q1/mp2e12/Ca40_NNLOsat_MP2_e12 MP2 OBDM>` must show not_identity=0. If 63517552 hits its limit, look for an OBDM file without rc 0 (Q1's decision 103); the script d12ca.sh refuses such a density.
+   - Partners at e_big 12 (B1, B2, B3) are in data/final_table.md; only B4, B5, BF are missing. Run time about 2.5 h (derived from the e_dens 10 runs).
    - Then item 0, tools/final_table.py, the 40Ca rows into F-Q2-018 or a new finding, one check, ANSWER, `done`.
 6. Close by 2026-12-22T18Z with or without d12ca (director, Q2 item 2). Without it: move 40Ca to "not finished" in ANSWER, then `done`.
 
