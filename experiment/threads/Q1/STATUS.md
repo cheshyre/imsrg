@@ -1,3 +1,4 @@
+Cycle 19, 2026-12-21T07:07Z: started
 On track, waiting for jobs: 16O NNLOsat at e_dens 12 (Q2 waits for it) is still running, new expected end 2026-12-21T06:49Z (derived; the estimate of cycle 17, 05:34Z at the latest, was too early).
 
 Cycle 18, 2026-12-21T06:10Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for NNLOsat.
