@@ -6,7 +6,7 @@ Which natural-orbital construction (B1 pure NAT, B2 2024 hybrid HF+NAT, B3 froze
 
 ## Where we are
 
-Cycle 15: b45c is in and read (F-Q4-020). H1 to H5 have verdicts, B3 is the basis to carry, the final answer is checked. No job is open.
+Cycle 16: the final answer is corrected for the splitting of Omega (F-Q4-021). H1 to H5 have verdicts and B3 is the basis to carry. No job is open.
 
 ## Hypotheses under test
 
