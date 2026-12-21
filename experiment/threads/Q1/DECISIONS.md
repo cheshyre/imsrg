@@ -172,3 +172,9 @@
 113. **New expected ends (derived), replacing 102 for 40Ca:** EM2020 took 7.04 s from the end of its flow to the end of the run, per commutator at emax 10 (131257 s, 18652). With the same rate: EM2220 19:35Z, DN2LOGO394 20:29Z, NNLOsat 12-22T01:54Z. For NNLOsat this assumes that 128 threads run at the speed of 64, as seen in 16O (decision 103).
 114. **Card Q1-18-B gets a step for the best choice of the MP2 orbits.** Reason: the worker did not compute it for EM2020, and in 16O NNLOsat it separates the ordering from the orbitals.
 115. **NEXT = jobs, no waiting for EM2220, no new jobs** (directive Q1.1). Reason: each job end starts a cycle.
+
+## Cycle 22, 2026-12-21T20:07Z
+
+116. **40Ca EM2220 at emax 12 is added to F-Q1-014, still 'likely' and without a checker.** Reason: as in decision 112, one check when the NNLOsat row is in or the study closes.
+117. **The lead checked the orbit signs of the EM2220 pair before using its loss.** Reason: the worker reported 5 blocks where a sign flip fits better, and a flipped HF orbit would fake a loss. The HF coefficients show no flip (`tools/hf_sign_check.py`), so the numbers stand. The check is now step 5 of card Q1-18-B.
+118. **NEXT = jobs, no waiting for DN2LOGO394 (expected 20:29Z, derived in decision 113), no new jobs** (directive Q1.1). Reason: the end of its job starts a cycle. EM2220 ended at 19:32Z against 19:35Z predicted, so the estimates for the other two are kept.
