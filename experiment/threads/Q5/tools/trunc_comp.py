@@ -27,7 +27,7 @@ def cands(v, n, es, ed, it):
         return c
     if v in ("T4", "T5", "T5f"):  # trunc (EM1.8/2.0) and trunch (NNLOsat)
         b = {"T4": "B4", "T5": "B5h", "T5f": "B5f"}[v]
-        return [f"{R5}trunc/{s}_{v.replace('T', 'B')}_eb14_tb{ed}_es{es}", f"{R5}trunch/{s}_{b}_eb14_tb{ed}_es{es}"]
+        return [f"{R5}trunc/{s}_{v.replace('T', 'B')}_eb14_tb{ed}_es{es}", f"{R5}trunch/{s}_{b}_eb14_tb{ed}_es{es}", f"{R5}tb10/{s}_{b}_eb14_tb{ed}_es{es}"]
     return [f"{R5}comp/{s}_{v}_eb14_ed{ed}_es{es}"]
 
 def toks(d): return {k: v for k, v in (t.split("=", 1) for t in open(d + "/args.txt").read().split() if "=" in t) if k not in OWN}

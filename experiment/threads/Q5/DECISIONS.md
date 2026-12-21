@@ -96,3 +96,12 @@
 68. onerun is not written as a finding yet: its 40Ca NNLOsat partners in trunch are still running, and the finding should be checked once, complete. Same for trunch at e_dens 10 (F-Q5-008).
 69. The cheapb results go into F-Q5-004 as a new section, sent to a checker this cycle. eta_criterion 1e-2 shifts 40Ca at e_small 6 by -11.8 keV at e_big 14; it stays rejected.
 70. The checker confirmed the cheapb section of F-Q5-004 (all numbers) with three wording points, applied: the build difference of the B4 e_dens 8 partners is stated; only the two e_dens 10 omega_norm_max 1.0 runs test truncation; e_small 6 is not run. No new EM1.8/2.0 run for omega_norm_max 1.0 at e_small 6: b6 holds NNLOsat B5h_w1 at e_small 6 against the trunch default-density partners, the harder interaction, at no extra cost. No second check.
+
+## Cycle 10, 2026-12-21
+
+71. The steering item for Q5 (cheapd, then cheapb) is already carried out: both COMPLETED. Nothing is submitted twice.
+72. **tb10 is submitted (63573531, regular, 4.5 h, 4.5 CPU node-hours, 8 readers).** Six give NNLOsat at e_small 10 with the trunch densities, so that F-Q5-008 can state the truncation error inside one basis, as the director's directive 2 asks. Two fill the node: the frozen form from the truncated-basis density for EM1.8/2.0 in 40Ca and 48Ca, because recipe step 5 warns against the frozen form with an HF-basis density (up to 338 keV above the hybrid) and this was never tested for the density the recipe names. Time limit: longest partner 88 min, two rounds, times 1.5.
+73. F-Q5-008 is written now and checked once, after tb10. F-Q5-009 was checked this cycle.
+74. **F-Q5-009 was corrected after the check.** The EM1.8/2.0 claim is limited to what ran, the 0.44 of cycle 9 is withdrawn (32 against 16 threads), and no EM1.8/2.0 saving in node-hours is claimed. No second check.
+75. The lead read the two sets with existing scripts and wrote one generator; no task cards (as decision 43).
+76. The queue holds about 9 h of work, not 48 h: no other set would change the recipe (as decision 67).

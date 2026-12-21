@@ -39,7 +39,7 @@ with open(D + "/onerun.csv", "w", newline="") as f: w = csv.DictWriter(f, out[0]
 K = ("reader", "E", "E_partner", "dE_keV", "dRch_1e4fm", "gate", "cause", "args_diff")
 s = f"# onerun: readers with density+matrix from one run (w1) minus default partners (es8, eb14, tb10)\n\nEnergies measured, differences derived (keV; dRch 1e-4 fm). Rows: {len(out)}. Gate = density gate (w1/partner).\n\n| " + " | ".join(K) + " |\n" + "|---" * len(K) + "|\n"
 s += "".join("| " + " | ".join(str(r[k]) for k in K) + " |\n" for r in out)
-s += "\n## Cost of the densities (wall_s from time.txt Elapsed; steps = flow lines with >=15 columns)\n\n| density | wall_s w1 | steps w1 | wall_s default | steps default | ratio wall | ratio steps | default dir |\n|---|---|---|---|---|---|---|---|\n"
+s += "\n## Cost of the densities (wall_s from time.txt Elapsed; steps = flow lines with >=15 columns)\n\nThe two em1820 default densities ran with 16 threads (runs/Q1/d10), the w1 ones with 32: their wall ratios are not at equal layout (F-Q5-009).\n\n| density | wall_s w1 | steps w1 | wall_s default | steps default | ratio wall | ratio steps | default dir |\n|---|---|---|---|---|---|---|---|\n"
 for d in sorted(glob.glob(O + "/d_*_w1")):
     nm = os.path.basename(d)[:-3]; it, n = nm.split("_")[1:3]
     if it == "nnlosat": p = f"{W}/runs/Q5/trunch/{nm}"
