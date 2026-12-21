@@ -1,3 +1,4 @@
+Cycle 16, 2026-12-21T08:07Z: started.
 Done: H1 to H5 have verdicts and frozen MP2 natural orbitals (B3, density in the full e_big space) are the basis to carry into Q3 and Q5; ANSWER.md is final and nothing is running.
 
 Cycle 15, 2026-12-20, closed. Done criteria met: 2 of 2.
