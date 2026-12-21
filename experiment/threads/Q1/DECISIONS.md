@@ -165,3 +165,10 @@
 
 110. **No workers, no new jobs, and no early checks in this cycle.** This is the 8-hour call, not a finished job. All four 40Ca runs are still computing the density (flows ended, out.txt at "504 operator transformations"; no rc file). The cards Q1-18-A and Q1-18-B are ready, 16O is complete, and the final ANSWER is checked once, with the 40Ca rows in it.
 111. **NEXT = jobs.** Each job ends with its 40Ca run, and a cut of 63517552 at its limit (12-22T05:34Z) also starts a cycle.
+
+## Cycle 21, 2026-12-21T19:07Z
+
+112. **40Ca EM2020 at emax 12 is written up now as F-Q1-014, 'likely', without a checker.** Reason: as with F-Q1-013, the finding gets one check, when the NNLOsat row is in or the study closes; NNLOsat carries the verdict.
+113. **New expected ends (derived), replacing 102 for 40Ca:** EM2020 took 7.04 s from the end of its flow to the end of the run, per commutator at emax 10 (131257 s, 18652). With the same rate: EM2220 19:35Z, DN2LOGO394 20:29Z, NNLOsat 12-22T01:54Z. For NNLOsat this assumes that 128 threads run at the speed of 64, as seen in 16O (decision 103).
+114. **Card Q1-18-B gets a step for the best choice of the MP2 orbits.** Reason: the worker did not compute it for EM2020, and in 16O NNLOsat it separates the ordering from the orbitals.
+115. **NEXT = jobs, no waiting for EM2220, no new jobs** (directive Q1.1). Reason: each job end starts a cycle.
