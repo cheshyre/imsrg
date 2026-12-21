@@ -131,3 +131,7 @@
 - cycle 24. NEXT = jobs, cycle closed early. Reason: all finished runs are read.
 - cycle 25. The three new sets of the director's directive (cycle 7) are submitted in one cycle: q3-eb14 (16 h), q3-nnlo-89 (48 h), q3-ca-69 (24 h, holds both the (6,9) runs and the unsplit B3 runs), 88 node-hours, below the 94 allowed. Reason: (6,9) at e6/e8 is about 3.7 times (4,9) (measured 16O), so 40Ca needs about 48 slot-hours plus about 8 for unsplit B3, 14 h on one node, x 1.7.
 - cycle 25. B2 is left out of q3-nnlo-89, as the directive asks. Reason: one node has four slots; B3 and B2 share the reference.
+- cycle 25. q3-e4nn: B2 and B3 are not rerun although they stopped at ||eta|| = 1.003e-3 and 1.001e-3. Reason: B1 - B2 is flat to 0.003 keV over the last 2 units of s; decided before in cycle 24.
+- cycle 25. F-Q3-022 is not sent to a checker and stays "likely". Reason: the director reserves checks for findings that carry a verdict (directive 4), and this one does not bear on the charter's criterion.
+- cycle 25. Hour 132 is 2026-12-23T01Z, as the director corrected; older lines of this file and of PLAN.md that give 2026-12-22T13Z are wrong.
+- cycle 25. NEXT = jobs, cycle closed early. Reason: all finished runs are read, and the open questions wait for running or pending jobs.
