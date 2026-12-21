@@ -1,6 +1,6 @@
 # Recipe (cycle 12 of Q5; one row waits for Q3)
 
-Recommendation, likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small. No IMSRG(2) density is needed for EM1.8/2.0, and for NNLOsat it gains less than the next step in e_small. Iterating the density does not help. Exception, provisional: IMSRG(3) limited to e_small 6 or 8 for NNLOsat in 40Ca (table below).
+Recommendation, likely: one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, and extra cost goes into e_small. No IMSRG(2) density is needed for EM1.8/2.0, and for NNLOsat it gains less than the next step in e_small. Iterating the density does not help where it was tested (step 7). Exception, provisional: IMSRG(3) limited to e_small 6 or 8 for NNLOsat in 40Ca (table below).
 
 ## Which recipe for which e_small
 
@@ -25,7 +25,7 @@ The State column uses the status in the thread named under Evidence. Costs are n
 | 4. Solver settings of the density | `omega_norm_max=1.0`: 42 to 50% fewer commutators at e_dens 8 and 10, energies in the truncated space unchanged within 3.3 keV. Default eta_criterion: 1e-2 saves at most 7% and shifts NNLOsat energies by up to 146 keV. Not without splitting: up to 33 keV in 40Ca | likely (energies at e_big 8; at e_big 14 for EM1.8/2.0, B5, e_small 8: within 0.4 keV, cheapb; eta_criterion 1e-2 there: -11.8 keV in 40Ca at e_small 6) | F-Q5-001, F-Q5-004 |
 | 5. Orbitals | frozen (B3): HF reference kept, particle space from the density | likely, for all interactions with the MP2 density: within 29 keV of B2 for EM1.8/2.0 (e_big 14, e_small 6 to 12); for hard interactions 0.02 to 5.3 MeV below B2 at e_small 6 and 8 and within 27 keV of it at e_small 12. With an IMSRG(2) density the frozen form needs the density from step 3b: at e_small 8 with EM1.8/2.0 it lies 2 (40Ca) and 4 keV (48Ca) above the hybrid, against 100 and 338 keV with the density from the HF basis at e_dens 10 | Q4 ANSWER, F-Q4-008, F-Q4-017, F-Q4-018, D-001, F-Q5-008 |
 | 6. Truncation | order by absolute occupation, not by energy | shown (16O, 40Ca) | F-Q4-001 |
-| 7. Iterating the density | not used, one pass | likely: for NNLOsat (16O, 40Ca, hybrid form, e_dens 10) a second pass shifts the energies at e_small 6 and 8 by +15 to +74 keV, at most 0.6% of the step 6 -> 8 (limit 5%), for 0.83 (16O) and 1.39 (40Ca) CPU node-hours more. At fixed e_dens a pass only changes the order and mixing inside the space of the first one; iteration at a larger e_dens, in the frozen form, or for EM1.8/2.0 is not tested | F-Q5-010, F-Q5-006 |
+| 7. Iterating the density | not used, one pass | likely: for NNLOsat (16O, 40Ca, hybrid form, e_dens 10) a second pass shifts the energies at e_small 6 and 8 by +15 to +74 keV, at most 0.6% of the step 6 -> 8 (limit 5%; against the smaller step 8 -> 10 it is 4.6% in 16O and 0.8% in 40Ca at e_small 8), for 0.83 (16O) and 1.39 (40Ca) CPU node-hours more. At fixed e_dens a pass only changes the order and mixing inside the space of the first one; iteration at a larger e_dens, in the frozen form, or for EM1.8/2.0 is not tested | F-Q5-010, F-Q5-006 |
 
 ## Cost (hw 16, e_big 14)
 
@@ -88,5 +88,5 @@ Only if the density route is kept:
 - **Avoid one transformation per matrix element.** The present code transforms 190, 322, or 504 operators (e_dens 8, 10, 12) through every Magnus operator. The expectation value is linear in the operator, so applying the adjoint of the truncated commutator chain once should give all elements for roughly the cost of one transformation. This is an idea, not tested.
 - Allow fewer Magnus operators for the density (`omega_norm_max=1.0`): 42 to 50% fewer commutators at e_dens 8 and 10 (F-Q5-004). Use such a density for the basis only, not its energy.
 - Stop with an error code when the trace check of a density fails: build e8c2cef ended with rc 0 and no energy (F-Q5-004).
-- No iteration loop: one pass is enough (F-Q5-010).
+- An iteration loop has no support in the data: one pass is enough at e_dens 10 in the hybrid form (NNLOsat, 16O, 40Ca; F-Q5-010).
 - Do not let the density space limit the orbital space: 40Ca loses about 0.1 MeV at e_dens 10 against 12 (F-Q5-003).

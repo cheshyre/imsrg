@@ -123,3 +123,4 @@
 86. No new compute set and no queued work: every step of the recipe has its test. This departs from the 48 hours rule on purpose (as decision 59).
 87. No task cards: one existing script and text (as decision 43). F-Q5-010 went to a checker because it carries a verdict.
 88. `done` is not written yet, because Q3's verdict can still change one row of the recipe. NEXT is a fixed time after hour 132.
+89. F-Q5-010 was confirmed; its four wording points were applied (scope of the consequence, step 8 -> 10 as a second yardstick, charged cost, r^2 gate). No second check. The 4.6% in 16O does not reopen the question: the director's criterion is the step 6 -> 8, and the shift is 15 keV.
