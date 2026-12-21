@@ -1,3 +1,5 @@
+Cycle 21, 2026-12-21T19:07Z: started (40Ca EM2020 at emax 12 finished).
+
 Waiting for jobs, on track: the four 40Ca densities with hard interactions at emax 12 are still running; the next milestone is reading them, then the final ANSWER.
 
 Cycle 20, 2026-12-21T16:10Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca with the hard interactions.
