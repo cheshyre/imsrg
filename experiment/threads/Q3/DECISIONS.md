@@ -129,3 +129,5 @@
 - cycle 24. q3-e4nn is not rerun if it hits its 3 h limit. Reason: the test has used most of the director's 10 node-hours, and B1 - B2 moves slowly at the end of the flow (-29.2 keV at s = 8, -28.7 at s = 8.44), so an equal-s reading is enough. The rule is applied to that value as it stands: 27 to 68 keV is "undecided".
 - cycle 24. No new compute. Reason: eight jobs run, the last until 2026-12-23T00:18Z (q3-nnlo-612), so the 48 h queue is nearly covered, and every open question waits for them.
 - cycle 24. NEXT = jobs, cycle closed early. Reason: all finished runs are read.
+- cycle 25. The three new sets of the director's directive (cycle 7) are submitted in one cycle: q3-eb14 (16 h), q3-nnlo-89 (48 h), q3-ca-69 (24 h, holds both the (6,9) runs and the unsplit B3 runs), 88 node-hours, below the 94 allowed. Reason: (6,9) at e6/e8 is about 3.7 times (4,9) (measured 16O), so 40Ca needs about 48 slot-hours plus about 8 for unsplit B3, 14 h on one node, x 1.7.
+- cycle 25. B2 is left out of q3-nnlo-89, as the directive asks. Reason: one node has four slots; B3 and B2 share the reference.
