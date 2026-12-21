@@ -1,3 +1,5 @@
+Cycle 10, 2026-12-21T02:07Z, started.
+
 On track, waiting for jobs: the recipe stays frozen MP2 orbitals (B3) with extra cost in e_small; where an IMSRG(2) density is wanted, it now runs in one job (truncated MP2 basis, e_dens 10, omega_norm_max 1.0, matrix from the same run) at 0.44 to 0.59 of the default wall time, readers within 6 keV (likely; NNLOsat 40Ca and one iteration B6 are running).
 
 Cycle 9, 2026-12-21T00:07Z to about 00:50Z, closed. Done criteria met: 0 of 2 (recipe steps 3b for NNLOsat 40Ca, 4, and 7 (B6) open).
