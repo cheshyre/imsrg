@@ -84,3 +84,12 @@ Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
 5. **Q2's criterion is reported as "met formally by B5 in 16O at e_small 8 and 10".** My report of cycle 6 said it passes only for EM1.8/2.0 at 12 -> 8. Q2's check of its whole answer found more cases; the direction of the verdict does not change.
 6. **HANDOVER.md started** from Q5's recipe.md and the finding files.
 7. **No budget move, no CONFIG_OVERRIDES, no activation.** Q3 stays below 750 of 1300.
+
+## Cycle 8, 2026-12-21T22:07Z (run hour 105)
+
+1. **All milestones up to hour 105 are met; no scope cut.** Next: hour 120 (Q1 closes, Q4 done, Q5 active), hour 132 (Q2 verdict, Q3 EM1.8/2.0 verdict). Q1's 40Ca NNLOsat density (63517552) is still running, limit 12-22T05:34Z; the cycle-7 rule (no rerun) stands.
+2. **The D-003 route test from e_small 6 to 10 in 40Ca is read by the director, not left to Q3's next cycle.** Reason: Q3 is held by the driver's cap of 6 cycles per UTC day until 00Z, the runs (q3-nnlo-e10) are finished, and the test decides a recipe row of Q5. B3 misses the direct run by 0.146 MeV from e6 (0.046 from e8), below the 0.3 MeV fixed in cycle 7. Written as an addendum to D-003 and sent to a nat-checker, because it turns a candidate into a recommendation.
+3. **Q5 may write the route as a recommendation with its limits** ((4,9), default splitting, e_big 10, energies), withdrawn to "candidate" if (6,9), unsplit B3 or e_big 14 give a miss above 0.3 MeV. Reason: the rule fixed in cycle 7 before the e_small 10 data existed.
+4. **Cycle cap noted, not changed.** Q1, Q2, Q3 used their 6 cycles on 2026-12-21; config.json is not mine to change, and CONFIG_OVERRIDES covers only qos and budget. Directive: read several jobs per cycle and keep one in reserve on 12-22, the day before Q3's verdict.
+5. **N7 offset at e_small 10 in 40Ca (B5 - B2 +0.239 MeV against +0.045 in IMSRG(2)) goes to the open risks, no run.** Reason: it bears on the size of pure/hybrid differences in N7, not on the charter criterion, and every Q3 node is busy until 12-23.
+6. **No budget move, no activation, no CONFIG_OVERRIDES.** CPU 1203 of 3200 node-hours, GPU 15 of 15000 (nat.py jobs); Q3 730 of 1300 booked with all its sets in.
