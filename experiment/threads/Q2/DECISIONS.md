@@ -193,3 +193,10 @@
 3. **NNLOsat 12 -> 10 is listed as a formal pass of the charter criterion**, with the note that B2 passes as well and that it fails against e 14. Reason: leaving it out would make the table incomplete; the density does not cause it.
 4. **No new compute jobs, no task cards.** Reason: director's directive Q2 (only d12ca is left); the extraction runs in seconds. An unsplit 16O run at e_big 12 would be the next test; the verdict does not need it.
 5. **NEXT = jobs.** d12ca ends at the latest about 4 h after it starts, before the closing time 12-22T18Z if the queue wait is short.
+
+## Cycle 23, 2026-12-21T20:07Z
+
+1. **Nothing evaluated, no cards, no checker, no new jobs.** Reason: no Q2 job finished since cycle 22; d12ca (63537296) is pending on Q1's 63517552, and the director limits Q2 to this job.
+2. **The queue holds less than 48 h of work, on purpose.** Reason: the thread closes by 2026-12-22T18Z (director, Q2 item 2).
+3. **d12ca stays as submitted (8 runs at a time, limit 4 h).** Measured: the 40Ca NNLOsat runs at e_big 12 with e_dens 10 took 2:19 to 2:26 h (12 -> 12), 57 to 58 min (-> 10), 38 min (-> 8), 35 min (-> 6), and at most 61 GB each. Derived: about 2.5 h for the 12 runs.
+4. **NEXT = jobs.** If the driver calls after 8 hours (about 04Z) and d12ca has not finished, close at once with `jobs` again.
