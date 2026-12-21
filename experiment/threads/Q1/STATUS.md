@@ -1,3 +1,4 @@
+Cycle 22, 2026-12-21T20:07Z: started.
 Waiting for jobs, on track: 40Ca EM2.0/2.0 at emax 12 is done, MP2 orbitals lose 2.9e-4 particles there at e_small 10 (likely, not checked); three 40Ca densities are still running.
 
 Cycle 21, closed 2026-12-21T19:09Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca EM2220, DN2LOGO394, NNLOsat.
