@@ -1,0 +1,8 @@
+basis,scheme,E_IMSRG2,E_N7_4_12,E_N7_6_9,dE_N7_4_12,dE_N7_6_9,step_4_12_to_6_9,run_dirs
+B2x8,default (0.25),-126.382408,-126.521099,-126.269064,-0.138691,0.113344,0.252035,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p-s/tri-O16-B2x8-e6 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p2-m/n7-O16-B2x8-e6-t4-E12 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p2-l/n7-O16-B2x8-e6-t6-E9
+B2x8,no splitting (wns-),-126.806398,-126.649259,-126.340621,0.157139,0.465777,0.308638,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-i2/wns-i2-O16-B2x8-e6 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl2-n7/wns-n7-O16-B2x8-e6-t4-E12 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl2-n7/wns-n7-O16-B2x8-e6-t6-E9
+B5x8,default (0.25),-126.418059,-126.542875,-126.303307,-0.124816,0.114752,0.239568,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p-s/tri-O16-B5x8-e6 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p2-m/n7-O16-B5x8-e6-t4-E12 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-l3p2-l/n7-O16-B5x8-e6-t6-E9
+B5x8,no splitting (wns-),-126.811106,-126.670165,-126.378073,0.140941,0.433033,0.292092,/pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl-i2/wns-i2-O16-B5x8-e6 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl2-n7/wns-n7-O16-B5x8-e6-t4-E12 ; /pscratch/sd/h/heinzm/nat-study/runs/Q3/q3-spl2-n7/wns-n7-O16-B5x8-e6-t6-E9
+B5x8 - B2x8,default (0.25),,,,,,-0.012467,derived from the rows above
+B5x8 - B2x8,no splitting (wns-),,,,,,-0.016546,derived from the rows above
+change of (B5-B2) no-split minus default,,,,,,,-0.004079,derived
