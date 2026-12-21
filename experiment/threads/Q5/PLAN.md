@@ -23,7 +23,7 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 1. trunch 40Ca at tb10 (6 readers left): rerun `tools/trunc_comp.py`; read steps 6 -> 8 of T4, T5, T5f against B1, B2, B3 in 16O and 40Ca (16O read in cycle 9: T5f 72 keV below B3 at e_small 8). Write F-Q5-008, checker. If T5f gains less than the step of B3 from 8 to 10, the recipe stays.
 2. onerun: rerun `tools/onerun_table.py` when the trunch 40Ca partners have rc. Write F-Q5-009 (one-run density route: matrix gate, readers within X keV, cost 0.44 to 0.59), checker. Then the cost row of the density route in recipe.md.
 3. b6 (63568983): gate of the two d2 densities (`tools/check_c.py` with their own C.mat and OBDM, against R2_p1, R2_n1 of their out.txt); then B6h - B5h_w1 at e_small 6 and 8 against 5% of the step B5h_w1 6 -> 8 (16O, 40Ca). Write F-Q5-010, checker; recipe step 7.
-4. F-Q5-004 cheapb section: apply the checker's result (started cycle 9).
+4. b6 partners B5h_w1 at e_small 6 against trunch B5h tb10 es6 (default density): the e_small 6 test of omega_norm_max 1.0 that F-Q5-004 lacks; add it there.
 5. Final recipe.md and ANSWER.md by hour 204; `done` by hour 216.
 
 ## Run sets
