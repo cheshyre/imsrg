@@ -26,7 +26,7 @@ Can the code write the MP2 one-body density, read a density back and build pure 
 0. (done, cycle 15) tset and the gate passed; final ANSWER.md and `done` (directive D1.1). D1 runs again only on a request or a directive.
 
 1. (done) mset: F-D1-011. 2. (done) BUILD = 43f9269.
-3. When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12. Q4's hard10 (*_stk) is a second test of the setting.
+3. (done, cycle 16: equal at all 98 steps, addendum of F-D1-008) When Q2/d12ca48 ends, compare with runs/Q4/ref12/em1820_ca48_B0_e12 (tools/repeat_pairs.py), a GPU check at emax 12. Q4's hard10 (*_stk) is a second test of the setting.
 4. GPU build: done. The offload does not support truncated natural-orbital spaces (F-D1-007); nothing more to do.
 5. Then requests of Q2, Q3, Q4; item 6 (several truncations per run) only if Q2, Q3, or Q5 asks for it (directive D1.2); triples last (steering).
 
