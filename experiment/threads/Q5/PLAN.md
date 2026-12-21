@@ -6,7 +6,7 @@ How large must the density space be, is one pass enough, and what must the new p
 
 ## Where we are
 
-Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working recipe for all interactions. Where an IMSRG(2) density is wanted: compute it in the truncated MP2 basis at e_dens 10 (F-Q5-006) with omega_norm_max 1.0 (F-Q5-004). The composite density is dropped for its cost (F-Q5-007). The pieces work together in one run (F-Q5-009). For NNLOsat the truncated-basis density gains less than a larger e_small (F-Q5-008). Open: its truncation error at e_small 10 (tb10), and whether one pass is enough (b6, director's directive 3).
+Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working recipe for all interactions. Where an IMSRG(2) density is wanted: compute it in the truncated MP2 basis at e_dens 10 (F-Q5-006) with omega_norm_max 1.0 (F-Q5-004). The composite density is dropped for its cost (F-Q5-007). The pieces work together in one run (F-Q5-009). For NNLOsat the truncated-basis density gains less than a larger e_small (F-Q5-008). At e_small 10 the same holds (tb10). Open: whether one pass is enough (b6, director's directive 3).
 
 ## Hypotheses under test
 
@@ -20,10 +20,9 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 
 ## Next cycles
 
-1. b6 (63568983): gate of the two d2 densities (`tools/check_c.py` with their own C.mat and OBDM, against R2_p1, R2_n1 of their out.txt); then B6h - B5h_w1 at e_small 6 (partners in b6) and 8 (partners in onerun) against 5% of the step B5h_w1 6 -> 8 (16O, 40Ca). Write F-Q5-010, checker; recipe step 7.
-2. tb10 (63573531): rerun `tools/trunc_comp.py` (it reads tb10 already). F-Q5-008: error from e_small 8 to 10 inside T4, T5, T5f against B1, B2, B3, and the offset T5 - B2 at e_small 10 (same space); then one checker. EM1.8/2.0: T5f - T5 and T5f - B3 in 40Ca, 48Ca at e_small 8, against +66 and +340 keV for B5f - B3 with the HF-basis density (recipe step 5).
-3. Split the recipe by what limits e_small (director's directive 2), with the final numbers of Q3's ANSWER; add the full cost table per nucleus.
-4. Final recipe.md and ANSWER.md; `done` by hour 216. No further sets are planned.
+1. b6 (63568983), when the job has ended: `tools/check_c.py` for the 40Ca d2 density (its C.mat, its OBDM, 14) against R2_p1, R2_n1 of its out.txt (16O passed in cycle 11, 1e-9 fm^2); then `python3 tools/b6_table.py` (data/b6.md, share of the step 6 -> 8 against 5%). Write F-Q5-010, checker; recipe step 7, ANSWER.
+2. Update the first table of the recipe with Q3's final ANSWER (NNLOsat without splitting, 40Ca).
+3. Final recipe.md and ANSWER.md; `done` by hour 216. No further sets are planned.
 
 ## Run sets
 
@@ -38,8 +37,8 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 | trunch 63537312 | NNLOsat: 2 matrix writers, 2 densities B2 14 -> 10, 18 readers (B4, B5h, B5f), 16O and 40Ca | 22 | regular, 4 x 32 threads, 15 h | 15 cpu | done, read (F-Q5-008) |
 | comp 63517842 | composite density, pure, hybrid, frozen | 42 | regular, 4 x 32 threads, 14 h | 14 cpu | done, read (F-Q5-007) |
 | onerun 63546949 | cheapest density route in one run: B2 14 -> 10, omega_norm_max 1.0, write_omega; 40Ca, 48Ca EM1.8/2.0, 16O, 40Ca NNLOsat; readers at e_small 8 | 12 | regular, 4 x 32 threads, 10 h | 10 cpu | done, read (F-Q5-009) |
-| b6 63568983 | one iteration: 2 densities in the pass-1 hybrid basis (onerun), 4 B6h readers at e_small 6, 8, 2 B5h_w1 partners at e_small 6; NNLOsat 16O, 40Ca | 8 | regular, 4 x 32 threads, 10.5 h | 10.5 cpu | running; both e_small 6 partners read |
-| tb10 63573531 | NNLOsat readers of the trunch densities at e_small 10 (pure, hybrid, frozen; 16O, 40Ca); EM1.8/2.0 frozen form from the truncated-basis density, 40Ca, 48Ca, e_small 8 | 8 | regular, 4 x 32 threads, 4.5 h | 4.5 cpu | queued |
+| b6 63568983 | one iteration: 2 densities in the pass-1 hybrid basis (onerun), 4 B6h readers at e_small 6, 8, 2 B5h_w1 partners at e_small 6; NNLOsat 16O, 40Ca | 8 | regular, 4 x 32 threads, 10.5 h | 10.5 cpu | running; 16O density gate passed, 16O at e_small 6 read (+16 keV, 0.6% of the step) |
+| tb10 63573531 | NNLOsat readers of the trunch densities at e_small 10 (pure, hybrid, frozen; 16O, 40Ca); EM1.8/2.0 frozen form from the truncated-basis density, 40Ca, 48Ca, e_small 8 | 8 | regular, 4 x 32 threads, 4.5 h | 4.5 cpu | done, read (F-Q5-008) |
 | compca | composite density in 40Ca, e_small 6, 8 | 28 | regular, 4 x 32 threads, 12 h | 12 cpu | dropped (F-Q5-007) |
 
 ## Stop rule
