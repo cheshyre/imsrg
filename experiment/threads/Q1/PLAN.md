@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 20: no run finished since cycle 19. 16O is complete up to emax 12 for all five interactions (F-Q1-013, established). EM1.8/2.0 is complete for 16O and 40Ca (F-Q1-010, F-Q1-011). Open: the four 40Ca runs with hard interactions at emax 12 (EM2020, EM2220, DN2LOGO394 expected 12-21T18Z to 23Z; NNLOsat 12-22T01Z to 05Z, limit 05:34Z; derived in cycle 18).
+Cycle 21: 40Ca EM2020 at emax 12 is done and published (F-Q1-014, likely). 16O is complete up to emax 12 for all five interactions (F-Q1-013, established). EM1.8/2.0 is complete for 16O and 40Ca (F-Q1-010, F-Q1-011). Open: three 40Ca runs at emax 12, expected at 12-21T19:35Z (EM2220), 20:30Z (DN2LOGO394), and 12-22T01:55Z (NNLOsat, limit 05:34Z), derived in cycle 21 from the time of EM2020.
 
 ## Hypotheses under test
 
@@ -14,13 +14,13 @@ Cycle 20: no run finished since cycle 19. 16O is complete up to emax 12 for all 
 |---|---|---|---|---|
 | H1 | MP2 occupations differ from IMSRG(2) occupations mostly in the near-Fermi blocks (holes and first particle shell) | per-block occupation differences, HF basis, e_dens 8 | largest |Δn| in p, sd blocks for 16O | holds at e8 and e10 (F-Q1-004, F-Q1-006) |
 | H2 | The difference grows with interaction hardness | 16O and 40Ca, five interactions, e8 and e10 | subspace loss rises along the series | integrated depletion: opposite (F-Q1-004); subspace loss: rises EM1820 -> EM2020 -> EM2220 -> NNLOsat in 16O and 40Ca at e8 and e10 at e_small 6; in 40Ca at e_small 4 it falls inside the EM family (F-Q1-007, F-Q1-008) |
-| H3 | Negative IMSRG(2) occupations are small and few | count/size per density | none or below 1e-3 | holds at e8, e10, and in the 5 densities done at e12 (none at all) |
+| H3 | Negative IMSRG(2) occupations are small and few | count/size per density | none or below 1e-3 | holds at e8, e10, and in the 7 densities done at e12 (none at all) |
 | H4 | Subspaces kept by MP2 and IMSRG(2) occupations differ little at large e_small, more at small | occupation loss and principal angles | loss falls as e_small grows | holds at e10 from e_small 6 to 8 in 9 of 11 cases; NNLOsat 1.0e-2 -> 1.0e-3 (16O), 4.8e-2 -> 9.6e-3 (40Ca) (F-Q1-008) |
 
 ## Next cycles
 
 1. Done in cycle 19: 16O NNLOsat published, F-Q1-013 checked.
-2. When the 40Ca runs have rc 0: cards Q1-18-A (publish) and Q1-18-B (loss, angles), which take whatever runs are finished, as a second finding. NNLOsat ends last, so the others are not held back for it. Expected: the NNLOsat loss keeps falling, below 1e-2 at e_small 10 in 40Ca.
+2. When the 40Ca runs have rc 0: cards Q1-18-A (publish) and Q1-18-B (loss, angles), which take whatever runs are finished, and add the rows to F-Q1-014 (EM2020 is in). For each pair also compute the best choice of the MP2 orbits, EM2020 included. NNLOsat ends last, so the others are not held back for it. Expected: the NNLOsat loss keeps falling, below 1e-2 at e_small 10 in 40Ca.
 3. Then the final ANSWER.md, checked as a whole, and `done`. The charter needs e_small 10 for the series EM1820, EM2020, EM2220, NNLOsat in 16O. If the CPU runs are not finished by hour 120 (2026-12-22T13Z), close without them and say so (director, cycle 5; decision 95).
 
 ## Run sets
@@ -46,7 +46,7 @@ Cycle 20: no run finished since cycle 19. 16O is complete up to emax 12 for all 
 | hard12gpu | B0 e12: 16O EM2220, 16O NNLOsat, 40Ca NNLOsat | 3 | gpu-shared-1x16 | 27 gpu booked | FAILED: killed for memory, replaced by hard12cpu* |
 | hard12gpu2 | B0 e12: 16O EM2020, DN2LOGO394; 40Ca EM2020, EM2220, DN2LOGO394 | 5 | gpu-shared-1x16 | 45 gpu booked | FAILED: killed for memory, replaced by hard12cpu* |
 | mp2e12h | MP2 e12 partners of hard12gpu2 | 5 | cpu-6x21 | 1.25 cpu booked | done, checked (Q1-15-A) |
-| hard12cpu | B0 e12: 16O EM2220 + 40Ca EM2020; 16O NNLOsat + 40Ca EM2220; 16O + 40Ca DN2LOGO394 | 6 | cpu-2x64, 48 h | 144 cpu booked | 16O runs done, published (Q1-17-A, Q1-17-C); 40Ca running (63517544, 547, 548) |
+| hard12cpu | B0 e12: 16O EM2220 + 40Ca EM2020; 16O NNLOsat + 40Ca EM2220; 16O + 40Ca DN2LOGO394 | 6 | cpu-2x64, 48 h | 144 cpu booked | 16O runs done, published (Q1-17-A, Q1-17-C); 40Ca EM2020 done, published (Q1-18-A); 40Ca EM2220, DN2LOGO394 running (63517547, 548) |
 | hard12cpuO | B0 e12: 16O EM2020 | 1 | cpu-1x128, 32 h | 32 cpu booked | done, published (Q1-17-A) |
 | hard12cpuCa | B0 e12: 40Ca NNLOsat | 1 | cpu-1x128, 48 h | 48 cpu booked | running, flows converged (63517552) |
 

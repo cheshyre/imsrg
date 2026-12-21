@@ -1,11 +1,9 @@
-Cycle 21, 2026-12-21T19:07Z: started (40Ca EM2020 at emax 12 finished).
+Waiting for jobs, on track: 40Ca EM2.0/2.0 at emax 12 is done, MP2 orbitals lose 2.9e-4 particles there at e_small 10 (likely, not checked); three 40Ca densities are still running.
 
-Waiting for jobs, on track: the four 40Ca densities with hard interactions at emax 12 are still running; the next milestone is reading them, then the final ANSWER.
+Cycle 21, closed 2026-12-21T19:09Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca EM2220, DN2LOGO394, NNLOsat.
 
-Cycle 20, 2026-12-21T16:10Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca with the hard interactions.
-
-- Done this cycle: state of the four runs read (flows ended, density step running); no job finished, so no new numbers.
-- Running: 63517544, 547, 548 (40Ca EM2020, EM2220, DN2LOGO394; 12-21T18Z to 23Z) and 552 (40Ca NNLOsat; 12-22T01Z to 05Z, limit 05:34Z), all derived in cycle 18.
-- Next: cards Q1-18-A and Q1-18-B when a 40Ca run has rc 0; final ANSWER by hour 120 (2026-12-22T13Z).
+- Done this cycle: new density published, `products/Q1/densities/Ca40_EM2020_B0_ebig12_edens12` (T1 to T3 pass); F-Q1-014 written; ANSWER updated.
+- Running: 63517547 (40Ca EM2220, about 19:35Z), 548 (DN2LOGO394, about 20:30Z), 552 (NNLOsat, about 12-22T01:55Z, limit 05:34Z), all derived.
+- Next: cards Q1-18-A and Q1-18-B for each finished run, one check of F-Q1-014, final ANSWER by hour 120 (2026-12-22T13Z).
 - For Q2: the 40Ca NNLOsat density is not there yet. If its job is cut at the limit, it is not rerun.
-- Blocked by / needs: nothing. Node-hours booked: cpu 268.5 of 600, gpu 5.3 of 4000 (nat.py)
+- Blocked by / needs: nothing. Node-hours: cpu 258 of 600, gpu 5 of 4000 (nat.py).
