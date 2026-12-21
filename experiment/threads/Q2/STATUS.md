@@ -1,8 +1,9 @@
-The verdict is mostly no, likely (unchanged): the IMSRG(2) density lowers the energy truncation error clearly only for NNLOsat; the 30% criterion is met only formally (B5 in 16O), never in calcium. The last 16O test is submitted.
+The verdict is mostly no, likely (unchanged): the IMSRG(2) density lowers the energy truncation error clearly only for NNLOsat; the 30% criterion is met only formally (B5 in 16O), never in calcium. The last 16O test is running.
 
-Cycle 20, 2026-12-21, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
-- Done: Q1's 16O NNLOsat density at e_dens 12 finished (rc 0, 07:16Z); its HF phases, trace, and EHF fit the HO->HF transform (DECISIONS cycle 20). 63537295 cancelled, d12o resubmitted without dependency.
-- Pending: d12o 63590321 (12 runs, 3.25 h limit; pending at 07:17Z); d12ca 63537296 (after Q1's 63517552, expected 12-22 between 01Z and 05Z, close to its limit 05:34Z).
-- Next: when d12o ends, PLAN item 4: T ratios of 16O at e_big 12 with e_dens 12, one finding, one checker, ANSWER.
-- Needs: Q1's 40Ca NNLOsat density (63517552). Closes by hour 120 (2026-12-22T13Z) with or without it.
-- Node-hours: cpu 54 of 400 (nat.py, booked), gpu 7 of 2500.
+Cycle 21, 2026-12-21T08:07Z, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
+- Done: 63537295 is the job replaced in cycle 20 (cancelled on purpose, no results). d12o (63590321) runs since 07:36Z; 2 of 12 runs finished (rc 0, converged), 504 density entries read, 0 skipped.
+- First numbers (measured, no finding yet), 16O NNLOsat 12 -> 8, e_dens 12: B5 -123.572 MeV, 0.527 MeV below B5 with e_dens 10, 0.140 below B2, 0.038 below B3; B4 -125.117, 0.206 below B1. Offsets are not separated: T needs the 12 -> 12 runs.
+- Running: d12o, 12 -> 12 runs expected about 10:15Z, limit 10:51Z. Pending: d12ca 63537296 (after Q1's 63517552, limit 12-22T05:34Z).
+- Next: when d12o ends, PLAN item 4: T ratios of 16O, one finding, one checker, ANSWER.
+- Needs: Q1's 40Ca NNLOsat density. Closes by hour 120 (2026-12-22T13Z) with or without it.
+- Node-hours: cpu 51 of 400, gpu 7 of 2500.
