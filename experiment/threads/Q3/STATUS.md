@@ -1,3 +1,5 @@
+Cycle 22, 2026-12-21T02:08Z: started.
+
 On track, waiting for jobs: EM1.8/2.0 stays "likely no"; 16O NNLOsat shows a 1.2 MeV gain in E(N7) at e_small 6 that is nearly gone at e_small 8, and its e_small criterion waits for the no-split control.
 
 Cycle 21, 2026-12-21T00:28Z. Done criteria met: 1 of 2 (cost map).
