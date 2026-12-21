@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 17 (hour 73): cx10 and c48 are complete and read (F-Q2-015, 016, F-Q2-013 extended). For EM1.8/2.0 in calcium the verdict at e_small 6 and 8 does not depend on the splitting of Omega; 40Ca NNLOsat has a gain in T of 14 to 27%. Open: the 12 -> 10 gain in 40Ca without splitting (cx12), the hybrid and frozen NNLOsat pairs in 40Ca without splitting (cn10), NNLOsat at e_big 12 with e_dens 12 (d12o, d12ca).
+Cycle 18 (hour 83): cx12 and cn10 complete and read (34 runs, all converged): F-Q2-017. Every calcium T ratio is now measured without splitting of Omega and agrees with the split one within 0.03. Only NNLOsat at e_big 12 with e_dens 12 (d12o, d12ca) is open; both wait for Q1's jobs 63517547 and 63517552.
 
 ## Hypotheses under test
 
@@ -17,19 +17,19 @@ Cycle 17 (hour 73): cx10 and c48 are complete and read (F-Q2-015, 016, F-Q2-013 
 | G1 | B4 or B5 cut |E - E_ref| and |Rch - Rch_ref| by >= 30% vs B1 at equal e_big, e_small | p8b, p10o, p10ca, p12s | ratio <= 0.7 | EM1.8/2.0: met only for 16O at 12 -> 8, at least two thirds of the energy gain is offset (F-Q2-003, 005); calcium not met; NNLOsat not met in the radius (F-Q2-006) |
 | G2h | the gain grows with interaction hardness | T at 8 -> 6 | ratio falls EM1820 -> EM2020 -> EM2220 -> NNLOsat | supported in 16O: B4/B1 0.99, 0.97, 0.95, 0.52 (F-Q2-006, 007) |
 | G3 | B4/B5 have a smaller truncation error than B1/B2, not only another offset | T(B) = E(B, e_small) - E(B, e_small = e_big) | T(B4)/T(B1) and T(B5)/T(B2) <= 0.7 | 8 -> 6: refuted for EM1.8/2.0, confirmed for NNLOsat 16O. EM1.8/2.0 at larger e_small: 16O met at 8 and 10, 40Ca not met at 8 (1.00, 0.99) nor at 10 (0.80, 0.74) (F-Q2-011). NNLOsat 16O at 10 -> 6, 8: B4/B1 met, B5/B2 met at 6 only |
-| G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | hypothesis supported in 16O, prediction failed as written: the error ratio B5/B1 moves from 0.65 to 0.42, because the offset vanishes; the T ratios stay (0.57, 0.50 against 0.54, 0.47) (F-Q2-010); 40Ca and 48Ca at e_small 6, 8: T ratios unchanged (F-Q2-015) |
-| G6 | the NNLOsat gain in T does not come from the splitting of Omega | ns10s against s10, p10h, p10f, fr10 | T(B4)/T(B1) at e_small 6 and 8 within 0.1 of 0.60 and 0.44 | confirmed in 16O: 0.62 and 0.50 (F-Q2-010); same in 40Ca: 0.86 and 0.75 against 0.85 and 0.73 (F-Q2-016) |
+| G5 | the 16O gain at 10 -> 8 does not come from the splitting of Omega | ns10 against p10o, p10f | same error ratios within 0.1 | hypothesis supported in 16O, prediction failed as written: the error ratio B5/B1 moves from 0.65 to 0.42, because the offset vanishes; the T ratios stay (0.57, 0.50 against 0.54, 0.47) (F-Q2-010); 40Ca and 48Ca at e_small 6, 8 and 40Ca at 10: T ratios unchanged (F-Q2-015, 017) |
+| G6 | the NNLOsat gain in T does not come from the splitting of Omega | ns10s against s10, p10h, p10f, fr10 | T(B4)/T(B1) at e_small 6 and 8 within 0.1 of 0.60 and 0.44 | confirmed in 16O: 0.62 and 0.50 (F-Q2-010); same in 40Ca for B4/B1, B5/B2, BF/B3 within 0.03 (F-Q2-016, 017) |
 | G4 | e_dens 8 is enough | p14o, p14ca, p14c48: e_dens 8, 10, 12 | change far below the B4/B1 difference | refuted for EM1.8/2.0 and 16O NNLOsat: B5 from e_dens 8 is above B2 in every case measured (F-Q2-012) |
 
 ## Next cycles
 
 0. First commands of every cycle: `python3 tools/trunc.py; python3 tools/ratios.py; python3 tools/edens.py; python3 tools/conv.py Q2/<new sets>`.
-1. cx12 (63540099), 40Ca EM1.8/2.0, 12 -> 12, 10, 8 unsplit: expected T(10) ratios near the split ones (B4/B1 0.80, B5/B2 0.74) and O(B2), O(B5) near 0. If the ratios go to 1, the 20 to 26% in F-Q2-011 came from the splitting: correct F-Q2-011 and ANSWER.
-2. cn10 (63540100), 40Ca unsplit at e_big 10: NNLOsat expected T(B5)/T(B2) 0.86, 0.77 and T(BF)/T(B3) 0.96, 0.89 at 6, 8 within 0.05; DN2LOGO394 expected 0.84 (B4/B1) and 0.82 (B5/B2) at 8.
+1. cx12, cn10: done (F-Q2-017; prediction held, F-Q2-011 stands).
+2. Final table: data/final_table.md (tools/final_table.py, task Q2-18-A).
 3. cx10, c48, eb12b: done.
 4. d12o (63537295, starts after Q1's 63517547) and d12ca (63537296, after 63517552): NNLOsat 12 -> 12, 10, 8, 6 with e_dens 12. They test whether the gain at e_small 8 survives at e_big 12; expected for 16O as at e_big 10: T(B4)/T(B1) 0.60 and 0.44, T(B5)/T(B2) 0.64 and 0.75 at 6 and 8, and no loss at e_small 10. Before use: compare the HF phases of the density with the transform of mp2e12 (tools/cmp_obdm.py; EHF agrees, phases at e 12 are not tested).
    The dependency waits for both runs of 63517547. If runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0 and its partner Ca40_EM2220 still runs: cancel 63537295 with nat.py, then submit runs/Q2/full/d12o.sh without --after. The same resubmission is needed if a dependency fails.
-5. After items 1, 2, 4: correct findings, final table, ANSWER checked as a whole by nat-checker, then `done`. If Q1's densities are later than hour 120, close without item 4.
+5. After item 4: correct findings, final table, ANSWER checked as a whole by nat-checker, then `done`. If Q1's densities are later than hour 120, close without item 4.
 
 ## Run sets
 

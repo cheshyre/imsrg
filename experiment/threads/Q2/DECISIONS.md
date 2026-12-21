@@ -155,3 +155,11 @@
 3. **Calcium errors against B0 are quoted from the unsplit runs** (F-Q2-015), as for 16O.
 4. **No worker cards.** Reason: the extraction runs with existing tools in seconds. Two checkers, because the findings carry the verdict. F-Q2-016 was not confirmed in its first wording; all corrections are applied, the corrected text was not checked again.
 5. **The thread closes at hour 120 at the latest without the e_dens 12 runs** if Q1's densities are not there. Reason: the verdict does not rest on them, and the charter's date is hour 132.
+
+## Cycle 18, 2026-12-21T00:07Z
+
+1. **cx12 and cn10 used** (34 runs rc 0, tools/conv.py 0 flagged). F-Q2-011 is not corrected: the unsplit T(10) ratios in 40Ca (0.81, 0.75) equal the split ones (0.80, 0.74). Only its offset share is qualified by scheme (update appended).
+2. **One finding (F-Q2-017) and one checker.** Reason: it closes G5 and G6 for 40Ca, which the verdict rests on.
+3. **One worker card (Q2-18-A): the final T table** the director asks for (DIRECTIVES Q2 item 4). Reason: it is a bounded parsing job; ratios.md already holds the numbers.
+4. **No new compute jobs.** Reason: director's directive Q2 item 1 (no sets beyond d12o, d12ca); the verdict does not need more.
+5. **d12o not yet resubmitted.** Q1's run runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12 has no rc yet (flow at s = 33.9, dE ~ 1e-11 per step at 00:10Z). NEXT is `at 2026-12-21T04:30Z` as the director asks; then PLAN item 4.
