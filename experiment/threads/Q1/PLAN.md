@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 17: 16O EM2020, EM2220, and DN2LOGO394 at emax 12 are published and compared with MP2 (F-Q1-013: loss at e_small 10 at most 1.2e-4). EM1.8/2.0 is complete for 16O and 40Ca up to emax 12 (F-Q1-010, F-Q1-011). Open: 16O NNLOsat at e_small 10 (expected end 04:09Z to 05:34Z on 12-21, derived) and the four 40Ca runs with hard interactions (12-21T17Z to 22Z, derived in cycle 16).
+Cycle 17: 16O EM2020, EM2220, and DN2LOGO394 at emax 12 are published and compared with MP2 (F-Q1-013: loss at e_small 10 at most 1.2e-4). EM1.8/2.0 is complete for 16O and 40Ca up to emax 12 (F-Q1-010, F-Q1-011). Open: 16O NNLOsat at e_small 10 (expected end 12-21T06:49Z, derived in cycle 18) and the four 40Ca runs with hard interactions (EM2020, EM2220, DN2LOGO394 12-21T18Z to 23Z; NNLOsat 12-22T01Z to 05Z, limit 05:34Z; derived in cycle 18).
 
 ## Hypotheses under test
 
@@ -20,7 +20,7 @@ Cycle 17: 16O EM2020, EM2220, and DN2LOGO394 at emax 12 are published and compar
 ## Next cycles
 
 1. When `runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc` is 0: cards Q1-17-C (publish) and Q1-17-D (loss, angles) in parallel, then complete F-Q1-013 and have it checked once.
-2. When the 40Ca runs have rc 0: the same two cards for them, 40Ca NNLOsat first, as a second finding. Expected: the NNLOsat loss keeps falling, below 1e-3 (16O) and 1e-2 (40Ca) at e_small 10.
+2. When the 40Ca runs have rc 0: cards Q1-18-A (publish) and Q1-18-B (loss, angles), which take whatever runs are finished, as a second finding. NNLOsat ends last, so the others are not held back for it. Expected: the NNLOsat loss keeps falling, below 1e-3 (16O) and 1e-2 (40Ca) at e_small 10.
 3. Then the final ANSWER.md, checked as a whole, and `done`. The charter needs e_small 10 for the series EM1820, EM2020, EM2220, NNLOsat in 16O. If the CPU runs are not finished by hour 120 (2026-12-22T13Z), close without them and say so (director, cycle 5; decision 95).
 
 ## Run sets

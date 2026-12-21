@@ -146,3 +146,10 @@
 99. **The cards Q1-14-A and Q1-14-B are replaced** by one pair of cards per group of finished runs (Q1-17-A, B for 16O EM2020, EM2220, DN2LOGO394; Q1-17-C, D for 16O NNLOsat). Reason: they had collected two override notes each, and the runs end at different times.
 100. **F-Q1-013 is written as 'likely' and not sent to a checker yet.** Reason: it gets one check, when the 16O NNLOsat row is in; NNLOsat carries the verdict.
 101. **Expected end of 16O NNLOsat (derived): between 04:09Z and 05:34Z.** From the density time per Magnus operator of 16O DN2LOGO394 and EM2220 (6121 and 6512 s, 12 operators each) times 13, plus its flow time of 2708 s. NEXT is a fixed time because its job ends only with 40Ca EM2220.
+
+## Cycle 18, 2026-12-21T06:07Z
+
+102. **New expected ends (derived), replacing 97 and 101.** Scaled by the number of commutators of the same case at emax 10 (N_Commutators in `runs/Q1/hard10gpu*`), not by the number of Magnus operators. 16O took 6.50 (EM1820), 6.62 (DN2LOGO394), 6.91 (EM2020), and 6.94 (EM2220) s at emax 12 per commutator at emax 10. With 13231 commutators and 6.94 s, 16O NNLOsat ends at 06:49Z. For 40Ca the range is 7.07 s (decision 89) to 7.55 s (scaled by EM2220 over EM1820 in 16O).
+103. **128 threads bring no visible gain at emax 12:** 16O EM2020 on cpu-1x128 took 6.91 s per commutator, EM2220 on 64 threads 6.94 s. So 40Ca NNLOsat needs about 44 to 47 h of its 48 h (derived), not less as assumed in 89. If it hits the limit, the study closes without it; a rerun cannot end by hour 120. Its OBDM file is written about 10 to 15 min before the end of the run (seen in the 16O runs), so an OBDM file without rc 0 is looked at before the run is given up.
+104. **NEXT = at 2026-12-21T06:55Z,** and no waiting inside this cycle. Reason: the run is expected to end when this cycle may no longer start workers. Its job ends only with 40Ca EM2220, so `jobs` would come about 12 h late.
+105. **No workers and no new jobs in this cycle.** No further run has finished, and the director asks for no other submissions (Q1.1).
