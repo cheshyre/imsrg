@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only (F-Q3-021). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
+Cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only, through the IMSRG(2) reference (F-Q3-021, checked). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
 
 ## Hypotheses under test
 
