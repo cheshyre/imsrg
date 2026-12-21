@@ -114,3 +114,13 @@
 80. F-Q5-008 went to a checker because it carries the verdict on NNLOsat. Numbers confirmed, wording corrected (the statement on the pure form was wrong). Corrected, not rechecked.
 81. No new compute set: b6 is the last open test. The rule of 48 hours of queued work is not met, on purpose (as decision 59).
 82. No task cards: the work was one table script per set and text (as decision 43).
+
+## Cycle 12, 2026-12-21
+
+83. The steering item for Q5 (cheapd, then cheapb) is already carried out: both COMPLETED. Nothing is submitted twice.
+84. **One pass is enough; the iteration line is closed** by the director's rule (less than 5% of the step 6 -> 8; measured at most 0.6%). No control at e_small 10 or without splitting: an offset of the size seen in F-Q5-008 could not lift a share above 5%.
+85. The recipe's NNLOsat row for IMSRG(3) is split by nucleus. For 40Ca Q3's first numbers (F-Q3-023, not checked) show B3 1.8 MeV above B5 at e_small 6, and 1.49 node-hours for a density is little against that. Provisional until Q3 closes; the rule for the final choice is in PLAN.md.
+86. No new compute set and no queued work: every step of the recipe has its test. This departs from the 48 hours rule on purpose (as decision 59).
+87. No task cards: one existing script and text (as decision 43). F-Q5-010 went to a checker because it carries a verdict.
+88. `done` is not written yet, because Q3's verdict can still change one row of the recipe. NEXT is a fixed time after hour 132.
+89. F-Q5-010 was confirmed; its four wording points were applied (scope of the consequence, step 8 -> 10 as a second yardstick, charged cost, r^2 gate). No second check. The 4.6% in 16O does not reopen the question: the director's criterion is the step 6 -> 8, and the shift is 15 keV.

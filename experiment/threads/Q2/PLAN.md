@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 19 (hour 88): ANSWER.md checked as a whole against the raw outputs and rewritten. Every calcium T ratio except 48Ca at 12 -> 10 is measured without splitting of Omega (F-Q2-015, 016, 017). Only NNLOsat at e_big 12 with e_dens 12 is open: d12o waits for Q1's 16O NNLOsat run (in 63517547), d12ca for 63517552 (Q1 expects the 40Ca runs on 12-21 between 17Z and 22Z).
+Cycle 20 (hour 90): d12o runs on its own (63590321), because Q1's 16O NNLOsat density at e_dens 12 is finished and passes the phase check (tools/phase.py). ANSWER.md was checked as a whole in cycle 19. Only NNLOsat at e_big 12 with e_dens 12 is open: d12o, and d12ca, which waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
 
 ## Hypotheses under test
 
@@ -27,9 +27,10 @@ Cycle 19 (hour 88): ANSWER.md checked as a whole against the raw outputs and rew
 1. cx12, cn10: done (F-Q2-017; prediction held, F-Q2-011 stands).
 2. Final table: data/final_table.md (tools/final_table.py, task Q2-18-A).
 3. cx10, c48, eb12b: done.
-4. d12o (63537295, starts after Q1's 63517547) and d12ca (63537296, after 63517552): NNLOsat 12 -> 12, 10, 8, 6 with e_dens 12. They test whether the gain at e_small 8 survives at e_big 12; expected for 16O as at e_big 10: T(B4)/T(B1) 0.60 and 0.44, T(B5)/T(B2) 0.64 and 0.75 at 6 and 8, and no loss at e_small 10. Before use: compare the HF phases of the density with the transform of mp2e12 (tools/cmp_obdm.py; EHF agrees, phases at e 12 are not tested).
-   The dependency waits for both runs of 63517547. If runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12/rc is 0 and its partner Ca40_EM2220 still runs: cancel 63537295 with nat.py, then submit runs/Q2/full/d12o.sh without --after. The same resubmission is needed if a dependency fails.
-5. After item 4: one finding for the e_dens 12 runs with one checker, final table (tools/final_table.py), the e_dens lines of ANSWER, then `done`. The whole-text check of ANSWER is done (cycle 19). If Q1's densities are later than hour 120, close without item 4.
+4. d12o (63590321, submitted 07:16Z, no dependency) and d12ca (63537296, after 63517552): NNLOsat 12 -> 12, 10, 8, 6 with e_dens 12. They test whether the gain at e_small 8 survives at e_big 12; expected for 16O as at e_big 10: T(B4)/T(B1) 0.60 and 0.44, T(B5)/T(B2) 0.64 and 0.75 at 6 and 8, and no loss at e_small 10.
+   When d12o is finished: item 0 with sets s12im and p12n, then write the finding for 16O and have it checked; do not wait for 40Ca. Partners B1, B2, B3: runs/Q2/p12n, runs/Q4/same12h.
+   Before d12ca is used: `python3 tools/phase.py <Ca40 IMSRG OBDM> <runs/Q1/mp2e12/Ca40_NNLOsat_MP2_e12 MP2 OBDM>` must show not_identity=0 (16O: done, passed). If 63517552 hits its limit, look for an OBDM file without rc 0, as Q1's decision 103 says; the script d12ca.sh refuses such a density.
+5. After item 4: the 40Ca rows added to that finding (if they come), final table (tools/final_table.py), the e_dens lines of ANSWER, then `done`. The whole-text check of ANSWER is done (cycle 19). If Q1's densities are later than hour 120, close without item 4.
 
 ## Run sets
 
@@ -67,7 +68,7 @@ Replaced in cycle 12 (shared jobs never started; run directories and arguments k
 | ns10s | ns10 for NNLOsat: B1 to B5 10 -> 10, 8, 6, and B0 e 10, without splitting | 16 | 8x16 | 5 h | 63521264 |
 | cx10 | 40Ca EM1.8/2.0 unsplit; 40Ca NNLOsat e_big 10; 16O rest unsplit (tools/gen_cx10.py) | 40 | 8x16 | 6.5 h | 63529005 |
 | c48 | 48Ca: B4, B5 12 -> 12; B0, B1, B2, B4, B5 at e_big 10 unsplit (tools/gen_c48.py) | 15 | 8x16 | 4.5 h | 63532985 |
-| d12o, d12ca | NNLOsat 16O, 40Ca: B4, B5, BF 12 -> 12, 10, 8, 6 with e_dens 12 (tools/gen_d12n.py) | 12 + 12 | 8x16 | 3.25 h, 4 h | 63537295, 63537296 |
+| d12o, d12ca | NNLOsat 16O, 40Ca: B4, B5, BF 12 -> 12, 10, 8, 6 with e_dens 12 (tools/gen_d12n.py) | 12 + 12 | 8x16 | 3.25 h, 4 h | 63590321 (replaces 63537295), 63537296 |
 | cx12, cn10 | 40Ca unsplit: EM1.8/2.0 at e_big 12; NNLOsat and DN2LOGO394 at e_big 10 (tools/gen_c17.py) | 13 + 21 | 8x16 | 9 h, 4.5 h | 63540099, 63540100 |
 
 ## Stop rule

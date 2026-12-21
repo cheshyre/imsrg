@@ -172,3 +172,10 @@
 3. **d12o not resubmitted yet:** runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12 has no rc at 05:27Z. Q1 derives its end between 04:09Z and 05:34Z. NEXT is 06:00Z. Not started without the density: the job script would refuse every run.
 4. **No new compute jobs, no task cards.** Reason: director's directive Q2 item 1; the extraction and the table fix run in seconds.
 5. **NEXT moved from 06:00Z to 07:00Z.** At 05:48Z the run has neither a density file nor rc, past Q1's derived end (05:34Z); in the 16O DN2LOGO394 and EM2.2/2.0 runs rc came 12 to 13 minutes after the density file, so 06:00Z is too early.
+
+## Cycle 20, 2026-12-21T07:07Z
+
+1. **d12o resubmitted without the dependency (63590321, same script, limit 3.25 h); 63537295 cancelled.** Reason: runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12 has rc 0 since 07:16Z, and its partner in the job runs about a day longer (director, Q2 item 2; PLAN item 4).
+2. **The density is accepted for use before the runs.** Same EHF as the run that wrote the HO->HF transform (-41.5565722 MeV), trace 15.99999997 (the reader's limit is 1e-6), and the HF phases agree with that run's MP2 density: 42 blocks with off-diagonal elements, no orbital sign change needed, lowest overlap 0.960 (e_big 10 control, whose runs are in use: 34 blocks, 0.960). New tool tools/phase.py. tools/cmp_obdm.py is not enough here: it compares element by element, and the two densities differ physically.
+3. **d12ca stays as it is.** Its dependency is a job with one run, so nothing is gained by a resubmission. Q1 expects that density on 12-22 between 01Z and 05Z, close to its job limit (05:34Z).
+4. **No worker cards, no checker, no other jobs.** Reason: there is no new result yet; director's directive Q2 item 1.
