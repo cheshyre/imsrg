@@ -140,3 +140,9 @@
 96. **NEXT is a fixed time, 2026-12-21T03:30Z, instead of `jobs`.** Reason: 16O NNLOsat shares a job with 40Ca EM2220, so its job ends about 15 h after the run itself. A finished job still starts a cycle earlier (`cmd_pulse` in nat.py).
 97. **Expected ends (derived, not measured):** measured flow time plus the density time of the EM1820 run of the same nucleus in d12, scaled by the number of Magnus operators (16O 12, 12, 12, 13 against 11; 40Ca 17, 17, 18, 19 against 16). For the two runs on 128 threads this assumes the speed of 64 threads.
 98. **No workers, no new jobs in this cycle.** No run has finished, and the director asks for no other submissions.
+
+## Cycle 17, 2026-12-21T04:07Z
+
+99. **The cards Q1-14-A and Q1-14-B are replaced** by one pair of cards per group of finished runs (Q1-17-A, B for 16O EM2020, EM2220, DN2LOGO394; Q1-17-C, D for 16O NNLOsat). Reason: they had collected two override notes each, and the runs end at different times.
+100. **F-Q1-013 is written as 'likely' and not sent to a checker yet.** Reason: it gets one check, when the 16O NNLOsat row is in; NNLOsat carries the verdict.
+101. **Expected end of 16O NNLOsat (derived): between 04:09Z and 05:34Z.** From the density time per Magnus operator of 16O DN2LOGO394 and EM2220 (6121 and 6512 s, 12 operators each) times 13, plus its flow time of 2708 s. NEXT is a fixed time because its job ends only with 40Ca EM2220.
