@@ -13,7 +13,7 @@ The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 
 | 3. Density as an input | One replaceable function that returns the one-body density in the HF basis. Everything after it stays the same | F-D1-001 |
 | 4. Occupations in truncated spaces | Carry the natural-orbital occupations into the truncated model space, separate from the reference occupations 0 and 1 | F-D1-003: without this an occupation cut removes all of IMSRG(3) |
 | 5. Splitting of the Magnus operator | Make the threshold a stated input, print the number of pieces, and compare runs only at equal threshold | F-Q2-010, F-Q2-015, F-Q2-017, F-Q4-021: without splitting, HF, hybrid, and frozen orbitals agree within 11 keV in equal spaces at emax 10; with the default they differ by up to 1.1 MeV. Which scheme is more accurate is not known |
-| 6. IMSRG(3)-N7 correction from a small space | Allow E(IMSRG(2)) at large e_small plus the N7 correction at e_small 6 or 8, both with the same splitting | D-003, F-Q3-020, F-Q3-023. Waits: growing three-body space, e_small 10 |
+| 6. IMSRG(3)-N7 correction from a small space (candidate) | Print E(IMSRG(2)) and the N7 correction separately at equal splitting, so that the correction from e_small 6 or 8 can be added to IMSRG(2) at large e_small | D-003: tested for e_small 6 to 8 at e_big 10 only, within 0.16 MeV. Waits: e_small 10, a growing three-body space, 40Ca without splitting |
 | 7. Three-body storage | One list of kept orbit triples in the model space; storage follows from it. Emax, E3max, and occupation cuts are all such lists | F-D2-011 to F-D2-019; cut-design.md of D2. At (6,12) in 16O the peak memory falls from 47 to 28 GiB. The occupation cut n(1-n) costs 0.11 to 0.19 MeV there at eps 1e-8, so it is no default (F-Q3-015) |
 | 8. Operators with split Omega | Every operator must pass through all pieces of Omega, three-body pieces included | F-D2-012 (radii were wrong until commit 97a9ca8); F-Q3-003 (the perturbative triples use only the last piece; parked, no result rests on them) |
 | 9. Failure behaviour | A failed trace or particle-number check stops with a nonzero exit code. The BLAS thread stack is set by the program | F-D1-004, F-Q5-004; F-D1-005 (likely) |
@@ -38,7 +38,7 @@ A better density lowers the energy at small e_small for hard interactions only. 
 | Density from a smaller space, pure natural orbitals | Equal E0 at every flow step (F-D1-009, F-D1-012) |
 | Trace, block structure, radius from the density against the evolved operator | F-Q1-001 |
 | IMSRG(2) density goes to the MP2 density in the perturbative limit | F-Q2-001 |
-| HF, hybrid, and frozen orbitals in one equal space without splitting | Energies within 11 keV at emax 10 (F-Q4-021, not checked by a second agent; the Q2 findings behind it are) |
+| HF, hybrid, and frozen orbitals in one equal space without splitting | Energies within 11 keV at emax 10 (F-Q4-021, numbers checked) |
 | Three-body cut in storage against projection of full storage | Energy to 1e-9 MeV, radius to 1e-6 fm² (F-D2-013 to F-D2-018) |
 
 ## Not proven

@@ -1,8 +1,7 @@
-On track: yes at hour 78, because Q2 and Q4 have verdicts ahead of their milestones and Q3 has its first NNLOsat results; the weak point is the three-body truncation in Q3, which is not converged.
+On track: yes at hour 91, because all milestones so far are met and every question has a likely answer; the weak point is IMSRG(3), whose three-body truncation is not converged.
 
-Cycle 6, 2026-12-20T19:07Z.
-- Result: in 16O NNLOsat at e_small 6 the total N7 energy stays 1.1 to 1.2 MeV lower with the IMSRG(2) density, but B3 gives 96% of the hybrid part; at e_small 8 unresolved (findings/D-002.md; numbers checked, wording corrected, not rechecked).
-- Directives: Q3 gets (6,12) for NNLOsat, an equal-space test at emax 4, and 40Ca at (4,9); Q5 one density iteration and a recipe split by e_small; Q2 closes by hour 132, Q1 by hour 120.
-- Done: D1, D2, Q4. No budget move. CPU 1115 of 3200, GPU 15 of 15000 node-hours (nat.py).
-- Read first next time: Q1's 16O NNLOsat density at e_dens 12 and Q2's d12o; Q3's (6,15) pairs, q3-nnlo-ns, q3-em-ns; Q5's trunch and onerun.
-- HANDOVER.md is not started; begin it next cycle from Q5's recipe.md.
+Cycle 7, 2026-12-21.
+- New: the N7 correction moves by at most 0.16 MeV from e_small 6 to 8 for NNLOsat (D-003; numbers checked, wording narrowed). This gives a candidate route for IMSRG(3) without an IMSRG(2) density; e_small 10 decides.
+- Directives: Q3 gets three sets (at most 94 node-hours): recommended bases at e_big 14 in N7, (8,9) at e_small 8, 40Ca at (6,9) and B3 unsplit. Q5 adds the candidate route. Q1 closes at hour 120, Q2 by 2026-12-22T18Z.
+- HANDOVER.md has its first version. No budget move. CPU 1163 of 3200, GPU 15 of 15000 node-hours (nat.py).
+- Read first next time: Q3's q3-nnlo-e10 (rule in DECISIONS.md, cycle 7), q3-e4nn, EM1.8/2.0 verdict (due 2026-12-23T01Z); Q2's d12o; Q1's 40Ca NNLOsat (limit 2026-12-22T05:34Z).
