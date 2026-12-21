@@ -6,14 +6,16 @@ Energies measured, differences derived (keV; dRch 1e-4 fm). Rows: 8. Gate = dens
 |---|---|---|---|---|---|---|---|
 | em1820_ca40_B5_eb14_tb10_es8_w1 | -342.934229 | -342.934083 | -0.146 | 0.1 | ok/ok |  | none |
 | em1820_ca48_B5_eb14_tb10_es8_w1 | -413.600056 | -413.600147 | 0.091 | 0.2 | ok/ok |  | none |
-| nnlosat_ca40_B4_eb14_tb10_es8_w1 |  |  |  |  |  | partner running |  |
-| nnlosat_ca40_B5f_eb14_tb10_es8_w1 |  |  |  |  |  | partner running |  |
-| nnlosat_ca40_B5h_eb14_tb10_es8_w1 |  |  |  |  |  | partner running |  |
+| nnlosat_ca40_B4_eb14_tb10_es8_w1 | -322.470915 | -322.481029 | 10.114 | 0.6 | ok/ok |  | none |
+| nnlosat_ca40_B5f_eb14_tb10_es8_w1 | -315.857694 | -315.859557 | 1.863 | 0.5 | ok/ok |  | none |
+| nnlosat_ca40_B5h_eb14_tb10_es8_w1 | -315.569793 | -315.571532 | 1.739 | 0.7 | ok/ok |  | none |
 | nnlosat_o16_B4_eb14_tb10_es8_w1 | -125.239564 | -125.245535 | 5.971 | 0.9 | ok/ok |  | none |
 | nnlosat_o16_B5f_eb14_tb10_es8_w1 | -123.663407 | -123.660542 | -2.865 | 0.3 | ok/ok |  | none |
 | nnlosat_o16_B5h_eb14_tb10_es8_w1 | -123.593397 | -123.590911 | -2.486 | 0.6 | ok/ok |  | none |
 
 ## Cost of the densities (wall_s from time.txt Elapsed; steps = flow lines with >=15 columns)
+
+The two em1820 default densities ran with 16 threads (runs/Q1/d10), the w1 ones with 32: their wall ratios are not at equal layout (F-Q5-009).
 
 | density | wall_s w1 | steps w1 | wall_s default | steps default | ratio wall | ratio steps | default dir |
 |---|---|---|---|---|---|---|---|
