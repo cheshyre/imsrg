@@ -163,3 +163,4 @@
 3. **One worker card (Q2-18-A): the final T table** the director asks for (DIRECTIVES Q2 item 4). Reason: it is a bounded parsing job; ratios.md already holds the numbers.
 4. **No new compute jobs.** Reason: director's directive Q2 item 1 (no sets beyond d12o, d12ca); the verdict does not need more.
 5. **d12o not yet resubmitted.** Q1's run runs/Q1/hard12cpu/O16_NNLOsat_B0_ebig12_edens12 has no rc yet (flow at s = 33.9, dE ~ 1e-11 per step at 00:10Z). NEXT is `at 2026-12-21T04:30Z` as the director asks; then PLAN item 4.
+6. **F-Q2-017 not confirmed in its first wording** (checker: all numbers reproduced; "0.02" should be 0.03, split DN2LOGO394 B5/B2 is 0.81, run attribution wrong, caveats missing: densities come from split B0 flows, split comparisons mix builds). All corrections applied; corrected, not rechecked (directive 5). The verdict is unchanged: no 40Ca case reaches 30% in T.
