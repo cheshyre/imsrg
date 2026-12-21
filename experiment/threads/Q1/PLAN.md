@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 19: 16O is complete up to emax 12 for all five interactions (F-Q1-013, established). EM1.8/2.0 is complete for 16O and 40Ca (F-Q1-010, F-Q1-011). Open: the four 40Ca runs with hard interactions at emax 12 (EM2020, EM2220, DN2LOGO394 expected 12-21T18Z to 23Z; NNLOsat 12-22T01Z to 05Z, limit 05:34Z; derived in cycle 18).
+Cycle 20: no run finished since cycle 19. 16O is complete up to emax 12 for all five interactions (F-Q1-013, established). EM1.8/2.0 is complete for 16O and 40Ca (F-Q1-010, F-Q1-011). Open: the four 40Ca runs with hard interactions at emax 12 (EM2020, EM2220, DN2LOGO394 expected 12-21T18Z to 23Z; NNLOsat 12-22T01Z to 05Z, limit 05:34Z; derived in cycle 18).
 
 ## Hypotheses under test
 

@@ -160,3 +160,8 @@
 107. **F-Q1-013 is established after its check.** All numbers were confirmed. The lead's explanation of the ordering penalty (p1/2 p at e_small 4 and 6) was wrong at e_small 6, where it is a near tie in p3/2 p; text corrected, not rechecked.
 108. **The gap between EHF (-41.6 MeV) and E_core (-124.4 MeV) in 16O NNLOsat, noted by a worker, is not followed.** Reason: emax 8 and 10 give the same picture (-41.3 / -121.0 and -41.5 / -123.8).
 109. **NEXT = jobs.** Each of the four remaining jobs now ends with its 40Ca run, so a finished job is the right signal. No new jobs (directive Q1.1).
+
+## Cycle 20, 2026-12-21T16:07Z
+
+110. **No workers, no new jobs, and no early checks in this cycle.** This is the 8-hour call, not a finished job. All four 40Ca runs are still computing the density (flows ended, out.txt at "504 operator transformations"; no rc file). The cards Q1-18-A and Q1-18-B are ready, 16O is complete, and the final ANSWER is checked once, with the 40Ca rows in it.
+111. **NEXT = jobs.** Each job ends with its 40Ca run, and a cut of 63517552 at its limit (12-22T05:34Z) also starts a cycle.
