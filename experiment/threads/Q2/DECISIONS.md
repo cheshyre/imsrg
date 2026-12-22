@@ -207,3 +207,11 @@
 2. **d12ca (63537296) stays as submitted.** At 05:10Z it is PENDING with no reason (dependency met), so it starts with the next free node. Derived: about 2.5 h run time, end roughly 08Z to 10Z if the queue is short; this is before the closing time 12-22T18Z.
 3. **No task cards, no checker, no new jobs.** Reason: nothing finished; the director limits Q2 to d12ca. One cycle of the day used (cap 6).
 4. **NEXT = jobs.**
+
+## Cycle 25 (2026-12-22T08:07Z)
+
+1. **d12ca read, F-Q2-019 written and checked.** All 12 runs rc 0, converged. The prediction from e_big 10 held. The checker confirmed every number; it rejected my first claim "charter criterion not met": B5 at 40Ca 12 -> 10 has ratios 0.66, 0.47, a formal pass by the rule of ANSWER.md (as for 16O in F-Q2-018). Corrected in the finding and in ANSWER ("never in calcium" removed); the pass is labelled offset-driven (B2 0.725, 0.447; B5 only 205 keV closer to B0 than B2).
+2. **No task cards and no workers this cycle.** Reason: the only work was collecting one finished set with the thread's existing tools (trunc.py, ratios.py, edens.py, conv.py, final_table.py) and writing one finding; a worker would add only handoff.
+3. **No new jobs.** Reason: the charter's done criteria (table B1, B2, B4, B5 at e_small 6, 8, 10 for 16O and 40Ca, and a verdict) are met at hour 115, before hour 132; the director limits Q2 to d12ca and asks for closing by 12-22T18Z. Open items (NNLOsat at e_big 12 without splitting, 48Ca 12 -> 10 without splitting, unsplit densities) stay listed in ANSWER as not done.
+4. **Products:** data/final_table.md and ANSWER.md copied to products/Q2/.
+5. **NEXT = done.**

@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 24 (hour 112): Q1's 40Ca density finished (rc 0) and passes the phase check; d12ca is released. Cycle 23 (hour 103): no new result. Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T holds at e_big 12 with e_dens 12. Only 40Ca NNLOsat at e_big 12 with e_dens 12 is open: d12ca waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
+Cycle 25 (hour 115): d12ca finished (12 of 12 rc 0) and is evaluated (F-Q2-019, checked, verdict corrected): the 40Ca NNLOsat gain holds at e_big 12 with e_dens 12 (B4/B1 0.86, 0.74, 0.67; B5/B2 0.87, 0.79, 0.79). The charter's done criteria are met; ANSWER.md is final; thread done. Cycle 24 (hour 112): Q1's 40Ca density finished (rc 0) and passes the phase check; d12ca is released. Cycle 23 (hour 103): no new result. Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T holds at e_big 12 with e_dens 12. Only 40Ca NNLOsat at e_big 12 with e_dens 12 is open: d12ca waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
 
 ## Hypotheses under test
 
@@ -28,7 +28,7 @@ Cycle 24 (hour 112): Q1's 40Ca density finished (rc 0) and passes the phase chec
 2. Final table: data/final_table.md (tools/final_table.py, task Q2-18-A).
 3. cx10, c48, eb12b: done.
 4. d12o: done (F-Q2-018). Expected B4/B1 0.60, 0.44 and B5/B2 0.64, 0.75 at e_small 6 and 8; found 0.52, 0.48 and 0.60, 0.79.
-5. d12ca (63537296, after 63517552, limit 4 h): 40Ca, expected as at e_big 10: B4/B1 0.85, 0.73, B5/B2 0.86, 0.77 at 6 and 8, and the loss of B5 at 10 (3.5 with e_dens 10) gone.
+5. DONE (F-Q2-019; prediction held). d12ca (63537296, after 63517552, limit 4 h): 40Ca, expected as at e_big 10: B4/B1 0.85, 0.73, B5/B2 0.86, 0.77 at 6 and 8, and the loss of B5 at 10 (3.5 with e_dens 10) gone.
    - Before use: `python3 tools/phase.py <Ca40 IMSRG OBDM> <runs/Q1/mp2e12/Ca40_NNLOsat_MP2_e12 MP2 OBDM>` must show not_identity=0. If 63517552 hits its limit, look for an OBDM file without rc 0 (Q1's decision 103); the script d12ca.sh refuses such a density.
    - Partners at e_big 12 (B1, B2, B3) are in data/final_table.md; only B4, B5, BF are missing. Run time about 2.5 h (derived from the e_dens 10 runs).
    - Then item 0, tools/final_table.py, the 40Ca rows into F-Q2-018 or a new finding, one check, ANSWER, `done`.
@@ -70,7 +70,7 @@ Replaced in cycle 12 (shared jobs never started; run directories and arguments k
 | ns10s | ns10 for NNLOsat: B1 to B5 10 -> 10, 8, 6, and B0 e 10, without splitting | 16 | 8x16 | 5 h | 63521264 |
 | cx10 | 40Ca EM1.8/2.0 unsplit; 40Ca NNLOsat e_big 10; 16O rest unsplit (tools/gen_cx10.py) | 40 | 8x16 | 6.5 h | 63529005 |
 | c48 | 48Ca: B4, B5 12 -> 12; B0, B1, B2, B4, B5 at e_big 10 unsplit (tools/gen_c48.py) | 15 | 8x16 | 4.5 h | 63532985 |
-| d12o, d12ca | NNLOsat 16O, 40Ca: B4, B5, BF 12 -> 12, 10, 8, 6 with e_dens 12 (tools/gen_d12n.py) | 12 + 12 | 8x16 | 3.25 h, 4 h | 63590321 (replaces 63537295), 63537296 |
+| d12o, d12ca (done) | NNLOsat 16O, 40Ca: B4, B5, BF 12 -> 12, 10, 8, 6 with e_dens 12 (tools/gen_d12n.py) | 12 + 12 | 8x16 | 3.25 h, 4 h | 63590321 (replaces 63537295), 63537296 |
 | cx12, cn10 | 40Ca unsplit: EM1.8/2.0 at e_big 12; NNLOsat and DN2LOGO394 at e_big 10 (tools/gen_c17.py) | 13 + 21 | 8x16 | 9 h, 4.5 h | 63540099, 63540100 |
 
 ## Stop rule
