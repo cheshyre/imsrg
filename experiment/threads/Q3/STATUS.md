@@ -1,3 +1,4 @@
+Cycle 29, 2026-12-22T04:07Z, started.
 On track, waiting for jobs: the IMSRG(2)-density bases give no faster convergence of dE_N7 that holds across splitting schemes, three-body spaces, and nuclei (40Ca now complete except B3 (6,9) e6), while the NNLOsat energy gain holds in every space; next milestone is the EM1.8/2.0 verdict by 2026-12-23T01Z.
 
 Cycle 28, 2026-12-22T03:07Z to about 03:40Z. Done criteria met: 1 of 2 (cost map).
