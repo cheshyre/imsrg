@@ -1,3 +1,4 @@
+Cycle 24, 2026-12-22T05:07Z, started.
 Waiting for Q1's 40Ca NNLOsat density (job 63517552); the verdict is mostly no, likely (unchanged), and this is the last open test.
 
 Cycle 23, 2026-12-21, called 20:07Z, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
