@@ -6,7 +6,7 @@ How far is the MP2 one-body density from the IMSRG(2) density, and where does a 
 
 ## Where we are
 
-Cycle 22: 40Ca EM2020 and EM2220 at emax 12 are done and published (F-Q1-014, likely). 16O is complete up to emax 12 for all five interactions (F-Q1-013, established). EM1.8/2.0 is complete for 16O and 40Ca (F-Q1-010, F-Q1-011). Open: two 40Ca runs at emax 12, expected at 12-21T20:30Z (DN2LOGO394) and 12-22T01:55Z (NNLOsat, limit 05:34Z), derived in cycle 21 from the time of EM2020.
+Cycle 23: 40Ca EM2020, EM2220, and DN2LOGO394 at emax 12 are done and published (F-Q1-014, likely). 16O is complete up to emax 12 for all five interactions (F-Q1-013, established). EM1.8/2.0 is complete for 16O and 40Ca (F-Q1-010, F-Q1-011). Open: 40Ca NNLOsat at emax 12 (63517552), in the density step, expected about 12-22T01:55Z (derived, decision 113), limit 05:34Z.
 
 ## Hypotheses under test
 
@@ -46,7 +46,7 @@ Cycle 22: 40Ca EM2020 and EM2220 at emax 12 are done and published (F-Q1-014, li
 | hard12gpu | B0 e12: 16O EM2220, 16O NNLOsat, 40Ca NNLOsat | 3 | gpu-shared-1x16 | 27 gpu booked | FAILED: killed for memory, replaced by hard12cpu* |
 | hard12gpu2 | B0 e12: 16O EM2020, DN2LOGO394; 40Ca EM2020, EM2220, DN2LOGO394 | 5 | gpu-shared-1x16 | 45 gpu booked | FAILED: killed for memory, replaced by hard12cpu* |
 | mp2e12h | MP2 e12 partners of hard12gpu2 | 5 | cpu-6x21 | 1.25 cpu booked | done, checked (Q1-15-A) |
-| hard12cpu | B0 e12: 16O EM2220 + 40Ca EM2020; 16O NNLOsat + 40Ca EM2220; 16O + 40Ca DN2LOGO394 | 6 | cpu-2x64, 48 h | 144 cpu booked | 16O runs done, published (Q1-17-A, Q1-17-C); 40Ca EM2020, EM2220 done, published (Q1-18-A); 40Ca DN2LOGO394 running (63517548) |
+| hard12cpu | B0 e12: 16O EM2220 + 40Ca EM2020; 16O NNLOsat + 40Ca EM2220; 16O + 40Ca DN2LOGO394 | 6 | cpu-2x64, 48 h | 144 cpu booked | 16O runs done, published (Q1-17-A, Q1-17-C); 40Ca EM2020, EM2220, DN2LOGO394 done, published (Q1-18-A) |
 | hard12cpuO | B0 e12: 16O EM2020 | 1 | cpu-1x128, 32 h | 32 cpu booked | done, published (Q1-17-A) |
 | hard12cpuCa | B0 e12: 40Ca NNLOsat | 1 | cpu-1x128, 48 h | 48 cpu booked | running, flows converged (63517552) |
 

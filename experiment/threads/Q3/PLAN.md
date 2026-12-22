@@ -58,6 +58,12 @@ Cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting sc
    - (6) q3-ca-69 (12-22T10:22Z): (6,9) e6/e8; unsplit B3.
    - (7) q3-nnlo-612 (12-23T00:18Z), q3-nnlo-89 (12-23T10:21Z, about 16 h needed): dE_N7(8,9; e8) - dE_N7(6,9; e6), rule in DECISIONS.md, cycle 26.
    - (8) By hour 192 (12-25T13Z): charter table, steps of dE_N7 for B1/B4, B2/B5, B3 in both schemes and both nuclei, one verdict line per case.
+13a11. Cycle 27 (done): q3-nnlo-ns, q3-nnlo-e10, q3-eb14 read (cards Q3-27-A to C); F-Q3-020 addendum 3 (verdict for (a)) sent to a checker; addenda to F-Q3-021 and F-Q3-023. No new compute (directive Q3 d). Next cycle (28), after q3-l5-xl15 (limit 2026-12-22T05:43Z) and q3-ca-nnlo3 (06:21Z):
+   - (1) q3-l5-xl15: equal s against B2 of q3-n7t6-xl (rule of cycle 15); addendum to F-Q3-021; EM1.8/2.0 verdict written that cycle (due 12-23T01Z), with F-Q3-021 sent to a checker once more for the (6,15) addendum and the B3x14 addendum.
+   - (2) q3-ca-nnlo3: unsplit (4,9) with the rule of cycle 18 (B4/B1, B5/B2, step e6 -> e8); (4,12) e8.
+   - (3) If q3-ca-69 (10:22Z) is done: (6,9) e6/e8, unsplit B3; then one check of the complete 40Ca case of F-Q3-023.
+   - (4) Read the checker's report on F-Q3-020 (findings/F-Q3-020.check-cycle27.md) if it was not read in cycle 27.
+   - (5) q3-nnlo-612 (12-23T00:18Z), q3-nnlo-89 (12-23T10:21Z): later cycles; charter table by hour 192 (12-25T13Z).
 13b. Runs of the EM1.8/2.0 line, in this order: (a) q3-l3p5-m, (6,12) e6 at e_big 10: done (F-Q3-016); (b) q3-l4-xl6, (6,12) e6 at e_big 14, limit 2026-12-21T07:06Z; (c) q3-l4-xl8, (6,12) e8 at e_big 14, limit 2026-12-21T15:25Z; (d) q3-n7t6-xl, (6,15) B2, limit 2026-12-20T11:59Z: read the last flow row at equal s; (e) q3-l5-xl15, (6,15) e6 in B0/B1/B4x14/B5x14, rule: DECISIONS.md, cycle 15. A run cut by its limit is read at equal s against its partner and marked as not converged.
 13c. At e_small 4, (4,12) is the full three-body space, so dE_N7 there has no truncation error. At e_small 6 the full space is (6,18). The step e4 -> e6 in the full space is therefore the direct test of the charter's question; (6,15) is its best affordable approximation.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
