@@ -1,10 +1,10 @@
-Likely no for the correction, yes for the energy: orbitals from the IMSRG(2) density do not make the IMSRG(3)-N7 correction converge faster in e_small in a way that is independent of the Omega splitting, but for NNLOsat they lower E(N7) at small e_small, by 7.4 to 8.0 MeV in 40Ca at e_small 6 and by 1.7 to 2.1 MeV at e_small 8.
+Likely no for the correction, yes for the energy: orbitals from the IMSRG(2) density do not make the IMSRG(3)-N7 correction converge faster in e_small in a way that holds across schemes and nuclei (of the comparisons that are separable from the Omega splitting, B5 is faster than B2 in one 16O NNLOsat step and slower in 40Ca), but for NNLOsat they lower E(N7) at small e_small, by 7.4 to 8.0 MeV in 40Ca at e_small 6 and by 1.7 to 2.1 MeV at e_small 8.
 
 - Correction, EM1.8/2.0 (16O): no faster convergence from e_small 6 to 8 (step sizes differ by at most about 0.003 MeV; both splitting schemes at (4,12), default splitting at (4,9), (6,9), and (6,12)). From 4 to 6 B4 and B5 change 0.026 and 0.023 MeV less without splitting only, and that comes from the IMSRG(2) reference, not from the N7 energy (F-Q3-021).
-- Correction, NNLOsat (16O): B4 against B1 is not separable from the scheme in either step; B5 against B2 waits for the last unsplit run (F-Q3-020).
-- Energy, EM1.8/2.0 (16O): the gain is at most about 0.06 MeV.
+- Correction, NNLOsat (16O), (4,12): B4 against B1 is not separable from the scheme in either step, B5 against B2 not at e4 -> e6; at e6 -> e8 B5 changes less than B2 in both schemes (by 0.132 MeV default, 0.040 without splitting); at e8 -> e10 (default) no difference above 0.01 MeV (F-Q3-020, addendum 3, check running).
+- Energy, EM1.8/2.0 (16O): the gain is at most about 0.06 MeV. B3 at e_big 14 behaves like B2 and B5x14 (steps e6 -> e8 of dE_N7 below 0.004 MeV; F-Q3-021, addendum of cycle 27).
 - Energy, NNLOsat: in 16O B4 lies 1.2 MeV below B1 at e_small 6 and 0.04 MeV at e_small 8. In 40Ca the gain at (4,9) is 8.0 (B4 against B1) and 7.5 MeV (B5 against B2) at e_small 6, and 2.1 and 1.7 MeV at e_small 8; at (4,12) and e_small 6 it is 8.0 and 7.4 MeV. Frozen MP2 orbitals (B3) give 76 and 72% of the hybrid gain at (4,9) (F-Q3-023, default splitting).
-- 40Ca NNLOsat up to e_small 10 at (4,9), default splitting: the truncation error of E(N7) is 14 to 15% smaller with the density at e_small 6 and 22 to 27% smaller at e_small 8. dE_N7 itself changes more in B4 and B5 than in B1 and B2 in both steps, by 0.03 to 0.06 MeV (F-Q3-023, addendum of cycle 26, not checked).
+- 40Ca NNLOsat up to e_small 10 at (4,9), default splitting: the truncation error of E(N7) is 14 to 15% smaller with the density at e_small 6 and 22 to 27% smaller at e_small 8. dE_N7 itself changes more in B4 and B5 than in B1 and B2 in both steps, by 0.03 to 0.06 MeV (F-Q3-023, addendum of cycle 26, not checked). Route E(IMSRG(2), e10) + dE_N7(e) misses the direct e10 run by at most 0.231 MeV from e6 and 0.073 MeV from e8 in all bases; at e_big 14 by 0.117 / 0.027 (B3x14) and 0.198 / 0.069 MeV (frozen Q5 density); 16O NNLOsat misses at most 0.012 MeV from e8 (F-Q3-023, addendum of cycle 27).
 - Three-body space: truncation steps are at most about 6% smaller for EM1.8/2.0 (F-Q3-014, F-Q3-016, F-Q3-019), and no truncation is converged (F-Q3-017; in 40Ca (4,9) -> (4,12) moves the correction by 2.4 to 3.0 MeV).
 
 The answer rests on IMSRG(3)-N7 only. Confidence: likely.
@@ -37,17 +37,14 @@ The answer rests on IMSRG(3)-N7 only. Confidence: likely.
 | F-Q3-004 (triples, not used: steering) | no-split triples -3.4 to -4.6 MeV in 16O scale with ||Omega||^2 (artifact likely); no consistent B0/NAT difference in e_small steps; no-split E(IMSRG2) shifted 0.29-0.45 MeV | steps e4->6/e6->8: B0 -0.84/-0.24, B2 -1.02/-0.21 MeV | yes (2026-12-17) |
 | F-Q3-003 (triples, not used: steering) | printed perturbative triples use only the last Magnus Omega piece (established) | value = -(0.9-1.5) x ||Omega_last||^2 in all 24 runs | yes (2026-12-17) |
 
-Numbers: measured energies, derived differences; tables data/ca_e10_cycle26.csv, data/em_ns_cycle26.csv, data/step_612_e8_cycle26.csv, data/ca_cycle25.csv, data/e4nn_cycle25.csv, data/em_ns_cycle25.csv, data/nnlo_steps_cycle25.csv, data/total_ca_cycle24.csv, data/early_cycle24.csv, data/nnlo_dE_cycle23.csv, data/e4test_cycle23.csv, data/em_ns_cycle23.csv, data/step_612_e8_cycle23.csv, data/total_nnlo_cycle22.csv, data/total_em_cycle21.csv, data/splitting_cycle21.csv, data/cut_equal_cycle21.csv, data/n7_correction_cycle20.csv, data/steps_6_12_x14_cycle20.csv, data/nnlo_steps_cycle20.csv, data/steps_cycle17.csv, and data/steps_esmall_x14_cycle19.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
+Numbers: measured energies, derived differences; tables data/nnlo_dE_cycle27.csv, data/nnlo_steps_cycle27.csv, data/ca_e10_cycle27.csv, data/o16_e10_cycle27.csv, data/eb14_cycle27.csv, data/ca_e10_cycle26.csv, data/em_ns_cycle26.csv, data/step_612_e8_cycle26.csv, data/ca_cycle25.csv, data/e4nn_cycle25.csv, data/em_ns_cycle25.csv, data/nnlo_steps_cycle25.csv, data/total_ca_cycle24.csv, data/early_cycle24.csv, data/nnlo_dE_cycle23.csv, data/e4test_cycle23.csv, data/em_ns_cycle23.csv, data/step_612_e8_cycle23.csv, data/total_nnlo_cycle22.csv, data/total_em_cycle21.csv, data/splitting_cycle21.csv, data/cut_equal_cycle21.csv, data/n7_correction_cycle20.csv, data/steps_6_12_x14_cycle20.csv, data/nnlo_steps_cycle20.csv, data/steps_cycle17.csv, and data/steps_esmall_x14_cycle19.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
 ## What is still open
 
-- 16O NNLOsat without splitting, B5 e8 (q3-nnlo-ns, limit 2026-12-21T16:13Z).
 - EM1.8/2.0 (6,15) pairs (q3-l5-xl15, limit 2026-12-22T05:43Z, read at equal s near s = 12): last addition to the EM1.8/2.0 verdict, due 2026-12-23T01Z.
 - 16O NNLOsat (6,12) e6 in B1/B4/B3/B5 (q3-nnlo-612, limit 2026-12-23T00:18Z).
 - 40Ca NNLOsat: (4,12) at e8 and N7 without splitting at (4,9) (q3-ca-nnlo3, running); (6,9) and unsplit B3 (q3-ca-69, running).
-- e_small 10 = e_big for NNLOsat (q3-nnlo-e10): 40Ca done except B3; 16O (4,12) running.
 - Does dE_N7 stay flat when the three-body space grows with e_small? 16O NNLOsat (8,9) at e8 (q3-nnlo-89, running).
-- B3 at e_big 14 for EM1.8/2.0 (16O) and NNLOsat (40Ca), and the frozen form with Q5's density (q3-eb14, running).
 
 ## For the new production code
 
