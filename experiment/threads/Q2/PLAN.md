@@ -6,7 +6,7 @@ At fixed small e_small, do bases from the IMSRG(2) density (B4 pure, B5 with HF 
 
 ## Where we are
 
-Cycle 23 (hour 103): no new result. Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T holds at e_big 12 with e_dens 12. Only 40Ca NNLOsat at e_big 12 with e_dens 12 is open: d12ca waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
+Cycle 24 (hour 112): Q1's 40Ca density finished (rc 0) and passes the phase check; d12ca is released. Cycle 23 (hour 103): no new result. Cycle 22 (hour 93): d12o is evaluated (F-Q2-018): in 16O NNLOsat the gain in T holds at e_big 12 with e_dens 12. Only 40Ca NNLOsat at e_big 12 with e_dens 12 is open: d12ca waits for 63517552 (Q1 expects its end on 12-22 between 01Z and 05Z, job limit 05:34Z).
 
 ## Hypotheses under test
 

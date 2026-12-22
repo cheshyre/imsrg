@@ -200,3 +200,10 @@
 2. **The queue holds less than 48 h of work, on purpose.** Reason: the thread closes by 2026-12-22T18Z (director, Q2 item 2).
 3. **d12ca stays as submitted (8 runs at a time, limit 4 h).** Measured: the 40Ca NNLOsat runs at e_big 12 with e_dens 10 took 2:19 to 2:26 h (12 -> 12), 57 to 58 min (-> 10), 38 min (-> 8), 35 min (-> 6), and at most 61 GB each. Derived: about 2.5 h for the 12 runs.
 4. **NEXT = jobs.** If the driver calls after 8 hours (about 04Z) and d12ca has not finished, close at once with `jobs` again.
+
+## Cycle 24 (2026-12-22T05:07Z)
+
+1. **Q1's 40Ca NNLOsat density is accepted.** Measured: runs/Q1/hard12cpuCa/Ca40_NNLOsat_B0_ebig12_edens12/rc is 0 (OBDM written 12-22T03:10Z); `tools/phase.py` against runs/Q1/mp2e12/Ca40_NNLOsat_MP2_e12 MP2 OBDM gives 42 blocks, not_identity=0, lowest identity overlap 0.9537 (16O at e_big 12: 0.960), 15 single elements above 1e-4 with opposite sign, which the two densities can differ by physically. No orbital sign change needed. d12ca.sh checks the trace itself at run time.
+2. **d12ca (63537296) stays as submitted.** At 05:10Z it is PENDING with no reason (dependency met), so it starts with the next free node. Derived: about 2.5 h run time, end roughly 08Z to 10Z if the queue is short; this is before the closing time 12-22T18Z.
+3. **No task cards, no checker, no new jobs.** Reason: nothing finished; the director limits Q2 to d12ca. One cycle of the day used (cap 6).
+4. **NEXT = jobs.**
