@@ -178,3 +178,7 @@
 116. **40Ca EM2220 at emax 12 is added to F-Q1-014, still 'likely' and without a checker.** Reason: as in decision 112, one check when the NNLOsat row is in or the study closes.
 117. **The lead checked the orbit signs of the EM2220 pair before using its loss.** Reason: the worker reported 5 blocks where a sign flip fits better, and a flipped HF orbit would fake a loss. The HF coefficients show no flip (`tools/hf_sign_check.py`), so the numbers stand. The check is now step 5 of card Q1-18-B.
 118. **NEXT = jobs, no waiting for DN2LOGO394 (expected 20:29Z, derived in decision 113), no new jobs** (directive Q1.1). Reason: the end of its job starts a cycle. EM2220 ended at 19:32Z against 19:35Z predicted, so the estimates for the other two are kept.
+
+## Cycle 23, 2026-12-22T00:07Z
+
+119. **Cards Q1-18-A and Q1-18-B are dispatched again for 40Ca DN2LOGO394 (63517548, rc 0).** Reason: the cards take whatever finished run has no row yet; NNLOsat (63517552) is still in the density step and is not waited for.
