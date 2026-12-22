@@ -1,8 +1,7 @@
-Waiting for d12ca (63537296), now released because Q1's 40Ca NNLOsat density finished with rc 0; the verdict is mostly no, likely (unchanged), and this is the last open test.
+Q2 is done: the IMSRG(2) density gives a clear energy gain in the truncation error only for NNLOsat (16O 21 to 56%, 40Ca 13 to 33%), and the charter's 30% criterion is met only formally, mostly by offset (likely, final).
 
-Cycle 24, 2026-12-22, called 05:07Z, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
-- Done: Q1's density (runs/Q1/hard12cpuCa, rc 0) passes the phase check: not_identity=0, lowest overlap 0.954.
-- Pending: d12ca 63537296, PENDING without reason at 05:10Z; about 2.5 h run time (derived; limit 4 h).
-- Next: read d12ca (PLAN item 5: item 0 tools, final_table.py), one finding with one check, final ANSWER, `done`.
-- If d12ca fails or does not end by 12-22T18Z: list 40Ca NNLOsat at e_big 12 with e_dens 12 as not finished in ANSWER, then `done`.
-- Needs: nothing more from other threads. Node-hours booked: cpu 50 of 400, gpu 7 of 2500.
+Cycle 25, 2026-12-22, called 08:07Z, closed.
+- Done: d12ca (63537296, 12 of 12 rc 0) read; F-Q2-019 (40Ca NNLOsat, e_big 12, e_dens 12: B4/B1 0.86, 0.74, 0.67; B5/B2 0.87, 0.79, 0.79) checked, charter verdict corrected (formal pass of B5 at 12 -> 10).
+- ANSWER.md final; data/final_table.md and ANSWER.md copied to products/Q2/.
+- No jobs queued or running. Node-hours used: cpu 48.1 of 400, gpu 6.7 of 2500.
+- Needs: nothing.
