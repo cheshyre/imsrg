@@ -1,3 +1,5 @@
+Cycle 27, 2026-12-22T00:07Z, started.
+
 On track, waiting for jobs: for EM1.8/2.0 the IMSRG(2)-density bases bring no faster convergence of dE_N7 from e_small 6 to 8, with or without Omega splitting at (4,12); next milestone is the charter table by hour 192.
 
 Cycle 26, 2026-12-21. Done criteria met: 1 of 2 (cost map).
