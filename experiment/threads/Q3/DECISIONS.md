@@ -164,3 +164,9 @@
 - cycle 29. Draft charter table written into ANSWER.md from data/charter_verdicts.csv (30 cases: no difference 12, faster 5, not faster 6, not separable 5, one scheme only 2). First line of ANSWER.md unchanged, confidence stays likely. Reason: the "faster" cases are B5-B2 in 16O NNLOsat (B2 step large) and 40Ca (4,12), while the same pairs are not faster at 40Ca (4,9), (6,9); no pattern holds across nuclei and spaces.
 - cycle 29. q3-l5-xl15 final reading next cycle at the largest s reached by B1, B4x14, B5x14 (B2 reaches 18.5); B0 does not limit S, since it is in no compared pair. Then F-Q3-021 to a checker and the EM1.8/2.0 verdict written (due 2026-12-23T01Z).
 - cycle 29. NEXT = jobs. Reason: all finished runs are read; q3-l5-xl15 ends at about 05:43Z and wakes the verdict cycle.
+
+## Cycle 30 (2026-12-22T06:07Z)
+
+- q3-l5-xl15 ended at its 48 h limit, 4/4 rc 124 (nat.py runs). Last flow rows (measured, out.txt): B0 s 11.94, B1 13.51, B4x14 13.44, B5x14 13.95. Decision: no retry. Reason: the flows were cut by the wall-time limit, not by a failed convergence (RULES 9 does not apply), directive Q3 d forbids new compute unless a job fails, and the rule of cycle 15 reads cut runs at equal s and marks them as not converged. The final reading is at the largest s that B1, B4x14, B5x14 and B2 all reach (about 13.4), with S - 2 beside it; B0 is reported at its own last common s with B0 (6,12), outside the two pairs.
+- The (6,15) row is a three-body-space step at fixed e_small, not an e_small step; it goes into ANSWER.md as a line under the charter table, not into data/charter_verdicts.csv (which holds e_small steps only). tools/charter_table.py is not rerun: its sources do not change.
+- EM1.8/2.0 verdict written this cycle (due 2026-12-23T01Z), after F-Q3-021 with its final (6,15) addendum is sent to a checker.
