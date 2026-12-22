@@ -1,3 +1,5 @@
+Cycle 24, 2026-12-22T04:07Z, started.
+
 Waiting for one job, on track: 40Ca DN2LOGO394 at emax 12 is done and published, MP2 orbitals lose 1.9e-4 particles there at e_small 10 (likely, not checked); only 40Ca NNLOsat is still running.
 
 Cycle 23, closed 2026-12-22T00:35Z. Done criteria met: 1 of 2 (densities); ANSWER lacks e_small 10 for 40Ca NNLOsat.
