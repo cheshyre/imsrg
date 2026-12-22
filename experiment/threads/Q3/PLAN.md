@@ -66,7 +66,7 @@ Cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/
    - (5) q3-nnlo-612 (12-23T00:18Z), q3-nnlo-89 (12-23T10:21Z): later cycles; charter table by hour 192 (12-25T13Z).
 13a12. Cycle 28 (done): q3-ca-nnlo3, q3-ca-69 (13 of 14), q3-nnlo-89, q3-nnlo-612 read (cards Q3-28-A to D); addenda to F-Q3-023 and F-Q3-020; F-Q3-023 sent to a checker. No new compute (directive Q3 d). Next cycle (29), woken by q3-l5-xl15 (limit 2026-12-22T05:43Z) or q3-ca-69 (10:22Z):
    - (1) q3-l5-xl15: equal s against B2 of q3-n7t6-xl (rule of cycle 15; tools/equal_s.py); addendum to F-Q3-021; EM1.8/2.0 verdict written that cycle (due 12-23T01Z); F-Q3-021 to a checker for the (6,15) and B3x14 addenda.
-   - (2) Checker report findings/F-Q3-023.check-cycle28.md, if not read in cycle 28.
+   - (2) (done in cycle 28: F-Q3-023 checked, corrections accepted.)
    - (3) q3-ca-69 B3 e6 (6,9): rerun python3 -I tools/cycle28_ca69.py; B3 row into F-Q3-023.
    - (4) F-Q3-020 addendum of cycle 28 to a checker.
    - (5) Charter table by hour 192 (12-25T13Z): data/charter_table.csv and a section in ANSWER.md, one verdict line per case (faster / not faster / not separable), steps of E(IMSRG(2)), E(N7), dE_N7.
