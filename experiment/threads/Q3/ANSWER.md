@@ -9,15 +9,16 @@ Likely no for the correction, yes for the energy: orbitals from the IMSRG(2) den
 - 16O NNLOsat, larger three-body spaces (F-Q3-020, addendum of cycle 28, not checked): (6,9) -> (6,12) at e6 is 4.6% larger in B4 than in B1; B4 stays 1.27 MeV below B1 in E(N7) at (6,12), e6. With the three-body space growing with e_small, dE_N7(8,9; e8) - dE_N7(6,9; e6) is -0.043 MeV in B3 (flat by the 0.3 MeV rule) and 0.080 MeV larger in size in B4 than in B1.
 - Three-body space: truncation steps are at most about 6% smaller for EM1.8/2.0 (F-Q3-014, F-Q3-016, F-Q3-019), but 4 to 9% larger in B4/B5 for NNLOsat (16O (6,9) -> (6,12), 40Ca (4,9) -> (6,9); F-Q3-020, F-Q3-023, cycle 28), and no truncation is converged (F-Q3-017; in 40Ca (4,9) -> (4,12) moves the correction by 2.4 to 3.0 MeV).
 
-The answer rests on IMSRG(3)-N7 only. Confidence: likely.
+The answer rests on IMSRG(3)-N7 only. Confidence: likely. This answer is final (cycle 30, 2026-12-22): the charter's done criteria are met, no Q3 job is running.
 
 ## Evidence
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
+| F-Q3-024 | Charter table, 39 cases: no faster convergence of dE_N7 that holds across schemes, spaces and nuclei | counts 21/5/6/5/2 (no difference/faster/not faster/not separable/one scheme) | yes (2026-12-22: all D from 216 raw outputs; settings, completeness and labels corrected) |
 | F-Q3-023 | 40Ca NNLOsat (4,9), (4,12), (6,9): density bases lower E(N7) by 7.5 to 8 MeV at e6 and 1.7 to 2.1 MeV at e8; no faster convergence of dE_N7 seen, sign not resolved (scheme) | step e6 -> e8 of dE_N7: -0.124/-0.158/-0.065/-0.106/-0.100 MeV (B1/B4/B2/B5/B3) | yes (2026-12-21: headline and numbers confirmed; criterion wording corrected); addenda to cycle 28 checked 2026-12-22 (numbers confirmed, wording corrected) |
 | F-Q3-022 | emax 4, full three-body space: the pure/hybrid offset grows in N7 with the 3N force and shrinks without it; normal ordering of the 3N force is the likely cause, with two limits | B1 - B2, IMSRG(2) -> N7: -58 -> -136 keV (NN+3N), -189 -> -23 keV (NN only; B2 cut at eta 1.003e-3) | no |
-| F-Q3-021 | EM1.8/2.0: no gain from e6 to e8 in either scheme at (4,12), nor at (6,12) by default; from e4 to e6 the reading depends on the splitting, through the IMSRG(2) reference | e6 -> e8 (4,12), default / none: -0.004/-0.005/-0.002/+0.000, +0.012/+0.011/+0.014/+0.014; (6,12): -0.010/-0.013/-0.005/-0.004 MeV (B1/B4/B2/B5) | yes (2026-12-21: numbers confirmed; scope and attribution corrected) |
+| F-Q3-021 | EM1.8/2.0: no gain from e6 to e8 (and (6,12)->(6,15) equal within 0.002 MeV, cycle 30) in either scheme at (4,12), nor at (6,12) by default; from e4 to e6 the reading depends on the splitting, through the IMSRG(2) reference | e6 -> e8 (4,12), default / none: -0.004/-0.005/-0.002/+0.000, +0.012/+0.011/+0.014/+0.014; (6,12): -0.010/-0.013/-0.005/-0.004 MeV (B1/B4/B2/B5) | yes (2026-12-21: numbers confirmed; scope and attribution corrected); addenda of cycles 27-30 checked 2026-12-22 (numbers confirmed, sign of the (6,15) difference not shown converged) |
 | F-Q3-020 | 16O NNLOsat: E(N7) gain of B4 over B1 1.2 MeV at e6 (both schemes), 0.045 MeV at e8; B5 above B2 by 0.146 at e8; e_small criterion not separable from the scheme yet | e6->e8 step of dE_N7 (4,12): +0.035/-0.041/+0.149/+0.017/+0.008 (B1/B4/B2/B5/B3, default); B1 +0.103 without splitting | yes (2026-12-21: numbers confirmed, first headline not; restated) |
 | F-Q3-019 | (6,12) finished at e_big 14, e6: steps 5% smaller in B4/B5, as at e_big 10; no evidence for faster convergence | (6,9)->(6,12): -0.540/-0.512/-0.538/-0.511 MeV (B1/B4x14/B2/B5x14) | yes (2026-12-20: numbers confirmed, first headline not; restated) |
 | F-Q3-018 | e_big 8, (4,8): the order of B5 and B2 in the e_small criterion reverses with the Omega splitting; which scheme is closer to exact is not known | size of the step e4 -> e6 of dE_N7: 0.038/0.024 (B5/B2, default), 0.007/0.044 MeV (none) | yes (2026-12-20: confirmed; wording corrected) |
@@ -41,27 +42,31 @@ The answer rests on IMSRG(3)-N7 only. Confidence: likely.
 
 Numbers: measured energies, derived differences; tables data/ca_cycle28.csv, data/ca69_cycle28.csv, data/nnlo89_cycle28.csv, data/nnlo612_cycle28.csv, data/nnlo_dE_cycle27.csv, data/nnlo_steps_cycle27.csv, data/ca_e10_cycle27.csv, data/o16_e10_cycle27.csv, data/eb14_cycle27.csv, data/ca_e10_cycle26.csv, data/em_ns_cycle26.csv, data/step_612_e8_cycle26.csv, data/ca_cycle25.csv, data/e4nn_cycle25.csv, data/em_ns_cycle25.csv, data/nnlo_steps_cycle25.csv, data/total_ca_cycle24.csv, data/early_cycle24.csv, data/nnlo_dE_cycle23.csv, data/e4test_cycle23.csv, data/em_ns_cycle23.csv, data/step_612_e8_cycle23.csv, data/total_nnlo_cycle22.csv, data/total_em_cycle21.csv, data/splitting_cycle21.csv, data/cut_equal_cycle21.csv, data/n7_correction_cycle20.csv, data/steps_6_12_x14_cycle20.csv, data/nnlo_steps_cycle20.csv, data/steps_cycle17.csv, and data/steps_esmall_x14_cycle19.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
-## Charter table (draft, cycle 29; data/charter_verdicts.csv, tools/charter_table.py, task Q3-29-C)
+## Charter table (final, cycle 30; data/charter_verdicts_cycle30.csv, tools/charter_table2.py, task Q3-30-B; checked as F-Q3-024)
 
-D = |step(B_density)| - |step(B_MP2)| of dE_N7 for one e_small step (MeV, derived from measured energies); rule of cycle 18 with the label for mixed cases of cycle 29. 30 cases (pairs B4-B1, B5-B2; 16O EM1.8/2.0 at e_big 10 and 14, 16O and 40Ca NNLOsat at e_big 10; spaces (4,9), (4,12), (6,9), (6,12)).
+D = |step(B_density)| - |step(B_MP2)| of dE_N7 for one e_small step (MeV, derived from measured energies); rule of cycle 18 with the label of cycle 29 for one-scheme cases. 39 cases (pairs B4-B1, B5-B2; 16O EM1.8/2.0 at e_big 10 and 14, 16O and 40Ca NNLOsat at e_big 10; spaces (4,9), (4,12), (6,9), (6,12)). The 13 EM1.8/2.0 cases at e_big 14 mix builds within a pair (baseline and 43f9269, agreement not verified); all 13 read no difference, as do the single-build e_big 10 cases.
 
 | Group | Cases | Verdict |
 |---|---|---|
 | EM1.8/2.0, both schemes, (4,12) e6->e8 | 2 | no difference (|D| <= 0.0014) |
-| EM1.8/2.0, e_big 14, default only, four spaces, e6->e8 | 8 | no difference (|D| <= 0.0032) |
+| EM1.8/2.0, e_big 14, default only, four spaces, e6->e8 | 8 | no difference (|D| <= 0.0032; builds mixed) |
+| EM1.8/2.0, added in cycle 30: e_big 10 (4,9), (6,9) e6->e8; e_big 14 (4,12) e4->e6, e8->e10, (6,9) e8->e10 | 9 | no difference (|D| <= 0.0042; e_big 14 builds mixed) |
 | EM1.8/2.0, (4,12) e4->e6 | 2 | B4-B1 not separable from the splitting; B5-B2 faster without splitting only (-0.023; default -0.0004) |
 | NNLOsat 16O, (4,12), both schemes | 4 | 3 not separable from the splitting; B5-B2 e6->e8 faster (-0.132 default, -0.040 none), mainly from a large B2 step |
 | NNLOsat 16O, default only | 6 | B5-B2 faster at (4,9), (6,9) (-0.126, -0.137); B4-B1 not faster at (4,9), (6,9) (+0.011, +0.062); e8->e10 no difference |
 | NNLOsat 40Ca, (4,9) e6->e8, both schemes | 2 | B4-B1 not separable; B5-B2 not faster by default only (+0.042; none +0.005) |
 | NNLOsat 40Ca, default only | 6 | not faster at (4,9) e8->e10 and (6,9) (+0.036 to +0.057); faster at (4,12) (-0.059, -0.069) |
 
-Counts: no difference 12, faster 5 (one in both schemes, 4 default only), not faster 6 (default only), not separable 5, scheme-dependent without sign change 2. The only "faster" verdicts are B5 against B2 in 16O NNLOsat (all spaces, B2's step large) and both pairs at 40Ca (4,12); the same pairs are not faster at 40Ca (4,9) and (6,9). Default-only cases carry the scheme uncertainty of 0.04 to 0.06 MeV seen where both schemes exist. Open risk (director, b): at e_small 10 the N7 offset B4 - B1 is +0.082 and B5 - B2 +0.239 MeV in 16O NNLOsat against -0.035 and +0.045 in IMSRG(2). The (6,15) EM1.8/2.0 pairs (provisional, F-Q3-021 addendum of cycle 29): no difference in the e3max_imsrg step (-0.0017, -0.0016 MeV at equal s = 11).
+Counts (39 cases): no difference 21, faster 5 (one in both schemes, 4 default only), not faster 6 (default only), not separable from the splitting 5, one scheme only 2; with equal builds only (26 cases): 8, 5, 6, 5, 2. Borderline: 16O NNLOsat (4,9) B4-B1 +0.0110, (4,12) e8->e10 B5-B2 -0.0099, 40Ca (4,9) none B4-B1 -0.0097. Omega split histories differ in 36 default-scheme rows (all 40Ca default-only rows), so the default-only signs (0.04 to 0.07 MeV) are of the size of the scheme noise. The only "faster" verdicts are B5 against B2 in 16O NNLOsat (all spaces, B2's step large) and both pairs at 40Ca (4,12); the same pairs are not faster at 40Ca (4,9) and (6,9). Default-only cases carry the scheme uncertainty of 0.04 to 0.06 MeV seen where both schemes exist. Open risk (director, b): at e_small 10 the N7 offset B4 - B1 is +0.082 and B5 - B2 +0.239 MeV in 16O NNLOsat against -0.035 and +0.045 in IMSRG(2). The (6,15) EM1.8/2.0 pairs (final, F-Q3-021 addendum of cycle 30, checked): no difference in the e3max_imsrg step (6,12) -> (6,15) at e_small 6 (B4x14 - B1 -0.0015, B5x14 - B2 -0.0014 MeV at equal s = 13.45, flows not converged).
+
+## Verdict for EM1.8/2.0 (cycle 30, 2026-12-22; due 2026-12-23T01Z)
+
+No: for 16O EM1.8/2.0 the IMSRG(2)-density bases (B4, B5 at e_big 10 and 14) do not make dE_N7 change less between successive e_small than B1 and B2. Confidence: established for e_small 6 -> 8 (|D| <= 0.0032 MeV in 10 cases, both splitting schemes at (4,12), default splitting at (4,9), (4,12), (6,9), (6,12); F-Q3-021, checked 2026-12-21); for e_small 4 -> 6 the reading depends on the splitting scheme through the IMSRG(2) reference (B5 changes 0.023 MeV less without splitting only). The three-body truncation step (6,12) -> (6,15) at e_small 6 is equal within 0.002 MeV (B4x14 - B1 -0.0015, B5x14 - B2 -0.0014 MeV at equal s = 13.45, flows cut at 48 h and not converged; runs/Q3/q3-l5-xl15, q3-n7t6-xl, q3-l4-xl6, q3-n7t3-xl; F-Q3-021 addendum of cycle 30, checked 2026-12-22). Frozen MP2 orbitals at e_big 14 (B3x14) behave like B2 and B5x14 (steps within 0.004 MeV). The energy gain of the density bases is at most about 0.06 MeV. Perturbative triples are not used (steering 2026-12-17).
 
 ## What is still open
 
-- EM1.8/2.0 (6,15) pairs (q3-l5-xl15, limit 2026-12-22T05:43Z): provisional reading at s = 11 gives no difference; final reading at the largest common s of the compared runs, then F-Q3-021 to a checker; verdict due 2026-12-23T01Z.
-- 40Ca NNLOsat: complete (B3 (6,9) e6 added in cycle 29: step e6 -> e8 of dE_N7 -0.275 MeV).
-- Charter table: draft above; final after the (6,15) reading, by hour 192.
+- Nothing for the charter: the cost map exists (products/Q3/N7_COSTS.md) and the table with its verdict is final and checked (F-Q3-024). Open risks, not followed: the N7 offset at e_small 10 (B5 - B2 +0.239 MeV in 16O NNLOsat), unconverged three-body truncations, and which splitting scheme is closer to exact.
+- 40Ca NNLOsat: complete.
 
 ## For the new production code
 

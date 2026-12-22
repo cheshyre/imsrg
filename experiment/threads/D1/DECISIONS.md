@@ -95,3 +95,6 @@
 - 2026-12-21T05:15Z (cycle 16) The driver calls a finished thread once every 24 h; there was no finished job, no request, and the director's directive says "Done". No task cards, jobs, or checker. Reason: nothing in the charter is open. The one leftover of PLAN (item 3) needed only finished runs and was read by the lead: F-D1-008, addendum.
 - 2026-12-21T05:15Z Perturbative triples stay parked, although D1 has nothing else to do and the steering would allow a look. Reason: the director's directive "all threads" 3 keeps them out, no finding may rest on them, and the queue places serve Q1, Q2, Q3, Q5.
 - 2026-12-21T05:15Z NEXT stays `done`; BUILD stays 43f9269 (the binary is present).
+
+## Cycle 17, 2026-12-22T06:07Z
+- No new work: steering has no D1 item, DIRECTIVES.md lists D1 as done, no Q thread asks D1 for anything, no finished jobs. NEXT stays `done`. Reason: charter criteria met (since cycle 2), the director's gate items closed in cycle 15.
