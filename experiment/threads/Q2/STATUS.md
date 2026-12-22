@@ -1,3 +1,4 @@
+Cycle 25, 2026-12-22T08:07Z, started.
 Waiting for d12ca (63537296), now released because Q1's 40Ca NNLOsat density finished with rc 0; the verdict is mostly no, likely (unchanged), and this is the last open test.
 
 Cycle 24, 2026-12-22, called 05:07Z, closed. Done criteria: table for 16O and 40Ca complete (data/final_table.md), verdict likely.
