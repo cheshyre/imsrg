@@ -159,3 +159,4 @@
 - cycle 28. NEXT = jobs. Reason: all finished runs are read; q3-l5-xl15 ends at 05:43Z and wakes the verdict cycle.
 - cycle 29. Three cards (Q3-29-A q3-ca-69 B3 e6 (6,9); B provisional equal-s reading of q3-l5-xl15; C draft charter table from the existing data tables) and the check of the F-Q3-020 addendum of cycle 28. Reason: q3-ca-69 finished; q3-l5-xl15 ends at 05:43Z, after this cycle, so a provisional reading now makes the EM1.8/2.0 verdict (due 2026-12-23T01Z) a one-step update next cycle; the charter table (hour 192) needs no new job.
 - cycle 29. No new compute. Reason: directive Q3 d; only q3-l5-xl15 still runs, and every charter case has its runs.
+- cycle 29. F-Q3-020 addendum of cycle 28 check (findings/F-Q3-020.check-cycle29.md): numbers confirmed; accepted with all corrections (rounding 0.042, default splitting only, sign change between the two (6,12) steps, flat only at e3max 9, noise reading as for 40Ca). Not rechecked.
