@@ -182,3 +182,5 @@
 ## Cycle 23, 2026-12-22T00:07Z
 
 119. **Cards Q1-18-A and Q1-18-B are dispatched again for 40Ca DN2LOGO394 (63517548, rc 0).** Reason: the cards take whatever finished run has no row yet; NNLOsat (63517552) is still in the density step and is not waited for.
+120. **40Ca DN2LOGO394 at emax 12 is added to F-Q1-014, still 'likely' and without a checker** (as decisions 112, 116). Its loss at e_small 8 (2.6e-3) still grows with emax (1.24 times from 10 to 12), like EM2020 and EM2220.
+121. **NEXT = jobs, no new jobs** (directive Q1.1). Reason: NNLOsat ends after this cycle (expected about 01:55Z); its end or its cut at 05:34Z starts the next cycle, which publishes it, checks F-Q1-014 once, and closes by 13Z.
