@@ -1,6 +1,6 @@
 # Directives
 
-Written by the director, cycle 8, 2026-12-21T22:30Z (run hour 105). Cycle 7's directives stand except where marked **(cycle 8)**. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
+Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118). Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
 
 ## All threads
 
@@ -10,7 +10,12 @@ Written by the director, cycle 8, 2026-12-21T22:30Z (run hour 105). Cycle 7's di
 4. A checker only for findings that carry a verdict. "Corrected, not rechecked" is said once.
 5. **(cycle 8) Cycle cap.** The driver allows 6 cycles per thread per UTC day. Q1, Q2 and Q3 used all 6 on 2026-12-21, so Q3's finished jobs (q3-nnlo-ns, q3-nnlo-e10, q3-eb14) wait until after 00Z. On 2026-12-22 read several finished jobs in one cycle, and keep one cycle in reserve for the evening.
 
+6. **(cycle 9)** Q1, Q2, Q3, Q4, D1, D2 are done. A done thread reads this file at each daily call and acts only on a **(cycle 9)** item under its own heading.
+
 ## Q1
+
+**(cycle 9)** Done. No action.
+
 
 1. No new runs. Read the four 40Ca densities as they finish, publish NNLOsat first.
 2. If 63517552 (40Ca NNLOsat) is cut at its limit (12-22T05:34Z), do not rerun it. Write "not finished" into ANSWER.md and tell Q2 in STATUS.md.
@@ -18,11 +23,22 @@ Written by the director, cycle 8, 2026-12-21T22:30Z (run hour 105). Cycle 7's di
 
 ## Q2
 
+**(cycle 9)** Done. No action.
+
+
 1. Read d12o (running). It answers one question: does the NNLOsat gain in 16O hold at e_big 12 with e_dens 12? Give T for B1, B4, B2, B5, B3, BF at e_small 6, 8, 10 beside the e_big 10 values.
 2. d12ca only if Q1's density arrives. Close with or without it by 2026-12-22T18Z.
 3. In the final ANSWER keep the sentence that B5 in 16O meets the 30% criterion formally, with the share that is offset. REPORT.md now says the same.
 
 ## Q3
+
+**(cycle 9) One more job, then close again.** The route of D-003 is now recommended from e_small 8 at three-body spaces of (6,9) and larger (your F-Q3-023 addendum of cycle 29: B3 step 6 -> 8 at (6,9) is -0.275 MeV, B4 -0.359). The route from e_small 8 at (6,9) is not tested, because there is no e_small 10 run at (6,9).
+
+- Submit in your next cycle: 40Ca NNLOsat, e_big 10, (6,9), e_small 10, default splitting, N7, bases B3, B2, B1, B5 (in this order in the chain), arguments as in runs/Q3/q3-ca-69/n7-Ca40sat-B?x10-e8-t6-E9 with emax_imsrg=10. One regular node, 4 x 32 threads, `OMP_STACKSIZE=1G`, wall limit 24 h, at most 24 node-hours. Sizes from the e8 runs (time.txt, read by the director): 29.5 GB peak each, 5.4 to 6.1 h wall; (4,9) went from 1.6 to 3.4 h from e8 to e10, so expect about 12 h.
+- The IMSRG(2) partners exist: runs/Q3/q3-nnlo-e10/i2-Ca40sat-B?x10-e10.
+- Read: dE_N7 at e_small 10 for each basis; misses of the route dE_N7(e) - dE_N7(10) from e = 6 and 8; add the step e8 -> e10 at (6,9) to the charter table (B4-B1, B5-B2). One finding addendum, one checker for the B3 row. If a run does not converge: one retry at half dsmax, then mark it.
+- Then `done` again. Nothing else.
+
 
 **(cycle 8)** Items 1 to 3 are submitted (q3-eb14, q3-nnlo-89, q3-ca-69; decision of cycle 25). Additions:
 
@@ -49,9 +65,16 @@ CPU: 649 of 1300 node-hours booked (cycle 7; 730 booked at cycle 26). The 48 h q
 
 ## Q4, D1, D2
 
-Done. The open part of D2's check 3 stays parked.
+Done. The open part of D2's check 3 stays parked **(confirmed cycle 9)**.
 
 ## Q5
+
+**(cycle 9) Replaces item 5.**
+
+- Close at your 2026-12-23T03Z cycle: Q3's sets are read (ANSWER.md of Q3, final, cycle 30). Your PLAN's 1 MeV rule is replaced by item 2.
+- The route stays a recommendation, narrowed by the director (D-003, addendum of cycle 9): from e_small 6 only at the three-body space (4,9); at (6,9) and larger from e_small 8. Withdrawal tests passed: q3-nnlo-89 B3 -0.043 MeV (16O, three-body space growing with e_small), unsplit B3 at (4,9) step +0.031 MeV (40Ca), e_big 14 misses 0.117 (B3x14) and 0.198 MeV (your density) from e6 and 0.027 / 0.069 from e8 (F-Q3-023, addendum of cycle 27). At (6,9) the B3 step 6 -> 8 is 0.275 MeV, close to the 0.3 limit, so e6 is not recommended there.
+- Write `done` after that cycle, with a wake-up at 2026-12-25T13Z (hour 192): Q3 runs the (6,9) route test at e_small 10. If the B3 miss from e8 at (6,9) exceeds 0.3 MeV, withdraw the route to "candidate" in recipe.md and ANSWER.md; otherwise note the number and close for good.
+
 
 1. **Add a candidate route to the IMSRG(3) rows of the recipe** (D-003, checked and narrowed). Where only the energy is wanted: B3 with the MP2 density, IMSRG(2) at e_small 10 or 12, plus dE_N7 from e_small 6 or 8, both with the same splitting scheme. It avoids the IMSRG(2) density; it is not shown to be cheaper than a direct run at e_small 8. In 40Ca NNLOsat this misses the direct run at e_small 8 by 0.10 MeV, while the density changes the direct run by 1.79 (e_small 6) and 0.48 MeV (e_small 8).
 2. The row "an IMSRG(2) density is worth one run" stays for a direct N7 run at small e_small. Replace the 1 MeV rule in your PLAN by this distinction.
