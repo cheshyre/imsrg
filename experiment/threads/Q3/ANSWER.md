@@ -41,11 +41,27 @@ The answer rests on IMSRG(3)-N7 only. Confidence: likely.
 
 Numbers: measured energies, derived differences; tables data/ca_cycle28.csv, data/ca69_cycle28.csv, data/nnlo89_cycle28.csv, data/nnlo612_cycle28.csv, data/nnlo_dE_cycle27.csv, data/nnlo_steps_cycle27.csv, data/ca_e10_cycle27.csv, data/o16_e10_cycle27.csv, data/eb14_cycle27.csv, data/ca_e10_cycle26.csv, data/em_ns_cycle26.csv, data/step_612_e8_cycle26.csv, data/ca_cycle25.csv, data/e4nn_cycle25.csv, data/em_ns_cycle25.csv, data/nnlo_steps_cycle25.csv, data/total_ca_cycle24.csv, data/early_cycle24.csv, data/nnlo_dE_cycle23.csv, data/e4test_cycle23.csv, data/em_ns_cycle23.csv, data/step_612_e8_cycle23.csv, data/total_nnlo_cycle22.csv, data/total_em_cycle21.csv, data/splitting_cycle21.csv, data/cut_equal_cycle21.csv, data/n7_correction_cycle20.csv, data/steps_6_12_x14_cycle20.csv, data/nnlo_steps_cycle20.csv, data/steps_cycle17.csv, and data/steps_esmall_x14_cycle19.csv (earlier tables kept), data/triples_cycle3.csv, data/triples_nosplit_cycle4.csv.
 
+## Charter table (draft, cycle 29; data/charter_verdicts.csv, tools/charter_table.py, task Q3-29-C)
+
+D = |step(B_density)| - |step(B_MP2)| of dE_N7 for one e_small step (MeV, derived from measured energies); rule of cycle 18 with the label for mixed cases of cycle 29. 30 cases (pairs B4-B1, B5-B2; 16O EM1.8/2.0 at e_big 10 and 14, 16O and 40Ca NNLOsat at e_big 10; spaces (4,9), (4,12), (6,9), (6,12)).
+
+| Group | Cases | Verdict |
+|---|---|---|
+| EM1.8/2.0, both schemes, (4,12) e6->e8 | 2 | no difference (|D| <= 0.0014) |
+| EM1.8/2.0, e_big 14, default only, four spaces, e6->e8 | 8 | no difference (|D| <= 0.0032) |
+| EM1.8/2.0, (4,12) e4->e6 | 2 | B4-B1 not separable from the splitting; B5-B2 faster without splitting only (-0.023; default -0.0004) |
+| NNLOsat 16O, (4,12), both schemes | 4 | 3 not separable from the splitting; B5-B2 e6->e8 faster (-0.132 default, -0.040 none), mainly from a large B2 step |
+| NNLOsat 16O, default only | 6 | B5-B2 faster at (4,9), (6,9) (-0.126, -0.137); B4-B1 not faster at (4,9), (6,9) (+0.011, +0.062); e8->e10 no difference |
+| NNLOsat 40Ca, (4,9) e6->e8, both schemes | 2 | B4-B1 not separable; B5-B2 not faster by default only (+0.042; none +0.005) |
+| NNLOsat 40Ca, default only | 6 | not faster at (4,9) e8->e10 and (6,9) (+0.036 to +0.057); faster at (4,12) (-0.059, -0.069) |
+
+Counts: no difference 12, faster 5 (one in both schemes, 4 default only), not faster 6 (default only), not separable 5, scheme-dependent without sign change 2. The only "faster" verdicts are B5 against B2 in 16O NNLOsat (all spaces, B2's step large) and both pairs at 40Ca (4,12); the same pairs are not faster at 40Ca (4,9) and (6,9). Default-only cases carry the scheme uncertainty of 0.04 to 0.06 MeV seen where both schemes exist. Open risk (director, b): at e_small 10 the N7 offset B4 - B1 is +0.082 and B5 - B2 +0.239 MeV in 16O NNLOsat against -0.035 and +0.045 in IMSRG(2). The (6,15) EM1.8/2.0 pairs (provisional, F-Q3-021 addendum of cycle 29): no difference in the e3max_imsrg step (-0.0017, -0.0016 MeV at equal s = 11).
+
 ## What is still open
 
-- EM1.8/2.0 (6,15) pairs (q3-l5-xl15, limit 2026-12-22T05:43Z, read at equal s near s = 12): last addition to the EM1.8/2.0 verdict, due 2026-12-23T01Z.
-- 40Ca NNLOsat: B3 (6,9) at e6 (q3-ca-69, limit 2026-12-22T10:22Z); check of the complete 40Ca case (F-Q3-023) running.
-- Charter table (hour 192): one verdict line per case.
+- EM1.8/2.0 (6,15) pairs (q3-l5-xl15, limit 2026-12-22T05:43Z): provisional reading at s = 11 gives no difference; final reading at the largest common s of the compared runs, then F-Q3-021 to a checker; verdict due 2026-12-23T01Z.
+- 40Ca NNLOsat: complete (B3 (6,9) e6 added in cycle 29: step e6 -> e8 of dE_N7 -0.275 MeV).
+- Charter table: draft above; final after the (6,15) reading, by hour 192.
 
 ## For the new production code
 
