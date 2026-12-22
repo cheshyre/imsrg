@@ -6,7 +6,7 @@ Checks 1, 2, 4 and 5 pass. Check 3 passes only in part: all 7 commutators agree 
 
 | Finding | Claim | Key number | Checked by a second agent |
 |---|---|---|---|
-| F-D2-019 | Q3's runs at emax_imsrg 6 (16O, EM1.8/2.0, n(1-n) lists): storage = separate count; at (6,12) the cut lowers flow memory and process peak, at (4,12) the peak stays (it is reached before the flow) | 32 of 32 counts equal; (6,12): flow 33 -> 12-16 GiB, peak 47 -> 28 GiB, wall time 22-25 h -> 9-10 h (eps 1e-8) or 6-7 h (1e-7) (all finished, uncut runs on an older build) | yes (restated); cycle 21 update not rechecked |
+| F-D2-019 | Q3's runs at emax_imsrg 6 (16O, EM1.8/2.0, n(1-n) lists): storage = separate count; at (6,12) the cut lowers flow memory and process peak, at (4,12) the peak stays (it is reached before the flow) | 32 of 32 counts equal; (6,12): flow 33 -> 12-16 GiB, peak 47 -> 28 GiB, wall time 22-25 h -> 9-10 h (eps 1e-8) or 6-7 h (1e-7) (all finished, uncut runs on an older build) | yes (restated); cycle 21 update confirmed 2026-12-22 |
 | F-D2-018 | Check 2 for a 48Ca list with 34% of the elements and for frozen orbitals in 16O; merged build 43f9269 = c63d4c3 in 6 runs, 5 with n(1-n) cuts | 48Ca: -354.525608465 MeV, 10.000462 fm^2 on all three sides; the cut moves E by 54.4 keV | yes (restated) |
 | F-D2-017 | Check 2 in 4 more pairs with EM1.8/2.0: dE 4 and both native truncations in 16O, n(1-n) 1e-5 in 48Ca (weak); Rp2 does not depend on the scratch files in one case | E to 1e-9 MeV, Rp2 to 1e-6 fm^2; all flow rows identical | yes (restated) |
 | F-D2-016 | Product build c63d4c3 reproduces two D1 runs and one uncut D2 run exactly; storage cut = projection with B1 and B2 orbitals | 0 differing flow digits in 6 of 6 comparisons | yes (restated) |
