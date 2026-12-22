@@ -8,3 +8,4 @@ run,rc,EHF,E_core,dev_Z,dev_N,T1,T2,T3,n_neg,min_occ
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard12cpu/Ca40_EM2020_B0_ebig12_edens12,0,-198.3573969,-325.632454,-7.499998844195943e-09,-7.099998811099795e-09,True,True,True,0,1.507817951248e-07
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard12cpu/Ca40_EM2220_B0_ebig12_edens12,0,-155.6124358,-313.396764,-1.0200000843951784e-08,-9.800000810855636e-09,True,True,True,0,6.370946987031e-07
 /pscratch/sd/h/heinzm/nat-study/runs/Q1/hard12cpu/Ca40_DN2LOGO394_B0_ebig12_edens12,0,-179.9762052,-339.658739,-7.099998811099795e-09,-6.699998778003646e-09,True,True,True,0,3.951730980036e-09
+/pscratch/sd/h/heinzm/nat-study/runs/Q1/hard12cpuCa/Ca40_NNLOsat_B0_ebig12_edens12,0,-95.3096705,-326.583769,-1.4000001158365194e-08,-1.4099999390282392e-08,True,True,True,0,4.777338590395e-07

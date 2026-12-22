@@ -184,3 +184,12 @@
 119. **Cards Q1-18-A and Q1-18-B are dispatched again for 40Ca DN2LOGO394 (63517548, rc 0).** Reason: the cards take whatever finished run has no row yet; NNLOsat (63517552) is still in the density step and is not waited for.
 120. **40Ca DN2LOGO394 at emax 12 is added to F-Q1-014, still 'likely' and without a checker** (as decisions 112, 116). Its loss at e_small 8 (2.6e-3) still grows with emax (1.24 times from 10 to 12), like EM2020 and EM2220.
 121. **NEXT = jobs, no new jobs** (directive Q1.1). Reason: NNLOsat ends after this cycle (expected about 01:55Z); its end or its cut at 05:34Z starts the next cycle, which publishes it, checks F-Q1-014 once, and closes by 13Z.
+
+## Cycle 24, 2026-12-22T04:07Z
+
+122. **Cards Q1-18-A and Q1-18-B dispatched for 40Ca NNLOsat (63517552, rc 0, wall 165677 s, maxrss 58.8 GB; nat.py runs).** Reason: the last open run of the plan; NNLOsat is published first (directive Q1.1).
+123. **F-Q1-014 is established.** The checker confirmed every number from the raw OBDM files with its own code; one ratio corrected (23.7 -> 23.8), the settings line now names all pairs, and the consequence was narrowed: no threshold is defined, and e_small 10 is measured only at emax 12 (emax-2), so its convergence in emax is not claimed.
+124. **No emax 14 pair is planned.** Reason: directive Q1.1 (no new runs) and the close by 13Z; an emax 14 IMSRG(2) density would not finish in time. Written as a limit in ANSWER.md.
+125. **ANSWER.md is checked as a whole before `done`** (plan step 3). If the check confirms, NEXT = done in this cycle.
+126. **ANSWER.md is final.** The checker recomputed every number from the raw OBDM files (95 loss rows, 30 hw rows) and confirmed. Three wording points fixed without a recheck (no number changed): the e_small 8 growth holds for all five interactions, not only the hard ones; the ordering cost at e_small 10 in 16O (1.06 to 1.49 times the best choice) is added; the first sentence says EM1.8/2.0 is close in absolute terms only. The cycle-15 negative-occupation rows are now checked.
+127. **NEXT = done.** Both done criteria of the charter are met: B2 densities at e_dens 8 and 10 exist and pass T1/T3 for 16O, 40Ca, 48Ca (F-Q1-002, F-Q1-006), and ANSWER.md gives the differences with numbers by nucleus, space, and hardness. No jobs are queued; cpu 238.7 of 600 node-hours used (nat.py jobs).

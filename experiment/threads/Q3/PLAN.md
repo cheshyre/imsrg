@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/B5 step difference changes with the three-body space; NNLOsat three-body truncation steps are 4 to 9% larger in B4/B5; (8,9) is flat in B3. Earlier: cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only, through the IMSRG(2) reference (F-Q3-021, checked). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
+Cycle 29, hour 111. 40Ca complete; (6,15) provisional: no difference; draft charter table (30 cases) in ANSWER.md. Earlier: cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/B5 step difference changes with the three-body space; NNLOsat three-body truncation steps are 4 to 9% larger in B4/B5; (8,9) is flat in B3. Earlier: cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only, through the IMSRG(2) reference (F-Q3-021, checked). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
 
 ## Hypotheses under test
 
@@ -70,6 +70,10 @@ Cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/
    - (3) q3-ca-69 B3 e6 (6,9): rerun python3 -I tools/cycle28_ca69.py; B3 row into F-Q3-023.
    - (4) F-Q3-020 addendum of cycle 28 to a checker.
    - (5) Charter table by hour 192 (12-25T13Z): data/charter_table.csv and a section in ANSWER.md, one verdict line per case (faster / not faster / not separable), steps of E(IMSRG(2)), E(N7), dE_N7.
+13a13. Cycle 29 (done): q3-ca-69 complete (B3 (6,9) e6, F-Q3-023 addendum); provisional (6,15) reading at s = 11: no difference (F-Q3-021 addendum); F-Q3-020 addendum checked; draft charter table (data/charter_verdicts.csv, ANSWER.md). Next cycle (30), woken by q3-l5-xl15 (limit 2026-12-22T05:43Z):
+   - (1) Rerun card Q3-29-B at the largest common s of B1, B4x14, B5x14 (B2 up to 18.5), S - 2 beside it; final addendum to F-Q3-021; F-Q3-021 to a checker (the (6,15) and B3x14 addenda).
+   - (2) EM1.8/2.0 verdict written into ANSWER.md (due 2026-12-23T01Z).
+   - (3) Charter table final: add the (6,15) row, rerun tools/charter_table.py if its sources change; then the charter's done criteria are met and NEXT = done can be considered (by hour 192, 2026-12-25T13Z).
 13b. Runs of the EM1.8/2.0 line, in this order: (a) q3-l3p5-m, (6,12) e6 at e_big 10: done (F-Q3-016); (b) q3-l4-xl6, (6,12) e6 at e_big 14, limit 2026-12-21T07:06Z; (c) q3-l4-xl8, (6,12) e8 at e_big 14, limit 2026-12-21T15:25Z; (d) q3-n7t6-xl, (6,15) B2, limit 2026-12-20T11:59Z: read the last flow row at equal s; (e) q3-l5-xl15, (6,15) e6 in B0/B1/B4x14/B5x14, rule: DECISIONS.md, cycle 15. A run cut by its limit is read at equal s against its partner and marked as not converged.
 13c. At e_small 4, (4,12) is the full three-body space, so dE_N7 there has no truncation error. At e_small 6 the full space is (6,18). The step e4 -> e6 in the full space is therefore the direct test of the charter's question; (6,15) is its best affordable approximation.
 14. Verdict table (hour 120 to 192): steps of dE_N7 in e_small and in the three-body truncation for B4/B1 and B5/B2 at e_big 14, error against stored elements from the cut, scheme uncertainty from F-Q3-012. If nothing is converged by hour 120, say so and give the fallback verdict (directive Q3.5).
@@ -136,7 +140,7 @@ Cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/
 | q3-nnlo-e10 | NNLOsat e_small 10 = e_big: 40Ca (4,9), 16O (4,12), five bases, i2 and N7 | 20 | chain.py, 16:00:00 | <= 16 | running since cycle 23 (63586990) |
 | q3-eb14 | e_big 14: 40Ca NNLOsat (4,9) e6/8/10 in B3 and frozen Q5 density; 16O EM1.8/2.0 B3 e6/8 at (4,12), (6,9); IMSRG(2) partners | 18 | chain.py, 16:00:00 | <= 16 | submitted cycle 25 (63601150) |
 | q3-nnlo-89 | 16O NNLOsat (8,9) e8, B1/B4/B3/B5 x10 | 4 | chain.py, 48:00:00 | <= 48 | done, 4/4 rc 0 (63601148, F-Q3-020 addendum of cycle 28) |
-| q3-ca-69 | 40Ca NNLOsat (6,9) e6/e8 in five bases; B3 without splitting at (4,9) with partners | 14 | chain.py, 24:00:00 | <= 24 | 13/14 rc 0, B3 e6 (6,9) running (63601149) |
+| q3-ca-69 | 40Ca NNLOsat (6,9) e6/e8 in five bases; B3 without splitting at (4,9) with partners | 14 | chain.py, 24:00:00 | <= 24 | done, 14/14 rc 0 (63601149, F-Q3-023 addenda of cycles 28, 29) |
 
 ## Stop rule
 

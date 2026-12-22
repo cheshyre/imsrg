@@ -1,0 +1,31 @@
+interaction,nucleus,e_big,space,step,pair,D_default,D_none,verdict,class_of_default_D
+EM1.8/2.0,O16,10,"(4,12)",e4->e6,B4-B1,0.004042,-0.025776,not separable from the splitting,no difference
+EM1.8/2.0,O16,10,"(4,12)",e4->e6,B5-B2,-0.000379,-0.022611,mixed (rule silent),no difference
+EM1.8/2.0,O16,10,"(4,12)",e6->e8,B4-B1,0.000745,-0.001348,no difference,no difference
+EM1.8/2.0,O16,10,"(4,12)",e6->e8,B5-B2,-0.001352,0.000007,no difference,no difference
+EM1.8/2.0,O16,14,"(4,12)",e6->e8,B4-B1,0.000546,,default only,no difference
+EM1.8/2.0,O16,14,"(4,12)",e6->e8,B5-B2,0.000995,,default only,no difference
+EM1.8/2.0,O16,14,"(4,9)",e6->e8,B4-B1,0.000988,,default only,no difference
+EM1.8/2.0,O16,14,"(4,9)",e6->e8,B5-B2,0.001763,,default only,no difference
+EM1.8/2.0,O16,14,"(6,12)",e6->e8,B4-B1,0.002980,,default only,no difference
+EM1.8/2.0,O16,14,"(6,12)",e6->e8,B5-B2,-0.001557,,default only,no difference
+EM1.8/2.0,O16,14,"(6,9)",e6->e8,B4-B1,0.003216,,default only,no difference
+EM1.8/2.0,O16,14,"(6,9)",e6->e8,B5-B2,-0.000529,,default only,no difference
+NNLOsat,Ca40,10,"(4,12)",e6->e8,B4-B1,-0.059310,,default only,faster
+NNLOsat,Ca40,10,"(4,12)",e6->e8,B5-B2,-0.069049,,default only,faster
+NNLOsat,Ca40,10,"(4,9)",e6->e8,B4-B1,0.033852,-0.009743,not separable from the splitting,not faster
+NNLOsat,Ca40,10,"(4,9)",e6->e8,B5-B2,0.041671,0.005177,mixed (rule silent),not faster
+NNLOsat,Ca40,10,"(4,9)",e8->e10,B4-B1,0.043312,,default only,not faster
+NNLOsat,Ca40,10,"(4,9)",e8->e10,B5-B2,0.057176,,default only,not faster
+NNLOsat,Ca40,10,"(6,9)",e6->e8,B4-B1,0.035698,,default only,not faster
+NNLOsat,Ca40,10,"(6,9)",e6->e8,B5-B2,0.036512,,default only,not faster
+NNLOsat,O16,10,"(4,12)",e4->e6,B4-B1,0.015272,-0.043675,not separable from the splitting,not faster
+NNLOsat,O16,10,"(4,12)",e4->e6,B5-B2,0.019090,-0.007666,not separable from the splitting,not faster
+NNLOsat,O16,10,"(4,12)",e6->e8,B4-B1,0.005570,-0.047206,not separable from the splitting,no difference
+NNLOsat,O16,10,"(4,12)",e6->e8,B5-B2,-0.132120,-0.040474,faster,faster
+NNLOsat,O16,10,"(4,12)",e8->e10,B4-B1,-0.001039,,default only,no difference
+NNLOsat,O16,10,"(4,12)",e8->e10,B5-B2,-0.009926,,default only,no difference
+NNLOsat,O16,10,"(4,9)",e6->e8,B4-B1,0.011049,,default only,not faster
+NNLOsat,O16,10,"(4,9)",e6->e8,B5-B2,-0.125958,,default only,faster
+NNLOsat,O16,10,"(6,9)",e6->e8,B4-B1,0.061927,,default only,not faster
+NNLOsat,O16,10,"(6,9)",e6->e8,B5-B2,-0.136715,,default only,faster
