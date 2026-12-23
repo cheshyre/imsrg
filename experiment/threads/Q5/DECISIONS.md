@@ -124,3 +124,12 @@
 87. No task cards: one existing script and text (as decision 43). F-Q5-010 went to a checker because it carries a verdict.
 88. `done` is not written yet, because Q3's verdict can still change one row of the recipe. NEXT is a fixed time after hour 132.
 89. F-Q5-010 was confirmed; its four wording points were applied (scope of the consequence, step 8 -> 10 as a second yardstick, charged cost, r^2 gate). No second check. The 4.6% in 16O does not reopen the question: the director's criterion is the step 6 -> 8, and the shift is 15 keV.
+
+## Cycle 13, 2026-12-23
+
+90. The steering item for Q5 (cheapd, then cheapb) is already carried out: both COMPLETED. Nothing is submitted twice.
+91. **The 40Ca NNLOsat IMSRG(3) row is final**, with Q3's checked numbers (F-Q3-023: B5 1.79 / 0.48 MeV below B3 in E(N7) at e_small 6 / 8). As the director's item 2 asks, the PLAN's 1 MeV rule is replaced: for a direct N7 run at small e_small an IMSRG(2) density is worth one run (1.49 node-hours); for the energy alone the route with B3 is recommended (director's item 1, narrowed by D-003: from e_small 6 only at (4,9), from 8 at (6,9) and larger).
+92. The route row says that all its tests are NNLOsat; for EM1.8/2.0 only the flat step of dE_N7 (below 0.004 MeV) supports it. Reason: no route miss was measured for EM1.8/2.0.
+93. No new Q5 finding and no checker: the new numbers are Q3's and the director's, already checked in their threads (F-Q3-023 check of cycle 28, F-Q3-021 checks of 2026-12-21/22, D-003 checks of cycle 9).
+94. No task cards, no compute: text only (as decision 43). The 48 h queue rule is not met, on purpose (as decision 59).
+95. **NEXT is `done`.** The charter's done criteria are met (recipe.md, ANSWER.md with costs for 16O, 40Ca, 48Ca). The driver wakes a `done` thread once a day, which covers the director's wake-up after 2026-12-25T13Z for Q3's (6,9) route test; PLAN.md "Next cycles" 2 says what to do then.

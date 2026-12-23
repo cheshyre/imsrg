@@ -1,9 +1,8 @@
-On track, waiting for Q3's verdict on NNLOsat: one pass is enough (a second density pass moves the energies by at most 0.6% of the step in e_small 6 -> 8), and the recipe stays frozen MP2 orbitals (B3) with extra cost in e_small.
+Done: the recipe is final (B3 at e_big 14, extra cost into e_small; an IMSRG(2) density only for a direct N7 run of 40Ca NNLOsat at e_small 6 or 8; the B3 route for energies); one route number from Q3 is to be noted after 2026-12-25T13Z.
 
-Cycle 12, 2026-12-21, closed. Done criteria met: 1 of 2 (recipe.md exists; ANSWER.md is not final until one recipe row is closed).
-- Done: b6 8/8 read, gates passed; F-Q5-010 written and confirmed by the checker (scope corrected, not rechecked); recipe step 7 closed.
-- Provisional: for 40Ca NNLOsat in IMSRG(3) at e_small 6 or 8 an IMSRG(2) density is worth 1.5 node-hours (F-Q3-023, not checked).
-- Running or queued: nothing, on purpose (decision 86).
-- Next: PLAN.md "Next cycles" 1, at 2026-12-23T03:00Z (after hour 132), then `done`.
-- Needs: Q3's final numbers for B3 and B5 in 40Ca NNLOsat at e_small 8 and the control without splitting.
-- Node-hours charged (nat.py jobs): cpu 57.7 of 250, gpu 2.7 of 1500.
+Cycle 13, 2026-12-23, closed. Done criteria met: 2 of 2 (recipe.md, ANSWER.md final with costs).
+- Done: Q3's final numbers read (F-Q3-023, F-Q3-021, D-003, all checked); 40Ca NNLOsat row final; route row added; ANSWER.md final.
+- Running or queued: nothing.
+- Next: after 2026-12-25T13Z read Q3's (6,9) route test at e_small 10 (PLAN.md "Next cycles" 2); then close for good.
+- Needs: nothing.
+- Node-hours charged: cpu 58 of 250, gpu 3 of 1500 (driver header).

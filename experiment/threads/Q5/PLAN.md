@@ -6,7 +6,7 @@ How large must the density space be, is one pass enough, and what must the new p
 
 ## Where we are
 
-Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working recipe for all interactions. Where an IMSRG(2) density is wanted: compute it in the truncated MP2 basis at e_dens 10 (F-Q5-006) with omega_norm_max 1.0 (F-Q5-004). The composite density is dropped for its cost (F-Q5-007). The pieces work together in one run (F-Q5-009). For NNLOsat the truncated-basis density gains less than a larger e_small (F-Q5-008). At e_small 10 the same holds (tb10). One pass is enough (F-Q5-010). Open: only Q3's numbers for NNLOsat at e_small 6 and 8.
+Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working recipe for all interactions. Where an IMSRG(2) density is wanted: compute it in the truncated MP2 basis at e_dens 10 (F-Q5-006) with omega_norm_max 1.0 (F-Q5-004). The composite density is dropped for its cost (F-Q5-007). The pieces work together in one run (F-Q5-009). For NNLOsat the truncated-basis density gains less than a larger e_small (F-Q5-008). At e_small 10 the same holds (tb10). One pass is enough (F-Q5-010). Q3's NNLOsat numbers are in (cycle 13). Open: one route test of Q3 at (6,9), to be noted at hour 192.
 
 ## Hypotheses under test
 
@@ -21,8 +21,8 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 
 ## Next cycles
 
-1. After Q3's NNLOsat verdict (due by hour 132): read Q3's ANSWER, F-Q3-020 and F-Q3-023, above all B3 and B5 at e_small 8 in 40Ca and the no-split control; make the NNLOsat rows of the recipe's first table final. Rule: if B3 lies more than 1 MeV above B5 in E(N7) at e_small 6 or 8, the density stays recommended for that case; otherwise B3.
-2. Final recipe.md and ANSWER.md; `done`. No further sets are planned.
+1. Done in cycle 13: Q3's final numbers read; the 40Ca NNLOsat row is final (an IMSRG(2) density is worth one run for a direct N7 run at e_small 6 or 8; the 1 MeV rule is replaced by the director's distinction between a direct run and the route); the route row added.
+2. Wake-up after 2026-12-25T13Z (hour 192): read Q3's (6,9) route test at e_small 10. Miss of B3 from e_small 8 above 0.3 MeV: route back to "candidate" in recipe.md and ANSWER.md; otherwise note the number. Job not ended: write "(6,9) from e_small 8: not tested at e_small 10" and close for good. No new compute.
 
 ## Run sets
 
