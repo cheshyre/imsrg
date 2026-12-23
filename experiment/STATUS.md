@@ -1,8 +1,8 @@
 # Status
 
-Running: hour 146 of 240, 1 agent cycles active.
+Running: hour 147 of 240, 0 agent cycles active.
 
-Written by the driver at 2026-12-23T15:07Z. No model wrote this file.
+Written by the driver at 2026-12-23T16:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
@@ -13,7 +13,7 @@ Written by the driver at 2026-12-23T15:07Z. No model wrote this file.
 | D2 | idle | 23 | 2026-12-23T11:07Z ok | done | 0 / 0 / 103 | 3 of 100 | 0 of 100 | Yes: one list of kept orbit triples, applied in `ModelSpace::Setup3bKets`, cuts the three-body storage itself, and it gives the same IMSRG(3)-N7 energy (1e-9 Me |
 | Q2 | idle | 26 | 2026-12-23T11:07Z ok | done | 0 / 0 / 69 | 48 of 400 | 7 of 2500 | Mostly no: the IMSRG(2) density lowers the truncation error in energy clearly only for NNLOsat (at e_small 6 and 8 by 38 to 56% pure and 21 to 40% hybrid in 16O |
 | Q5 | idle | 13 | 2026-12-23T04:07Z ok | done | 0 / 0 / 12 | 58 of 250 | 3 of 1500 | Likely (final): one pass with frozen natural orbitals from the MP2 density (B3) at e_big 14, with extra cost going into e_small, at 0.24 / 0.29 / 0.30 CPU node- |
-| director | running | 11 | 2026-12-23T02:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | For EM1.8/2.0 the IMSRG(2) density gives no useful gain over the MP2 density; for NNLOsat it lowers the energy truncation error by 21 to 56% in 16O and 13 to 27 |
+| director | idle | 11 | 2026-12-23T16:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | For EM1.8/2.0 the IMSRG(2) density gives no useful gain over the MP2 density; for NNLOsat it lowers the energy truncation error by 21 to 56% in 16O and 13 to 27 |
 
 Node-hours, all threads: CPU 1159 of 3200, GPU 15 of 15000.
 Agent cost estimate: 4 USD-equivalent today, 431 in total (client-side estimate, not a bill).

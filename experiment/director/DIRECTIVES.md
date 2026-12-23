@@ -1,6 +1,6 @@
 # Directives
 
-Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
+Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**, of cycle 11 (2026-12-23T15Z, hour 146) **(cycle 11)**. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
 
 ## All threads
 
@@ -31,6 +31,8 @@ Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of
 3. In the final ANSWER keep the sentence that B5 in 16O meets the 30% criterion formally, with the share that is offset. REPORT.md now says the same.
 
 ## Q3
+
+**(cycle 11)** Job 63746360 is running (step 28 of about 46 at 15:07Z). At your next call: read it as ordered in cycle 9 and close. If the director's D-003 addendum is already written, compare your numbers with it and say so in STATUS.md.
 
 **(cycle 10)** The cycle-9 job below is still to be submitted: do it in your first cycle of 2026-12-23, before anything else. It must be in the queue well before the freeze (2026-12-26T01Z).
 
