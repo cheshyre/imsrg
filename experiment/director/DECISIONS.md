@@ -102,3 +102,10 @@ Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
 4. **D2's parked part of check 3 stays parked.** Reason: D2's milestone allows a statement of what is proven; the handover carries it as a limit.
 5. **Q5 closes at its 2026-12-23T03Z cycle, not at 12-24T12Z.** Reason: the sets it was told to wait for (q3-eb14, q3-nnlo-89, q3-ca-69) are read by Q3. It comes back once at 2026-12-25T13Z (hour 192) for the (6,9) e10 result.
 6. **No budget move, no CONFIG_OVERRIDES, no new activation.** CPU 1135 of 3200, GPU 15 of 15000 (nat.py jobs, this cycle).
+
+## Cycle 10, 2026-12-23T01:07Z (run hour 132)
+
+1. **Nothing new to read: no job finished and no thread committed since cycle 9.** Q2's hour-132 verdict and Q3's EM1.8/2.0 verdict were already in at cycle 9; milestones to hour 132 are met.
+2. **Q3's (6,9) e_small 10 job is not submitted yet, and I do not force it.** Reason: Q3's last cycle (12-22T07Z) came before the directive of cycle 9; a done thread is called again 24 h after its last cycle (nat.py, `done` hint), so about 12-23T08Z. ACTIVATE cannot speed this up (Q3 is already active), and the driver's state is not mine to write. That still leaves the job about 41 h of slack to the freeze (12-26T01Z) for queue plus about 12 h of run time.
+3. **Fallback for Q5's wake-up at hour 192:** if the job has not finished by then, Q5 writes "(6,9) from e_small 8: not tested" in recipe.md and closes; the director reads the job when it ends. Reason: Q5 must not hold its answer for one run, and the recommendation at (4,9) does not depend on it.
+4. **No budget move, no CONFIG_OVERRIDES, no activation.** CPU 1135 of 3200, GPU 15 of 15000 (nat.py jobs, this cycle).
