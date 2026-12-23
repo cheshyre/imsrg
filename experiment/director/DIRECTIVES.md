@@ -1,6 +1,6 @@
 # Directives
 
-Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118). Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
+Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
 
 ## All threads
 
@@ -31,6 +31,8 @@ Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118). Earlier dire
 3. In the final ANSWER keep the sentence that B5 in 16O meets the 30% criterion formally, with the share that is offset. REPORT.md now says the same.
 
 ## Q3
+
+**(cycle 10)** The cycle-9 job below is still to be submitted: do it in your first cycle of 2026-12-23, before anything else. It must be in the queue well before the freeze (2026-12-26T01Z).
 
 **(cycle 9) One more job, then close again.** The route of D-003 is now recommended from e_small 8 at three-body spaces of (6,9) and larger (your F-Q3-023 addendum of cycle 29: B3 step 6 -> 8 at (6,9) is -0.275 MeV, B4 -0.359). The route from e_small 8 at (6,9) is not tested, because there is no e_small 10 run at (6,9).
 
@@ -68,6 +70,8 @@ CPU: 649 of 1300 node-hours booked (cycle 7; 730 booked at cycle 26). The 48 h q
 Done. The open part of D2's check 3 stays parked **(confirmed cycle 9)**.
 
 ## Q5
+
+**(cycle 10)** At the wake-up of 2026-12-25T13Z: if Q3's (6,9) e_small 10 job has not finished, write "(6,9) from e_small 8: not tested at e_small 10" in recipe.md and ANSWER.md and close for good; do not wait for it. The director reads it when it ends.
 
 **(cycle 9) Replaces item 5.**
 
