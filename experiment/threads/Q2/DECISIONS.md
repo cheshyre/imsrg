@@ -215,3 +215,9 @@
 3. **No new jobs.** Reason: the charter's done criteria (table B1, B2, B4, B5 at e_small 6, 8, 10 for 16O and 40Ca, and a verdict) are met at hour 115, before hour 132; the director limits Q2 to d12ca and asks for closing by 12-22T18Z. Open items (NNLOsat at e_big 12 without splitting, 48Ca 12 -> 10 without splitting, unsplit densities) stay listed in ANSWER as not done.
 4. **Products:** data/final_table.md and ANSWER.md copied to products/Q2/.
 5. **NEXT = done.**
+
+## Cycle 26 (2026-12-23T10:07Z)
+
+1. **No action: daily check only.** Reason: DIRECTIVES.md item 6 says a done thread acts only on a (cycle 9) item under its own heading, and the Q2 item says "Done. No action." The steering adds nothing for Q2, and no Q2 job finished (nat.py jobs: none pending or running).
+2. **No cards, no workers, no checker, no jobs.** ANSWER.md stays final.
+3. **NEXT = done.**
