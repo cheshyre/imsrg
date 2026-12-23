@@ -1,8 +1,8 @@
 # Status
 
-Running: hour 130 of 240, 0 agent cycles active.
+Running: hour 131 of 240, 0 agent cycles active.
 
-Written by the driver at 2026-12-22T23:07Z. No model wrote this file.
+Written by the driver at 2026-12-23T00:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
@@ -16,4 +16,4 @@ Written by the driver at 2026-12-22T23:07Z. No model wrote this file.
 | director | idle | 9 | 2026-12-22T12:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | For EM1.8/2.0 the IMSRG(2) density gives no useful gain over the MP2 density; for NNLOsat it lowers the energy truncation error by 21 to 56% in 16O and 13 to 27 |
 
 Node-hours, all threads: CPU 1135 of 3200, GPU 15 of 15000.
-Agent cost estimate: 28 USD-equivalent today, 427 in total (client-side estimate, not a bill).
+Agent cost estimate: 0 USD-equivalent today, 427 in total (client-side estimate, not a bill).
