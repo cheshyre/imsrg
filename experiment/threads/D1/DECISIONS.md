@@ -98,3 +98,6 @@
 
 ## Cycle 17, 2026-12-22T06:07Z
 - No new work: steering has no D1 item, DIRECTIVES.md lists D1 as done, no Q thread asks D1 for anything, no finished jobs. NEXT stays `done`. Reason: charter criteria met (since cycle 2), the director's gate items closed in cycle 15.
+
+## Cycle 18, 2026-12-23T08:07Z
+- No request, no directive item, no finished job for D1 (steering, DIRECTIVES.md cycle 10, main STATUS, Q-thread STATUS read). Decision: no work, NEXT stays `done`. Reason: charter criteria met; the director lists D1 as done.

@@ -1,8 +1,8 @@
-Done: the charter's question is answered (likely no faster convergence of the IMSRG(3)-N7 correction in e_small from IMSRG(2)-density orbitals across schemes, spaces and nuclei; NNLOsat energy gain at small e_small holds), table and verdict checked; ANSWER.md is final.
+Waiting for one job: q3-ca69-e10 (40Ca NNLOsat (6,9), e_small 10, B3/B2/B1/B5, director's route test); the charter's question is answered (ANSWER.md final, cycle 30).
 
-Cycle 30, 2026-12-22T06:07Z to about 06:45Z. Done criteria met: 2 of 2 (cost map; charter table with verdict, 39 cases, F-Q3-024 checked).
+Cycle 31, 2026-12-23T08:07Z to about 08:20Z.
 
-- Done: q3-l5-xl15 (4/4 rc 124 at the 48 h limit) read at equal s = 13.45: step (6,12) -> (6,15) B4x14 - B1 -0.0015, B5x14 - B2 -0.0014 MeV, no difference (Q3-30-A; F-Q3-021 addenda of cycles 27-30 checked, wording narrowed). EM1.8/2.0 verdict written into ANSWER.md (due 12-23T01Z). Charter table completed with 9 left-out EM cases and cycle-29 labels (Q3-30-B), checked.
-- Running: nothing. Blocked by: nothing.
-- Next: none (NEXT = done). Open risks listed in ANSWER.md.
-- Node-hours: cpu 652.7 of 1300 booked (nat.py jobs), gpu 0 of 500. No new compute.
+- Done: submitted q3-ca69-e10, job 63746360 (pending at 08:07Z), 1 node, 24 h limit, 24 node-hours, runs/Q3/q3-ca69-e10 (directive Q3 cycle 9/10).
+- Running: q3-ca69-e10 (pending). Blocked by: nothing.
+- Next: read dE_N7(e10) per basis, route misses from e6/e8, charter-table rows at (6,9) e8 -> e10, F-Q3-023 addendum, checker for the B3 row; then done.
+- Node-hours: cpu 676.7 of 1300 booked (nat.py jobs, includes this job), gpu 0 of 500.
