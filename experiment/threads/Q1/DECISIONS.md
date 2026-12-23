@@ -193,3 +193,6 @@
 125. **ANSWER.md is checked as a whole before `done`** (plan step 3). If the check confirms, NEXT = done in this cycle.
 126. **ANSWER.md is final.** The checker recomputed every number from the raw OBDM files (95 loss rows, 30 hw rows) and confirmed. Three wording points fixed without a recheck (no number changed): the e_small 8 growth holds for all five interactions, not only the hard ones; the ordering cost at e_small 10 in 16O (1.06 to 1.49 times the best choice) is added; the first sentence says EM1.8/2.0 is close in absolute terms only. The cycle-15 negative-occupation rows are now checked.
 127. **NEXT = done.** Both done criteria of the charter are met: B2 densities at e_dens 8 and 10 exist and pass T1/T3 for 16O, 40Ca, 48Ca (F-Q1-002, F-Q1-006), and ANSWER.md gives the differences with numbers by nucleus, space, and hardness. No jobs are queued; cpu 238.7 of 600 node-hours used (nat.py jobs).
+
+## Cycle 25 (2026-12-23T06:07Z)
+- No action taken. Reason: no jobs finished or running; director's directive for Q1 (cycle 9) is "Done. No action."; steering of 2026-12-20 (CPU reruns of the emax 12 densities) was carried out in cycles 21 to 24 (last: runs/Q1/hard12cpuCa, rc 0). ANSWER.md stays final; NEXT=done.
