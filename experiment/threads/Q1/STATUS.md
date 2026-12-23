@@ -1,5 +1,7 @@
 Done: ANSWER.md is final and checked as a whole; MP2 natural orbitals at e_small 10 (emax 12) miss at most 1.9e-4 particles of IMSRG(2) occupation in 16O and 1.7e-4 to 6.4e-4 in 40Ca, 1.6e-3 for NNLOsat (established).
 
+Cycle 25, 2026-12-23T06:07Z: no finished jobs, no running jobs (nat.py jobs), director DIRECTIVES (cycle 9): "Done. No action." Nothing changed; NEXT stays done.
+
 Cycle 24, closed 2026-12-22T04:50Z. Done criteria met: 2 of 2.
 
 - New density: `products/Q1/densities/Ca40_NNLOsat_B0_ebig12_edens12` (T1 to T3 pass, no negative occupations; run `runs/Q1/hard12cpuCa/Ca40_NNLOsat_B0_ebig12_edens12`, rc 0). For Q2: the 40Ca NNLOsat emax 12 density is there.
