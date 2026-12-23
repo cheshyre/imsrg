@@ -6,7 +6,7 @@ Do the IMSRG(3)-N7 and perturbative-triples corrections converge faster in e_sma
 
 ## Where we are
 
-Cycle 29, hour 111. 40Ca complete; (6,15) provisional: no difference; draft charter table (30 cases) in ANSWER.md. Earlier: cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/B5 step difference changes with the three-body space; NNLOsat three-body truncation steps are 4 to 9% larger in B4/B5; (8,9) is flat in B3. Earlier: cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only, through the IMSRG(2) reference (F-Q3-021, checked). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
+Cycle 31, hour 139. Charter answered (ANSWER.md final, cycle 30). One more job by director directive: q3-ca69-e10 (job 63746360), 40Ca NNLOsat (6,9) e_small 10, B3/B2/B1/B5, default splitting; expected about 12 h per run, all four in parallel. Earlier: Cycle 29, hour 111. 40Ca complete; (6,15) provisional: no difference; draft charter table (30 cases) in ANSWER.md. Earlier: cycle 28, hour 110. 40Ca no-split, (4,12) e8 and (6,9) read: the sign of the B4/B5 step difference changes with the three-body space; NNLOsat three-body truncation steps are 4 to 9% larger in B4/B5; (8,9) is flat in B3. Earlier: cycle 26, hour 94. EM1.8/2.0: no gain from e_small 6 to 8 in either splitting scheme; from 4 to 6 B4/B5 change 0.02 to 0.03 MeV less without splitting only, through the IMSRG(2) reference (F-Q3-021, checked). 16O NNLOsat: B4 against B1 not separable from the scheme; the energy gain of 1.2 MeV at e6 is gone at e8 (F-Q3-020). 40Ca NNLOsat: gain 7.4 to 8 MeV at e6 at both (4,9) and (4,12), 1.7 to 2.1 MeV at e8 (F-Q3-023). The pure/hybrid offset at emax 4 comes likely from the normal ordering (F-Q3-022). The director's three new sets run.
 
 ## Hypotheses under test
 
@@ -18,6 +18,7 @@ Cycle 29, hour 111. 40Ca complete; (6,15) provisional: no difference; draft char
 
 ## Next cycles
 
+- When q3-ca69-e10 ends: one card reads dE_N7(e10) per basis (partners runs/Q3/q3-nnlo-e10/i2-Ca40sat-B?x10-e10), route misses dE_N7(e) - dE_N7(10) from e6 and e8, steps e8 -> e10 for B5-B2 (and B1; B4 not in the set) at (6,9) into the charter table; F-Q3-023 addendum; one nat-checker for the B3 row. A non-converged run: one retry at half dsmax. Then NEXT = done.
 1. Cycle 1 (done): 11 jobs submitted (38 runs, 55 node-hours reserved); collector `tools/collect.py` reproduces prep Part E numbers.
 2. Cycle 2 (done): preliminary products/Q3/N7_COSTS.md; q3-n7p-b0 and q3-n7p-nat submitted (28 runs).
 3. Cycle 3 (done): collected 66 runs, full N7_COSTS.md, findings F-Q3-001..003, queued q3-tri-ns-b0/nat and q3-n7t2-nat.

@@ -9,7 +9,7 @@ Likely no for the correction, yes for the energy: orbitals from the IMSRG(2) den
 - 16O NNLOsat, larger three-body spaces (F-Q3-020, addendum of cycle 28, not checked): (6,9) -> (6,12) at e6 is 4.6% larger in B4 than in B1; B4 stays 1.27 MeV below B1 in E(N7) at (6,12), e6. With the three-body space growing with e_small, dE_N7(8,9; e8) - dE_N7(6,9; e6) is -0.043 MeV in B3 (flat by the 0.3 MeV rule) and 0.080 MeV larger in size in B4 than in B1.
 - Three-body space: truncation steps are at most about 6% smaller for EM1.8/2.0 (F-Q3-014, F-Q3-016, F-Q3-019), but 4 to 9% larger in B4/B5 for NNLOsat (16O (6,9) -> (6,12), 40Ca (4,9) -> (6,9); F-Q3-020, F-Q3-023, cycle 28), and no truncation is converged (F-Q3-017; in 40Ca (4,9) -> (4,12) moves the correction by 2.4 to 3.0 MeV).
 
-The answer rests on IMSRG(3)-N7 only. Confidence: likely. This answer is final (cycle 30, 2026-12-22): the charter's done criteria are met, no Q3 job is running.
+The answer rests on IMSRG(3)-N7 only. Confidence: likely. This answer is final for the charter (cycle 30, 2026-12-22); one route test requested by the director (40Ca NNLOsat (6,9), e_small 10, job q3-ca69-e10, submitted 2026-12-23) will add a row when it ends, it is not needed for the done criteria.
 
 ## Evidence
 
