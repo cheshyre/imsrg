@@ -1,3 +1,5 @@
+Cycle 13, 2026-12-23T03:07Z, started.
+
 On track, waiting for Q3's verdict on NNLOsat: one pass is enough (a second density pass moves the energies by at most 0.6% of the step in e_small 6 -> 8), and the recipe stays frozen MP2 orbitals (B3) with extra cost in e_small.
 
 Cycle 12, 2026-12-21, closed. Done criteria met: 1 of 2 (recipe.md exists; ANSWER.md is not final until one recipe row is closed).
