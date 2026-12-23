@@ -1,3 +1,5 @@
+Cycle 31, 2026-12-23T08:07Z, started (director cycle-9/10 item: one 40Ca (6,9) e_small 10 job).
+
 Done: the charter's question is answered (likely no faster convergence of the IMSRG(3)-N7 correction in e_small from IMSRG(2)-density orbitals across schemes, spaces and nuclei; NNLOsat energy gain at small e_small holds), table and verdict checked; ANSWER.md is final.
 
 Cycle 30, 2026-12-22T06:07Z to about 06:45Z. Done criteria met: 2 of 2 (cost map; charter table with verdict, 39 cases, F-Q3-024 checked).
