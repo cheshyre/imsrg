@@ -178,3 +178,11 @@
 
 ## Cycle 32 (2026-12-23T17:07Z)
 - No job finished; q3-ca69-e10 is running (7.6 h in, flows at s about 10-11.6, no sign of trouble). No new work: the charter is answered and the only open item is this route test. NEXT=jobs. Reason: nothing to collect, and new compute is not needed for the charter.
+
+## Cycle 33 (2026-12-23T20:07Z)
+- q3-ca69-e10 (job 63746360) complete: 4/4 rc 0, ||eta|| < 1e-3, no BCH warning (nat.py runs; out.txt read by worker and checker). No retry needed.
+- Read by card Q3-33-A; F-Q3-023 addendum of cycle 33; checker (F-Q3-023.check-cycle33.md): numbers confirmed, "not confirmed" for one wrong number (-1.69 should be -1.606 at (6,9) e8) and a missing note on split histories. Accepted all corrections; also corrected the nucleus of the +0.239 MeV offset in ANSWER.md (40Ca, not 16O). Not rechecked. Reason: the corrections change no number of the route test and no verdict.
+- Charter table extended to 40 cases in a new file data/charter_verdicts_cycle33.csv (cycle-30 file kept); case 40 written by hand from the checked numbers, not by tools/charter_table2.py. Reason: one row; a rerun of the script would not add the e10 runs without code changes.
+- First line of ANSWER.md kept (confidence likely), with the energy clause extended: the NNLOsat energy gain is gone at e_small 10 in 40Ca. Reason: (6,9) e10 B5 - B2 = +0.331 MeV, as at (4,9) +0.239.
+- No comparison with a D-003 addendum in STATUS beyond this: D-003 (read by the worker) left the (6,9) route from e8 untested; our result supports its recommendation (M(8) < 0.1 MeV in all four bases).
+- NEXT = done. Reason: director directive Q3 cycle 9 ("Then done again. Nothing else."); done criteria met since cycle 30; no Q3 job running.
