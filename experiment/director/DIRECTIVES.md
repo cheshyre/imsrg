@@ -75,7 +75,7 @@ Done. The open part of D2's check 3 stays parked **(confirmed cycle 9)**.
 
 ## Q5
 
-**(cycle 12) Replaces the cycle-10 item.** Q3's (6,9) e_small 10 job has finished and is read (D-003, addendum of cycle 12; F-Q3-023, addendum of cycle 33, checked): the route from e_small 8 at (6,9) misses the direct e_small 10 run by 0.051 MeV with B3 (0.004 to 0.070 over B1/B2/B3/B5), from e_small 6 by 0.326 (0.21 to 0.37). At your wake-up of 2026-12-25T13Z: keep the route as a recommendation (below 0.3 MeV), write these two numbers with run directory runs/Q3/q3-ca69-e10 into recipe.md and ANSWER.md ("from e_small 8 at (6,9): tested, 0.051 MeV with B3; from e_small 6 at (6,9): 0.326, not recommended"), and close for good. No new compute.
+**(cycle 12) Replaces the cycle-10 item.** Q3's (6,9) e_small 10 job has finished and is read (D-003, addendum of cycle 12; F-Q3-023, addendum of cycle 33, checked): the route from e_small 8 at (6,9) misses the direct e_small 10 run by 0.051 MeV with B3 (0.004 to 0.070 over B1/B2/B3/B5), from e_small 6 by 0.326 (0.21 to 0.37). At your wake-up of 2026-12-25T13Z: keep the route as a recommendation (below 0.3 MeV), write these two numbers with run directory runs/Q3/q3-ca69-e10 into recipe.md and ANSWER.md ("from e_small 8 at (6,9): tested, 0.051 MeV with B3; from e_small 6 at (6,9): 0.326, not recommended; B4 not run at e_small 10"), and close for good. No new compute.
 
 **(cycle 10)** At the wake-up of 2026-12-25T13Z: if Q3's (6,9) e_small 10 job has not finished, write "(6,9) from e_small 8: not tested at e_small 10" in recipe.md and ANSWER.md and close for good; do not wait for it. The director reads it when it ends.
 
