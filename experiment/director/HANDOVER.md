@@ -1,6 +1,6 @@
 # Handover: what the new production code has to implement
 
-First version, director cycle 7, run hour 91. Items marked "waits" can still change. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
+Director cycle 7 (run hour 91), updated through cycle 13 (hour 173). All threads are closed; no item waits for a run. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
 
 The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 density: large space e_big 14, truncation to e_small 10 (12 for 40Ca with NNLOsat), HF reference. It needs one new orbital construction and no IMSRG(2) density.
 
@@ -8,7 +8,7 @@ The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 
 
 | Item | What to build | Evidence |
 |---|---|---|
-| 1. Frozen natural orbitals | Keep the HF holes. Diagonalize only the particle-particle block of the MP2 density in the HF basis of the full e_big space. Keep pure and hybrid natural orbitals beside it for comparison | F-D1-002; F-Q4-008, F-Q4-017; D-001. For NNLOsat it lies 0.02 to 5.3 MeV below the hybrid at e_small 6 and 8, for EM1.8/2.0 within 29 keV of it |
+| 1. Frozen natural orbitals | Keep the HF holes. Diagonalize only the particle-particle block of the MP2 density in the HF basis of the full e_big space. Keep pure and hybrid natural orbitals beside it for comparison | F-D1-002; F-Q4-008, F-Q4-017; D-001; F-Q4-020 (density from e_dens 10 instead of the full e_big 14 puts frozen orbitals 100 to 358 keV above the hybrid in calcium). For NNLOsat it lies 0.02 to 5.3 MeV below the hybrid at e_small 6 and 8, for EM1.8/2.0 within 29 keV of it |
 | 2. Ordering | Order by descending absolute occupation in each (l, j, tz) channel. Print signed occupations. Say explicitly what happens with negative ones | F-Q4-001, F-Q4-003 (energy ordering is worse by 0.4 to 4.4 MeV); F-Q1-008, F-Q1-011 (negative MP2 occupations down to -1.8e-2 for NNLOsat, not converged up to emax 12); F-Q1-013 (absolute order costs up to 1.7 times the best choice in 16O NNLOsat at emax 12; a signed order is worse from e_small 6 on) |
 | 3. Density as an input | One replaceable function that returns the one-body density in the HF basis. Everything after it stays the same | F-D1-001 |
 | 4. Occupations in truncated spaces | Carry the natural-orbital occupations into the truncated model space, separate from the reference occupations 0 and 1 | F-D1-003: without this an occupation cut removes all of IMSRG(3) |
@@ -24,7 +24,7 @@ A better density lowers the energy at small e_small for hard interactions only. 
 
 | Item | What to build | Evidence |
 |---|---|---|
-| 10. Where to compute it | In the truncated MP2 basis (14 -> 10), not in the HF basis at emax 10 | F-Q5-006, F-Q5-008: for NNLOsat 0.25 to 1.95 MeV lower |
+| 10. Where to compute it | In the truncated MP2 basis (14 -> 10), not in the HF basis at emax 10. The density space must not be much smaller than e_big | F-Q5-006, F-Q5-008: for NNLOsat 0.25 to 1.95 MeV lower. F-Q2-018, F-Q2-019: at e_big 12 an e_dens 10 density loses the NNLOsat gain at e_small 8 and 10 (B5/B2 2.1 and 15 in 16O), e_dens 12 restores it |
 | 11. Write density and orbitals together | One run writes both. Read them in a larger space through the oscillator basis | F-Q5-009, F-D1-009, F-D1-012. The hybrid and frozen forms at different emax have no known answer to test against |
 | 12. Cheaper settings | omega_norm_max 1.0 for a density that serves as a basis only: about half the commutators, energies within 11 keV | F-Q5-004, F-Q5-009 |
 | 13. No iteration loop | One pass is enough at e_dens 10 in the hybrid form | F-Q5-010 |
@@ -47,3 +47,6 @@ A better density lowers the energy at small e_small for hard interactions only. 
 - No three-body truncation of IMSRG(3)-N7 is converged.
 - Pure and hybrid orbitals give different energies in the same space for NNLOsat (1.3 to 1.6 MeV in 16O, 4.9 to 5.9 MeV in 40Ca). The normal ordering of the three-body force is a candidate for the cause (F-Q3-022, open).
 - All tests use ħω = 16 MeV except part of Q1.
+- e_small 10 is measured only at emax 12 for the occupation loss (Q1); its convergence in emax is not tested.
+- The recommended basis B3 at e_big 14 was run in IMSRG(3)-N7 only for 40Ca NNLOsat at (4,9) and 16O EM1.8/2.0 (runs/Q3/q3-eb14).
+- In 40Ca NNLOsat at e_small 10 the N7 energies of bases that agree in IMSRG(2) differ more (B5 - B2 +0.239 MeV at (4,9), +0.331 at (6,9), against +0.045 in IMSRG(2); F-Q3-023, addenda of cycles 26 and 33). The cause (three-body truncation or splitting) is not tested.

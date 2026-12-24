@@ -1,6 +1,6 @@
 # Directives
 
-Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**, of cycle 11 (2026-12-23T15Z, hour 146) **(cycle 11)**, of cycle 12 (2026-12-24T04Z, hour 159) **(cycle 12)**. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
+Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**, of cycle 11 (2026-12-23T15Z, hour 146) **(cycle 11)**, of cycle 12 (2026-12-24T04Z, hour 159) **(cycle 12)**. Cycle 13 (2026-12-24T18Z, hour 173): no new directive; all threads closed, Q5's cycle-12 item is fulfilled. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
 
 ## All threads
 
