@@ -221,3 +221,9 @@
 1. **No action: daily check only.** Reason: DIRECTIVES.md item 6 says a done thread acts only on a (cycle 9) item under its own heading, and the Q2 item says "Done. No action." The steering adds nothing for Q2, and no Q2 job finished (nat.py jobs: none pending or running).
 2. **No cards, no workers, no checker, no jobs.** ANSWER.md stays final.
 3. **NEXT = done.**
+
+## Cycle 27 (2026-12-24T11:07Z)
+
+1. **No action: daily check only.** Reason: DIRECTIVES.md was updated at 12-24T04:10Z (cycle 12), but the new items are for other threads; under the Q2 heading there is still only "(cycle 9) Done. No action." The steering has no Q2 item, and no Q2 job finished or is queued.
+2. **No cards, no workers, no checker, no jobs.** ANSWER.md stays final.
+3. **NEXT = done.**
