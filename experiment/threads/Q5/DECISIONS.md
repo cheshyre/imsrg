@@ -133,3 +133,10 @@
 93. No new Q5 finding and no checker: the new numbers are Q3's and the director's, already checked in their threads (F-Q3-023 check of cycle 28, F-Q3-021 checks of 2026-12-21/22, D-003 checks of cycle 9).
 94. No task cards, no compute: text only (as decision 43). The 48 h queue rule is not met, on purpose (as decision 59).
 95. **NEXT is `done`.** The charter's done criteria are met (recipe.md, ANSWER.md with costs for 16O, 40Ca, 48Ca). The driver wakes a `done` thread once a day, which covers the director's wake-up after 2026-12-25T13Z for Q3's (6,9) route test; PLAN.md "Next cycles" 2 says what to do then.
+
+## Cycle 14, 2026-12-24
+
+96. Q3's (6,9) route test (runs/Q3/q3-ca69-e10) ended 2026-12-23 and was read and checked by Q3 (F-Q3-023, addendum of cycle 33). It is read now rather than at 2026-12-25T13Z: the wake-up time only stood in for "after the job ends", and waiting adds nothing.
+97. **The route stays a recommendation.** B3 miss from e_small 8 at (6,9): 0.051 MeV (derived from four energies reread from out.txt this cycle), below the director's 0.3 MeV limit. Noted in recipe.md and ANSWER.md. From e_small 6 it misses by 0.326 MeV, which confirms the existing rule (e_small 6 only at (4,9)).
+98. No Q5 finding and no checker: the numbers are Q3's, checked in its thread; the one slip that check found (-1.69 -> -1.606) is not in a number Q5 uses.
+99. No task cards, no compute. **NEXT is `done`, final:** both charter criteria are met and the last open item is closed.
