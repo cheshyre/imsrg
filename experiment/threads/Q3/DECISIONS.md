@@ -186,3 +186,6 @@
 - First line of ANSWER.md kept (confidence likely), with the energy clause extended: the NNLOsat energy gain is gone at e_small 10 in 40Ca. Reason: (6,9) e10 B5 - B2 = +0.331 MeV, as at (4,9) +0.239.
 - No comparison with a D-003 addendum in STATUS beyond this: D-003 (read by the worker) left the (6,9) route from e8 untested; our result supports its recommendation (M(8) < 0.1 MeV in all four bases).
 - NEXT = done. Reason: director directive Q3 cycle 9 ("Then done again. Nothing else."); done criteria met since cycle 30; no Q3 job running.
+
+## Cycle 34 (2026-12-24T21:07Z)
+- No finished job, no new steering, director directive Q3 cycle 12: "Done; no action. No new compute." Nothing submitted, no task cards, no workers. NEXT = done. Reason: done criteria met since cycle 30; the director's route test is read (cycle 33) and confirmed by the director.
