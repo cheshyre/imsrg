@@ -1,9 +1,8 @@
-On track: yes at hour 159, because every milestone is met and the last open test, Q3's (6,9) e_small 10 route run, finished and passed (route from e_small 8 misses the direct run by 0.051 MeV with B3).
+On track: yes at hour 173, because every milestone is met, all seven threads are closed with final answers, and only the final REPORT.md and HANDOVER.md remain (due hour 240).
 
-Cycle 12, 2026-12-24T04Z.
-- Job 63746360 (runs/Q3/q3-ca69-e10) done, 4/4 rc 0, converged. Director's reading = Q3's F-Q3-023 addendum of cycle 33: misses from e8 0.004-0.070 MeV, from e6 0.21-0.37 (D-003, addendum of cycle 12).
-- nat-checker on the D-003 cycle-12 addendum: numbers confirmed; ||Eta|| range, B4 gap (not run at e10) and splitting caveat corrected, not rechecked.
-- REPORT.md (header, Q3, Q5, risk 2), HANDOVER.md item 6, DIRECTIVES (Q3, Q5) updated.
-- No job running; all threads done. Q5 wakes 2026-12-25T13Z to record the numbers and close.
-- No budget move. CPU 1145 of 3200, GPU 15 of 15000 node-hours (nat.py).
-- Next cycle (about 12-24T16Z): nothing to read; polish REPORT.md and HANDOVER.md toward the final versions (hour 240).
+Cycle 13, 2026-12-24T18Z.
+- No job finished or running since cycle 12; no thread changed an answer. Q5 closed in its cycle 14 with the (6,9) route numbers (0.051 MeV from e_small 8, B3).
+- REPORT.md: outdated open/running lines of Q1, Q2, Q3, Q5 replaced from final ANSWER.md files; Q2 charter sentence corrected; NNLOsat three-body step and (6,9) N7 offset added.
+- HANDOVER.md: header, e_dens condition (items 1, 10), three more "not proven" limits.
+- No new compute before the freeze (12-26T01Z); no budget move. CPU 1145 of 3200, GPU 15 of 15000 node-hours (nat.py).
+- Next cycles: read REPORT.md through once for a reader outside the run (method section, risks); final versions by hour 240.
