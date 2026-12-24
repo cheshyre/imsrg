@@ -22,7 +22,7 @@ Frozen MP2 orbitals (B3) at e_big 14 with extra cost in e_small are the working 
 ## Next cycles
 
 1. Done in cycle 13: Q3's final numbers read; the 40Ca NNLOsat row is final (an IMSRG(2) density is worth one run for a direct N7 run at e_small 6 or 8; the 1 MeV rule is replaced by the director's distinction between a direct run and the route); the route row added.
-2. Wake-up after 2026-12-25T13Z (hour 192): read Q3's (6,9) route test at e_small 10. Miss of B3 from e_small 8 above 0.3 MeV: route back to "candidate" in recipe.md and ANSWER.md; otherwise note the number. Job not ended: write "(6,9) from e_small 8: not tested at e_small 10" and close for good. No new compute.
+2. Done in cycle 14 (early: Q3 read and checked the job in its cycle 33): B3 miss from e_small 8 at (6,9) 0.051 MeV, below 0.3 MeV; the route stays; number noted in recipe.md and ANSWER.md. Thread closed for good. Original item: read Q3's (6,9) route test at e_small 10. Miss of B3 from e_small 8 above 0.3 MeV: route back to "candidate" in recipe.md and ANSWER.md; otherwise note the number. Job not ended: write "(6,9) from e_small 8: not tested at e_small 10" and close for good. No new compute.
 
 ## Run sets
 
