@@ -1,8 +1,9 @@
-On track: yes at hour 146, because every milestone is met and the last open item, Q3's (6,9) e_small 10 route test (job 63746360), is running and expected to end near 2026-12-23T19Z to 21Z.
+On track: yes at hour 159, because every milestone is met and the last open test, Q3's (6,9) e_small 10 route run, finished and passed (route from e_small 8 misses the direct run by 0.051 MeV with B3).
 
-Cycle 11, 2026-12-23T15Z.
-- Q3 submitted the job at 08:07Z; it started 09:32Z; at 15:07Z all four bases at flow step 28, s about 6.1 (runs/Q3/q3-ca69-e10, measured). e8 needed 46 steps.
-- No other job running; all other threads done. Q5 wakes at 2026-12-25T13Z with the fallback of cycle 10.
-- Next cycle (about 12-24T03Z): if the job ended, read dE_N7 at e_small 10 for B3/B2/B1/B5, route misses from e6 and e8, write a D-003 addendum, one nat-checker for the B3 row; update REPORT.md Q3/Q5 and open risk 2.
-- If a run did not converge: Q3 retries once at half dsmax (RULES 9) only if it can end before the freeze 12-26T01Z.
-- No budget move. CPU 1159 of 3200, GPU 15 of 15000 node-hours (nat.py).
+Cycle 12, 2026-12-24T04Z.
+- Job 63746360 (runs/Q3/q3-ca69-e10) done, 4/4 rc 0, converged. Director's reading = Q3's F-Q3-023 addendum of cycle 33: misses from e8 0.004-0.070 MeV, from e6 0.21-0.37 (D-003, addendum of cycle 12).
+- nat-checker on the D-003 cycle-12 addendum: see the line below (pending at first commit).
+- REPORT.md (header, Q3, Q5, risk 2), HANDOVER.md item 6, DIRECTIVES (Q3, Q5) updated.
+- No job running; all threads done. Q5 wakes 2026-12-25T13Z to record the numbers and close.
+- No budget move. CPU 1145 of 3200, GPU 15 of 15000 node-hours (nat.py).
+- Next cycle (about 12-24T16Z): nothing to read; polish REPORT.md and HANDOVER.md toward the final versions (hour 240).

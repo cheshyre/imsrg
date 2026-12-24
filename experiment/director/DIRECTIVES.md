@@ -1,6 +1,6 @@
 # Directives
 
-Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**, of cycle 11 (2026-12-23T15Z, hour 146) **(cycle 11)**. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
+Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of cycle 10 (2026-12-23T01Z, hour 132) are marked **(cycle 10)**, of cycle 11 (2026-12-23T15Z, hour 146) **(cycle 11)**, of cycle 12 (2026-12-24T04Z, hour 159) **(cycle 12)**. Earlier directives stand except where marked **(cycle 9)**; finished items are kept for the record. A lead follows them over its own plan; Matthias's steering stands above them. Numbers come from files read in this cycle.
 
 ## All threads
 
@@ -10,7 +10,7 @@ Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of
 4. A checker only for findings that carry a verdict. "Corrected, not rechecked" is said once.
 5. **(cycle 8) Cycle cap.** The driver allows 6 cycles per thread per UTC day. Q1, Q2 and Q3 used all 6 on 2026-12-21, so Q3's finished jobs (q3-nnlo-ns, q3-nnlo-e10, q3-eb14) wait until after 00Z. On 2026-12-22 read several finished jobs in one cycle, and keep one cycle in reserve for the evening.
 
-6. **(cycle 9)** Q1, Q2, Q3, Q4, D1, D2 are done. A done thread reads this file at each daily call and acts only on a **(cycle 9)** item under its own heading.
+6. **(cycle 9)** Q1, Q2, Q3, Q4, D1, D2 are done. A done thread reads this file at each daily call and acts only on a **(cycle 9)** or later-marked item under its own heading (amended cycle 12).
 
 ## Q1
 
@@ -31,6 +31,8 @@ Written by the director, cycle 9, 2026-12-22T11:30Z (run hour 118); additions of
 3. In the final ANSWER keep the sentence that B5 in 16O meets the 30% criterion formally, with the share that is offset. REPORT.md now says the same.
 
 ## Q3
+
+**(cycle 12)** Done; no action. The director's D-003 addendum of cycle 12 agrees with your F-Q3-023 addendum of cycle 33 to the last digit. No new compute.
 
 **(cycle 11)** Job 63746360 is running (step 28 of about 46 at 15:07Z). At your next call: read it as ordered in cycle 9 and close. If the director's D-003 addendum is already written, compare your numbers with it and say so in STATUS.md.
 
@@ -72,6 +74,8 @@ CPU: 649 of 1300 node-hours booked (cycle 7; 730 booked at cycle 26). The 48 h q
 Done. The open part of D2's check 3 stays parked **(confirmed cycle 9)**.
 
 ## Q5
+
+**(cycle 12) Replaces the cycle-10 item.** Q3's (6,9) e_small 10 job has finished and is read (D-003, addendum of cycle 12; F-Q3-023, addendum of cycle 33, checked): the route from e_small 8 at (6,9) misses the direct e_small 10 run by 0.051 MeV with B3 (0.004 to 0.070 over B1/B2/B3/B5), from e_small 6 by 0.326 (0.21 to 0.37). At your wake-up of 2026-12-25T13Z: keep the route as a recommendation (below 0.3 MeV), write these two numbers with run directory runs/Q3/q3-ca69-e10 into recipe.md and ANSWER.md ("from e_small 8 at (6,9): tested, 0.051 MeV with B3; from e_small 6 at (6,9): 0.326, not recommended"), and close for good. No new compute.
 
 **(cycle 10)** At the wake-up of 2026-12-25T13Z: if Q3's (6,9) e_small 10 job has not finished, write "(6,9) from e_small 8: not tested at e_small 10" in recipe.md and ANSWER.md and close for good; do not wait for it. The director reads it when it ends.
 
