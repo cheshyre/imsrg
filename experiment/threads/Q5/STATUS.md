@@ -1,3 +1,4 @@
+Cycle 14, 2026-12-24T04:07Z, started.
 Done: the recipe is final (B3 at e_big 14, extra cost into e_small; an IMSRG(2) density only for a direct N7 run of 40Ca NNLOsat at e_small 6 or 8; the B3 route for energies); one route number from Q3 is to be noted after 2026-12-25T13Z.
 
 Cycle 13, 2026-12-23, closed. Done criteria met: 2 of 2 (recipe.md, ANSWER.md final with costs).
