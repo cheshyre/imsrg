@@ -122,3 +122,6 @@
 
 ## Cycle 23 (2026-12-23T10:07Z)
 - No jobs finished or pending; DIRECTIVES (cycle 9) list D2 as done with no action, and the steering names no D2 item. No tasks, no checker, no jobs. Parked items stay parked (steering 2026-12-17: triples parked; director keeps check 3 open part parked). NEXT stays done.
+
+## Cycle 24 (2026-12-24T11:07Z)
+- No jobs finished or pending (nat.py jobs); DIRECTIVES (cycle 9) list D2 as done with no action, and the steering names no D2 item. No tasks, no checker, no jobs. Parked items stay parked. NEXT stays done.
