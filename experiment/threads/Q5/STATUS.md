@@ -1,3 +1,4 @@
+Cycle 15, 2026-12-25T05:07Z, started.
 Done (final): the recipe is final, and Q3's (6,9) route test is noted (B3 from e_small 8 misses the direct e_small 10 run by 0.051 MeV, below 0.3, so the route stays).
 
 Cycle 14, 2026-12-24, closed. Done criteria met: 2 of 2 (recipe.md, ANSWER.md final with costs).
