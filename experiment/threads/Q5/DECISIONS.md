@@ -140,3 +140,8 @@
 97. **The route stays a recommendation.** B3 miss from e_small 8 at (6,9): 0.051 MeV (derived from four energies reread from out.txt this cycle), below the director's 0.3 MeV limit. Noted in recipe.md and ANSWER.md. From e_small 6 it misses by 0.326 MeV, which confirms the existing rule (e_small 6 only at (4,9)).
 98. No Q5 finding and no checker: the numbers are Q3's, checked in its thread; the one slip that check found (-1.69 -> -1.606) is not in a number Q5 uses.
 99. No task cards, no compute. **NEXT is `done`, final:** both charter criteria are met and the last open item is closed.
+
+## Cycle 15, 2026-12-25
+
+100. The director's Q5 item (cycle 12) asks for three phrases; "B4 not run at e_small 10" was missing. Added to recipe.md and ANSWER.md after listing runs/Q3/q3-ca69-e10 (B1, B2, B3, B5 only). No number changes.
+101. Steering item for Q5 (cheapd, cheapb) already carried out (both COMPLETED); nothing submitted. No task cards, no checker, no compute (text only, as decision 43). NEXT stays `done`.
