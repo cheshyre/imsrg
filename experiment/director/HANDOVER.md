@@ -1,6 +1,6 @@
 # Handover: what the new production code has to implement
 
-Director cycle 7 (run hour 91), updated through cycle 13 (hour 173). All threads are closed; no item waits for a run. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
+Director cycle 7 (run hour 91), updated through cycle 15 (hour 201). All threads are closed; no item waits for a run. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
 
 The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 density: large space e_big 14, truncation to e_small 10 (12 for 40Ca with NNLOsat), HF reference. It needs one new orbital construction and no IMSRG(2) density.
 
@@ -14,9 +14,22 @@ The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 
 | 4. Occupations in truncated spaces | Carry the natural-orbital occupations into the truncated model space, separate from the reference occupations 0 and 1 | F-D1-003: without this an occupation cut removes all of IMSRG(3) |
 | 5. Splitting of the Magnus operator | Make the threshold a stated input, print the number of pieces, and compare runs only at equal threshold | F-Q2-010, F-Q2-015, F-Q2-017, F-Q4-021: without splitting, HF, hybrid, and frozen orbitals agree within 11 keV in equal spaces at emax 10; with the default they differ by up to 1.1 MeV. Which scheme is more accurate is not known |
 | 6. IMSRG(3)-N7 correction from a small space (recommended within limits) | Print E(IMSRG(2)) and the N7 correction separately at equal splitting, so that the correction from e_small 6 or 8 can be added to IMSRG(2) at large e_small | D-003: from e_small 6 to 8 within 0.16 MeV (16O, 40Ca NNLOsat, e_big 10); from 6 to 10 in 40Ca NNLOsat within 0.146 MeV with B3 and 0.07 to 0.23 MeV in the other bases ((4,9), default splitting; addendum of cycle 8). Numbers checked. Withdrawal tests passed (addendum of cycle 9): growing three-body space in 16O B3 -0.043 MeV (q3-nnlo-89), unsplit B3 in 40Ca step +0.031 MeV, e_big 14 misses 0.117 MeV from e6 (q3-eb14). At (6,9) in 40Ca the step e6 -> e8 is 0.275 MeV (B3, checked; not resolved against the splitting), so start the correction at e_small 8 when the three-body space is (6,9) or larger. Tested at (6,9) from e_small 8 to 10: miss 0.051 MeV with B3, 0.004 to 0.070 over four bases; from e_small 6 0.326 (runs/Q3/q3-ca69-e10; D-003 addendum of cycle 12, F-Q3-023 addendum of cycle 33, checked) |
-| 7. Three-body storage | One list of kept orbit triples in the model space; storage follows from it. Emax, E3max, and occupation cuts are all such lists | F-D2-011 to F-D2-019; cut-design.md of D2. At (6,12) in 16O the peak memory falls from 47 to 28 GiB. The occupation cut n(1-n) costs 0.11 to 0.19 MeV there at eps 1e-8, so it is no default (F-Q3-015) |
+| 7. Three-body storage | One list of kept orbit triples in the model space; storage follows from it. Emax, E3max, and occupation cuts are all such lists. Apply the list when the separate IMSRG model space is built (truncate path), not to a model space whose operators already exist, or storage stays at full size | F-D2-004, F-D2-011 to F-D2-019; cut-design.md of D2. At (6,12) in 16O the peak memory falls from 47 to 28 GiB. The occupation cut n(1-n) costs 0.11 to 0.19 MeV there at eps 1e-8, so it is no default (F-Q3-015) |
 | 8. Operators with split Omega | Every operator must pass through all pieces of Omega, three-body pieces included | F-D2-012 (radii were wrong until commit 97a9ca8); F-Q3-003 (the perturbative triples use only the last piece; parked, no result rests on them) |
-| 9. Failure behaviour | A failed trace or particle-number check stops with a nonzero exit code. The BLAS thread stack is set by the program | F-D1-004, F-Q5-004; F-D1-005 (likely) |
+| 9. Failure behaviour | A failed trace or particle-number check stops with a nonzero exit code. Copying a model space copies its orbit lookup. The BLAS thread stack is set by the program (or a BLAS that packs on the heap is used) | F-D1-004, F-Q5-004; F-D1-005 (likely) |
+
+## Where the prototype is (code pointers from D1 and D2 ANSWER.md; names checked by the director in cycle 15 with git grep on commit 43f9269)
+
+| Piece | Location | Source |
+|---|---|---|
+| Density hook | `HFMBPT::GetDensityMatrix`; diagonalization, ordering, and the hybrid act downstream of it | D1 ANSWER.md, F-D1-001 |
+| Frozen orbitals, occupations in truncated spaces | flags `NAT_frozen`, `NAT_occ_imsrg=true`, `NAT_occ_recompute` (occ_nat re-attached to orbitals after re-sort and hybrid step) | D1 ANSWER.md, F-D1-002, F-D1-003, F-D1-011 |
+| Density from another space | `NAT_density_basis=transform` (example arguments: runs/Q5/onerun/nnlosat_ca40_B5f_eb14_tb10_es8_w1/args.txt) | D1 ANSWER.md, F-D1-009, F-D1-012 |
+| Kept-triple list | `ModelSpace::Setup3bKets`, option `threebody_cut` (e.g. `occnat`); scratch-write fix 97a9ca8 | D2 ANSWER.md, F-D2-012, F-D2-018 |
+| Builds | merged build 43f9269 (products/D1/BUILD; D1 and the n(1-n) cut of D2); c63d4c3 (products/D2/BUILD, for dE and thesis lists) | D1, D2 ANSWER.md |
+| Description | knowledge/nat-construction.md (D1); knowledge/three-body-storage.md, existing-cuts.md, cut-design.md, tools/count3b.py (D2) | D1, D2 ANSWER.md |
+
+All five flags are in commit 43f9269 (src/Parameters.hh, src/imsrg++.cc; `threebody_cut` also src/ThreeBodyCut.cc, `NAT_density_basis` also src/HFMBPT.cc), reachable from branch nat-experiment/D1.density-io. They are not in the source trees of the lead branches (nat-experiment/D1, D2, director), which carry only `GetDensityMatrix` and `Setup3bKets`. Builds: /pscratch/sd/h/heinzm/nat-study/builds/<commit>/libsci-zen3/imsrg++.
 
 ## Only if a density beyond MP2 is wanted
 
