@@ -1,9 +1,8 @@
-Cycle 15, 2026-12-25T05:07Z, started.
-Done (final): the recipe is final, and Q3's (6,9) route test is noted (B3 from e_small 8 misses the direct e_small 10 run by 0.051 MeV, below 0.3, so the route stays).
+Done (final): the recipe is final; the director's cycle-12 wording for Q3's (6,9) route test is now complete in recipe.md and ANSWER.md (B4 not run at e_small 10 added), and nothing else is open.
 
-Cycle 14, 2026-12-24, closed. Done criteria met: 2 of 2 (recipe.md, ANSWER.md final with costs).
-- Done: q3-ca69-e10 read through Q3's checked table, B3 energies reread from out.txt; recipe.md and ANSWER.md updated; open list empty.
-- Running or queued: nothing.
+Cycle 15, 2026-12-25, closed. Done criteria met: 2 of 2 (recipe.md, ANSWER.md final with costs).
+- Done: DIRECTIVES.md Q5 item (cycle 12) checked against recipe.md and ANSWER.md; one missing phrase added (runs/Q3/q3-ca69-e10 has B1, B2, B3, B5 only, listed this cycle).
+- Running or queued: nothing (nat.py jobs: last job tb10 COMPLETED 2026-12-21).
 - Next: nothing. The thread is closed for good.
 - Needs: nothing.
-- Node-hours charged: cpu 58 of 250, gpu 3 of 1500 (driver header).
+- Node-hours charged: cpu 57.7 of 250, gpu 2.7 of 1500 (nat.py jobs).
