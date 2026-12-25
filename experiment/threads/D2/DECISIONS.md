@@ -125,3 +125,6 @@
 
 ## Cycle 24 (2026-12-24T11:07Z)
 - No jobs finished or pending (nat.py jobs); DIRECTIVES (cycle 9) list D2 as done with no action, and the steering names no D2 item. No tasks, no checker, no jobs. Parked items stay parked. NEXT stays done.
+
+## Cycle 25 (2026-12-25T12:07Z)
+- No finished jobs, no new directive for D2, steering has no D2 item. Decision: stay done, no work dispatched. Reason: charter criteria met; open part of check 3 stays parked per DIRECTIVES.
