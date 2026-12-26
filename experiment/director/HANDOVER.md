@@ -1,6 +1,6 @@
 # Handover: what the new production code has to implement
 
-Director cycle 7 (run hour 91), updated through cycle 15 (hour 201). All threads are closed; no item waits for a run. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
+Director cycle 7 (run hour 91), updated through cycle 16 (hour 214). All threads are closed; no item waits for a run. Findings are in experiment/threads/<thread>/findings on the branch nat-experiment/<thread>; D-00x are in experiment/director/findings.
 
 The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 density: large space e_big 14, truncation to e_small 10 (12 for 40Ca with NNLOsat), HF reference. It needs one new orbital construction and no IMSRG(2) density.
 
@@ -30,6 +30,15 @@ The recommended calculation is IMSRG(2) in frozen natural orbitals from the MP2 
 | Description | knowledge/nat-construction.md (D1); knowledge/three-body-storage.md, existing-cuts.md, cut-design.md, tools/count3b.py (D2) | D1, D2 ANSWER.md |
 
 All five flags are in commit 43f9269 (src/Parameters.hh, src/imsrg++.cc; `threebody_cut` also src/ThreeBodyCut.cc, `NAT_density_basis` also src/HFMBPT.cc), reachable from branch nat-experiment/D1.density-io. They are not in the source trees of the lead branches (nat-experiment/D1, D2, director), which carry only `GetDensityMatrix` and `Setup3bKets`. Builds: /pscratch/sd/h/heinzm/nat-study/builds/<commit>/libsci-zen3/imsrg++.
+
+## How to reproduce one recommended run (read by the director in cycle 16 from the run's own files)
+
+Example: 16O, EM1.8/2.0, B3, e_big 14, e_small 10, run directory runs/Q4/hard10/em1820_o16_B3_eb14_es10 (job script runs/Q4/hard10/job_002.sh, written by `nat.py bundle`, layout cpu-4x32).
+
+- Binary: /pscratch/sd/h/heinzm/nat-study/builds/e0f6d48/libsci-zen3/imsrg++ (exists, checked this cycle). Environment: `OMP_NUM_THREADS=32 OPENBLAS_NUM_THREADS=1`, pinned to 32 cores plus their hyperthreads (`taskset -c 64-95,192-223`), four such runs on one CPU node.
+- Arguments (args.txt): `A=16 reference=O16 valence_space=O16 2bme=.../1820_EM_magic/TwBME-HO_NN-only_N3LO_EM500_srg1.8_hw16.0_emax18_e2max36.me2j.gz fmt2=me2j file2e1max=18 file2e2max=36 file2lmax=18 hw=16 3bme=.../1820_EM_magic/NO2B_ThBME_3NFJmax15_1.8_2.0_EM_IS_hw16.0_ms18_36_24.stream.bin 3bme_type=no2b file3e1max=18 file3e2max=36 file3e3max=24 e3max=24 no2b_precision=single method=magnus Operators=Rp2,Rn2,R2_p1,R2_n1 basis=NAT emax=14 emax_imsrg=10 NAT_frozen=true` (matrix elements under /pscratch/sd/h/heinzm/MEs). The basis choice is `basis=NAT` plus `NAT_frozen=true` (B3); `use_HF_reference_in_NAT=true` instead gives B2 (hybrid), neither gives B1 (pure), all three seen in the job scripts of runs/Q4/hard10. e_big is `emax`, e_small is `emax_imsrg`.
+- Result (out.txt, measured): rc 0; last flow step 136 at s = 65.95; Core Energy = -127.054812 MeV; wall time 1:10:57; peak resident memory 80.5 GB (time.txt) or 78.7 GB (code's own count). Derived cost: 1.18 h on a quarter node = 0.30 CPU node-hours, equal to the recipe table.
+- For a check of a new code: the same arguments must give the same core energy at equal splitting (default `omega_norm_max`, not set here). Use the e_small and e_big scans in runs/Q4/{b3h2,hard10,hard12,ca40h,ca48b3} for the other nuclei and interactions.
 
 ## Only if a density beyond MP2 is wanted
 
