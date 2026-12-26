@@ -1,12 +1,12 @@
 # Status
 
-Running: hour 212 of 240, 1 agent cycles active.
+Running: hour 213 of 240, 0 agent cycles active.
 
-Written by the driver at 2026-12-26T09:07Z. No model wrote this file.
+Written by the driver at 2026-12-26T10:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
-| Q1 | running | 28 | 2026-12-25T09:07Z ok | done | 0 / 0 / 42 | 239 of 600 | 5 of 4000 | MP2 natural orbitals capture nearly the same occupation as IMSRG(2) ones for EM1.8/2.0 in absolute terms (though at e_small 10 in 16O still 2.7 times what the b |
+| Q1 | idle | 28 | 2026-12-26T10:07Z ok | done | 0 / 0 / 42 | 239 of 600 | 5 of 4000 | MP2 natural orbitals capture nearly the same occupation as IMSRG(2) ones for EM1.8/2.0 in absolute terms (though at e_small 10 in 16O still 2.7 times what the b |
 | Q4 | idle | 20 | 2026-12-25T15:07Z ok | done | 0 / 0 / 88 | 127 of 500 | 0 of 1500 | Likely: with MP2 densities, carry frozen natural orbitals (B3, occupation ordering, e_big 14, or 16 for neutron skins, density in the full e_big space) into Q3  |
 | Q3 | idle | 35 | 2026-12-26T00:07Z ok | done | 0 / 0 / 100 | 663 of 1300 | 0 of 500 | Likely no for the correction, yes for the energy: orbitals from the IMSRG(2) density do not make the IMSRG(3)-N7 correction converge faster in e_small in a way  |
 | D1 | idle | 20 | 2026-12-25T11:07Z ok | done | 0 / 0 / 48 | 8 of 50 | 0 of 100 | Yes for (a), (b), (c), (d), established: the code writes the MP2 density, reads it back to build pure (B1) and hybrid (B2) natural orbitals (T5 passed exactly a |

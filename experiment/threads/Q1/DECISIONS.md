@@ -202,3 +202,4 @@
 
 ## Cycle 27 (2026-12-25T08:07Z)
 - No action taken. Reason: no jobs finished or running (nat.py jobs: last job 63517552 COMPLETED; cpu 238.7 of 600); director's directive for Q1 is still "(cycle 9) Done. No action."; steering items unchanged and already carried out. ANSWER.md stays final; NEXT=done.
+- 2026-12-26 cycle 28: no action taken. Reason: no finished or running jobs, the director's Q1 item says no action, and run hour 212 is past the compute freeze (hour 204). ANSWER.md stays final.
