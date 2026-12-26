@@ -233,3 +233,9 @@
 1. **No action: daily check only.** Reason: DIRECTIVES.md was updated at 12-24T18:08Z (cycle 13) with "no new directive; all threads closed"; under the Q2 heading there is still only "(cycle 9) Done. No action." The steering has no Q2 item, and no Q2 job finished or is queued.
 2. **No cards, no workers, no checker, no jobs.** ANSWER.md stays final.
 3. **NEXT = done.**
+
+## Cycle 29 (2026-12-26T13:07Z)
+
+1. **No action: daily check only.** Reason: DIRECTIVES.md unchanged since 12-24T18:08Z; under the Q2 heading only "(cycle 9) Done. No action." The steering has no Q2 item, no Q2 job finished or is queued, and the run is past the compute freeze (hour 216 > 204).
+2. **No cards, no workers, no checker, no jobs.** ANSWER.md stays final.
+3. **NEXT = done.**

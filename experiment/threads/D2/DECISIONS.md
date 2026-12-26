@@ -128,3 +128,6 @@
 
 ## Cycle 25 (2026-12-25T12:07Z)
 - No finished jobs, no new directive for D2, steering has no D2 item. Decision: stay done, no work dispatched. Reason: charter criteria met; open part of check 3 stays parked per DIRECTIVES.
+
+## Cycle 26 (2026-12-26T13:07Z)
+- No finished or pending jobs; DIRECTIVES unchanged for D2 (done); steering has no D2 item; run is past the hour-204 freeze. Decision: stay done, nothing dispatched. Reason: charter criteria met, no compute allowed, parked items stay parked.
