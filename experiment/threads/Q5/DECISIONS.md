@@ -145,3 +145,7 @@
 
 100. The director's Q5 item (cycle 12) asks for three phrases; "B4 not run at e_small 10" was missing. Added to recipe.md and ANSWER.md after listing runs/Q3/q3-ca69-e10 (B1, B2, B3, B5 only). No number changes.
 101. Steering item for Q5 (cheapd, cheapb) already carried out (both COMPLETED); nothing submitted. No task cards, no checker, no compute (text only, as decision 43). NEXT stays `done`.
+
+## Cycle 16, 2026-12-26
+
+102. No finished jobs, no new director item for Q5 (DIRECTIVES.md last changed 2026-12-24, its Q5 item fulfilled in cycle 15), steering items already carried out. Run hour 210 is past the freeze, so no compute. No task cards, no checker. NEXT stays `done`.
