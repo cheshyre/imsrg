@@ -149,3 +149,7 @@
 ## Cycle 16, 2026-12-26
 
 102. No finished jobs, no new director item for Q5 (DIRECTIVES.md last changed 2026-12-24, its Q5 item fulfilled in cycle 15), steering items already carried out. Run hour 210 is past the freeze, so no compute. No task cards, no checker. NEXT stays `done`.
+
+## Cycle 17, 2026-12-27
+
+103. No finished jobs, DIRECTIVES.md unchanged since 2026-12-24T18Z, steering items already carried out, run hour 236 past the freeze. No task cards, no checker, no compute. NEXT stays `done`.
