@@ -192,3 +192,6 @@
 
 ## Cycle 35, 2026-12-25T23:07Z
 - No finished job, no new steering, no new director item for Q3 (director cycles 13-15: no new results). Run hour 202, freeze at 204, director says no new compute. Decision: no work, no submission; NEXT stays done. Reason: charter done criteria met (cycle 33), ANSWER.md final.
+
+## Cycle 36, 2026-12-27T00:07Z
+- No finished job, no new steering, no new directive; past the freeze. Decision: no work, NEXT stays done. Reason: charter done criteria met in earlier cycles, no input changed.
