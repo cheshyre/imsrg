@@ -1,8 +1,8 @@
 # Status
 
-Running: hour 239 of 240, 0 agent cycles active.
+The run has ended (hour 240).
 
-Written by the driver at 2026-12-27T12:07Z. No model wrote this file.
+Written by the driver at 2026-12-27T13:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
