@@ -148,3 +148,9 @@ Cycle 4 (2026-12-19T14:07Z) was cut off by the usage limit and left no record.
 1. **Nothing new to read: no job finished or running; since cycle 15 only Q1 (28), Q3 (35), Q5 (16) committed, each "no action, done".** No answer changed (git log and diff stat of each lead branch, this cycle).
 2. **After the freeze only REPORT.md and HANDOVER.md are worked on.** No budget move, no activation, no CONFIG_OVERRIDES, no directive.
 3. **HANDOVER.md: added "How to reproduce one recommended run"** (16O EM1.8/2.0 B3 e_big 14 e_small 10, runs/Q4/hard10/em1820_o16_B3_eb14_es10): binary, environment, args, basis flags (B1 `basis=NAT`, B2 `+use_HF_reference_in_NAT=true`, B3 `+NAT_frozen=true`, seen in runs/Q4/hard10/job_00*.sh), and measured result (rc 0, Core Energy -127.054812 MeV, wall 1:10:57, peak RSS 80.5 GB; 0.30 CPU node-hours derived, equal to Q5's recipe table). Reason: the planned last item of cycle 15; it lets the code authors run a known reference. Copy of raw files, no verdict, so no checker.
+
+## Cycle 17, 2026-12-27T00:07Z (run hour 227, after the freeze)
+
+1. **Nothing new to read: no job finished or running; since cycle 16 only D1 (21), D2 (26), Q2 (29), Q4 (21) committed, each "no action, done"; newest finding in any thread is from 12-23 (F-Q3-023).** No answer changed (git log of each lead branch and findings listings, this cycle).
+2. **No edit to REPORT.md or HANDOVER.md.** HANDOVER.md read through again (items 1 to 14, tests, not proven); every item cites its findings and the steering of 2026-12-17 on triples is reflected (item 8, REPORT open risks). Reason: cycle 16 decided a cycle with nothing new may close without edits; editing finished text without new evidence adds risk, not value.
+3. No budget move, no activation, no CONFIG_OVERRIDES, no directive. CPU 1144.9 of 3200, GPU 14.8 of 15000 (nat.py jobs, this cycle).
