@@ -1,8 +1,8 @@
 # Status
 
-The run has ended (hour 250).
+The run has ended (hour 251).
 
-Written by the driver at 2026-12-27T23:07Z. No model wrote this file.
+Written by the driver at 2026-12-28T00:07Z. No model wrote this file.
 
 | Thread | State | Cycles | Last cycle | Next | Jobs pending / running / finished | CPU node-hours | GPU node-hours | Current answer |
 |---|---|---|---|---|---|---|---|---|
@@ -16,4 +16,4 @@ Written by the driver at 2026-12-27T23:07Z. No model wrote this file.
 | director | idle | 17 | 2026-12-27T01:07Z ok | asap | 0 / 0 / 0 | 0 of 0 | 0 of 0 | For EM1.8/2.0 the IMSRG(2) density gives no useful gain over the MP2 density; for NNLOsat it lowers the energy truncation error by 21 to 56% in 16O and 13 to 27 |
 
 Node-hours, all threads: CPU 1145 of 3200, GPU 15 of 15000.
-Agent cost estimate: 1 USD-equivalent today, 446 in total (client-side estimate, not a bill).
+Agent cost estimate: 0 USD-equivalent today, 446 in total (client-side estimate, not a bill).
